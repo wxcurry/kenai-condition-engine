@@ -21,9 +21,13 @@ Local URL: `http://127.0.0.1:8765/v1/latest.json`.
 The live Kenai Pulse source is published from this repository with GitHub Pages.
 The scheduled workflow at `.github/workflows/publish-live-report.yml` runs the
 full `run-daily` pipeline every three hours, uploads `data/public`, and deploys
-that artifact with GitHub Pages. The same workflow commits the generated
-`data/public/v1/latest.json` back to `main` so the tracked public report does
-not drift from the deployed artifact.
+that artifact with GitHub Pages. Each attempt builds from the current tip of
+`main` and uses a normal fast-forward push for the report and run history.
+If another commit wins the race, the job discards its temporary checkout and
+regenerates from the updated code, assets, and history. It makes at most three
+attempts. Other push errors and exhausted retries fail the build before upload.
+Pages receives the public directory from the successful checkout, including the
+generated HTML report.
 
 Production URL:
 
