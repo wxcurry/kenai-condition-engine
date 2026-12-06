@@ -1,0 +1,136 @@
+[
+  {
+    "at": "2026-12-06T17:48:17.336152+00:00",
+    "expires_at": "2026-12-06T23:48:17.336152Z",
+    "spots": {
+      "cooper_landing_upper_kenai": {
+        "score": 74,
+        "status": "good",
+        "station": "15258000",
+        "stage_ft": 6.94,
+        "observed_at": "2026-12-06T17:00:00+00:00",
+        "stage_observed_at": "2026-12-06T17:00:00+00:00"
+      },
+      "russian_river_confluence": {
+        "score": 72,
+        "status": "good",
+        "station": "15266010",
+        "stage_ft": null,
+        "observed_at": null,
+        "stage_observed_at": null
+      },
+      "middle_kenai_skilak_outlet": {
+        "score": 72,
+        "status": "good",
+        "station": "15266110",
+        "stage_ft": 7.16,
+        "observed_at": "2026-12-06T17:30:00+00:00",
+        "stage_observed_at": "2026-12-06T17:30:00+00:00"
+      },
+      "soldotna": {
+        "score": 64,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.18,
+        "observed_at": "2026-12-06T17:00:00+00:00",
+        "stage_observed_at": "2026-12-06T17:00:00+00:00"
+      },
+      "lower_kenai_tidewater": {
+        "score": 64,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.18,
+        "observed_at": "2026-12-06T17:00:00+00:00",
+        "stage_observed_at": "2026-12-06T17:00:00+00:00"
+      },
+      "kenai_river_mouth": {
+        "score": 64,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.18,
+        "observed_at": "2026-12-06T17:00:00+00:00",
+        "stage_observed_at": "2026-12-06T17:00:00+00:00"
+      },
+      "izaak_walton": {
+        "score": 64,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.18,
+        "observed_at": "2026-12-06T17:00:00+00:00",
+        "stage_observed_at": "2026-12-06T17:00:00+00:00"
+      },
+      "morgans_landing": {
+        "score": 64,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.18,
+        "observed_at": "2026-12-06T17:00:00+00:00",
+        "stage_observed_at": "2026-12-06T17:00:00+00:00"
+      },
+      "funny_river_srs": {
+        "score": 64,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.18,
+        "observed_at": "2026-12-06T17:00:00+00:00",
+        "stage_observed_at": "2026-12-06T17:00:00+00:00"
+      },
+      "gilman_river_center": {
+        "score": 64,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.18,
+        "observed_at": "2026-12-06T17:00:00+00:00",
+        "stage_observed_at": "2026-12-06T17:00:00+00:00"
+      },
+      "soldotna_creek_park": {
+        "score": 64,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.18,
+        "observed_at": "2026-12-06T17:00:00+00:00",
+        "stage_observed_at": "2026-12-06T17:00:00+00:00"
+      },
+      "visitor_center_boardwalk": {
+        "score": 64,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.18,
+        "observed_at": "2026-12-06T17:00:00+00:00",
+        "stage_observed_at": "2026-12-06T17:00:00+00:00"
+      },
+      "centennial_park": {
+        "score": 64,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.18,
+        "observed_at": "2026-12-06T17:00:00+00:00",
+        "stage_observed_at": "2026-12-06T17:00:00+00:00"
+      },
+      "big_eddy": {
+        "score": 64,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.18,
+        "observed_at": "2026-12-06T17:00:00+00:00",
+        "stage_observed_at": "2026-12-06T17:00:00+00:00"
+      },
+      "pillars_launch": {
+        "score": 64,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.18,
+        "observed_at": "2026-12-06T17:00:00+00:00",
+        "stage_observed_at": "2026-12-06T17:00:00+00:00"
+      },
+      "cunningham_park": {
+        "score": 64,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.18,
+        "observed_at": "2026-12-06T17:00:00+00:00",
+        "stage_observed_at": "2026-12-06T17:00:00+00:00"
+      }
+    }
+  }
+]
