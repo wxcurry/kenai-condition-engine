@@ -160,6 +160,7 @@ def test_parse_nws_alerts_extracts_simple_alert_records() -> None:
                             {
                                 "properties": {
                                     "event": "Flood Warning",
+                                    "areaDesc": "Kenai Peninsula",
                                     "severity": "Severe",
                                     "headline": "Flood Warning issued for Kenai River",
                                     "description": "Minor flooding is occurring.",
@@ -189,7 +190,12 @@ def test_parse_nws_alerts_extracts_simple_alert_records() -> None:
 
     alerts = parse_nws_alerts(payload)
 
-    assert [alert.model_dump() for alert in alerts] == [
+    assert all(alert.weather_hazard for alert in alerts)
+    assert alerts[0].area == "Kenai Peninsula"
+    assert [
+        alert.model_dump(exclude={"area", "effective", "expires", "notice_url", "weather_hazard"})
+        for alert in alerts
+    ] == [
         {
             "title": "Flood Warning",
             "severity": "warning",

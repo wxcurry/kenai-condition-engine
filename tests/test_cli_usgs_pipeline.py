@@ -1,10 +1,12 @@
 import json
 from datetime import UTC, datetime, timedelta
+from functools import partial
 from pathlib import Path
 
 from kenai_engine.cli import build_report, normalize, validate
 from kenai_engine.config import Settings
 from kenai_engine.db import connect, initialize_database
+from kenai_engine.report_builder import build_condition_report
 from kenai_engine.storage.normalized_records import list_normalized_records, save_normalized_record
 from kenai_engine.storage.raw_snapshots import save_raw_snapshot
 from kenai_engine.storage.source_health import list_latest_source_health, save_source_health
@@ -373,9 +375,15 @@ def test_build_report_ignores_records_for_failed_latest_source_health(tmp_path) 
     assert fish_count_health["status"] == "failed"
 
 
-def test_normalize_and_build_report_use_weather_tide_and_flow_statistics(tmp_path) -> None:
+def test_normalize_and_build_report_use_weather_tide_and_flow_statistics(
+    tmp_path, monkeypatch
+) -> None:
     settings = _settings(tmp_path)
-    now = datetime.now(UTC)
+    now = datetime(2026, 7, 22, 20, tzinfo=UTC)
+    monkeypatch.setattr(
+        "kenai_engine.cli.build_condition_report", partial(build_condition_report, now=now)
+    )
+    monkeypatch.setattr("kenai_engine.sources.nws.utc_now", lambda: now)
     low_tide = (now - timedelta(hours=3)).strftime("%Y-%m-%d %H:%M")
     high_tide = (now + timedelta(hours=3)).strftime("%Y-%m-%d %H:%M")
     with connect(settings.db_path) as connection:
@@ -384,7 +392,7 @@ def test_normalize_and_build_report_use_weather_tide_and_flow_statistics(tmp_pat
             connection,
             "usgs",
             _fixture("usgs_kenai_gages.json"),
-            "2026-07-22T12:00:00+00:00",
+            now.isoformat(),
         )
         save_raw_snapshot(
             connection,
@@ -416,7 +424,7 @@ def test_normalize_and_build_report_use_weather_tide_and_flow_statistics(tmp_pat
                     }
                 }
             ),
-            "2026-07-22T12:00:00+00:00",
+            now.isoformat(),
         )
         save_raw_snapshot(
             connection,
@@ -439,7 +447,7 @@ def test_normalize_and_build_report_use_weather_tide_and_flow_statistics(tmp_pat
                     ]
                 }
             ),
-            "2026-07-22T12:00:00+00:00",
+            now.isoformat(),
         )
         save_raw_snapshot(
             connection,
@@ -452,13 +460,13 @@ def test_normalize_and_build_report_use_weather_tide_and_flow_statistics(tmp_pat
                     ]
                 }
             ),
-            "2026-07-22T12:00:00+00:00",
+            now.isoformat(),
         )
         for source in ("usgs", "usgs_statistics", "nws", "noaa_tides"):
             save_source_health(
                 connection,
                 source=source,
-                checked_at="2026-07-22T12:00:00+00:00",
+                checked_at=now.isoformat(),
                 status="ok",
                 message=f"Fetched {source}.",
             )

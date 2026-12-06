@@ -30,6 +30,35 @@ PredictionScoreBand = Literal[
 ]
 
 
+class StageChange(BaseModel):
+    hours: int
+    inches: float | None = None
+    start: datetime | None = None
+    end: datetime | None = None
+
+
+class GaugeContext(BaseModel):
+    station_id: str
+    relationship: str
+    stage_changes: list[StageChange]
+
+
+class RunComparison(BaseModel):
+    run: str
+    station_id: str
+    run_id: str
+    observed_on: date | None = None
+    daily_count: int | None = None
+    comparison_years: list[int] = Field(default_factory=list)
+    historical_median: float | None = None
+
+
+class AccessPin(BaseModel):
+    lat: float = Field(ge=-90, le=90)
+    lon: float = Field(ge=-180, le=180)
+    purpose: Literal["facility_navigation"] = "facility_navigation"
+
+
 class LocationCondition(BaseModel):
     """Condition summary for a named Kenai River location."""
 
@@ -39,11 +68,13 @@ class LocationCondition(BaseModel):
     lat: float | None = None
     lon: float | None = None
     fishing_context: str = ""
+    access_pin: AccessPin | None = None
     condition_score: int = Field(default=0, ge=0, le=100)
     status: ConditionStatus = "unknown"
     score: int = Field(ge=0, le=100)
     confidence: float = Field(default=0.35, ge=0, le=1)
     water: dict[str, object | None] = Field(default_factory=dict)
+    gauge_context: GaugeContext | None = None
     weather: dict[str, object | None] = Field(default_factory=dict)
     alerts: list[str] = Field(default_factory=list)
     notes: list[str] = Field(default_factory=list)
@@ -90,12 +121,14 @@ class Regulation(BaseModel):
     """Current regulatory state as understood by the engine."""
 
     title: str
+    notice_kind: Literal["emergency_order", "press_release"] | None = None
     status: RegulationStatus
     effective_date: date | None = None
     expires_date: date | None = None
     source_url: str | None = None
     summary: str
     manual_review_required: bool = False
+    reviewed_water_ids: list[str] = Field(default_factory=list)
     content_type: Literal["html", "pdf", "unknown"] = "html"
 
 
@@ -156,6 +189,22 @@ class Alert(BaseModel):
     source: str
     advisory_explanation: str = ""
     fishing_impact: str = ""
+    area: str | None = None
+    effective: str | None = None
+    expires: str | None = None
+    notice_url: str | None = None
+    weather_hazard: bool = False
+
+
+class PriorityNotice(BaseModel):
+    label: str
+    title: str
+    details: str
+    area: str | None = None
+    species: str | None = None
+    starts: str | None = None
+    ends: str | None = None
+    official_url: str
 
 
 class WeatherObservation(BaseModel):
@@ -315,6 +364,7 @@ class ScoreInput(BaseModel):
     """Normalized inputs used by the deterministic scoring module."""
 
     base_score: int = Field(default=72, ge=0, le=100)
+    gauge_readings: dict[str, UsgsObservation] = Field(default_factory=dict)
     active_closure: bool = False
     active_restriction: bool = False
     legal_uncertainty: bool = False
@@ -342,10 +392,26 @@ class ScoreInput(BaseModel):
     missing_sources: list[str] = Field(default_factory=list)
 
 
+class ScoreReceipt(BaseModel):
+    version: Literal[1] = 1
+    inputs: ScoreInput
+    environmental_points: dict[str, int] = Field(default_factory=dict)
+    environmental_score: int | None = None
+    location_points: dict[str, int] = Field(default_factory=dict)
+    species_points: dict[str, int] = Field(default_factory=dict)
+    location_score: int | None = None
+    species_score: int | None = None
+    weighted_total: float | None = None
+    rounded_total: int | None = None
+    override: Literal["closure", "restriction", "manual_review"] | None = None
+    final_score: int
+
+
 class ScoreResult(BaseModel):
     """Computed score and status."""
 
     overall_score: int = Field(ge=0, le=100)
+    score_receipt: ScoreReceipt | None = None
     overall_status: ConditionStatus
     confidence: float = Field(ge=0, le=1)
     reasons: list[str] = Field(default_factory=list)
@@ -361,6 +427,51 @@ class ScoreResult(BaseModel):
     recommended_user_action: str = ""
 
 
+class RegionalOrderCheck(BaseModel):
+    king_book_verified: bool = False
+    attempted_at: datetime
+    checked_at: datetime | None = None
+    notices: list[Regulation] = Field(default_factory=list)
+
+
+class WaterRules(BaseModel):
+    king_target: Literal["no", "not_verified"] = "not_verified"
+    king_keep: Literal["no", "not_verified"] = "not_verified"
+    king_decision_note: str = "No current water-specific decision verified."
+    king_decision_sources: list[str] = Field(default_factory=list)
+    king_salmon_guidance: str | None = None
+    king_salmon_sources: list[str] = Field(default_factory=list)
+    orders_last_checked_at: datetime | None = None
+    orders_last_attempt_at: datetime | None = None
+    orders_check_status: Literal["current", "stale", "failed", "not_checked"] = "not_checked"
+    unmatched_notice_count: int = 0
+    order_review_note: str | None = None
+    order_review_sources: list[str] = Field(default_factory=list)
+    verification: Literal["not_verified"] = "not_verified"
+    water_id: str
+    water: str
+    baseline_excerpt: str | None
+    rulebook_url: str
+    matched_orders: list[Regulation] = Field(default_factory=list)
+
+
+class SpotRules(BaseModel):
+    access_pin: AccessPin | None = None
+    location_id: str
+    name: str
+    waters: list[WaterRules]
+
+
+class SpotRulesReport(BaseModel):
+    reviewed_regional_notices: list[Regulation] = Field(default_factory=list)
+    alaska_date: date
+    verification: Literal["not_verified"] = "not_verified"
+    orders_check: str
+    orders_url: str
+    unresolved_orders: list[Regulation]
+    spots: list[SpotRules]
+
+
 class Report(BaseModel):
     """App-facing latest report."""
 
@@ -374,7 +485,10 @@ class Report(BaseModel):
     expires_at: datetime
     report_status: ReportStatus
     river: str
+    priority_notices: list[PriorityNotice] = Field(default_factory=list)
+    spot_rules: SpotRulesReport | None = None
     overall_score: int = Field(ge=0, le=100)
+    score_receipt: ScoreReceipt | None = None
     overall_status: ConditionStatus
     confidence: float = Field(ge=0, le=1)
     confidence_band: ConfidenceBand
@@ -385,6 +499,7 @@ class Report(BaseModel):
     emergency_orders: list[Regulation] = Field(default_factory=list)
     regulations: list[Regulation]
     fish_counts: list[FishCount]
+    run_comparisons: list[RunComparison] = Field(default_factory=list)
     alerts: list[Alert]
     warnings: list[SourceWarning] = Field(default_factory=list)
     source_health: list[SourceHealth]

@@ -18,6 +18,7 @@ from kenai_engine.delivery import prepare_public_report
 from kenai_engine.models import (
     Alert,
     FishCount,
+    RegionalOrderCheck,
     Regulation,
     SourceHealth,
     TidePrediction,
@@ -37,8 +38,10 @@ from kenai_engine.sources.adfg_fishing_reports import (
 )
 from kenai_engine.sources.noaa_tides import NoaaTidesAdapter, parse_tide_predictions
 from kenai_engine.sources.nws import NwsAdapter, parse_nws_alerts, parse_nws_weather
+from kenai_engine.sources.regional_orders import RegionalOrdersAdapter
 from kenai_engine.sources.usgs import (
     RawSnapshot,
+    StageHistoryAdapter,
     UsgsModernAdapter,
     UsgsStatisticsAdapter,
     parse_usgs_payload,
@@ -64,8 +67,10 @@ def fetch(settings: Settings) -> None:
         initialize_database(connection)
         adapters = [
             UsgsModernAdapter(settings),
+            StageHistoryAdapter(settings),
             UsgsStatisticsAdapter(settings),
             AdfgEmergencyOrdersAdapter(settings),
+            RegionalOrdersAdapter(settings),
             AdfgFishCountsAdapter(settings),
             AdfgFishingReportsAdapter(settings),
             NwsAdapter(settings),
@@ -133,7 +138,48 @@ def build_report(settings: Settings) -> None:
 
     with connect(settings.db_path) as connection:
         initialize_database(connection)
-        source_health = _source_health_from_rows(list_latest_source_health(connection))
+        source_health = _source_health_from_rows(
+            [
+                row
+                for row in list_latest_source_health(connection)
+                if row["source"] not in {
+                    StageHistoryAdapter.source_name, RegionalOrdersAdapter.source_name
+                }
+            ]
+        )
+        stage_snapshot = get_latest_raw_snapshot(connection, StageHistoryAdapter.source_name)
+        regional_check = _regional_order_check(connection)
+        # Scheduled jobs start with an empty database but check out yesterday's report.
+        previous = settings.public_dir / "v1/latest.json"
+        if regional_check and not regional_check.checked_at and previous.is_file():
+            try:
+                prior = load_report(previous)
+                if prior.spot_rules:
+                    regional_check.checked_at = max(
+                        (w.orders_last_checked_at for s in prior.spot_rules.spots for w in s.waters
+                         if w.orders_last_checked_at and
+                         w.orders_last_checked_at < regional_check.attempted_at), default=None
+                    )
+                    regional_check.notices = list({
+                        o.source_url: o for o in [
+                            *prior.spot_rules.reviewed_regional_notices,
+                            *prior.spot_rules.unresolved_orders,
+                        ]
+                    }.values())
+            except (ValueError, OSError):
+                LOGGER.warning("Previous regional check history unavailable")
+        stage_history = []
+        if stage_snapshot:
+            try:
+                stage_history = parse_usgs_payload(stage_snapshot["payload"])
+            except (ValueError, TypeError, AttributeError) as exc:
+                LOGGER.warning("Stage history unavailable for report context: %s", exc)
+        fish_history = [
+            FishCount.model_validate_json(row["payload"])
+            for row in _source_records(
+                connection, "fish_count", "adfg_fish_counts", source_health, limit=10000
+            )
+        ]
         observations = _latest_unique_usgs_observations(
             UsgsObservation.model_validate_json(row["payload"])
             for row in _source_records(
@@ -207,6 +253,9 @@ def build_report(settings: Settings) -> None:
     baseline_regulations = load_baseline_regulations()
     report = build_condition_report(
         usgs_observations=observations,
+        stage_history=stage_history,
+        regional_check=regional_check,
+        fish_history=fish_history,
         regulations=regulations,
         fish_counts=fish_counts,
         alerts=alerts,
@@ -258,6 +307,23 @@ def serve(settings: Settings) -> None:
         server.serve_forever()
     except KeyboardInterrupt:
         LOGGER.info("server stopped")
+
+
+def _regional_order_check(connection) -> RegionalOrderCheck | None:
+    attempt = get_latest_raw_snapshot(connection, RegionalOrdersAdapter.source_name)
+    if attempt is None:
+        return None
+    success = connection.execute(
+        """SELECT fetched_at,payload FROM raw_snapshots WHERE source=?
+           AND json_type(payload,'$.regional_notices')='array' ORDER BY id DESC LIMIT 1""",
+        (RegionalOrdersAdapter.source_name,),
+    ).fetchone()
+    payload = json.loads(success["payload"]) if success else {}
+    return RegionalOrderCheck(
+        king_book_verified=payload.get("king_book_verified") is True,
+        attempted_at=attempt["fetched_at"], checked_at=success["fetched_at"] if success else None,
+        notices=payload.get("regional_notices", []),
+    )
 
 
 def _latest_unique_usgs_observations(

@@ -1,0 +1,17 @@
+.spot-compare { padding: 12px 20px 16px; border-top: 1px solid var(--rule); }
+.spot-compare:empty { display: none; }
+.spot-compare h3 { font-size: 22px; }
+.spot-compare .compare-controls { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 10px 0; }
+.spot-compare label { display: grid; gap: 3px; color: var(--ink); font-size: 14px; font-weight: 600; }
+.spot-compare select { font: inherit; color: inherit; background: #fffef7; border: 1px solid #91a69a; border-radius: 4px; padding: 6px; }
+.spot-compare summary { cursor: pointer; color: #195955; padding: 6px 0; font-weight: 600; }
+.spot-compare details > div { overflow-x: auto; }
+.spot-compare table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.spot-compare caption { text-align: left; color: #45635b; padding: 6px 0; }
+.spot-compare td, .spot-compare th { padding: 6px; text-align: left; border-bottom: 1px solid var(--rule); }
+.spot-compare tbody th button { text-align: left; }
+@media (max-width: 660px) {
+  .spot-compare { padding: 10px 12px; }
+  .spot-compare td, .spot-compare th { padding: 5px 2px; font-size: 12px; }
+  .spot-compare tbody th button { padding: 6px 4px; font-size: 12px; }
+}

@@ -32,5 +32,8 @@ jobs:
       - name: Run ruff
         run: ruff check .
 
+      - name: Test dashboard interactions
+        run: node --test
+
       - name: Run tests
         run: pytest

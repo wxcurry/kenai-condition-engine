@@ -116,6 +116,11 @@ def parse_nws_alerts(payload: str) -> list[Alert]:
                 severity=_map_severity(properties.get("severity")),
                 summary=summary,
                 source=source or "nws",
+                weather_hazard=True,
+                area=_string_value(properties.get("areaDesc")) or None,
+                effective=_string_value(properties.get("effective")) or None,
+                expires=_string_value(properties.get("expires")) or None,
+                notice_url=_string_value(feature.get("id")) or None,
             )
         )
 

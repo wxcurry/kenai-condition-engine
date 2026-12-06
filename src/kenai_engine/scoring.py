@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from kenai_engine.models import ScoreInput, ScoreResult
+from kenai_engine.models import ScoreInput, ScoreReceipt, ScoreResult
 
 KNOWN_LOCATIONS = ("upper_kenai", "middle_kenai", "soldotna", "lower_kenai")
 KNOWN_SPECIES = ("sockeye", "chinook", "coho", "rainbow_trout", "dolly_varden")
@@ -27,6 +27,7 @@ def score_conditions(score_input: ScoreInput) -> ScoreResult:
         reasons.append("Active closure overrides all other condition signals.")
         return ScoreResult(
             overall_score=0,
+            score_receipt=ScoreReceipt(inputs=score_input, override="closure", final_score=0),
             overall_status="closed",
             confidence=confidence,
             reasons=reasons,
@@ -42,13 +43,30 @@ def score_conditions(score_input: ScoreInput) -> ScoreResult:
             ),
         )
 
-    environmental_score = _environmental_score(score_input, reasons)
-    location_scores = _location_scores(score_input, environmental_score)
-    species_scores = _species_scores(score_input, environmental_score)
+    env_points: dict[str, int] = {}
+    loc_points: dict[str, int] = {}
+    species_points: dict[str, int] = {}
+    environmental_score = _environmental_score(score_input, reasons, env_points)
+    location_scores = _location_scores(score_input, environmental_score, loc_points)
+    species_scores = _species_scores(score_input, environmental_score, species_points)
     selected_location_score = location_scores.get(score_input.location or "", environmental_score)
     selected_species_score = species_scores.get(score_input.species or "", environmental_score)
-    computed_score = round(
+    weighted_total = (
         environmental_score * 0.50 + selected_location_score * 0.25 + selected_species_score * 0.25
+    )
+
+    computed_score = round(weighted_total)
+    receipt = ScoreReceipt(
+        inputs=score_input,
+        environmental_points=env_points,
+        environmental_score=environmental_score,
+        location_points=loc_points,
+        species_points=species_points,
+        location_score=selected_location_score,
+        species_score=selected_species_score,
+        weighted_total=weighted_total,
+        rounded_total=computed_score,
+        final_score=computed_score,
     )
 
     if score_input.active_restriction:
@@ -58,6 +76,9 @@ def score_conditions(score_input: ScoreInput) -> ScoreResult:
         )
         return ScoreResult(
             overall_score=min(computed_score, 45),
+            score_receipt=receipt.model_copy(
+                update={"override": "restriction", "final_score": min(computed_score, 45)}
+            ),
             overall_status="restricted",
             confidence=restricted_confidence,
             reasons=reasons,
@@ -85,6 +106,9 @@ def score_conditions(score_input: ScoreInput) -> ScoreResult:
         uncertain_confidence = min(confidence, 0.45)
         return ScoreResult(
             overall_score=uncertain_score,
+            score_receipt=receipt.model_copy(
+                update={"override": "manual_review", "final_score": uncertain_score}
+            ),
             overall_status="unknown",
             confidence=uncertain_confidence,
             reasons=reasons,
@@ -111,7 +135,8 @@ def score_conditions(score_input: ScoreInput) -> ScoreResult:
 
     reasons.append("No active regulatory override found; using deterministic condition signals.")
     return ScoreResult(
-        overall_score=max(0, min(100, computed_score)),
+        overall_score=computed_score,
+        score_receipt=receipt,
         overall_status=status,
         confidence=confidence,
         reasons=reasons,
@@ -128,151 +153,167 @@ def score_conditions(score_input: ScoreInput) -> ScoreResult:
     )
 
 
-def _environmental_score(score_input: ScoreInput, reasons: list[str]) -> int:
-    score = float(score_input.base_score)
+def _environmental_score(
+    score_input: ScoreInput, reasons: list[str], points: dict[str, int]
+) -> int:
 
     if score_input.water_temperature_f is not None:
         temp = score_input.water_temperature_f
         if 42 <= temp <= 55:
-            score += 10
+            points["water_temperature_f"] = 10
             reasons.append("Water temperature is in the primary salmonid comfort band.")
         elif 38 <= temp < 42:
-            score += 2
+            points["water_temperature_f"] = 2
         elif 55 < temp <= 58:
-            score += 4
+            points["water_temperature_f"] = 4
         elif 58 < temp <= 62:
-            score -= 6
+            points["water_temperature_f"] = -6
             reasons.append("Water temperature is warm enough to reduce catchability.")
         elif 62 < temp <= 64.4:
-            score -= 12
+            points["water_temperature_f"] = -12
             reasons.append("Water temperature is approaching Pacific salmon heat-stress levels.")
         elif temp > 64.4:
-            score -= 24
+            points["water_temperature_f"] = -24
             reasons.append("Water temperature exceeds a Pacific salmon heat-stress threshold.")
         elif temp < 38:
-            score -= 8
+            points["water_temperature_f"] = -8
             reasons.append("Cold water can slow fish movement and feeding.")
 
     if score_input.air_temperature_f is not None:
         air_temp = score_input.air_temperature_f
         if 45 <= air_temp <= 65:
-            score += 2
+            points["air_temperature_f"] = 2
         elif 25 <= air_temp < 33:
-            score -= 3
+            points["air_temperature_f"] = -3
             reasons.append("Cold air reduces angler comfort and practical fishing quality.")
         elif air_temp < 25:
-            score -= 6
+            points["air_temperature_f"] = -6
             reasons.append("Very cold air reduces angler safety and practical fishing quality.")
         elif air_temp > 75:
-            score -= 4
+            points["air_temperature_f"] = -4
             reasons.append("Hot air can increase fish stress and reduce practical fishing quality.")
 
     if score_input.precipitation_probability is not None:
         probability = score_input.precipitation_probability
         if probability >= 75:
-            score -= 4
+            points["precipitation_probability"] = -4
             reasons.append("High rain probability increases weather and clarity risk.")
         elif probability >= 50:
-            score -= 2
+            points["precipitation_probability"] = -2
             reasons.append("Rain probability creates some weather and clarity uncertainty.")
 
     if score_input.recent_rain_inches_24h is not None:
         rain = score_input.recent_rain_inches_24h
         if rain <= 0.10:
-            score += 3
+            points["recent_rain_inches_24h"] = 3
         elif rain <= 0.35:
-            score += 1
+            points["recent_rain_inches_24h"] = 1
         elif rain < 0.75:
-            score -= 4
+            points["recent_rain_inches_24h"] = -4
             reasons.append("Recent rain can reduce clarity and change flows.")
         elif rain <= 1.25:
-            score -= 10
+            points["recent_rain_inches_24h"] = -10
             reasons.append("Recent heavy rain can raise flows and reduce clarity.")
         else:
-            score -= 16
+            points["recent_rain_inches_24h"] = -16
             reasons.append("Very heavy rain can sharply reduce clarity, access, and safety.")
 
     if score_input.flow_percentile is not None:
         flow = score_input.flow_percentile
         if 35 <= flow <= 75:
-            score += 8
+            points["flow_percentile"] = 8
             reasons.append("Flow is near the normal fishable range for the date.")
         elif 85 <= flow < 95:
-            score -= 12
+            points["flow_percentile"] = -12
             reasons.append("High flow can reduce bank access and visibility.")
         elif flow >= 95:
-            score -= 25
+            points["flow_percentile"] = -25
             reasons.append("Dangerously high flow lowers safety and fishability.")
         elif flow < 15:
-            score -= 10
+            points["flow_percentile"] = -10
             reasons.append("Very low flow can reduce movement lanes and boat access.")
 
     if score_input.gage_height_trend_ft_24h is not None:
         trend = score_input.gage_height_trend_ft_24h
         if abs(trend) <= 0.25:
-            score += 4
+            points["gage_height_trend_ft_24h"] = 4
         elif trend > 0.75:
-            score -= 8
+            points["gage_height_trend_ft_24h"] = -8
             reasons.append("Rapidly rising stage can reduce clarity and safe access.")
 
     if score_input.wind_mph is not None:
         wind = score_input.wind_mph
         if wind <= 8:
-            score += 3
+            points["wind_mph"] = 3
         elif wind <= 15:
-            score += 1
+            points["wind_mph"] = 1
         elif wind < 22:
-            score -= 3
+            points["wind_mph"] = -3
             reasons.append("Moderate wind can reduce casting and boat control.")
         elif wind <= 30:
-            score -= 9
+            points["wind_mph"] = -9
             reasons.append("High wind lowers boating and casting quality.")
         else:
-            score -= 16
+            points["wind_mph"] = -16
             reasons.append("Strong wind creates poor boating and casting conditions.")
 
     if score_input.barometric_trend == "steady":
-        score += 2
+        points["barometric_trend"] = 2
     elif score_input.barometric_trend == "falling":
         if score_input.flood_alert_active or (
             score_input.recent_rain_inches_24h is not None
             and score_input.recent_rain_inches_24h >= 0.75
         ):
-            score -= 4
+            points["barometric_trend"] = -4
             reasons.append("Falling pressure paired with heavy rain increases weather risk.")
         else:
-            score += 2
+            points["barometric_trend"] = 2
 
     if score_input.flood_alert_active:
         penalty = 18 if score_input.flood_alert_severity == "warning" else 10
-        score -= penalty
+        points["flood_alert_active"] = -penalty
         reasons.append("NWS or river flood alert is active; safety overrides fishing quality.")
 
-    return max(0, min(100, round(score)))
+    return max(0, min(100, score_input.base_score + sum(points.values())))
 
 
-def _location_scores(score_input: ScoreInput, environmental_score: int) -> dict[str, int]:
+def _location_scores(
+    score_input: ScoreInput, environmental_score: int, points: dict[str, int]
+) -> dict[str, int]:
     scores = {location: environmental_score for location in KNOWN_LOCATIONS}
+
+    def add(key: str, rule: str, delta: int) -> None:
+        scores[key] += delta
+        if key == score_input.location:
+            points[rule] = delta
+
     if score_input.tide_stage == "incoming":
-        scores["lower_kenai"] += 8
+        add("lower_kenai", "tide_stage", 8)
     elif score_input.tide_stage == "outgoing":
-        scores["lower_kenai"] -= 5
+        add("lower_kenai", "tide_stage", -5)
 
     if score_input.flow_percentile is not None and score_input.flow_percentile >= 90:
-        scores["upper_kenai"] -= 8
-        scores["middle_kenai"] -= 12
-        scores["soldotna"] -= 10
-        scores["lower_kenai"] -= 8
+        add("upper_kenai", "flow_percentile", -8)
+        add("middle_kenai", "flow_percentile", -12)
+        add("soldotna", "flow_percentile", -10)
+        add("lower_kenai", "flow_percentile", -8)
 
     for location, adjustment in score_input.fish_count_location_adjustments.items():
         if location in scores:
-            scores[location] += max(-10, min(10, adjustment))
+            add(location, "fish_count_location_adjustment", max(-10, min(10, adjustment)))
 
     return {key: max(0, min(100, round(value))) for key, value in scores.items()}
 
 
-def _species_scores(score_input: ScoreInput, environmental_score: int) -> dict[str, int]:
+def _species_scores(
+    score_input: ScoreInput, environmental_score: int, points: dict[str, int]
+) -> dict[str, int]:
     scores = {species: environmental_score for species in KNOWN_SPECIES}
+
+    def add(key: str, rule: str, delta: int) -> None:
+        scores[key] += delta
+        if key == score_input.species:
+            points[rule] = delta
 
     avg_by_species = dict(score_input.fish_count_3day_avg_by_species)
     trend_by_species = dict(score_input.fish_count_trend_by_species)
@@ -284,20 +325,20 @@ def _species_scores(score_input: ScoreInput, environmental_score: int) -> dict[s
     for species, avg in avg_by_species.items():
         if species not in scores:
             continue
-        scores[species] += _fish_count_average_adjustment(species, avg)
+        add(species, "fish_count_average", _fish_count_average_adjustment(species, avg))
 
     for species, trend in trend_by_species.items():
         if species not in scores:
             continue
-        scores[species] += _fish_count_trend_adjustment(species, trend)
+        add(species, "fish_count_trend", _fish_count_trend_adjustment(species, trend))
 
     if score_input.tide_stage == "incoming":
-        scores["coho"] += 6
-        scores["chinook"] += 4
+        add("coho", "tide_stage", 6)
+        add("chinook", "tide_stage", 4)
 
     if score_input.water_temperature_f is not None and score_input.water_temperature_f > 62:
-        scores["rainbow_trout"] -= 8
-        scores["dolly_varden"] -= 6
+        add("rainbow_trout", "water_temperature_f", -8)
+        add("dolly_varden", "water_temperature_f", -6)
 
     return {key: max(0, min(100, round(value))) for key, value in scores.items()}
 

@@ -136,3 +136,16 @@ These are deterministic strings assembled from scoring inputs and source-health 
 - Split Russian River and Kenai late-run sockeye into separate species/location fit signals.
 - Add ADF&G fishing report parser for official narrative explanations.
 - Add DNR and City of Kenai access status as warnings, not score drivers, until stable.
+
+## Whole-river score receipt
+
+New reports include `score_receipt` alongside `overall_score`. Older reports
+without it remain readable; do not infer receipts for them. Version 1 records
+normalized inputs and the selected temperature (00010) and discharge (00060)
+gauge observations, including station, timestamp, original unit and value.
+Start with the input base score and add environmental points. Clamp to 0-100.
+Location and species points each modify a separate copy of that result, also
+clamped to 0-100. The weighted total is 50% environment, 25% selected location,
+and 25% selected species, rounded to nearest (ties to even). A restriction or
+manual review caps the result at 45. A closure skips the calculation entirely.
+The receipt explains the river headline, not confidence or individual spot ratings.

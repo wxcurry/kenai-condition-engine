@@ -35,7 +35,10 @@ def test_condition_report_has_app_contract_shape() -> None:
         "expires_at",
         "report_status",
         "river",
+        "priority_notices",
+        "spot_rules",
         "overall_score",
+        "score_receipt",
         "overall_status",
         "confidence",
         "confidence_band",
@@ -46,6 +49,7 @@ def test_condition_report_has_app_contract_shape() -> None:
         "emergency_orders",
         "regulations",
         "fish_counts",
+        "run_comparisons",
         "alerts",
         "warnings",
         "source_health",
@@ -58,6 +62,10 @@ def test_condition_report_has_app_contract_shape() -> None:
     assert dumped["report_status"] == "degraded"
     assert dumped["confidence_band"] in {"low", "medium", "high"}
     assert dumped["river"] == "Kenai River"
+    assert dumped["score_receipt"]["final_score"] == dumped["overall_score"]
+    legacy = dict(dumped)
+    del legacy["score_receipt"]
+    assert Report.model_validate(legacy).score_receipt is None
     assert dumped["source_health"]
     assert all("freshness_status" in health for health in dumped["source_health"])
 
@@ -256,6 +264,9 @@ def test_report_includes_all_default_locations_when_data_is_missing() -> None:
         "soldotna",
         "lower_kenai_tidewater",
         "kenai_river_mouth",
+        "izaak_walton", "morgans_landing", "funny_river_srs", "gilman_river_center",
+        "soldotna_creek_park", "visitor_center_boardwalk", "centennial_park", "big_eddy",
+        "pillars_launch", "cunningham_park",
     ]
     assert all(location.confidence < report.confidence for location in report.locations)
     assert report.locations[0].water["monitoring_location_id"] == "USGS-15258000"
