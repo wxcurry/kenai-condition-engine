@@ -4,38 +4,175 @@
   "generated_by": "kenai-condition-engine",
   "report_date": "2026-12-06",
   "generated_at": "12-06-2026",
-  "expires_at": "2026-12-06T23:48:17.336152Z",
+  "expires_at": "2026-12-06T23:52:46.956470Z",
   "report_status": "degraded",
   "river": "Kenai River",
-  "priority_notices": [
-    {
-      "label": "Source needs review",
-      "title": "Regulation source unavailable",
-      "details": "Server disconnected without sending a response.",
-      "area": null,
-      "species": null,
-      "starts": null,
-      "ends": null,
-      "official_url": "https://www.adfg.alaska.gov/sf/EONR/"
-    },
-    {
-      "label": "Source needs review",
-      "title": "Regulation source unavailable",
-      "details": "Required source data is missing from the latest report.",
-      "area": null,
-      "species": null,
-      "starts": null,
-      "ends": null,
-      "official_url": "https://www.adfg.alaska.gov/sf/EONR/"
-    }
-  ],
+  "priority_notices": [],
   "spot_rules": {
-    "reviewed_regional_notices": [],
+    "reviewed_regional_notices": [
+      {
+        "title": "Alaska Department Of Fish And Game Will Begin Mailing Annual Sport Fishing Surveys",
+        "notice_kind": "press_release",
+        "status": "unknown",
+        "effective_date": null,
+        "expires_date": null,
+        "source_url": "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=region.NR&Year=2025&NRID=3955",
+        "summary": "2025 statewide angler survey; no water restriction.",
+        "manual_review_required": false,
+        "reviewed_water_ids": [],
+        "content_type": "html"
+      },
+      {
+        "title": "ADF&G Susitna Landing (Kashwitna River) Public Use Facility Improvements Project Briefing",
+        "notice_kind": "press_release",
+        "status": "unknown",
+        "effective_date": null,
+        "expires_date": null,
+        "source_url": "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=region.NR&Year=2025&NRID=3872",
+        "summary": "Facility project on the Kashwitna River, not the Kenai.",
+        "manual_review_required": false,
+        "reviewed_water_ids": [],
+        "content_type": "html"
+      },
+      {
+        "title": "ADF&G Seeks Public Comments On Draft \nAlaska Wildlife Action Plan",
+        "notice_kind": "press_release",
+        "status": "unknown",
+        "effective_date": null,
+        "expires_date": null,
+        "source_url": "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=region.NR&Year=2025&NRID=3869",
+        "summary": "Public comment on a wildlife action plan.",
+        "manual_review_required": false,
+        "reviewed_water_ids": [],
+        "content_type": "html"
+      },
+      {
+        "title": "New Shellfish Regulations For Prince William Sound & Cook Inlet Shellfish",
+        "notice_kind": "press_release",
+        "status": "unknown",
+        "effective_date": null,
+        "expires_date": null,
+        "source_url": "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=region.NR&Year=2025&NRID=3834",
+        "summary": "Board-adopted marine shellfish regulations, not river finfish.",
+        "manual_review_required": false,
+        "reviewed_water_ids": [],
+        "content_type": "html"
+      },
+      {
+        "title": "2025 Statewide Sport Fish Stocking Plan Open For Public Comment",
+        "notice_kind": "press_release",
+        "status": "unknown",
+        "effective_date": null,
+        "expires_date": null,
+        "source_url": "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=region.NR&Year=2025&NRID=3786",
+        "summary": "Public comment on a stocking plan.",
+        "manual_review_required": false,
+        "reviewed_water_ids": [],
+        "content_type": "html"
+      },
+      {
+        "title": "Alaska Department Of Fish And Game Will Begin Mailing Annual Sport Fishing Surveys",
+        "notice_kind": "press_release",
+        "status": "unknown",
+        "effective_date": null,
+        "expires_date": null,
+        "source_url": "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=region.NR&Year=2026&NRID=4117",
+        "summary": "2026 statewide angler survey; no water restriction.",
+        "manual_review_required": false,
+        "reviewed_water_ids": [],
+        "content_type": "html"
+      },
+      {
+        "title": "Kasilof River Sockeye Salmon Limits Increased",
+        "notice_kind": "emergency_order",
+        "status": "unknown",
+        "effective_date": null,
+        "expires_date": "2026-12-31",
+        "source_url": "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=region.NR&Year=2026&NRID=4058",
+        "summary": "EO 2-RS-1-31-26: Kasilof River reaches open to salmon fishing, June 26 through December 31, 2026. None of the monitored Kenai or Moose River waters.",
+        "manual_review_required": false,
+        "reviewed_water_ids": [],
+        "content_type": "html"
+      },
+      {
+        "title": "2026 Sport Fishing Regulation Update",
+        "notice_kind": "press_release",
+        "status": "unknown",
+        "effective_date": null,
+        "expires_date": "2026-12-31",
+        "source_url": "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=region.NR&Year=2026&NRID=4044",
+        "summary": "ADF&G says Proposal 183's new species-evidence rule for retained kings, and length evidence where size limits apply, was deferred. The Nov. 13 state notice still described proposed 5 AAC 75.019; no effective date verified as of Dec. 6, 2026. This is not permission to target, keep, fillet or remove the head of a king. Check later enactment and local rules. The cited selected-port order is Southeast only.",
+        "manual_review_required": true,
+        "reviewed_water_ids": [],
+        "content_type": "html"
+      },
+      {
+        "title": "East Cook Inlet Sport And Personal Use Razor Clam Fisheries Will Remain Closed For 2026",
+        "notice_kind": "press_release",
+        "status": "unknown",
+        "effective_date": null,
+        "expires_date": "2026-12-31",
+        "source_url": "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=region.NR&Year=2026&NRID=4036",
+        "summary": "East Cook Inlet beach razor-clam closure announcement; not river finfish.",
+        "manual_review_required": false,
+        "reviewed_water_ids": [],
+        "content_type": "html"
+      },
+      {
+        "title": "New \u201cSlam\u201d Fishing Challenges Recognize Angling Accomplishments",
+        "notice_kind": "press_release",
+        "status": "unknown",
+        "effective_date": null,
+        "expires_date": "2026-12-31",
+        "source_url": "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=region.NR&Year=2026&NRID=4035",
+        "summary": "Angler recognition program; no water restriction.",
+        "manual_review_required": false,
+        "reviewed_water_ids": [],
+        "content_type": "html"
+      },
+      {
+        "title": "Cook Inlet And North Gulf Coast Sport And Personal Use Razor Clam Permit Now Required",
+        "notice_kind": "press_release",
+        "status": "unknown",
+        "effective_date": null,
+        "expires_date": "2026-12-31",
+        "source_url": "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=region.NR&Year=2026&NRID=4003",
+        "summary": "Board-established razor-clam permit for Cook Inlet and North Gulf Coast.",
+        "manual_review_required": false,
+        "reviewed_water_ids": [],
+        "content_type": "html"
+      },
+      {
+        "title": "2026 Cook Inlet King Salmon Run Forecasts",
+        "notice_kind": "press_release",
+        "status": "unknown",
+        "effective_date": null,
+        "expires_date": "2026-12-31",
+        "source_url": "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=region.NR&Year=2026&NRID=3989",
+        "summary": "King salmon run forecasts; not an order implementing restrictions.",
+        "manual_review_required": false,
+        "reviewed_water_ids": [],
+        "content_type": "html"
+      }
+    ],
     "alaska_date": "2026-12-06",
     "verification": "not_verified",
-    "orders_check": "Emergency-order source not verified as current.",
+    "orders_check": "Listing checked; exact coverage is not assured.",
     "orders_url": "https://www.adfg.alaska.gov/sf/EONR/",
-    "unresolved_orders": [],
+    "unresolved_orders": [
+      {
+        "title": "2026 Sport Fishing Regulation Update",
+        "notice_kind": "press_release",
+        "status": "unknown",
+        "effective_date": null,
+        "expires_date": "2026-12-31",
+        "source_url": "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=region.NR&Year=2026&NRID=4044",
+        "summary": "ADF&G says Proposal 183's new species-evidence rule for retained kings, and length evidence where size limits apply, was deferred. The Nov. 13 state notice still described proposed 5 AAC 75.019; no effective date verified as of Dec. 6, 2026. This is not permission to target, keep, fillet or remove the head of a king. Check later enactment and local rules. The cited selected-port order is Southeast only.",
+        "manual_review_required": true,
+        "reviewed_water_ids": [],
+        "content_type": "html"
+      }
+    ],
     "spots": [
       {
         "access_pin": null,
@@ -43,20 +180,24 @@
         "name": "Cooper Landing / Upper Kenai",
         "waters": [
           {
-            "king_target": "not_verified",
-            "king_keep": "not_verified",
-            "king_decision_note": "No verified rulebook and order check for this Alaska date.",
+            "king_target": "no",
+            "king_keep": "no",
+            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=10",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
               "https://www.law.cornell.edu/regulations/alaska/5-AAC-57.120"
             ],
-            "king_salmon_guidance": null,
-            "king_salmon_sources": [],
-            "orders_last_checked_at": null,
-            "orders_last_attempt_at": "2026-12-06T17:48:14.409235Z",
-            "orders_check_status": "failed",
-            "unmatched_notice_count": 0,
+            "king_salmon_guidance": "Statewide evidence rules concern possession of a lawfully retained king, not whether you may fish for one. As of Dec. 6, 2026, no effective date was verified for the proposed new species/length evidence requirement. The 2026 mainstem booklet closes king fishing here.",
+            "king_salmon_sources": [
+              "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=region.NR&Year=2026&NRID=4044",
+              "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
+              "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=10"
+            ],
+            "orders_last_checked_at": "2026-12-06T17:52:26.032390Z",
+            "orders_last_attempt_at": "2026-12-06T17:52:26.032390Z",
+            "orders_check_status": "current",
+            "unmatched_notice_count": 1,
             "order_review_note": null,
             "order_review_sources": [],
             "verification": "not_verified",
@@ -74,20 +215,24 @@
         "name": "Russian River Confluence",
         "waters": [
           {
-            "king_target": "not_verified",
-            "king_keep": "not_verified",
-            "king_decision_note": "No verified rulebook and order check for this Alaska date.",
+            "king_target": "no",
+            "king_keep": "no",
+            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=11",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
               "https://www.law.cornell.edu/regulations/alaska/5-AAC-57.120"
             ],
-            "king_salmon_guidance": null,
-            "king_salmon_sources": [],
-            "orders_last_checked_at": null,
-            "orders_last_attempt_at": "2026-12-06T17:48:14.409235Z",
-            "orders_check_status": "failed",
-            "unmatched_notice_count": 0,
+            "king_salmon_guidance": "Statewide evidence rules concern possession of a lawfully retained king, not whether you may fish for one. As of Dec. 6, 2026, no effective date was verified for the proposed new species/length evidence requirement. This statewide notice does not determine the local fishing season.",
+            "king_salmon_sources": [
+              "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=region.NR&Year=2026&NRID=4044",
+              "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
+              "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=11"
+            ],
+            "orders_last_checked_at": "2026-12-06T17:52:26.032390Z",
+            "orders_last_attempt_at": "2026-12-06T17:52:26.032390Z",
+            "orders_check_status": "current",
+            "unmatched_notice_count": 1,
             "order_review_note": null,
             "order_review_sources": [],
             "verification": "not_verified",
@@ -98,20 +243,24 @@
             "matched_orders": []
           },
           {
-            "king_target": "not_verified",
-            "king_keep": "not_verified",
-            "king_decision_note": "No verified rulebook and order check for this Alaska date.",
+            "king_target": "no",
+            "king_keep": "no",
+            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=11",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
               "https://www.law.cornell.edu/regulations/alaska/5-AAC-57.120"
             ],
-            "king_salmon_guidance": null,
-            "king_salmon_sources": [],
-            "orders_last_checked_at": null,
-            "orders_last_attempt_at": "2026-12-06T17:48:14.409235Z",
-            "orders_check_status": "failed",
-            "unmatched_notice_count": 0,
+            "king_salmon_guidance": "Statewide evidence rules concern possession of a lawfully retained king, not whether you may fish for one. As of Dec. 6, 2026, no effective date was verified for the proposed new species/length evidence requirement. This statewide notice does not determine the local fishing season.",
+            "king_salmon_sources": [
+              "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=region.NR&Year=2026&NRID=4044",
+              "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
+              "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=11"
+            ],
+            "orders_last_checked_at": "2026-12-06T17:52:26.032390Z",
+            "orders_last_attempt_at": "2026-12-06T17:52:26.032390Z",
+            "orders_check_status": "current",
+            "unmatched_notice_count": 1,
             "order_review_note": null,
             "order_review_sources": [],
             "verification": "not_verified",
@@ -122,20 +271,24 @@
             "matched_orders": []
           },
           {
-            "king_target": "not_verified",
-            "king_keep": "not_verified",
-            "king_decision_note": "No verified rulebook and order check for this Alaska date.",
+            "king_target": "no",
+            "king_keep": "no",
+            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=10",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
               "https://www.law.cornell.edu/regulations/alaska/5-AAC-57.120"
             ],
-            "king_salmon_guidance": null,
-            "king_salmon_sources": [],
-            "orders_last_checked_at": null,
-            "orders_last_attempt_at": "2026-12-06T17:48:14.409235Z",
-            "orders_check_status": "failed",
-            "unmatched_notice_count": 0,
+            "king_salmon_guidance": "Statewide evidence rules concern possession of a lawfully retained king, not whether you may fish for one. As of Dec. 6, 2026, no effective date was verified for the proposed new species/length evidence requirement. The 2026 mainstem booklet closes king fishing here.",
+            "king_salmon_sources": [
+              "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=region.NR&Year=2026&NRID=4044",
+              "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
+              "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=10"
+            ],
+            "orders_last_checked_at": "2026-12-06T17:52:26.032390Z",
+            "orders_last_attempt_at": "2026-12-06T17:52:26.032390Z",
+            "orders_check_status": "current",
+            "unmatched_notice_count": 1,
             "order_review_note": null,
             "order_review_sources": [],
             "verification": "not_verified",
@@ -146,20 +299,24 @@
             "matched_orders": []
           },
           {
-            "king_target": "not_verified",
-            "king_keep": "not_verified",
-            "king_decision_note": "No verified rulebook and order check for this Alaska date.",
+            "king_target": "no",
+            "king_keep": "no",
+            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=15",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
               "https://www.law.cornell.edu/regulations/alaska/5-AAC-57.120"
             ],
-            "king_salmon_guidance": null,
-            "king_salmon_sources": [],
-            "orders_last_checked_at": null,
-            "orders_last_attempt_at": "2026-12-06T17:48:14.409235Z",
-            "orders_check_status": "failed",
-            "unmatched_notice_count": 0,
+            "king_salmon_guidance": "Statewide evidence rules concern possession of a lawfully retained king, not whether you may fish for one. As of Dec. 6, 2026, no effective date was verified for the proposed new species/length evidence requirement. This statewide notice does not determine the local fishing season.",
+            "king_salmon_sources": [
+              "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=region.NR&Year=2026&NRID=4044",
+              "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
+              "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=15"
+            ],
+            "orders_last_checked_at": "2026-12-06T17:52:26.032390Z",
+            "orders_last_attempt_at": "2026-12-06T17:52:26.032390Z",
+            "orders_check_status": "current",
+            "unmatched_notice_count": 1,
             "order_review_note": null,
             "order_review_sources": [],
             "verification": "not_verified",
@@ -177,20 +334,24 @@
         "name": "Skilak Lake Outlet / Middle Kenai",
         "waters": [
           {
-            "king_target": "not_verified",
-            "king_keep": "not_verified",
-            "king_decision_note": "No verified rulebook and order check for this Alaska date. Under 20 inches: target: not verified; keep: not verified. 20 inches or longer: target: not verified; keep: not verified.",
+            "king_target": "no",
+            "king_keep": "no",
+            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
               "https://www.law.cornell.edu/regulations/alaska/5-AAC-57.120"
             ],
-            "king_salmon_guidance": null,
-            "king_salmon_sources": [],
-            "orders_last_checked_at": null,
-            "orders_last_attempt_at": "2026-12-06T17:48:14.409235Z",
-            "orders_check_status": "failed",
-            "unmatched_notice_count": 0,
+            "king_salmon_guidance": "Statewide evidence rules concern possession of a lawfully retained king, not whether you may fish for one. As of Dec. 6, 2026, no effective date was verified for the proposed new species/length evidence requirement. This statewide notice does not determine the local fishing season.",
+            "king_salmon_sources": [
+              "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=region.NR&Year=2026&NRID=4044",
+              "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
+              "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
+            ],
+            "orders_last_checked_at": "2026-12-06T17:52:26.032390Z",
+            "orders_last_attempt_at": "2026-12-06T17:52:26.032390Z",
+            "orders_check_status": "current",
+            "unmatched_notice_count": 1,
             "order_review_note": null,
             "order_review_sources": [],
             "verification": "not_verified",
@@ -208,20 +369,24 @@
         "name": "Soldotna",
         "waters": [
           {
-            "king_target": "not_verified",
-            "king_keep": "not_verified",
-            "king_decision_note": "No verified rulebook and order check for this Alaska date. Under 20 inches: target: not verified; keep: not verified. 20 inches or longer: target: not verified; keep: not verified.",
+            "king_target": "no",
+            "king_keep": "no",
+            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
               "https://www.law.cornell.edu/regulations/alaska/5-AAC-57.120"
             ],
-            "king_salmon_guidance": null,
-            "king_salmon_sources": [],
-            "orders_last_checked_at": null,
-            "orders_last_attempt_at": "2026-12-06T17:48:14.409235Z",
-            "orders_check_status": "failed",
-            "unmatched_notice_count": 0,
+            "king_salmon_guidance": "Statewide evidence rules concern possession of a lawfully retained king, not whether you may fish for one. As of Dec. 6, 2026, no effective date was verified for the proposed new species/length evidence requirement. This statewide notice does not determine the local fishing season.",
+            "king_salmon_sources": [
+              "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=region.NR&Year=2026&NRID=4044",
+              "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
+              "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
+            ],
+            "orders_last_checked_at": "2026-12-06T17:52:26.032390Z",
+            "orders_last_attempt_at": "2026-12-06T17:52:26.032390Z",
+            "orders_check_status": "current",
+            "unmatched_notice_count": 1,
             "order_review_note": null,
             "order_review_sources": [],
             "verification": "not_verified",
@@ -239,20 +404,24 @@
         "name": "Lower Kenai / Tidewater",
         "waters": [
           {
-            "king_target": "not_verified",
-            "king_keep": "not_verified",
-            "king_decision_note": "No verified rulebook and order check for this Alaska date. Under 20 inches: target: not verified; keep: not verified. 20 inches or longer: target: not verified; keep: not verified.",
+            "king_target": "no",
+            "king_keep": "no",
+            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
               "https://www.law.cornell.edu/regulations/alaska/5-AAC-57.120"
             ],
-            "king_salmon_guidance": null,
-            "king_salmon_sources": [],
-            "orders_last_checked_at": null,
-            "orders_last_attempt_at": "2026-12-06T17:48:14.409235Z",
-            "orders_check_status": "failed",
-            "unmatched_notice_count": 0,
+            "king_salmon_guidance": "Statewide evidence rules concern possession of a lawfully retained king, not whether you may fish for one. As of Dec. 6, 2026, no effective date was verified for the proposed new species/length evidence requirement. This statewide notice does not determine the local fishing season.",
+            "king_salmon_sources": [
+              "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=region.NR&Year=2026&NRID=4044",
+              "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
+              "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
+            ],
+            "orders_last_checked_at": "2026-12-06T17:52:26.032390Z",
+            "orders_last_attempt_at": "2026-12-06T17:52:26.032390Z",
+            "orders_check_status": "current",
+            "unmatched_notice_count": 1,
             "order_review_note": null,
             "order_review_sources": [],
             "verification": "not_verified",
@@ -270,20 +439,24 @@
         "name": "Kenai River Mouth",
         "waters": [
           {
-            "king_target": "not_verified",
-            "king_keep": "not_verified",
-            "king_decision_note": "No verified rulebook and order check for this Alaska date. Under 20 inches: target: not verified; keep: not verified. 20 inches or longer: target: not verified; keep: not verified.",
+            "king_target": "no",
+            "king_keep": "no",
+            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Cook Inlet side: not assessed. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
               "https://www.law.cornell.edu/regulations/alaska/5-AAC-57.120"
             ],
-            "king_salmon_guidance": null,
-            "king_salmon_sources": [],
-            "orders_last_checked_at": null,
-            "orders_last_attempt_at": "2026-12-06T17:48:14.409235Z",
-            "orders_check_status": "failed",
-            "unmatched_notice_count": 0,
+            "king_salmon_guidance": "Statewide evidence rules concern possession of a lawfully retained king, not whether you may fish for one. As of Dec. 6, 2026, no effective date was verified for the proposed new species/length evidence requirement. This statewide notice does not determine the local fishing season.",
+            "king_salmon_sources": [
+              "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=region.NR&Year=2026&NRID=4044",
+              "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
+              "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
+            ],
+            "orders_last_checked_at": "2026-12-06T17:52:26.032390Z",
+            "orders_last_attempt_at": "2026-12-06T17:52:26.032390Z",
+            "orders_check_status": "current",
+            "unmatched_notice_count": 1,
             "order_review_note": null,
             "order_review_sources": [],
             "verification": "not_verified",
@@ -305,20 +478,24 @@
         "name": "Izaak Walton State Recreation Site",
         "waters": [
           {
-            "king_target": "not_verified",
-            "king_keep": "not_verified",
-            "king_decision_note": "No verified rulebook and order check for this Alaska date. Under 20 inches: target: not verified; keep: not verified. 20 inches or longer: target: not verified; keep: not verified.",
+            "king_target": "no",
+            "king_keep": "no",
+            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
               "https://www.law.cornell.edu/regulations/alaska/5-AAC-57.120"
             ],
-            "king_salmon_guidance": null,
-            "king_salmon_sources": [],
-            "orders_last_checked_at": null,
-            "orders_last_attempt_at": "2026-12-06T17:48:14.409235Z",
-            "orders_check_status": "failed",
-            "unmatched_notice_count": 0,
+            "king_salmon_guidance": "Statewide evidence rules concern possession of a lawfully retained king, not whether you may fish for one. As of Dec. 6, 2026, no effective date was verified for the proposed new species/length evidence requirement. This statewide notice does not determine the local fishing season.",
+            "king_salmon_sources": [
+              "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=region.NR&Year=2026&NRID=4044",
+              "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
+              "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
+            ],
+            "orders_last_checked_at": "2026-12-06T17:52:26.032390Z",
+            "orders_last_attempt_at": "2026-12-06T17:52:26.032390Z",
+            "orders_check_status": "current",
+            "unmatched_notice_count": 1,
             "order_review_note": null,
             "order_review_sources": [],
             "verification": "not_verified",
@@ -329,20 +506,24 @@
             "matched_orders": []
           },
           {
-            "king_target": "not_verified",
-            "king_keep": "not_verified",
-            "king_decision_note": "No verified rulebook and order check for this Alaska date.",
+            "king_target": "no",
+            "king_keep": "no",
+            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=16",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
               "https://www.law.cornell.edu/regulations/alaska/5-AAC-57.120"
             ],
-            "king_salmon_guidance": null,
-            "king_salmon_sources": [],
-            "orders_last_checked_at": null,
-            "orders_last_attempt_at": "2026-12-06T17:48:14.409235Z",
-            "orders_check_status": "failed",
-            "unmatched_notice_count": 0,
+            "king_salmon_guidance": "Statewide evidence rules concern possession of a lawfully retained king, not whether you may fish for one. As of Dec. 6, 2026, no effective date was verified for the proposed new species/length evidence requirement. The 2026 booklet closes the Moose River from its mouth to the upstream edge of the Sterling Highway bridge to king fishing year-round.",
+            "king_salmon_sources": [
+              "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=region.NR&Year=2026&NRID=4044",
+              "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
+              "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=16"
+            ],
+            "orders_last_checked_at": "2026-12-06T17:52:26.032390Z",
+            "orders_last_attempt_at": "2026-12-06T17:52:26.032390Z",
+            "orders_check_status": "current",
+            "unmatched_notice_count": 1,
             "order_review_note": null,
             "order_review_sources": [],
             "verification": "not_verified",
@@ -364,20 +545,24 @@
         "name": "Morgan's Landing State Recreation Area",
         "waters": [
           {
-            "king_target": "not_verified",
-            "king_keep": "not_verified",
-            "king_decision_note": "No verified rulebook and order check for this Alaska date. Under 20 inches: target: not verified; keep: not verified. 20 inches or longer: target: not verified; keep: not verified.",
+            "king_target": "no",
+            "king_keep": "no",
+            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
               "https://www.law.cornell.edu/regulations/alaska/5-AAC-57.120"
             ],
-            "king_salmon_guidance": null,
-            "king_salmon_sources": [],
-            "orders_last_checked_at": null,
-            "orders_last_attempt_at": "2026-12-06T17:48:14.409235Z",
-            "orders_check_status": "failed",
-            "unmatched_notice_count": 0,
+            "king_salmon_guidance": "Statewide evidence rules concern possession of a lawfully retained king, not whether you may fish for one. As of Dec. 6, 2026, no effective date was verified for the proposed new species/length evidence requirement. This statewide notice does not determine the local fishing season.",
+            "king_salmon_sources": [
+              "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=region.NR&Year=2026&NRID=4044",
+              "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
+              "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
+            ],
+            "orders_last_checked_at": "2026-12-06T17:52:26.032390Z",
+            "orders_last_attempt_at": "2026-12-06T17:52:26.032390Z",
+            "orders_check_status": "current",
+            "unmatched_notice_count": 1,
             "order_review_note": null,
             "order_review_sources": [],
             "verification": "not_verified",
@@ -399,20 +584,24 @@
         "name": "Funny River State Recreation Site",
         "waters": [
           {
-            "king_target": "not_verified",
-            "king_keep": "not_verified",
-            "king_decision_note": "No verified rulebook and order check for this Alaska date. Under 20 inches: target: not verified; keep: not verified. 20 inches or longer: target: not verified; keep: not verified.",
+            "king_target": "no",
+            "king_keep": "no",
+            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
               "https://www.law.cornell.edu/regulations/alaska/5-AAC-57.120"
             ],
-            "king_salmon_guidance": null,
-            "king_salmon_sources": [],
-            "orders_last_checked_at": null,
-            "orders_last_attempt_at": "2026-12-06T17:48:14.409235Z",
-            "orders_check_status": "failed",
-            "unmatched_notice_count": 0,
+            "king_salmon_guidance": "Statewide evidence rules concern possession of a lawfully retained king, not whether you may fish for one. As of Dec. 6, 2026, no effective date was verified for the proposed new species/length evidence requirement. This statewide notice does not determine the local fishing season.",
+            "king_salmon_sources": [
+              "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=region.NR&Year=2026&NRID=4044",
+              "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
+              "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
+            ],
+            "orders_last_checked_at": "2026-12-06T17:52:26.032390Z",
+            "orders_last_attempt_at": "2026-12-06T17:52:26.032390Z",
+            "orders_check_status": "current",
+            "unmatched_notice_count": 1,
             "order_review_note": null,
             "order_review_sources": [],
             "verification": "not_verified",
@@ -434,20 +623,24 @@
         "name": "Donald E. Gilman River Center",
         "waters": [
           {
-            "king_target": "not_verified",
-            "king_keep": "not_verified",
-            "king_decision_note": "No verified rulebook and order check for this Alaska date. Under 20 inches: target: not verified; keep: not verified. 20 inches or longer: target: not verified; keep: not verified.",
+            "king_target": "no",
+            "king_keep": "no",
+            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
               "https://www.law.cornell.edu/regulations/alaska/5-AAC-57.120"
             ],
-            "king_salmon_guidance": null,
-            "king_salmon_sources": [],
-            "orders_last_checked_at": null,
-            "orders_last_attempt_at": "2026-12-06T17:48:14.409235Z",
-            "orders_check_status": "failed",
-            "unmatched_notice_count": 0,
+            "king_salmon_guidance": "Statewide evidence rules concern possession of a lawfully retained king, not whether you may fish for one. As of Dec. 6, 2026, no effective date was verified for the proposed new species/length evidence requirement. This statewide notice does not determine the local fishing season.",
+            "king_salmon_sources": [
+              "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=region.NR&Year=2026&NRID=4044",
+              "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
+              "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
+            ],
+            "orders_last_checked_at": "2026-12-06T17:52:26.032390Z",
+            "orders_last_attempt_at": "2026-12-06T17:52:26.032390Z",
+            "orders_check_status": "current",
+            "unmatched_notice_count": 1,
             "order_review_note": null,
             "order_review_sources": [],
             "verification": "not_verified",
@@ -469,20 +662,24 @@
         "name": "Soldotna Creek Park",
         "waters": [
           {
-            "king_target": "not_verified",
-            "king_keep": "not_verified",
-            "king_decision_note": "No verified rulebook and order check for this Alaska date. Under 20 inches: target: not verified; keep: not verified. 20 inches or longer: target: not verified; keep: not verified.",
+            "king_target": "no",
+            "king_keep": "no",
+            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
               "https://www.law.cornell.edu/regulations/alaska/5-AAC-57.120"
             ],
-            "king_salmon_guidance": null,
-            "king_salmon_sources": [],
-            "orders_last_checked_at": null,
-            "orders_last_attempt_at": "2026-12-06T17:48:14.409235Z",
-            "orders_check_status": "failed",
-            "unmatched_notice_count": 0,
+            "king_salmon_guidance": "Statewide evidence rules concern possession of a lawfully retained king, not whether you may fish for one. As of Dec. 6, 2026, no effective date was verified for the proposed new species/length evidence requirement. This statewide notice does not determine the local fishing season.",
+            "king_salmon_sources": [
+              "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=region.NR&Year=2026&NRID=4044",
+              "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
+              "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
+            ],
+            "orders_last_checked_at": "2026-12-06T17:52:26.032390Z",
+            "orders_last_attempt_at": "2026-12-06T17:52:26.032390Z",
+            "orders_check_status": "current",
+            "unmatched_notice_count": 1,
             "order_review_note": null,
             "order_review_sources": [],
             "verification": "not_verified",
@@ -504,20 +701,24 @@
         "name": "Soldotna Visitor Center boardwalk",
         "waters": [
           {
-            "king_target": "not_verified",
-            "king_keep": "not_verified",
-            "king_decision_note": "No verified rulebook and order check for this Alaska date. Under 20 inches: target: not verified; keep: not verified. 20 inches or longer: target: not verified; keep: not verified.",
+            "king_target": "no",
+            "king_keep": "no",
+            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
               "https://www.law.cornell.edu/regulations/alaska/5-AAC-57.120"
             ],
-            "king_salmon_guidance": null,
-            "king_salmon_sources": [],
-            "orders_last_checked_at": null,
-            "orders_last_attempt_at": "2026-12-06T17:48:14.409235Z",
-            "orders_check_status": "failed",
-            "unmatched_notice_count": 0,
+            "king_salmon_guidance": "Statewide evidence rules concern possession of a lawfully retained king, not whether you may fish for one. As of Dec. 6, 2026, no effective date was verified for the proposed new species/length evidence requirement. This statewide notice does not determine the local fishing season.",
+            "king_salmon_sources": [
+              "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=region.NR&Year=2026&NRID=4044",
+              "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
+              "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
+            ],
+            "orders_last_checked_at": "2026-12-06T17:52:26.032390Z",
+            "orders_last_attempt_at": "2026-12-06T17:52:26.032390Z",
+            "orders_check_status": "current",
+            "unmatched_notice_count": 1,
             "order_review_note": null,
             "order_review_sources": [],
             "verification": "not_verified",
@@ -539,20 +740,24 @@
         "name": "Centennial Park Campground",
         "waters": [
           {
-            "king_target": "not_verified",
-            "king_keep": "not_verified",
-            "king_decision_note": "No verified rulebook and order check for this Alaska date. Under 20 inches: target: not verified; keep: not verified. 20 inches or longer: target: not verified; keep: not verified.",
+            "king_target": "no",
+            "king_keep": "no",
+            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
               "https://www.law.cornell.edu/regulations/alaska/5-AAC-57.120"
             ],
-            "king_salmon_guidance": null,
-            "king_salmon_sources": [],
-            "orders_last_checked_at": null,
-            "orders_last_attempt_at": "2026-12-06T17:48:14.409235Z",
-            "orders_check_status": "failed",
-            "unmatched_notice_count": 0,
+            "king_salmon_guidance": "Statewide evidence rules concern possession of a lawfully retained king, not whether you may fish for one. As of Dec. 6, 2026, no effective date was verified for the proposed new species/length evidence requirement. This statewide notice does not determine the local fishing season.",
+            "king_salmon_sources": [
+              "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=region.NR&Year=2026&NRID=4044",
+              "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
+              "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
+            ],
+            "orders_last_checked_at": "2026-12-06T17:52:26.032390Z",
+            "orders_last_attempt_at": "2026-12-06T17:52:26.032390Z",
+            "orders_check_status": "current",
+            "unmatched_notice_count": 1,
             "order_review_note": null,
             "order_review_sources": [],
             "verification": "not_verified",
@@ -574,20 +779,24 @@
         "name": "Big Eddy Day Use Area",
         "waters": [
           {
-            "king_target": "not_verified",
-            "king_keep": "not_verified",
-            "king_decision_note": "No verified rulebook and order check for this Alaska date. Under 20 inches: target: not verified; keep: not verified. 20 inches or longer: target: not verified; keep: not verified.",
+            "king_target": "no",
+            "king_keep": "no",
+            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
               "https://www.law.cornell.edu/regulations/alaska/5-AAC-57.120"
             ],
-            "king_salmon_guidance": null,
-            "king_salmon_sources": [],
-            "orders_last_checked_at": null,
-            "orders_last_attempt_at": "2026-12-06T17:48:14.409235Z",
-            "orders_check_status": "failed",
-            "unmatched_notice_count": 0,
+            "king_salmon_guidance": "Statewide evidence rules concern possession of a lawfully retained king, not whether you may fish for one. As of Dec. 6, 2026, no effective date was verified for the proposed new species/length evidence requirement. This statewide notice does not determine the local fishing season.",
+            "king_salmon_sources": [
+              "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=region.NR&Year=2026&NRID=4044",
+              "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
+              "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
+            ],
+            "orders_last_checked_at": "2026-12-06T17:52:26.032390Z",
+            "orders_last_attempt_at": "2026-12-06T17:52:26.032390Z",
+            "orders_check_status": "current",
+            "unmatched_notice_count": 1,
             "order_review_note": null,
             "order_review_sources": [],
             "verification": "not_verified",
@@ -609,20 +818,24 @@
         "name": "The Pillars Boat Launch",
         "waters": [
           {
-            "king_target": "not_verified",
-            "king_keep": "not_verified",
-            "king_decision_note": "No verified rulebook and order check for this Alaska date. Under 20 inches: target: not verified; keep: not verified. 20 inches or longer: target: not verified; keep: not verified.",
+            "king_target": "no",
+            "king_keep": "no",
+            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Actual boat destination: not verified. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
               "https://www.law.cornell.edu/regulations/alaska/5-AAC-57.120"
             ],
-            "king_salmon_guidance": null,
-            "king_salmon_sources": [],
-            "orders_last_checked_at": null,
-            "orders_last_attempt_at": "2026-12-06T17:48:14.409235Z",
-            "orders_check_status": "failed",
-            "unmatched_notice_count": 0,
+            "king_salmon_guidance": "Statewide evidence rules concern possession of a lawfully retained king, not whether you may fish for one. As of Dec. 6, 2026, no effective date was verified for the proposed new species/length evidence requirement. This statewide notice does not determine the local fishing season.",
+            "king_salmon_sources": [
+              "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=region.NR&Year=2026&NRID=4044",
+              "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
+              "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
+            ],
+            "orders_last_checked_at": "2026-12-06T17:52:26.032390Z",
+            "orders_last_attempt_at": "2026-12-06T17:52:26.032390Z",
+            "orders_check_status": "current",
+            "unmatched_notice_count": 1,
             "order_review_note": null,
             "order_review_sources": [],
             "verification": "not_verified",
@@ -644,20 +857,24 @@
         "name": "Cunningham Park",
         "waters": [
           {
-            "king_target": "not_verified",
-            "king_keep": "not_verified",
-            "king_decision_note": "No verified rulebook and order check for this Alaska date. Under 20 inches: target: not verified; keep: not verified. 20 inches or longer: target: not verified; keep: not verified.",
+            "king_target": "no",
+            "king_keep": "no",
+            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
               "https://www.law.cornell.edu/regulations/alaska/5-AAC-57.120"
             ],
-            "king_salmon_guidance": null,
-            "king_salmon_sources": [],
-            "orders_last_checked_at": null,
-            "orders_last_attempt_at": "2026-12-06T17:48:14.409235Z",
-            "orders_check_status": "failed",
-            "unmatched_notice_count": 0,
+            "king_salmon_guidance": "Statewide evidence rules concern possession of a lawfully retained king, not whether you may fish for one. As of Dec. 6, 2026, no effective date was verified for the proposed new species/length evidence requirement. This statewide notice does not determine the local fishing season.",
+            "king_salmon_sources": [
+              "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=region.NR&Year=2026&NRID=4044",
+              "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
+              "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
+            ],
+            "orders_last_checked_at": "2026-12-06T17:52:26.032390Z",
+            "orders_last_attempt_at": "2026-12-06T17:52:26.032390Z",
+            "orders_check_status": "current",
+            "unmatched_notice_count": 1,
             "order_review_note": null,
             "order_review_sources": [],
             "verification": "not_verified",
@@ -728,16 +945,15 @@
       "flood_alert_active": false,
       "flood_alert_severity": "watch",
       "source_freshness_hours": {
-        "noaa_tides": 5.277472222222222e-05,
-        "nws": 0.0001569602777777778,
-        "adfg_fishing_reports": 0.000596346388888889,
-        "adfg_fish_counts": 0.0005971983333333333,
-        "adfg_emergency_orders": 0.001017102777777778,
-        "usgs_statistics": 0.003930868333333333,
-        "usgs": 0.0039917780555555555
+        "noaa_tides": 0.00012080805555555556,
+        "nws": 0.0009563416666666666,
+        "adfg_fishing_reports": 0.0013905447222222222,
+        "adfg_fish_counts": 0.0016084077777777778,
+        "adfg_emergency_orders": 0.005812942222222222,
+        "usgs_statistics": 0.0083140575,
+        "usgs": 0.008425858611111111
       },
       "missing_sources": [
-        "adfg_emergency_orders",
         "usgs_statistics"
       ]
     },
@@ -758,11 +974,18 @@
     "final_score": 64
   },
   "overall_status": "fair",
-  "confidence": 0.52,
+  "confidence": 0.62,
   "confidence_band": "medium",
-  "summary": "Source warning: missing required sources (adfg_emergency_orders, usgs_statistics). Production condition report with normalized USGS readings.",
+  "summary": "Source warning: missing required sources (usgs_statistics). Production condition report with normalized USGS readings and source alerts.",
   "locations": [
     {
+      "nws_check": {
+        "checked_at": "2026-12-06T17:52:43.520585Z",
+        "point": "60.4890,-149.8340",
+        "verified": true,
+        "reason": "",
+        "notices": []
+      },
       "id": "cooper_landing_upper_kenai",
       "name": "Cooper Landing / Upper Kenai",
       "segment": "upper",
@@ -773,7 +996,7 @@
       "condition_score": 74,
       "status": "good",
       "score": 74,
-      "confidence": 0.52,
+      "confidence": 0.62,
       "water": {
         "monitoring_location_id": "USGS-15258000",
         "nwis_site_id": "15258000",
@@ -825,7 +1048,10 @@
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
-      "alerts": [],
+      "alerts": [
+        "Kenai River / Northern Kenai",
+        "Homer / Southern Kenai"
+      ],
       "notes": [
         "USGS 00010 at : 3.5 degC",
         "USGS 00065 at : 6.94 ft",
@@ -833,7 +1059,7 @@
         "NWS forecast rain: 0 inches in 24h.",
         "NWS wind: 3.5 mph.",
         "NOAA tide stage: low.",
-        "Missing required source data: adfg_emergency_orders, usgs_statistics.",
+        "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality.",
         "No active regulatory override found; using deterministic condition signals."
@@ -850,10 +1076,10 @@
         "No active regulatory override found; using deterministic condition signals."
       ],
       "limiting_factors": [
-        "Missing required source data: adfg_emergency_orders, usgs_statistics.",
+        "Missing required source data: usgs_statistics.",
         "Very cold air reduces angler safety and practical fishing quality."
       ],
-      "confidence_explanation": "Confidence is 0.52. Missing sources reduce confidence: adfg_emergency_orders, usgs_statistics.",
+      "confidence_explanation": "Confidence is 0.62. Missing sources reduce confidence: usgs_statistics.",
       "legal_explanation": "No active closure or restriction was found in normalized records.",
       "recommended_user_action": "Conditions look fishable, but verify current regulations before heading out.",
       "component_scores": {
@@ -873,13 +1099,20 @@
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-06T17:48:17.267437+00:00",
+          "observed_at": "2026-12-06T17:52:46.733521+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
       ]
     },
     {
+      "nws_check": {
+        "checked_at": "2026-12-06T17:52:43.707036Z",
+        "point": "60.4890,-149.9690",
+        "verified": true,
+        "reason": "",
+        "notices": []
+      },
       "id": "russian_river_confluence",
       "name": "Russian River Confluence",
       "segment": "upper",
@@ -890,7 +1123,7 @@
       "condition_score": 72,
       "status": "good",
       "score": 72,
-      "confidence": 0.52,
+      "confidence": 0.62,
       "water": {
         "monitoring_location_id": "USGS-15266010",
         "nwis_site_id": "15266010",
@@ -942,13 +1175,16 @@
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
-      "alerts": [],
+      "alerts": [
+        "Kenai River / Northern Kenai",
+        "Homer / Southern Kenai"
+      ],
       "notes": [
         "USGS 00060 at : 2370 ft^3/s",
         "NWS forecast rain: 0 inches in 24h.",
         "NWS wind: 3.5 mph.",
         "NOAA tide stage: low.",
-        "Missing required source data: adfg_emergency_orders, usgs_statistics.",
+        "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality.",
         "No active regulatory override found; using deterministic condition signals."
@@ -965,10 +1201,10 @@
         "No active regulatory override found; using deterministic condition signals."
       ],
       "limiting_factors": [
-        "Missing required source data: adfg_emergency_orders, usgs_statistics.",
+        "Missing required source data: usgs_statistics.",
         "Very cold air reduces angler safety and practical fishing quality."
       ],
-      "confidence_explanation": "Confidence is 0.52. Missing sources reduce confidence: adfg_emergency_orders, usgs_statistics.",
+      "confidence_explanation": "Confidence is 0.62. Missing sources reduce confidence: usgs_statistics.",
       "legal_explanation": "No active closure or restriction was found in normalized records.",
       "recommended_user_action": "Conditions look fishable, but verify current regulations before heading out.",
       "component_scores": {
@@ -981,13 +1217,20 @@
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-06T17:48:17.267437+00:00",
+          "observed_at": "2026-12-06T17:52:46.733521+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
       ]
     },
     {
+      "nws_check": {
+        "checked_at": "2026-12-06T17:52:43.859873Z",
+        "point": "60.4770,-150.4700",
+        "verified": true,
+        "reason": "",
+        "notices": []
+      },
       "id": "middle_kenai_skilak_outlet",
       "name": "Skilak Lake Outlet / Middle Kenai",
       "segment": "middle",
@@ -998,7 +1241,7 @@
       "condition_score": 72,
       "status": "good",
       "score": 72,
-      "confidence": 0.52,
+      "confidence": 0.62,
       "water": {
         "monitoring_location_id": "USGS-15266110",
         "nwis_site_id": "15266110",
@@ -1050,14 +1293,17 @@
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
-      "alerts": [],
+      "alerts": [
+        "Kenai River / Northern Kenai",
+        "Homer / Southern Kenai"
+      ],
       "notes": [
         "USGS 00065 at : 7.16 ft",
         "USGS 00060 at : 2370 ft^3/s",
         "NWS forecast rain: 0 inches in 24h.",
         "NWS wind: 3.5 mph.",
         "NOAA tide stage: low.",
-        "Missing required source data: adfg_emergency_orders, usgs_statistics.",
+        "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality.",
         "No active regulatory override found; using deterministic condition signals."
@@ -1074,10 +1320,10 @@
         "No active regulatory override found; using deterministic condition signals."
       ],
       "limiting_factors": [
-        "Missing required source data: adfg_emergency_orders, usgs_statistics.",
+        "Missing required source data: usgs_statistics.",
         "Very cold air reduces angler safety and practical fishing quality."
       ],
-      "confidence_explanation": "Confidence is 0.52. Missing sources reduce confidence: adfg_emergency_orders, usgs_statistics.",
+      "confidence_explanation": "Confidence is 0.62. Missing sources reduce confidence: usgs_statistics.",
       "legal_explanation": "No active closure or restriction was found in normalized records.",
       "recommended_user_action": "Conditions look fishable, but verify current regulations before heading out.",
       "component_scores": {
@@ -1097,13 +1343,20 @@
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-06T17:48:17.267437+00:00",
+          "observed_at": "2026-12-06T17:52:46.733521+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
       ]
     },
     {
+      "nws_check": {
+        "checked_at": "2026-12-06T17:52:44.017704Z",
+        "point": "60.4870,-151.0580",
+        "verified": true,
+        "reason": "",
+        "notices": []
+      },
       "id": "soldotna",
       "name": "Soldotna",
       "segment": "soldotna",
@@ -1114,7 +1367,7 @@
       "condition_score": 64,
       "status": "fair",
       "score": 64,
-      "confidence": 0.52,
+      "confidence": 0.62,
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
@@ -1166,7 +1419,10 @@
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
-      "alerts": [],
+      "alerts": [
+        "Kenai River / Northern Kenai",
+        "Homer / Southern Kenai"
+      ],
       "notes": [
         "USGS 00010 at : 1.2 degC",
         "USGS 00065 at : 6.18 ft",
@@ -1174,7 +1430,7 @@
         "NWS forecast rain: 0 inches in 24h.",
         "NWS wind: 3.5 mph.",
         "NOAA tide stage: low.",
-        "Missing required source data: adfg_emergency_orders, usgs_statistics.",
+        "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality.",
         "No active regulatory override found; using deterministic condition signals."
@@ -1191,11 +1447,11 @@
         "No active regulatory override found; using deterministic condition signals."
       ],
       "limiting_factors": [
-        "Missing required source data: adfg_emergency_orders, usgs_statistics.",
+        "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality."
       ],
-      "confidence_explanation": "Confidence is 0.52. Missing sources reduce confidence: adfg_emergency_orders, usgs_statistics.",
+      "confidence_explanation": "Confidence is 0.62. Missing sources reduce confidence: usgs_statistics.",
       "legal_explanation": "No active closure or restriction was found in normalized records.",
       "recommended_user_action": "Check the limiting factors and choose conservative access or timing.",
       "component_scores": {
@@ -1215,13 +1471,20 @@
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-06T17:48:17.267437+00:00",
+          "observed_at": "2026-12-06T17:52:46.733521+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
       ]
     },
     {
+      "nws_check": {
+        "checked_at": "2026-12-06T17:52:44.260666Z",
+        "point": "60.5530,-151.2580",
+        "verified": true,
+        "reason": "",
+        "notices": []
+      },
       "id": "lower_kenai_tidewater",
       "name": "Lower Kenai / Tidewater",
       "segment": "lower",
@@ -1232,7 +1495,7 @@
       "condition_score": 64,
       "status": "fair",
       "score": 64,
-      "confidence": 0.52,
+      "confidence": 0.62,
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
@@ -1284,7 +1547,10 @@
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
-      "alerts": [],
+      "alerts": [
+        "Kenai River / Northern Kenai",
+        "Homer / Southern Kenai"
+      ],
       "notes": [
         "USGS 00010 at : 1.2 degC",
         "USGS 00065 at : 6.18 ft",
@@ -1292,7 +1558,7 @@
         "NWS forecast rain: 0 inches in 24h.",
         "NWS wind: 3.5 mph.",
         "NOAA tide stage: low.",
-        "Missing required source data: adfg_emergency_orders, usgs_statistics.",
+        "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality.",
         "No active regulatory override found; using deterministic condition signals."
@@ -1309,11 +1575,11 @@
         "No active regulatory override found; using deterministic condition signals."
       ],
       "limiting_factors": [
-        "Missing required source data: adfg_emergency_orders, usgs_statistics.",
+        "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality."
       ],
-      "confidence_explanation": "Confidence is 0.52. Missing sources reduce confidence: adfg_emergency_orders, usgs_statistics.",
+      "confidence_explanation": "Confidence is 0.62. Missing sources reduce confidence: usgs_statistics.",
       "legal_explanation": "No active closure or restriction was found in normalized records.",
       "recommended_user_action": "Check the limiting factors and choose conservative access or timing.",
       "component_scores": {
@@ -1333,7 +1599,7 @@
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-06T17:48:17.267437+00:00",
+          "observed_at": "2026-12-06T17:52:46.733521+00:00",
           "retrieved_at": null,
           "role": "weather"
         },
@@ -1341,12 +1607,19 @@
           "source": "noaa_tides",
           "source_id": "9455742",
           "observed_at": null,
-          "retrieved_at": "2026-12-06T17:48:17.336152+00:00",
+          "retrieved_at": "2026-12-06T17:52:46.956470+00:00",
           "role": "tide_stage"
         }
       ]
     },
     {
+      "nws_check": {
+        "checked_at": "2026-12-06T17:52:44.427224Z",
+        "point": "60.5540,-151.2700",
+        "verified": true,
+        "reason": "",
+        "notices": []
+      },
       "id": "kenai_river_mouth",
       "name": "Kenai River Mouth",
       "segment": "mouth",
@@ -1357,7 +1630,7 @@
       "condition_score": 64,
       "status": "fair",
       "score": 64,
-      "confidence": 0.52,
+      "confidence": 0.62,
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
@@ -1409,7 +1682,10 @@
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
-      "alerts": [],
+      "alerts": [
+        "Kenai River / Northern Kenai",
+        "Homer / Southern Kenai"
+      ],
       "notes": [
         "USGS 00010 at : 1.2 degC",
         "USGS 00065 at : 6.18 ft",
@@ -1417,7 +1693,7 @@
         "NWS forecast rain: 0 inches in 24h.",
         "NWS wind: 3.5 mph.",
         "NOAA tide stage: low.",
-        "Missing required source data: adfg_emergency_orders, usgs_statistics.",
+        "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality.",
         "No active regulatory override found; using deterministic condition signals."
@@ -1434,11 +1710,11 @@
         "No active regulatory override found; using deterministic condition signals."
       ],
       "limiting_factors": [
-        "Missing required source data: adfg_emergency_orders, usgs_statistics.",
+        "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality."
       ],
-      "confidence_explanation": "Confidence is 0.52. Missing sources reduce confidence: adfg_emergency_orders, usgs_statistics.",
+      "confidence_explanation": "Confidence is 0.62. Missing sources reduce confidence: usgs_statistics.",
       "legal_explanation": "No active closure or restriction was found in normalized records.",
       "recommended_user_action": "Check the limiting factors and choose conservative access or timing.",
       "component_scores": {
@@ -1458,7 +1734,7 @@
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-06T17:48:17.267437+00:00",
+          "observed_at": "2026-12-06T17:52:46.733521+00:00",
           "retrieved_at": null,
           "role": "weather"
         },
@@ -1466,12 +1742,19 @@
           "source": "noaa_tides",
           "source_id": "9455742",
           "observed_at": null,
-          "retrieved_at": "2026-12-06T17:48:17.336152+00:00",
+          "retrieved_at": "2026-12-06T17:52:46.956470+00:00",
           "role": "tide_stage"
         }
       ]
     },
     {
+      "nws_check": {
+        "checked_at": "2026-12-06T17:52:44.610679Z",
+        "point": "60.5358,-150.7509",
+        "verified": true,
+        "reason": "",
+        "notices": []
+      },
       "id": "izaak_walton",
       "name": "Izaak Walton State Recreation Site",
       "segment": "middle",
@@ -1486,7 +1769,7 @@
       "condition_score": 64,
       "status": "fair",
       "score": 64,
-      "confidence": 0.52,
+      "confidence": 0.62,
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
@@ -1538,7 +1821,10 @@
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
-      "alerts": [],
+      "alerts": [
+        "Kenai River / Northern Kenai",
+        "Homer / Southern Kenai"
+      ],
       "notes": [
         "USGS 00010 at : 1.2 degC",
         "USGS 00065 at : 6.18 ft",
@@ -1546,7 +1832,7 @@
         "NWS forecast rain: 0 inches in 24h.",
         "NWS wind: 3.5 mph.",
         "NOAA tide stage: low.",
-        "Missing required source data: adfg_emergency_orders, usgs_statistics.",
+        "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality.",
         "No active regulatory override found; using deterministic condition signals."
@@ -1563,11 +1849,11 @@
         "No active regulatory override found; using deterministic condition signals."
       ],
       "limiting_factors": [
-        "Missing required source data: adfg_emergency_orders, usgs_statistics.",
+        "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality."
       ],
-      "confidence_explanation": "Confidence is 0.52. Missing sources reduce confidence: adfg_emergency_orders, usgs_statistics.",
+      "confidence_explanation": "Confidence is 0.62. Missing sources reduce confidence: usgs_statistics.",
       "legal_explanation": "No active closure or restriction was found in normalized records.",
       "recommended_user_action": "Check the limiting factors and choose conservative access or timing.",
       "component_scores": {
@@ -1587,13 +1873,20 @@
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-06T17:48:17.267437+00:00",
+          "observed_at": "2026-12-06T17:52:46.733521+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
       ]
     },
     {
+      "nws_check": {
+        "checked_at": "2026-12-06T17:52:44.766681Z",
+        "point": "60.5003,-150.8660",
+        "verified": true,
+        "reason": "",
+        "notices": []
+      },
       "id": "morgans_landing",
       "name": "Morgan's Landing State Recreation Area",
       "segment": "middle",
@@ -1608,7 +1901,7 @@
       "condition_score": 64,
       "status": "fair",
       "score": 64,
-      "confidence": 0.52,
+      "confidence": 0.62,
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
@@ -1660,7 +1953,10 @@
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
-      "alerts": [],
+      "alerts": [
+        "Kenai River / Northern Kenai",
+        "Homer / Southern Kenai"
+      ],
       "notes": [
         "USGS 00010 at : 1.2 degC",
         "USGS 00065 at : 6.18 ft",
@@ -1668,7 +1964,7 @@
         "NWS forecast rain: 0 inches in 24h.",
         "NWS wind: 3.5 mph.",
         "NOAA tide stage: low.",
-        "Missing required source data: adfg_emergency_orders, usgs_statistics.",
+        "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality.",
         "No active regulatory override found; using deterministic condition signals."
@@ -1685,11 +1981,11 @@
         "No active regulatory override found; using deterministic condition signals."
       ],
       "limiting_factors": [
-        "Missing required source data: adfg_emergency_orders, usgs_statistics.",
+        "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality."
       ],
-      "confidence_explanation": "Confidence is 0.52. Missing sources reduce confidence: adfg_emergency_orders, usgs_statistics.",
+      "confidence_explanation": "Confidence is 0.62. Missing sources reduce confidence: usgs_statistics.",
       "legal_explanation": "No active closure or restriction was found in normalized records.",
       "recommended_user_action": "Check the limiting factors and choose conservative access or timing.",
       "component_scores": {
@@ -1709,13 +2005,20 @@
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-06T17:48:17.267437+00:00",
+          "observed_at": "2026-12-06T17:52:46.733521+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
       ]
     },
     {
+      "nws_check": {
+        "checked_at": "2026-12-06T17:52:44.920010Z",
+        "point": "60.4945,-150.8618",
+        "verified": true,
+        "reason": "",
+        "notices": []
+      },
       "id": "funny_river_srs",
       "name": "Funny River State Recreation Site",
       "segment": "middle",
@@ -1730,7 +2033,7 @@
       "condition_score": 64,
       "status": "fair",
       "score": 64,
-      "confidence": 0.52,
+      "confidence": 0.62,
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
@@ -1782,7 +2085,10 @@
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
-      "alerts": [],
+      "alerts": [
+        "Kenai River / Northern Kenai",
+        "Homer / Southern Kenai"
+      ],
       "notes": [
         "USGS 00010 at : 1.2 degC",
         "USGS 00065 at : 6.18 ft",
@@ -1790,7 +2096,7 @@
         "NWS forecast rain: 0 inches in 24h.",
         "NWS wind: 3.5 mph.",
         "NOAA tide stage: low.",
-        "Missing required source data: adfg_emergency_orders, usgs_statistics.",
+        "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality.",
         "No active regulatory override found; using deterministic condition signals."
@@ -1807,11 +2113,11 @@
         "No active regulatory override found; using deterministic condition signals."
       ],
       "limiting_factors": [
-        "Missing required source data: adfg_emergency_orders, usgs_statistics.",
+        "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality."
       ],
-      "confidence_explanation": "Confidence is 0.52. Missing sources reduce confidence: adfg_emergency_orders, usgs_statistics.",
+      "confidence_explanation": "Confidence is 0.62. Missing sources reduce confidence: usgs_statistics.",
       "legal_explanation": "No active closure or restriction was found in normalized records.",
       "recommended_user_action": "Check the limiting factors and choose conservative access or timing.",
       "component_scores": {
@@ -1831,13 +2137,20 @@
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-06T17:48:17.267437+00:00",
+          "observed_at": "2026-12-06T17:52:46.733521+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
       ]
     },
     {
+      "nws_check": {
+        "checked_at": "2026-12-06T17:52:45.086850Z",
+        "point": "60.4797,-151.0417",
+        "verified": true,
+        "reason": "",
+        "notices": []
+      },
       "id": "gilman_river_center",
       "name": "Donald E. Gilman River Center",
       "segment": "soldotna",
@@ -1852,7 +2165,7 @@
       "condition_score": 64,
       "status": "fair",
       "score": 64,
-      "confidence": 0.52,
+      "confidence": 0.62,
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
@@ -1904,7 +2217,10 @@
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
-      "alerts": [],
+      "alerts": [
+        "Kenai River / Northern Kenai",
+        "Homer / Southern Kenai"
+      ],
       "notes": [
         "USGS 00010 at : 1.2 degC",
         "USGS 00065 at : 6.18 ft",
@@ -1912,7 +2228,7 @@
         "NWS forecast rain: 0 inches in 24h.",
         "NWS wind: 3.5 mph.",
         "NOAA tide stage: low.",
-        "Missing required source data: adfg_emergency_orders, usgs_statistics.",
+        "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality.",
         "No active regulatory override found; using deterministic condition signals."
@@ -1929,11 +2245,11 @@
         "No active regulatory override found; using deterministic condition signals."
       ],
       "limiting_factors": [
-        "Missing required source data: adfg_emergency_orders, usgs_statistics.",
+        "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality."
       ],
-      "confidence_explanation": "Confidence is 0.52. Missing sources reduce confidence: adfg_emergency_orders, usgs_statistics.",
+      "confidence_explanation": "Confidence is 0.62. Missing sources reduce confidence: usgs_statistics.",
       "legal_explanation": "No active closure or restriction was found in normalized records.",
       "recommended_user_action": "Check the limiting factors and choose conservative access or timing.",
       "component_scores": {
@@ -1953,13 +2269,20 @@
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-06T17:48:17.267437+00:00",
+          "observed_at": "2026-12-06T17:52:46.733521+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
       ]
     },
     {
+      "nws_check": {
+        "checked_at": "2026-12-06T17:52:45.246642Z",
+        "point": "60.4836,-151.0586",
+        "verified": true,
+        "reason": "",
+        "notices": []
+      },
       "id": "soldotna_creek_park",
       "name": "Soldotna Creek Park",
       "segment": "soldotna",
@@ -1974,7 +2297,7 @@
       "condition_score": 64,
       "status": "fair",
       "score": 64,
-      "confidence": 0.52,
+      "confidence": 0.62,
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
@@ -2026,7 +2349,10 @@
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
-      "alerts": [],
+      "alerts": [
+        "Kenai River / Northern Kenai",
+        "Homer / Southern Kenai"
+      ],
       "notes": [
         "USGS 00010 at : 1.2 degC",
         "USGS 00065 at : 6.18 ft",
@@ -2034,7 +2360,7 @@
         "NWS forecast rain: 0 inches in 24h.",
         "NWS wind: 3.5 mph.",
         "NOAA tide stage: low.",
-        "Missing required source data: adfg_emergency_orders, usgs_statistics.",
+        "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality.",
         "No active regulatory override found; using deterministic condition signals."
@@ -2051,11 +2377,11 @@
         "No active regulatory override found; using deterministic condition signals."
       ],
       "limiting_factors": [
-        "Missing required source data: adfg_emergency_orders, usgs_statistics.",
+        "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality."
       ],
-      "confidence_explanation": "Confidence is 0.52. Missing sources reduce confidence: adfg_emergency_orders, usgs_statistics.",
+      "confidence_explanation": "Confidence is 0.62. Missing sources reduce confidence: usgs_statistics.",
       "legal_explanation": "No active closure or restriction was found in normalized records.",
       "recommended_user_action": "Check the limiting factors and choose conservative access or timing.",
       "component_scores": {
@@ -2075,13 +2401,20 @@
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-06T17:48:17.267437+00:00",
+          "observed_at": "2026-12-06T17:52:46.733521+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
       ]
     },
     {
+      "nws_check": {
+        "checked_at": "2026-12-06T17:52:45.381591Z",
+        "point": "60.4762,-151.0837",
+        "verified": true,
+        "reason": "",
+        "notices": []
+      },
       "id": "visitor_center_boardwalk",
       "name": "Soldotna Visitor Center boardwalk",
       "segment": "soldotna",
@@ -2096,7 +2429,7 @@
       "condition_score": 64,
       "status": "fair",
       "score": 64,
-      "confidence": 0.52,
+      "confidence": 0.62,
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
@@ -2148,7 +2481,10 @@
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
-      "alerts": [],
+      "alerts": [
+        "Kenai River / Northern Kenai",
+        "Homer / Southern Kenai"
+      ],
       "notes": [
         "USGS 00010 at : 1.2 degC",
         "USGS 00065 at : 6.18 ft",
@@ -2156,7 +2492,7 @@
         "NWS forecast rain: 0 inches in 24h.",
         "NWS wind: 3.5 mph.",
         "NOAA tide stage: low.",
-        "Missing required source data: adfg_emergency_orders, usgs_statistics.",
+        "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality.",
         "No active regulatory override found; using deterministic condition signals."
@@ -2173,11 +2509,11 @@
         "No active regulatory override found; using deterministic condition signals."
       ],
       "limiting_factors": [
-        "Missing required source data: adfg_emergency_orders, usgs_statistics.",
+        "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality."
       ],
-      "confidence_explanation": "Confidence is 0.52. Missing sources reduce confidence: adfg_emergency_orders, usgs_statistics.",
+      "confidence_explanation": "Confidence is 0.62. Missing sources reduce confidence: usgs_statistics.",
       "legal_explanation": "No active closure or restriction was found in normalized records.",
       "recommended_user_action": "Check the limiting factors and choose conservative access or timing.",
       "component_scores": {
@@ -2197,13 +2533,20 @@
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-06T17:48:17.267437+00:00",
+          "observed_at": "2026-12-06T17:52:46.733521+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
       ]
     },
     {
+      "nws_check": {
+        "checked_at": "2026-12-06T17:52:45.533789Z",
+        "point": "60.4789,-151.0969",
+        "verified": true,
+        "reason": "",
+        "notices": []
+      },
       "id": "centennial_park",
       "name": "Centennial Park Campground",
       "segment": "soldotna",
@@ -2218,7 +2561,7 @@
       "condition_score": 64,
       "status": "fair",
       "score": 64,
-      "confidence": 0.52,
+      "confidence": 0.62,
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
@@ -2270,7 +2613,10 @@
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
-      "alerts": [],
+      "alerts": [
+        "Kenai River / Northern Kenai",
+        "Homer / Southern Kenai"
+      ],
       "notes": [
         "USGS 00010 at : 1.2 degC",
         "USGS 00065 at : 6.18 ft",
@@ -2278,7 +2624,7 @@
         "NWS forecast rain: 0 inches in 24h.",
         "NWS wind: 3.5 mph.",
         "NOAA tide stage: low.",
-        "Missing required source data: adfg_emergency_orders, usgs_statistics.",
+        "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality.",
         "No active regulatory override found; using deterministic condition signals."
@@ -2295,11 +2641,11 @@
         "No active regulatory override found; using deterministic condition signals."
       ],
       "limiting_factors": [
-        "Missing required source data: adfg_emergency_orders, usgs_statistics.",
+        "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality."
       ],
-      "confidence_explanation": "Confidence is 0.52. Missing sources reduce confidence: adfg_emergency_orders, usgs_statistics.",
+      "confidence_explanation": "Confidence is 0.62. Missing sources reduce confidence: usgs_statistics.",
       "legal_explanation": "No active closure or restriction was found in normalized records.",
       "recommended_user_action": "Check the limiting factors and choose conservative access or timing.",
       "component_scores": {
@@ -2319,13 +2665,20 @@
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-06T17:48:17.267437+00:00",
+          "observed_at": "2026-12-06T17:52:46.733521+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
       ]
     },
     {
+      "nws_check": {
+        "checked_at": "2026-12-06T17:52:45.692673Z",
+        "point": "60.5070,-151.1207",
+        "verified": true,
+        "reason": "",
+        "notices": []
+      },
       "id": "big_eddy",
       "name": "Big Eddy Day Use Area",
       "segment": "soldotna",
@@ -2340,7 +2693,7 @@
       "condition_score": 64,
       "status": "fair",
       "score": 64,
-      "confidence": 0.52,
+      "confidence": 0.62,
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
@@ -2392,7 +2745,10 @@
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
-      "alerts": [],
+      "alerts": [
+        "Kenai River / Northern Kenai",
+        "Homer / Southern Kenai"
+      ],
       "notes": [
         "USGS 00010 at : 1.2 degC",
         "USGS 00065 at : 6.18 ft",
@@ -2400,7 +2756,7 @@
         "NWS forecast rain: 0 inches in 24h.",
         "NWS wind: 3.5 mph.",
         "NOAA tide stage: low.",
-        "Missing required source data: adfg_emergency_orders, usgs_statistics.",
+        "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality.",
         "No active regulatory override found; using deterministic condition signals."
@@ -2417,11 +2773,11 @@
         "No active regulatory override found; using deterministic condition signals."
       ],
       "limiting_factors": [
-        "Missing required source data: adfg_emergency_orders, usgs_statistics.",
+        "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality."
       ],
-      "confidence_explanation": "Confidence is 0.52. Missing sources reduce confidence: adfg_emergency_orders, usgs_statistics.",
+      "confidence_explanation": "Confidence is 0.62. Missing sources reduce confidence: usgs_statistics.",
       "legal_explanation": "No active closure or restriction was found in normalized records.",
       "recommended_user_action": "Check the limiting factors and choose conservative access or timing.",
       "component_scores": {
@@ -2441,13 +2797,20 @@
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-06T17:48:17.267437+00:00",
+          "observed_at": "2026-12-06T17:52:46.733521+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
       ]
     },
     {
+      "nws_check": {
+        "checked_at": "2026-12-06T17:52:45.848846Z",
+        "point": "60.5343,-151.0961",
+        "verified": true,
+        "reason": "",
+        "notices": []
+      },
       "id": "pillars_launch",
       "name": "The Pillars Boat Launch",
       "segment": "lower",
@@ -2462,7 +2825,7 @@
       "condition_score": 64,
       "status": "fair",
       "score": 64,
-      "confidence": 0.52,
+      "confidence": 0.62,
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
@@ -2514,7 +2877,10 @@
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
-      "alerts": [],
+      "alerts": [
+        "Kenai River / Northern Kenai",
+        "Homer / Southern Kenai"
+      ],
       "notes": [
         "USGS 00010 at : 1.2 degC",
         "USGS 00065 at : 6.18 ft",
@@ -2522,7 +2888,7 @@
         "NWS forecast rain: 0 inches in 24h.",
         "NWS wind: 3.5 mph.",
         "NOAA tide stage: low.",
-        "Missing required source data: adfg_emergency_orders, usgs_statistics.",
+        "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality.",
         "No active regulatory override found; using deterministic condition signals."
@@ -2539,11 +2905,11 @@
         "No active regulatory override found; using deterministic condition signals."
       ],
       "limiting_factors": [
-        "Missing required source data: adfg_emergency_orders, usgs_statistics.",
+        "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality."
       ],
-      "confidence_explanation": "Confidence is 0.52. Missing sources reduce confidence: adfg_emergency_orders, usgs_statistics.",
+      "confidence_explanation": "Confidence is 0.62. Missing sources reduce confidence: usgs_statistics.",
       "legal_explanation": "No active closure or restriction was found in normalized records.",
       "recommended_user_action": "Check the limiting factors and choose conservative access or timing.",
       "component_scores": {
@@ -2563,7 +2929,7 @@
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-06T17:48:17.267437+00:00",
+          "observed_at": "2026-12-06T17:52:46.733521+00:00",
           "retrieved_at": null,
           "role": "weather"
         },
@@ -2571,12 +2937,19 @@
           "source": "noaa_tides",
           "source_id": "9455742",
           "observed_at": null,
-          "retrieved_at": "2026-12-06T17:48:17.336152+00:00",
+          "retrieved_at": "2026-12-06T17:52:46.956470+00:00",
           "role": "tide_stage"
         }
       ]
     },
     {
+      "nws_check": {
+        "checked_at": "2026-12-06T17:52:45.991718Z",
+        "point": "60.5414,-151.1834",
+        "verified": true,
+        "reason": "",
+        "notices": []
+      },
       "id": "cunningham_park",
       "name": "Cunningham Park",
       "segment": "lower",
@@ -2591,7 +2964,7 @@
       "condition_score": 64,
       "status": "fair",
       "score": 64,
-      "confidence": 0.52,
+      "confidence": 0.62,
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
@@ -2643,7 +3016,10 @@
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
-      "alerts": [],
+      "alerts": [
+        "Kenai River / Northern Kenai",
+        "Homer / Southern Kenai"
+      ],
       "notes": [
         "USGS 00010 at : 1.2 degC",
         "USGS 00065 at : 6.18 ft",
@@ -2651,7 +3027,7 @@
         "NWS forecast rain: 0 inches in 24h.",
         "NWS wind: 3.5 mph.",
         "NOAA tide stage: low.",
-        "Missing required source data: adfg_emergency_orders, usgs_statistics.",
+        "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality.",
         "No active regulatory override found; using deterministic condition signals."
@@ -2668,11 +3044,11 @@
         "No active regulatory override found; using deterministic condition signals."
       ],
       "limiting_factors": [
-        "Missing required source data: adfg_emergency_orders, usgs_statistics.",
+        "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality."
       ],
-      "confidence_explanation": "Confidence is 0.52. Missing sources reduce confidence: adfg_emergency_orders, usgs_statistics.",
+      "confidence_explanation": "Confidence is 0.62. Missing sources reduce confidence: usgs_statistics.",
       "legal_explanation": "No active closure or restriction was found in normalized records.",
       "recommended_user_action": "Check the limiting factors and choose conservative access or timing.",
       "component_scores": {
@@ -2692,7 +3068,7 @@
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-06T17:48:17.267437+00:00",
+          "observed_at": "2026-12-06T17:52:46.733521+00:00",
           "retrieved_at": null,
           "role": "weather"
         },
@@ -2700,7 +3076,7 @@
           "source": "noaa_tides",
           "source_id": "9455742",
           "observed_at": null,
-          "retrieved_at": "2026-12-06T17:48:17.336152+00:00",
+          "retrieved_at": "2026-12-06T17:52:46.956470+00:00",
           "role": "tide_stage"
         }
       ]
@@ -2711,7 +3087,7 @@
       "species": "Sockeye salmon",
       "score": null,
       "status": "unknown",
-      "confidence": 0.27,
+      "confidence": 0.37,
       "explanation": "No current species-specific official count supports a score.",
       "source": null
     },
@@ -2719,7 +3095,7 @@
       "species": "Chinook salmon",
       "score": null,
       "status": "unknown",
-      "confidence": 0.27,
+      "confidence": 0.37,
       "explanation": "No current species-specific official count supports a score.",
       "source": null
     },
@@ -2727,7 +3103,7 @@
       "species": "Coho salmon",
       "score": null,
       "status": "unknown",
-      "confidence": 0.27,
+      "confidence": 0.37,
       "explanation": "No current species-specific official count supports a score.",
       "source": null
     },
@@ -2735,7 +3111,7 @@
       "species": "Rainbow trout",
       "score": null,
       "status": "unknown",
-      "confidence": 0.27,
+      "confidence": 0.37,
       "explanation": "No current species-specific official count supports a score.",
       "source": null
     },
@@ -2743,7 +3119,7 @@
       "species": "Dolly Varden",
       "score": null,
       "status": "unknown",
-      "confidence": 0.27,
+      "confidence": 0.37,
       "explanation": "No current species-specific official count supports a score.",
       "source": null
     }
@@ -2790,24 +3166,35 @@
   "regulations": [],
   "fish_counts": [],
   "run_comparisons": [],
-  "alerts": [],
-  "warnings": [
+  "alerts": [
     {
+      "title": "Kenai River / Northern Kenai",
+      "severity": "info",
+      "summary": "https://www.adfg.alaska.gov/sf/FishingReports/index.cfm?ADFG=R2.ReportDetail&area_key=5",
       "source": "adfg_fishing_reports",
-      "severity": "warning",
-      "user_title": "Fishing report data unavailable",
-      "user_message": "Server disconnected without sending a response.",
-      "affects_score": false,
-      "affects_legal_status": false
+      "advisory_explanation": "This ADF&G fishing-report advisory is official narrative context about recent fishing conditions.",
+      "fishing_impact": "Use it as context for timing, species activity, and local observations, but verify legal restrictions and safety conditions against the dedicated advisory sources.",
+      "area": null,
+      "effective": null,
+      "expires": null,
+      "notice_url": null,
+      "weather_hazard": false
     },
     {
-      "source": "adfg_emergency_orders",
-      "severity": "critical",
-      "user_title": "Regulation source unavailable",
-      "user_message": "Server disconnected without sending a response.",
-      "affects_score": true,
-      "affects_legal_status": true
-    },
+      "title": "Homer / Southern Kenai",
+      "severity": "info",
+      "summary": "https://www.adfg.alaska.gov/sf/FishingReports/index.cfm?ADFG=R2.ReportDetail&area_key=8",
+      "source": "adfg_fishing_reports",
+      "advisory_explanation": "This ADF&G fishing-report advisory is official narrative context about recent fishing conditions.",
+      "fishing_impact": "Use it as context for timing, species activity, and local observations, but verify legal restrictions and safety conditions against the dedicated advisory sources.",
+      "area": null,
+      "effective": null,
+      "expires": null,
+      "notice_url": null,
+      "weather_hazard": false
+    }
+  ],
+  "warnings": [
     {
       "source": "usgs_statistics",
       "severity": "warning",
@@ -2815,14 +3202,6 @@
       "user_message": "Client error '400 ' for url 'https://waterservices.usgs.gov/nwis/stat/?format=rdb&sites=15258000%2C15266010%2C15266110%2C15266300&parameterCd=00060&statReportType=daily&statType=P25%2CP50%2CP75%2CP90%2CP95'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400",
       "affects_score": true,
       "affects_legal_status": false
-    },
-    {
-      "source": "adfg_emergency_orders",
-      "severity": "critical",
-      "user_title": "Regulation source unavailable",
-      "user_message": "Required source data is missing from the latest report.",
-      "affects_score": true,
-      "affects_legal_status": true
     },
     {
       "source": "usgs_statistics",
@@ -2840,8 +3219,8 @@
       "severity": "info",
       "user_title": "Tide data current",
       "user_message": "Fetched live source payload.",
-      "last_checked_at": "2026-12-06T17:48:17.146163Z",
-      "last_success_at": "2026-12-06T17:48:17.146163Z",
+      "last_checked_at": "2026-12-06T17:52:46.521561Z",
+      "last_success_at": "2026-12-06T17:52:46.521561Z",
       "freshness_minutes": 0,
       "freshness_status": "current",
       "last_error": null,
@@ -2855,8 +3234,8 @@
       "severity": "info",
       "user_title": "Weather data current",
       "user_message": "Fetched live source payload.",
-      "last_checked_at": "2026-12-06T17:48:16.771095Z",
-      "last_success_at": "2026-12-06T17:48:16.771095Z",
+      "last_checked_at": "2026-12-06T17:52:43.513640Z",
+      "last_success_at": "2026-12-06T17:52:43.513640Z",
       "freshness_minutes": 0,
       "freshness_status": "current",
       "last_error": null,
@@ -2866,18 +3245,18 @@
     },
     {
       "source": "adfg_fishing_reports",
-      "status": "failed",
-      "severity": "warning",
-      "user_title": "Fishing report data unavailable",
-      "user_message": "Server disconnected without sending a response.",
-      "last_checked_at": "2026-12-06T17:48:15.189305Z",
-      "last_success_at": null,
+      "status": "ok",
+      "severity": "info",
+      "user_title": "Fishing report data current",
+      "user_message": "Fetched live source payload.",
+      "last_checked_at": "2026-12-06T17:52:41.950509Z",
+      "last_success_at": "2026-12-06T17:52:41.950509Z",
       "freshness_minutes": 0,
-      "freshness_status": "missing",
-      "last_error": "Server disconnected without sending a response.",
+      "freshness_status": "current",
+      "last_error": null,
       "affects_score": false,
       "affects_legal_status": false,
-      "message": "Server disconnected without sending a response."
+      "message": "Fetched live source payload."
     },
     {
       "source": "adfg_fish_counts",
@@ -2885,8 +3264,8 @@
       "severity": "info",
       "user_title": "Fish count data current",
       "user_message": "Fetched live source payload.",
-      "last_checked_at": "2026-12-06T17:48:15.186238Z",
-      "last_success_at": "2026-12-06T17:48:15.186238Z",
+      "last_checked_at": "2026-12-06T17:52:41.166202Z",
+      "last_success_at": "2026-12-06T17:52:41.166202Z",
       "freshness_minutes": 0,
       "freshness_status": "current",
       "last_error": null,
@@ -2896,18 +3275,18 @@
     },
     {
       "source": "adfg_emergency_orders",
-      "status": "failed",
-      "severity": "critical",
-      "user_title": "Regulation source unavailable",
-      "user_message": "Server disconnected without sending a response.",
-      "last_checked_at": "2026-12-06T17:48:13.674582Z",
-      "last_success_at": null,
+      "status": "ok",
+      "severity": "info",
+      "user_title": "Regulation source checked",
+      "user_message": "ADF&G emergency orders checked.",
+      "last_checked_at": "2026-12-06T17:52:26.029878Z",
+      "last_success_at": "2026-12-06T17:52:26.029878Z",
       "freshness_minutes": 0,
-      "freshness_status": "missing",
-      "last_error": "Server disconnected without sending a response.",
+      "freshness_status": "current",
+      "last_error": null,
       "affects_score": true,
       "affects_legal_status": true,
-      "message": "Server disconnected without sending a response."
+      "message": "Fetched live source payload."
     },
     {
       "source": "usgs_statistics",
@@ -2915,7 +3294,7 @@
       "severity": "warning",
       "user_title": "Historical flow data unavailable",
       "user_message": "Client error '400 ' for url 'https://waterservices.usgs.gov/nwis/stat/?format=rdb&sites=15258000%2C15266010%2C15266110%2C15266300&parameterCd=00060&statReportType=daily&statType=P25%2CP50%2CP75%2CP90%2CP95'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400",
-      "last_checked_at": "2026-12-06T17:48:03.185026Z",
+      "last_checked_at": "2026-12-06T17:52:17.025863Z",
       "last_success_at": null,
       "freshness_minutes": 0,
       "freshness_status": "missing",
@@ -2930,9 +3309,9 @@
       "severity": "info",
       "user_title": "Water data current",
       "user_message": "Fetched live source payload.",
-      "last_checked_at": "2026-12-06T17:48:02.965751Z",
-      "last_success_at": "2026-12-06T17:48:02.965751Z",
-      "freshness_minutes": 0,
+      "last_checked_at": "2026-12-06T17:52:16.623379Z",
+      "last_success_at": "2026-12-06T17:52:16.623379Z",
+      "freshness_minutes": 1,
       "freshness_status": "current",
       "last_error": null,
       "affects_score": true,
