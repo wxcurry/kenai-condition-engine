@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kenai River Observatory</title><link rel="stylesheet" href="assets/dashboard.css"><link rel="stylesheet" href="assets/spot-compare.css"><script defer src="assets/spot-compare.js"></script><script defer src="assets/spot-rules.js"></script><script defer src="assets/spot-history.js"></script><script defer src="assets/dashboard.js"></script></head>
+<body><header><div class="brand"><span class="mark" aria-hidden="true">≋</span> Kenai River Observatory</div><span class="tag">FIELD STATION &nbsp; / &nbsp; AK</span></header>
+<main><p class="eyebrow">SOUTHCENTRAL ALASKA &nbsp; / &nbsp; ENGINE REPORT</p><h1>River conditions</h1>
+<div class="toolbar"><p id="date" role="status">Loading the latest engine run…</p><label>Open saved run <input id="file" type="file" accept=".json,application/json"></label></div>
+<noscript>Enable JavaScript to explore the map and charts. <a href="v1/report.html">Read the engine report</a>.</noscript>
+<div id="results" hidden><aside id="advisory"></aside><section class="atlas"><div class="sectionhead"><div><small>01 &nbsp; / &nbsp; FIELD MAP</small><h2>Kenai River corridor</h2></div><span class="north">↑ N</span></div>
+<div id="spot-compare"></div>
+<div class="map"><svg id="map" viewBox="0 0 640 188" aria-label="Access point map" role="group"></svg><div class="map-tools" aria-label="Map controls"><button id="closer" aria-label="Zoom in">+</button><button id="farther" aria-label="Zoom out">−</button><button id="fit">Whole river</button></div><a class="credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></div>
+<section id="detail" aria-labelledby="trip-heading"><small>SELECTED ACCESS POINT</small><h3 id="trip-heading" tabindex="-1"></h3><p id="trip-rule-cue"></p><div id="trip-summary"></div><div id="spot-observations"></div><div id="spot-rules"></div></section><section id="spot-charts" hidden aria-labelledby="spot-heading"><small>SUPPORTING DATA</small>
+<h3 id="spot-heading"></h3><div id="spot-history"></div><div class="cards"><article><h4>Bank and boat ratings</h4><div id="spot-access"></div></article>
+<article><h4>Species ratings</h4><div id="spot-species"></div></article></div></section>
+<div id="sites" aria-label="Choose an access point"></div></section>
+<div class="sectionhead"><div><small>02 &nbsp; / &nbsp; RUN ANALYSIS</small><h2>What the signals show</h2></div></div>
+<div class="cards"><article><small>CONDITIONS &nbsp; / &nbsp; POINTS</small><h3>Across the river</h3><p>Location ratings on the engine’s 100-point scale.</p><div id="scores"></div></article>
+<article><small>EVIDENCE &nbsp; / &nbsp; PERCENT</small><h3>Confidence by reach</h3><p>How strongly the evidence supports each rating.</p><div id="confidence"></div></article>
+<article><small>BIOLOGY &nbsp; / &nbsp; POINTS</small><h3>Species outlook</h3><p>Unscored species have no bar.</p><div id="species"></div></article>
+<article><small>INPUTS &nbsp; / &nbsp; COVERAGE</small><h3>Source freshness</h3><p>How current the inputs were when this run was built.</p><div id="sources"></div></article>
+<article class="passage"><small>PASSAGE &nbsp; / &nbsp; HISTORICAL BASELINE</small><h3>Is the run ahead of its usual pace?</h3><p>Daily passage at each counter compared with its same-date historical median. Counts describe fish passing the counter, not catch odds.</p><div id="passage"></div></article></div></div>
+<footer>KENAI CONDITION ENGINE &nbsp; / &nbsp; RIVER OBSERVATIONS</footer></main></body></html>

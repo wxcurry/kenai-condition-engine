@@ -282,6 +282,8 @@ def _normalize_record(row: dict[str, Any]) -> dict[str, object]:
         "observation_date": observation_date,
     }
     daily_count = _count_value(normalized_row.get("daily_count"))
+    if daily_count is None and "fishcount" in {str(k).lower() for k in row}:
+        daily_count = count
     if daily_count is not None and daily_count >= 0:
         record["daily_count"] = daily_count
     cumulative_count = _count_value(normalized_row.get("cumulative_count"))

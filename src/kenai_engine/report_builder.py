@@ -3,19 +3,24 @@
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from kenai_engine.models import (
     ENGINE_NAME,
     ENGINE_VERSION,
     SCHEMA_VERSION,
+    AccessPin,
     Alert,
     BaselineRegulation,
     FishCount,
     FishCountTrend,
     LocationCondition,
+    PriorityNotice,
+    RegionalOrderCheck,
     Regulation,
     Report,
     ScoreInput,
@@ -27,10 +32,13 @@ from kenai_engine.models import (
     UsgsObservation,
     WeatherObservation,
 )
+from kenai_engine.public_access import FACILITIES
+from kenai_engine.report_context import compare_runs, gauge_context
 from kenai_engine.scoring import FRESHNESS_LIMIT_HOURS, score_conditions
 from kenai_engine.seasonal_sources import is_score_source_active
 from kenai_engine.sources.noaa_tides import determine_tide_stage
 from kenai_engine.sources.usgs import calculate_flow_percentile, classify_usgs_trend
+from kenai_engine.spot_rules import build_spot_rules
 
 REQUIRED_SCORE_SOURCES = {
     "usgs",
@@ -133,6 +141,24 @@ DEFAULT_LOCATIONS = [
 ]
 
 
+DEFAULT_LOCATIONS.extend(
+    {
+        "id": key,
+        "name": f.name,
+        "segment": f.segment,
+        "lat": f.lat,
+        "lon": f.lon,
+        "score_key": {"soldotna": "soldotna", "middle": "middle_kenai", "lower": "lower_kenai"}[
+            f.segment
+        ],
+        "nwis_site_id": "15266300",
+        "monitoring_location_id": "USGS-15266300",
+        "fishing_context": "; ".join(f.waters.values()),
+    }
+    for key, f in FACILITIES.items()
+)
+
+
 def build_condition_report(
     now: datetime | None = None,
     usgs_observations: list[UsgsObservation] | None = None,
@@ -144,6 +170,9 @@ def build_condition_report(
     usgs_flow_statistics: list[UsgsFlowStatistic] | None = None,
     source_health: list[SourceHealth] | None = None,
     baseline_regulations: list[BaselineRegulation] | None = None,
+    stage_history: list[UsgsObservation] | None = None,
+    fish_history: list[FishCount] | None = None,
+    regional_check: RegionalOrderCheck | None = None,
 ) -> Report:
     """Build the app-facing Kenai River condition report."""
 
@@ -258,7 +287,8 @@ def build_condition_report(
             *score.reasons,
         ]
 
-    return Report(
+    comparison_history = fish_history if fish_history is not None else (fish_counts or [])
+    report = Report(
         schema_version=SCHEMA_VERSION,
         engine_version=ENGINE_VERSION,
         generated_by=ENGINE_NAME,
@@ -267,7 +297,11 @@ def build_condition_report(
         expires_at=generated_at + REPORT_TTL,
         report_status=_report_status(active_source_health),
         river="Kenai River",
+        priority_notices=_priority_notices(
+            generated_at, active_regulations, active_alerts, warnings
+        ),
         overall_score=score.overall_score,
+        score_receipt=score.score_receipt,
         overall_status=score.overall_status,
         confidence=report_confidence,
         confidence_band=_confidence_band(report_confidence),
@@ -297,10 +331,41 @@ def build_condition_report(
         emergency_orders=active_regulations,
         regulations=active_regulations,
         fish_counts=active_fish_counts,
+        run_comparisons=compare_runs(
+            generated_at.astimezone(ZoneInfo("America/Anchorage")).date(),
+            comparison_history
+            if _source_is_usable(active_source_health, "adfg_fish_counts")
+            else [],
+        ),
         alerts=active_alerts,
         warnings=warnings,
         source_health=active_source_health,
     )
+    for location in report.locations:
+        facility = FACILITIES.get(location.id)
+        if facility:
+            location.access_pin = AccessPin(lat=facility.lat, lon=facility.lon)
+        station = str(location.water["nwis_site_id"])
+        location.gauge_context = gauge_context(
+            station,
+            location.segment,
+            stage_history if stage_history is not None else usable_observations,
+            generated_at,
+        )
+        if facility:
+            location.gauge_context.relationship = (
+                "Soldotna mainstem reference gauge, not a measurement at this facility "
+                "or in a tributary"
+            )
+    local_now = generated_at.astimezone(ZoneInfo("America/Anchorage"))
+    report.spot_rules = build_spot_rules(
+        local_now.date(), [(loc.id, loc.name) for loc in report.locations],
+        _active_regulations_for_date(regulations or [], local_now),
+        active_source_health if source_health is not None else [],
+        regional_check=regional_check,
+        report_time=generated_at,
+    )
+    return report
 
 
 build_placeholder_report = build_condition_report
@@ -377,6 +442,11 @@ def _score_input_from_records(
         species=primary_signal.species_key
         if primary_signal
         else ("sockeye" if sockeye_counts else None),
+        gauge_readings={
+            key: latest_observations[key]
+            for key in ("00010", "00060")
+            if key in latest_observations
+        },
         water_temperature_f=water_temperature_f,
         flow_percentile=flow_percentile,
         recent_rain_inches_24h=weather.recent_rain_inches_24h if weather else None,
@@ -510,6 +580,7 @@ def _build_locations(
                     or (flow.site_id if flow else None),
                     "discharge_cfs": flow.value if flow else None,
                     "gage_height_ft": stage.value if stage else None,
+                    "stage_observed_at": stage.observed_at.isoformat() if stage else None,
                     "water_temp_c": temp.value if temp and _is_celsius(temp.unit) else None,
                     "water_temp_f": _water_temperature_f(temp),
                     "turbidity_fnu": turbidity.value if turbidity else None,
@@ -1294,6 +1365,81 @@ def _active_regulations_for_date(
     return active
 
 
+def _priority_notices(
+    now: datetime, orders: list[Regulation], alerts: list[Alert], warnings: list[SourceWarning]
+) -> list[PriorityNotice]:
+    notices = []
+    adfg = "https://www.adfg.alaska.gov/sf/EONR/"
+    alaska_now = now.astimezone(ZoneInfo("America/Anchorage"))
+    for order in _active_regulations_for_date(orders, alaska_now):
+        review = order.manual_review_required or order.status == "unknown"
+        if not review and order.status not in {"restricted", "closed"}:
+            continue
+
+        # Only expose explicitly labeled scope. Free text may contain exclusions.
+        def scope(label: str, text: str) -> str | None:
+            match = re.search(rf"(?:^|[;\n])\s*(?:{label}):\s*([^;\n]+)", text, re.I)
+            return match.group(1).strip() if match else None
+
+        notices.append(
+            PriorityNotice(
+                label="Order needs review"
+                if review
+                else (
+                    "Closure identified in order"
+                    if order.status == "closed"
+                    else "Restriction identified in order"
+                ),
+                title=order.title,
+                details=order.summary,
+                area=scope("stretch|area", order.summary),
+                species=scope("species", order.summary),
+                starts=str(order.effective_date) if order.effective_date else None,
+                ends=str(order.expires_date) if order.expires_date else None,
+                official_url=order.source_url or adfg,
+            )
+        )
+    for alert in alerts:
+        if not alert.weather_hazard and not (
+            "nws" in alert.source.lower() and alert.severity in {"warning", "watch"}
+        ):
+            continue
+        if alert.expires:
+            try:
+                if datetime.fromisoformat(alert.expires) <= now:
+                    continue
+            except (ValueError, TypeError):
+                pass  # Retain an advisory with an unreadable expiry for official verification.
+        notices.append(
+            PriorityNotice(
+                label="Weather hazard",
+                title=alert.title,
+                details=alert.summary,
+                area=alert.area,
+                species="Not species-specific",
+                starts=alert.effective,
+                ends=alert.expires,
+                official_url=alert.notice_url or "https://alerts.weather.gov/",
+            )
+        )
+    for warning in warnings:
+        if (
+            warning.source in {"adfg_emergency_orders", "nws"}
+            and warning.user_title != "Emergency order needs manual review"
+        ):
+            notices.append(
+                PriorityNotice(
+                    label="Source needs review",
+                    title=warning.user_title,
+                    details=warning.user_message,
+                    official_url=adfg
+                    if warning.source == "adfg_emergency_orders"
+                    else "https://alerts.weather.gov/",
+                )
+            )
+    return notices
+
+
 def _manual_review_alerts(regulations: list[Regulation]) -> list[Alert]:
     alerts: list[Alert] = []
     for regulation in regulations:
@@ -1319,14 +1465,10 @@ def _enrich_alert_advisories(alerts: list[Alert]) -> list[Alert]:
 
 def _enrich_alert_advisory(alert: Alert) -> Alert:
     advisory_explanation, fishing_impact = _alert_advisory_copy(alert)
-    return Alert(
-        title=alert.title,
-        severity=alert.severity,
-        summary=alert.summary,
-        source=alert.source,
-        advisory_explanation=alert.advisory_explanation or advisory_explanation,
-        fishing_impact=alert.fishing_impact or fishing_impact,
-    )
+    return alert.model_copy(update={
+        "advisory_explanation": alert.advisory_explanation or advisory_explanation,
+        "fishing_impact": alert.fishing_impact or fishing_impact,
+    })
 
 
 def _alert_advisory_copy(alert: Alert) -> tuple[str, str]:

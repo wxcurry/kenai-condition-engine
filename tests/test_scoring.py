@@ -9,6 +9,8 @@ def test_active_closure_forces_closed_status() -> None:
 
     assert result.overall_status == "closed"
     assert result.overall_score == 0
+    assert result.score_receipt.override == "closure"
+    assert result.score_receipt.weighted_total is None
 
 
 def test_active_restriction_forces_restricted_status() -> None:
@@ -16,6 +18,23 @@ def test_active_restriction_forces_restricted_status() -> None:
 
     assert result.overall_status == "restricted"
     assert result.overall_score == 45
+    assert result.score_receipt.rounded_total == 95
+    assert result.score_receipt.final_score == 45
+
+
+def test_score_receipt_records_applied_rules_before_weighting() -> None:
+    result = score_conditions(
+        ScoreInput(
+            water_temperature_f=37.9, tide_stage="incoming", species="coho", location="lower_kenai"
+        )
+    )
+    receipt = result.score_receipt
+    assert receipt.environmental_points == {"water_temperature_f": -8}
+    assert receipt.location_points == {"tide_stage": 8}
+    assert receipt.species_points == {"tide_stage": 6}
+    assert receipt.environmental_score == 64
+    assert receipt.weighted_total == 67.5
+    assert receipt.final_score == result.overall_score == 68
 
 
 def test_baseline_score_maps_to_good_without_regulatory_override() -> None:

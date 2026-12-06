@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from datetime import timedelta
 
 import httpx
 from pydantic import BaseModel
@@ -99,8 +100,9 @@ class UsgsModernAdapter:
         client = self._client or build_http_client(self._settings)
         should_close = self._client is None
         try:
+            url, extra = self.endpoint()
             response = client.get(
-                USGS_LATEST_CONTINUOUS_URL,
+                url,
                 params={
                     "f": "json",
                     "monitoring_location_id": ",".join(
@@ -108,6 +110,7 @@ class UsgsModernAdapter:
                         for site_id in self._settings.usgs_site_ids
                     ),
                     "parameter_code": ",".join(USGS_PARAMETER_CODES),
+                    **extra,
                 },
             )
             response.raise_for_status()
@@ -121,6 +124,21 @@ class UsgsModernAdapter:
             fetched_at=utc_now().isoformat(),
             payload=payload,
         )
+
+    def endpoint(self) -> tuple[str, dict[str, str]]:
+        return USGS_LATEST_CONTINUOUS_URL, {}
+
+
+class StageHistoryAdapter(UsgsModernAdapter):
+    source_name = "usgs_stage_history"
+
+    def endpoint(self) -> tuple[str, dict[str, str]]:
+        now = utc_now()
+        return USGS_LATEST_CONTINUOUS_URL.replace("latest-continuous", "continuous"), {
+            "parameter_code": "00065",
+            "limit": "10000",
+            "datetime": f"{(now - timedelta(hours=8)).isoformat()}/{now.isoformat()}",
+        }
 
 
 class UsgsStatisticsAdapter:
