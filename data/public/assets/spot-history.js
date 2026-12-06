@@ -38,6 +38,17 @@ function archivedGaugeTime(spot) {
     : "Observation time unavailable";
 }
 
+function recordedWeather(check) {
+  const t = Date.parse(check?.checked_at);
+  if (!Number.isFinite(t)) return "NWS point check not recorded.";
+  const prefix = "NWS check " + pointTime.format(t) + ": ";
+  if (check.verified !== true || !Array.isArray(check.notices))
+    return prefix + (check.reason || "Result not verified.");
+  return prefix + (check.notices.map(n => n.status === "active"
+    ? "Active then: " + n.title + " · " + n.area
+    : "Needs review: " + n.title + " · " + n.reason).join("; ") || "No active alerts returned.");
+}
+
 function pointChange(rows, values, i, water) {
   if (!i) return "No earlier run in this history.";
   const message = water ? gaugeChange(rows[i].spot, rows[i-1].spot)
@@ -154,7 +165,7 @@ function showRunHistory(panel, runs, location) {
   const table = node("table","");
   table.append(node("caption","Newest first · Alaska time · fishing ratings out of 100"));
   const heading = table.createTHead().insertRow();
-  for (const title of ["Engine run","Gauge level","Fishing conditions"]) heading.append(node("th",title));
+  for (const title of ["Engine run","Gauge level","Fishing conditions","Weather at spot pin"]) heading.append(node("th",title));
   const body = table.createTBody();
   let runNumber = rows.length;
   for (const {at,spot} of [...rows].reverse()) {
@@ -165,6 +176,7 @@ function showRunHistory(panel, runs, location) {
     if (spot?.station) stage.append(node("small","Gauge "+spot.station));
     if (Number.isFinite(spot?.stage_ft)) stage.append(node("small",archivedGaugeTime(spot)));
     row.insertCell().textContent=Number.isFinite(spot?.score) ? spot.score+" · "+spot.status : "Unavailable";
+    row.insertCell().textContent=recordedWeather(spot?.nws_check);
   }
   panel.append(table,node("p","Gauge height is measured at the assigned station. It does not measure depth at the access point."));
 }

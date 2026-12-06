@@ -4,6 +4,10 @@
 
 ## What It Does
 
+Each fetch records an NWS active-alert check at each monitored spot pin. Saved reports and
+the six-run dashboard history retain the check time, active notices, and verification failures;
+older reports without this evidence are not backfilled.
+
 - Runs local CLI commands for fetch, normalize, report generation, validation, and a daily pipeline.
 - Reports king salmon targeting and retention separately from the fishing score for each named
   water. A decision requires an Alaska-same-day regional order check and a matching reviewed

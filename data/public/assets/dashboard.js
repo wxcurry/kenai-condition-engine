@@ -149,6 +149,7 @@ function drawMap(report) {
     el("trip-rule-cue").replaceChildren(node("span", ruleCue + " "),
       Object.assign(node("a", "Check rules and hazards"), {href:"#spot-rules"}));
     showTripSummary(el("trip-summary"), l);
+    el("trip-rule-cue").append(node("span", " · " + recordedWeather(l.nws_check)));
     renderSpotRules(el("spot-rules"), l, report);
     renderSpotObservations(el("spot-observations"), activeRunHistory, l, report);
     if (center) {

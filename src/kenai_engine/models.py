@@ -59,7 +59,25 @@ class AccessPin(BaseModel):
     purpose: Literal["facility_navigation"] = "facility_navigation"
 
 
+class SpotWeatherNotice(BaseModel):
+    title: str
+    area: str | None = None
+    effective: str | None = None
+    expires: str | None = None
+    status: Literal["active", "needs_review"]
+    reason: str = ""
+
+
+class SpotWeatherCheck(BaseModel):
+    checked_at: datetime
+    point: str
+    verified: bool
+    reason: str = ""
+    notices: list[SpotWeatherNotice] = Field(default_factory=list)
+
+
 class LocationCondition(BaseModel):
+    nws_check: SpotWeatherCheck | None = None
     """Condition summary for a named Kenai River location."""
 
     id: str = "kenai_river"

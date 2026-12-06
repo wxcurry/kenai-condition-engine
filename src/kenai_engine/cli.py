@@ -21,12 +21,18 @@ from kenai_engine.models import (
     RegionalOrderCheck,
     Regulation,
     SourceHealth,
+    SpotWeatherCheck,
     TidePrediction,
     UsgsFlowStatistic,
     UsgsObservation,
     WeatherObservation,
 )
-from kenai_engine.report_builder import build_condition_report, load_report, write_latest_report
+from kenai_engine.report_builder import (
+    DEFAULT_LOCATIONS,
+    build_condition_report,
+    load_report,
+    write_latest_report,
+)
 from kenai_engine.sources.adfg_emergency_orders import (
     AdfgEmergencyOrdersAdapter,
     parse_emergency_orders,
@@ -39,6 +45,7 @@ from kenai_engine.sources.adfg_fishing_reports import (
 from kenai_engine.sources.noaa_tides import NoaaTidesAdapter, parse_tide_predictions
 from kenai_engine.sources.nws import NwsAdapter, parse_nws_alerts, parse_nws_weather
 from kenai_engine.sources.regional_orders import RegionalOrdersAdapter
+from kenai_engine.sources.spot_weather import SpotWeatherAdapter
 from kenai_engine.sources.usgs import (
     RawSnapshot,
     StageHistoryAdapter,
@@ -74,6 +81,7 @@ def fetch(settings: Settings) -> None:
             AdfgFishCountsAdapter(settings),
             AdfgFishingReportsAdapter(settings),
             NwsAdapter(settings),
+            SpotWeatherAdapter(settings, DEFAULT_LOCATIONS),
             NoaaTidesAdapter(settings),
         ]
         for adapter in adapters:
@@ -143,12 +151,15 @@ def build_report(settings: Settings) -> None:
                 row
                 for row in list_latest_source_health(connection)
                 if row["source"] not in {
-                    StageHistoryAdapter.source_name, RegionalOrdersAdapter.source_name
+                    StageHistoryAdapter.source_name,
+                    RegionalOrdersAdapter.source_name,
+                    SpotWeatherAdapter.source_name,
                 }
             ]
         )
         stage_snapshot = get_latest_raw_snapshot(connection, StageHistoryAdapter.source_name)
         regional_check = _regional_order_check(connection)
+        weather_snapshot = get_latest_raw_snapshot(connection, SpotWeatherAdapter.source_name)
         # Scheduled jobs start with an empty database but check out yesterday's report.
         previous = settings.public_dir / "v1/latest.json"
         if regional_check and not regional_check.checked_at and previous.is_file():
@@ -265,6 +276,10 @@ def build_report(settings: Settings) -> None:
         source_health=source_health or None,
         baseline_regulations=baseline_regulations,
     )
+    checks = json.loads(weather_snapshot["payload"]) if weather_snapshot else {}
+    for location in report.locations:
+        if location.id in checks:
+            location.nws_check = SpotWeatherCheck.model_validate(checks[location.id])
     path = write_latest_report(settings.output_dir, report)
     public_path = prepare_public_report(report, settings.public_dir)
     LOGGER.info("wrote report to %s", path)

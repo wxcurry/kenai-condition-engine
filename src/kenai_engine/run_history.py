@@ -13,6 +13,7 @@ def summarize_run(report: dict, generated_at: datetime) -> dict:
         water = location.get("water") or {}
         station = water.get("nwis_site_id") or water.get("monitoring_location_id")
         spots[location["id"]] = {
+            "nws_check": location.get("nws_check"),
             "score": location["score"],
             "status": location["status"],
             "station": station,
