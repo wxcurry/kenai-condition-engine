@@ -4,7 +4,7 @@
   "generated_by": "kenai-condition-engine",
   "report_date": "2026-12-07",
   "generated_at": "12-07-2026",
-  "expires_at": "2026-12-07T08:33:25.987961Z",
+  "expires_at": "2026-12-07T19:24:56.367334Z",
   "report_status": "degraded",
   "river": "Kenai River",
   "priority_notices": [
@@ -166,7 +166,7 @@
         "content_type": "html"
       }
     ],
-    "alaska_date": "2026-12-06",
+    "alaska_date": "2026-12-07",
     "verification": "not_verified",
     "orders_check": "Listing checked; exact coverage is not assured.",
     "orders_url": "https://www.adfg.alaska.gov/sf/EONR/",
@@ -193,7 +193,7 @@
           {
             "king_target": "no",
             "king_keep": "no",
-            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing.",
+            "king_decision_note": "2026-12-07 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=10",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
@@ -205,8 +205,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=10"
             ],
-            "orders_last_checked_at": "2026-12-07T02:33:10.405103Z",
-            "orders_last_attempt_at": "2026-12-07T02:33:10.405103Z",
+            "orders_last_checked_at": "2026-12-07T13:24:41.889384Z",
+            "orders_last_attempt_at": "2026-12-07T13:24:41.889384Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -228,7 +228,7 @@
           {
             "king_target": "no",
             "king_keep": "no",
-            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing.",
+            "king_decision_note": "2026-12-07 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=11",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
@@ -240,8 +240,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=11"
             ],
-            "orders_last_checked_at": "2026-12-07T02:33:10.405103Z",
-            "orders_last_attempt_at": "2026-12-07T02:33:10.405103Z",
+            "orders_last_checked_at": "2026-12-07T13:24:41.889384Z",
+            "orders_last_attempt_at": "2026-12-07T13:24:41.889384Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -256,7 +256,7 @@
           {
             "king_target": "no",
             "king_keep": "no",
-            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing.",
+            "king_decision_note": "2026-12-07 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=11",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
@@ -268,8 +268,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=11"
             ],
-            "orders_last_checked_at": "2026-12-07T02:33:10.405103Z",
-            "orders_last_attempt_at": "2026-12-07T02:33:10.405103Z",
+            "orders_last_checked_at": "2026-12-07T13:24:41.889384Z",
+            "orders_last_attempt_at": "2026-12-07T13:24:41.889384Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -284,7 +284,7 @@
           {
             "king_target": "no",
             "king_keep": "no",
-            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing.",
+            "king_decision_note": "2026-12-07 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=10",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
@@ -296,8 +296,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=10"
             ],
-            "orders_last_checked_at": "2026-12-07T02:33:10.405103Z",
-            "orders_last_attempt_at": "2026-12-07T02:33:10.405103Z",
+            "orders_last_checked_at": "2026-12-07T13:24:41.889384Z",
+            "orders_last_attempt_at": "2026-12-07T13:24:41.889384Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -312,7 +312,7 @@
           {
             "king_target": "no",
             "king_keep": "no",
-            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing.",
+            "king_decision_note": "2026-12-07 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=15",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
@@ -324,8 +324,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=15"
             ],
-            "orders_last_checked_at": "2026-12-07T02:33:10.405103Z",
-            "orders_last_attempt_at": "2026-12-07T02:33:10.405103Z",
+            "orders_last_checked_at": "2026-12-07T13:24:41.889384Z",
+            "orders_last_attempt_at": "2026-12-07T13:24:41.889384Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -347,7 +347,7 @@
           {
             "king_target": "no",
             "king_keep": "no",
-            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
+            "king_decision_note": "2026-12-07 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
@@ -359,8 +359,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-07T02:33:10.405103Z",
-            "orders_last_attempt_at": "2026-12-07T02:33:10.405103Z",
+            "orders_last_checked_at": "2026-12-07T13:24:41.889384Z",
+            "orders_last_attempt_at": "2026-12-07T13:24:41.889384Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -382,7 +382,7 @@
           {
             "king_target": "no",
             "king_keep": "no",
-            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
+            "king_decision_note": "2026-12-07 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
@@ -394,8 +394,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-07T02:33:10.405103Z",
-            "orders_last_attempt_at": "2026-12-07T02:33:10.405103Z",
+            "orders_last_checked_at": "2026-12-07T13:24:41.889384Z",
+            "orders_last_attempt_at": "2026-12-07T13:24:41.889384Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -417,7 +417,7 @@
           {
             "king_target": "no",
             "king_keep": "no",
-            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
+            "king_decision_note": "2026-12-07 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
@@ -429,8 +429,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-07T02:33:10.405103Z",
-            "orders_last_attempt_at": "2026-12-07T02:33:10.405103Z",
+            "orders_last_checked_at": "2026-12-07T13:24:41.889384Z",
+            "orders_last_attempt_at": "2026-12-07T13:24:41.889384Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -452,7 +452,7 @@
           {
             "king_target": "no",
             "king_keep": "no",
-            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Cook Inlet side: not assessed. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
+            "king_decision_note": "2026-12-07 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Cook Inlet side: not assessed. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
@@ -464,8 +464,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-07T02:33:10.405103Z",
-            "orders_last_attempt_at": "2026-12-07T02:33:10.405103Z",
+            "orders_last_checked_at": "2026-12-07T13:24:41.889384Z",
+            "orders_last_attempt_at": "2026-12-07T13:24:41.889384Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -491,7 +491,7 @@
           {
             "king_target": "no",
             "king_keep": "no",
-            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
+            "king_decision_note": "2026-12-07 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
@@ -503,8 +503,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-07T02:33:10.405103Z",
-            "orders_last_attempt_at": "2026-12-07T02:33:10.405103Z",
+            "orders_last_checked_at": "2026-12-07T13:24:41.889384Z",
+            "orders_last_attempt_at": "2026-12-07T13:24:41.889384Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -519,7 +519,7 @@
           {
             "king_target": "no",
             "king_keep": "no",
-            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing.",
+            "king_decision_note": "2026-12-07 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=16",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
@@ -531,8 +531,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=16"
             ],
-            "orders_last_checked_at": "2026-12-07T02:33:10.405103Z",
-            "orders_last_attempt_at": "2026-12-07T02:33:10.405103Z",
+            "orders_last_checked_at": "2026-12-07T13:24:41.889384Z",
+            "orders_last_attempt_at": "2026-12-07T13:24:41.889384Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -558,7 +558,7 @@
           {
             "king_target": "no",
             "king_keep": "no",
-            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
+            "king_decision_note": "2026-12-07 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
@@ -570,8 +570,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-07T02:33:10.405103Z",
-            "orders_last_attempt_at": "2026-12-07T02:33:10.405103Z",
+            "orders_last_checked_at": "2026-12-07T13:24:41.889384Z",
+            "orders_last_attempt_at": "2026-12-07T13:24:41.889384Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -597,7 +597,7 @@
           {
             "king_target": "no",
             "king_keep": "no",
-            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
+            "king_decision_note": "2026-12-07 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
@@ -609,8 +609,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-07T02:33:10.405103Z",
-            "orders_last_attempt_at": "2026-12-07T02:33:10.405103Z",
+            "orders_last_checked_at": "2026-12-07T13:24:41.889384Z",
+            "orders_last_attempt_at": "2026-12-07T13:24:41.889384Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -636,7 +636,7 @@
           {
             "king_target": "no",
             "king_keep": "no",
-            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
+            "king_decision_note": "2026-12-07 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
@@ -648,8 +648,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-07T02:33:10.405103Z",
-            "orders_last_attempt_at": "2026-12-07T02:33:10.405103Z",
+            "orders_last_checked_at": "2026-12-07T13:24:41.889384Z",
+            "orders_last_attempt_at": "2026-12-07T13:24:41.889384Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -675,7 +675,7 @@
           {
             "king_target": "no",
             "king_keep": "no",
-            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
+            "king_decision_note": "2026-12-07 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
@@ -687,8 +687,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-07T02:33:10.405103Z",
-            "orders_last_attempt_at": "2026-12-07T02:33:10.405103Z",
+            "orders_last_checked_at": "2026-12-07T13:24:41.889384Z",
+            "orders_last_attempt_at": "2026-12-07T13:24:41.889384Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -714,7 +714,7 @@
           {
             "king_target": "no",
             "king_keep": "no",
-            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
+            "king_decision_note": "2026-12-07 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
@@ -726,8 +726,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-07T02:33:10.405103Z",
-            "orders_last_attempt_at": "2026-12-07T02:33:10.405103Z",
+            "orders_last_checked_at": "2026-12-07T13:24:41.889384Z",
+            "orders_last_attempt_at": "2026-12-07T13:24:41.889384Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -753,7 +753,7 @@
           {
             "king_target": "no",
             "king_keep": "no",
-            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
+            "king_decision_note": "2026-12-07 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
@@ -765,8 +765,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-07T02:33:10.405103Z",
-            "orders_last_attempt_at": "2026-12-07T02:33:10.405103Z",
+            "orders_last_checked_at": "2026-12-07T13:24:41.889384Z",
+            "orders_last_attempt_at": "2026-12-07T13:24:41.889384Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -792,7 +792,7 @@
           {
             "king_target": "no",
             "king_keep": "no",
-            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
+            "king_decision_note": "2026-12-07 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
@@ -804,8 +804,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-07T02:33:10.405103Z",
-            "orders_last_attempt_at": "2026-12-07T02:33:10.405103Z",
+            "orders_last_checked_at": "2026-12-07T13:24:41.889384Z",
+            "orders_last_attempt_at": "2026-12-07T13:24:41.889384Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -831,7 +831,7 @@
           {
             "king_target": "no",
             "king_keep": "no",
-            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Actual boat destination: not verified. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
+            "king_decision_note": "2026-12-07 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Actual boat destination: not verified. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
@@ -843,8 +843,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-07T02:33:10.405103Z",
-            "orders_last_attempt_at": "2026-12-07T02:33:10.405103Z",
+            "orders_last_checked_at": "2026-12-07T13:24:41.889384Z",
+            "orders_last_attempt_at": "2026-12-07T13:24:41.889384Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -870,7 +870,7 @@
           {
             "king_target": "no",
             "king_keep": "no",
-            "king_decision_note": "2026-12-06 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
+            "king_decision_note": "2026-12-07 Alaska-date review: no king season on this named freshwater reach, including for kings under 20 inches. No directed catch-and-release or retention. Not a ban on all fishing. Under 20 inches: target: no; keep: no. 20 inches or longer: target: no; keep: no.",
             "king_decision_sources": [
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1",
               "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&AreaID=5&Year=2026",
@@ -882,8 +882,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-07T02:33:10.405103Z",
-            "orders_last_attempt_at": "2026-12-07T02:33:10.405103Z",
+            "orders_last_checked_at": "2026-12-07T13:24:41.889384Z",
+            "orders_last_attempt_at": "2026-12-07T13:24:41.889384Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -899,7 +899,7 @@
       }
     ]
   },
-  "overall_score": 64,
+  "overall_score": 61,
   "score_receipt": {
     "version": 1,
     "inputs": {
@@ -911,9 +911,9 @@
           "site_name": "",
           "parameter_code": "00010",
           "parameter_name": "water_temperature",
-          "value": 1.5,
+          "value": 1.8,
           "unit": "degC",
-          "observed_at": "2026-12-07T02:00:00Z",
+          "observed_at": "2026-12-07T13:00:00Z",
           "qualifiers": [
             "Provisional"
           ]
@@ -926,7 +926,7 @@
           "parameter_name": "discharge",
           "value": 2360.0,
           "unit": "ft^3/s",
-          "observed_at": "2026-12-07T01:30:00Z",
+          "observed_at": "2026-12-07T12:30:00Z",
           "qualifiers": [
             "Provisional"
           ]
@@ -938,16 +938,16 @@
       "confidence": 0.35,
       "location": "soldotna",
       "species": null,
-      "water_temperature_f": 34.7,
+      "water_temperature_f": 35.24,
       "flow_percentile": null,
       "gage_height_trend_ft_24h": null,
-      "recent_rain_inches_24h": 0.0,
-      "wind_mph": 4.6,
-      "air_temperature_f": 22.0,
-      "precipitation_probability": 13,
+      "recent_rain_inches_24h": 0.03,
+      "wind_mph": 19.6,
+      "air_temperature_f": 28.0,
+      "precipitation_probability": 20,
       "barometric_pressure_inhg": null,
       "barometric_trend": null,
-      "tide_stage": "unknown",
+      "tide_stage": "outgoing",
       "fish_count_3day_avg": null,
       "fish_count_trend": "unknown",
       "fish_count_3day_avg_by_species": {},
@@ -956,13 +956,13 @@
       "flood_alert_active": false,
       "flood_alert_severity": "watch",
       "source_freshness_hours": {
-        "noaa_tides": 2.2538055555555555e-05,
-        "nws": 0.0010140508333333334,
-        "adfg_fishing_reports": 0.0012904547222222223,
-        "adfg_fish_counts": 0.0014858544444444446,
-        "adfg_emergency_orders": 0.004329189444444445,
-        "usgs_statistics": 0.007383898055555556,
-        "usgs": 0.007482255277777778
+        "noaa_tides": 2.3844166666666668e-05,
+        "nws": 0.0006365627777777778,
+        "adfg_fishing_reports": 0.0009124344444444444,
+        "adfg_fish_counts": 0.001174444722222222,
+        "adfg_emergency_orders": 0.004022227777777778,
+        "usgs_statistics": 0.007925773055555555,
+        "usgs": 0.008006086388888889
       },
       "missing_sources": [
         "usgs_statistics"
@@ -970,19 +970,19 @@
     },
     "environmental_points": {
       "water_temperature_f": -8,
-      "air_temperature_f": -6,
+      "air_temperature_f": -3,
       "recent_rain_inches_24h": 3,
-      "wind_mph": 3
+      "wind_mph": -3
     },
-    "environmental_score": 64,
+    "environmental_score": 61,
     "location_points": {},
     "species_points": {},
-    "location_score": 64,
-    "species_score": 64,
-    "weighted_total": 64.0,
-    "rounded_total": 64,
+    "location_score": 61,
+    "species_score": 61,
+    "weighted_total": 61.0,
+    "rounded_total": 61,
     "override": null,
-    "final_score": 64
+    "final_score": 61
   },
   "overall_status": "fair",
   "confidence": 0.62,
@@ -991,7 +991,7 @@
   "locations": [
     {
       "nws_check": {
-        "checked_at": "2026-12-07T02:33:22.344642Z",
+        "checked_at": "2026-12-07T13:24:54.083190Z",
         "point": "60.4890,-149.8340",
         "verified": true,
         "reason": "",
@@ -1013,16 +1013,16 @@
       "lon": -149.834,
       "fishing_context": "Upper river drift, wade, trout, dolly varden, and seasonal salmon access.",
       "access_pin": null,
-      "condition_score": 74,
+      "condition_score": 71,
       "status": "good",
-      "score": 74,
+      "score": 71,
       "confidence": 0.62,
       "water": {
         "monitoring_location_id": "USGS-15258000",
         "nwis_site_id": "15258000",
-        "discharge_cfs": 1240.0,
-        "gage_height_ft": 6.94,
-        "stage_observed_at": "2026-12-07T02:00:00+00:00",
+        "discharge_cfs": 1210.0,
+        "gage_height_ft": 6.89,
+        "stage_observed_at": "2026-12-07T13:00:00+00:00",
         "water_temp_c": 3.4,
         "water_temp_f": 38.12,
         "turbidity_fnu": null,
@@ -1031,7 +1031,7 @@
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-07T02:00:00+00:00",
+        "observed_at": "2026-12-07T13:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
         "tide_stage": null
@@ -1042,29 +1042,29 @@
         "stage_changes": [
           {
             "hours": 3,
-            "inches": 0.12,
-            "start": "2026-12-06T23:00:00Z",
-            "end": "2026-12-07T02:00:00Z"
+            "inches": 0.48,
+            "start": "2026-12-07T10:00:00Z",
+            "end": "2026-12-07T13:00:00Z"
           },
           {
             "hours": 6,
-            "inches": 0.72,
-            "start": "2026-12-06T20:00:00Z",
-            "end": "2026-12-07T02:00:00Z"
+            "inches": 0.48,
+            "start": "2026-12-07T07:00:00Z",
+            "end": "2026-12-07T13:00:00Z"
           }
         ]
       },
       "weather": {
-        "recent_rain_inches_24h": 0.0,
-        "wind_mph": 4.6,
+        "recent_rain_inches_24h": 0.03,
+        "wind_mph": 19.6,
         "wind_direction": "NE",
-        "temperature_f": 22.0,
-        "short_forecast": "Mostly Cloudy",
-        "precipitation_probability": 13,
+        "temperature_f": 28.0,
+        "short_forecast": "Slight Chance Light Snow",
+        "precipitation_probability": 20,
         "detailed_forecast": "",
-        "weather_summary": "Mostly Cloudy",
-        "wind": "4.6 mph NE",
-        "rain_chance": "13%",
+        "weather_summary": "Slight Chance Light Snow",
+        "wind": "19.6 mph NE",
+        "rain_chance": "20%",
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
@@ -1074,53 +1074,56 @@
         "Homer / Southern Kenai"
       ],
       "notes": [
-        "USGS 00060 at : 1240 ft^3/s",
         "USGS 00010 at : 3.4 degC",
-        "USGS 00065 at : 6.94 ft",
-        "NWS forecast rain: 0 inches in 24h.",
-        "NWS wind: 4.6 mph.",
-        "NOAA tide stage: unknown.",
+        "USGS 00065 at : 6.89 ft",
+        "USGS 00060 at : 1210 ft^3/s",
+        "NWS forecast rain: 0.03 inches in 24h.",
+        "NWS wind: 19.6 mph.",
+        "NOAA tide stage: outgoing.",
         "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
-        "Very cold air reduces angler safety and practical fishing quality.",
+        "Cold air reduces angler comfort and practical fishing quality.",
+        "Moderate wind can reduce casting and boat control.",
         "No active regulatory override found; using deterministic condition signals."
       ],
-      "bank_fishing_score": 74,
-      "boat_fishing_score": 74,
+      "bank_fishing_score": 71,
+      "boat_fishing_score": 71,
       "sockeye_score": null,
-      "chinook_score": 74,
-      "coho_score": 74,
-      "rainbow_trout_score": 74,
-      "dolly_varden_score": 74,
+      "chinook_score": 71,
+      "coho_score": 71,
+      "rainbow_trout_score": 71,
+      "dolly_varden_score": 71,
       "score_delta_reason": "Mostly favorable deterministic signals support a good score.",
       "contributing_factors": [
+        "Cold air reduces angler comfort and practical fishing quality.",
         "No active regulatory override found; using deterministic condition signals."
       ],
       "limiting_factors": [
         "Missing required source data: usgs_statistics.",
-        "Very cold air reduces angler safety and practical fishing quality."
+        "Cold air reduces angler comfort and practical fishing quality.",
+        "Moderate wind can reduce casting and boat control."
       ],
       "confidence_explanation": "Confidence is 0.62. Missing sources reduce confidence: usgs_statistics.",
       "legal_explanation": "No active closure or restriction was found in normalized records.",
       "recommended_user_action": "Conditions look fishable, but verify current regulations before heading out.",
       "component_scores": {
-        "environmental": 74,
-        "location": 74,
-        "species": 74,
-        "overall": 74
+        "environmental": 71,
+        "location": 71,
+        "species": 71,
+        "overall": 71
       },
       "source_provenance": [
         {
           "source": "usgs",
           "source_id": "15258000",
-          "observed_at": "2026-12-07T02:00:00+00:00",
+          "observed_at": "2026-12-07T13:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-07T02:33:25.980314+00:00",
+          "observed_at": "2026-12-07T13:24:56.358935+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
@@ -1128,7 +1131,7 @@
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-07T02:33:22.489301Z",
+        "checked_at": "2026-12-07T13:24:54.210964Z",
         "point": "60.4890,-149.9690",
         "verified": true,
         "reason": "",
@@ -1150,9 +1153,9 @@
       "lon": -149.969,
       "fishing_context": "Sockeye-focused confluence and sanctuary-area context; check ADF&G orders.",
       "access_pin": null,
-      "condition_score": 72,
-      "status": "good",
-      "score": 72,
+      "condition_score": 69,
+      "status": "fair",
+      "score": 69,
       "confidence": 0.62,
       "water": {
         "monitoring_location_id": "USGS-15266010",
@@ -1192,16 +1195,16 @@
         ]
       },
       "weather": {
-        "recent_rain_inches_24h": 0.0,
-        "wind_mph": 4.6,
+        "recent_rain_inches_24h": 0.03,
+        "wind_mph": 19.6,
         "wind_direction": "NE",
-        "temperature_f": 22.0,
-        "short_forecast": "Mostly Cloudy",
-        "precipitation_probability": 13,
+        "temperature_f": 28.0,
+        "short_forecast": "Slight Chance Light Snow",
+        "precipitation_probability": 20,
         "detailed_forecast": "",
-        "weather_summary": "Mostly Cloudy",
-        "wind": "4.6 mph NE",
-        "rain_chance": "13%",
+        "weather_summary": "Slight Chance Light Snow",
+        "wind": "19.6 mph NE",
+        "rain_chance": "20%",
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
@@ -1211,45 +1214,47 @@
         "Homer / Southern Kenai"
       ],
       "notes": [
-        "USGS 00060 at : 1240 ft^3/s",
-        "USGS 00060 at : 2590 ft^3/s",
-        "NWS forecast rain: 0 inches in 24h.",
-        "NWS wind: 4.6 mph.",
-        "NOAA tide stage: unknown.",
+        "USGS 00060 at : 2570 ft^3/s",
+        "NWS forecast rain: 0.03 inches in 24h.",
+        "NWS wind: 19.6 mph.",
+        "NOAA tide stage: outgoing.",
         "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
-        "Very cold air reduces angler safety and practical fishing quality.",
+        "Cold air reduces angler comfort and practical fishing quality.",
+        "Moderate wind can reduce casting and boat control.",
         "No active regulatory override found; using deterministic condition signals."
       ],
-      "bank_fishing_score": 72,
-      "boat_fishing_score": 72,
+      "bank_fishing_score": 69,
+      "boat_fishing_score": 69,
       "sockeye_score": null,
-      "chinook_score": 72,
-      "coho_score": 72,
-      "rainbow_trout_score": 72,
-      "dolly_varden_score": 72,
-      "score_delta_reason": "Mostly favorable deterministic signals support a good score.",
+      "chinook_score": 69,
+      "coho_score": 69,
+      "rainbow_trout_score": 69,
+      "dolly_varden_score": 69,
+      "score_delta_reason": "Mixed or incomplete signals keep the score in a fair range.",
       "contributing_factors": [
+        "Cold air reduces angler comfort and practical fishing quality.",
         "No active regulatory override found; using deterministic condition signals."
       ],
       "limiting_factors": [
         "Missing required source data: usgs_statistics.",
-        "Very cold air reduces angler safety and practical fishing quality."
+        "Cold air reduces angler comfort and practical fishing quality.",
+        "Moderate wind can reduce casting and boat control."
       ],
       "confidence_explanation": "Confidence is 0.62. Missing sources reduce confidence: usgs_statistics.",
       "legal_explanation": "No active closure or restriction was found in normalized records.",
-      "recommended_user_action": "Conditions look fishable, but verify current regulations before heading out.",
+      "recommended_user_action": "Check the limiting factors and choose conservative access or timing.",
       "component_scores": {
-        "environmental": 72,
-        "location": 72,
-        "species": 72,
-        "overall": 72
+        "environmental": 69,
+        "location": 69,
+        "species": 69,
+        "overall": 69
       },
       "source_provenance": [
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-07T02:33:25.980314+00:00",
+          "observed_at": "2026-12-07T13:24:56.358935+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
@@ -1257,7 +1262,7 @@
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-07T02:33:22.665765Z",
+        "checked_at": "2026-12-07T13:24:54.332040Z",
         "point": "60.4770,-150.4700",
         "verified": true,
         "reason": "",
@@ -1279,16 +1284,16 @@
       "lon": -150.47,
       "fishing_context": "Middle river boat and drift context below Skilak Lake.",
       "access_pin": null,
-      "condition_score": 72,
-      "status": "good",
-      "score": 72,
+      "condition_score": 69,
+      "status": "fair",
+      "score": 69,
       "confidence": 0.62,
       "water": {
         "monitoring_location_id": "USGS-15266110",
         "nwis_site_id": "15266110",
         "discharge_cfs": 2360.0,
         "gage_height_ft": 7.15,
-        "stage_observed_at": "2026-12-07T01:30:00+00:00",
+        "stage_observed_at": "2026-12-07T12:30:00+00:00",
         "water_temp_c": null,
         "water_temp_f": null,
         "turbidity_fnu": null,
@@ -1297,7 +1302,7 @@
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-07T01:30:00+00:00",
+        "observed_at": "2026-12-07T12:30:00+00:00",
         "source": "USGS",
         "data_status": "current",
         "tide_stage": null
@@ -1308,29 +1313,29 @@
         "stage_changes": [
           {
             "hours": 3,
-            "inches": null,
-            "start": null,
-            "end": null
+            "inches": 0.24,
+            "start": "2026-12-07T09:30:00Z",
+            "end": "2026-12-07T12:30:00Z"
           },
           {
             "hours": 6,
-            "inches": null,
-            "start": null,
-            "end": null
+            "inches": 0.0,
+            "start": "2026-12-07T06:30:00Z",
+            "end": "2026-12-07T12:30:00Z"
           }
         ]
       },
       "weather": {
-        "recent_rain_inches_24h": 0.0,
-        "wind_mph": 4.6,
+        "recent_rain_inches_24h": 0.03,
+        "wind_mph": 19.6,
         "wind_direction": "NE",
-        "temperature_f": 22.0,
-        "short_forecast": "Mostly Cloudy",
-        "precipitation_probability": 13,
+        "temperature_f": 28.0,
+        "short_forecast": "Slight Chance Light Snow",
+        "precipitation_probability": 20,
         "detailed_forecast": "",
-        "weather_summary": "Mostly Cloudy",
-        "wind": "4.6 mph NE",
-        "rain_chance": "13%",
+        "weather_summary": "Slight Chance Light Snow",
+        "wind": "19.6 mph NE",
+        "rain_chance": "20%",
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
@@ -1340,52 +1345,55 @@
         "Homer / Southern Kenai"
       ],
       "notes": [
-        "USGS 00060 at : 2360 ft^3/s",
         "USGS 00065 at : 7.15 ft",
-        "NWS forecast rain: 0 inches in 24h.",
-        "NWS wind: 4.6 mph.",
-        "NOAA tide stage: unknown.",
+        "USGS 00060 at : 2360 ft^3/s",
+        "NWS forecast rain: 0.03 inches in 24h.",
+        "NWS wind: 19.6 mph.",
+        "NOAA tide stage: outgoing.",
         "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
-        "Very cold air reduces angler safety and practical fishing quality.",
+        "Cold air reduces angler comfort and practical fishing quality.",
+        "Moderate wind can reduce casting and boat control.",
         "No active regulatory override found; using deterministic condition signals."
       ],
-      "bank_fishing_score": 72,
-      "boat_fishing_score": 72,
+      "bank_fishing_score": 69,
+      "boat_fishing_score": 69,
       "sockeye_score": null,
-      "chinook_score": 72,
-      "coho_score": 72,
-      "rainbow_trout_score": 72,
-      "dolly_varden_score": 72,
-      "score_delta_reason": "Mostly favorable deterministic signals support a good score.",
+      "chinook_score": 69,
+      "coho_score": 69,
+      "rainbow_trout_score": 69,
+      "dolly_varden_score": 69,
+      "score_delta_reason": "Mixed or incomplete signals keep the score in a fair range.",
       "contributing_factors": [
+        "Cold air reduces angler comfort and practical fishing quality.",
         "No active regulatory override found; using deterministic condition signals."
       ],
       "limiting_factors": [
         "Missing required source data: usgs_statistics.",
-        "Very cold air reduces angler safety and practical fishing quality."
+        "Cold air reduces angler comfort and practical fishing quality.",
+        "Moderate wind can reduce casting and boat control."
       ],
       "confidence_explanation": "Confidence is 0.62. Missing sources reduce confidence: usgs_statistics.",
       "legal_explanation": "No active closure or restriction was found in normalized records.",
-      "recommended_user_action": "Conditions look fishable, but verify current regulations before heading out.",
+      "recommended_user_action": "Check the limiting factors and choose conservative access or timing.",
       "component_scores": {
-        "environmental": 72,
-        "location": 72,
-        "species": 72,
-        "overall": 72
+        "environmental": 69,
+        "location": 69,
+        "species": 69,
+        "overall": 69
       },
       "source_provenance": [
         {
           "source": "usgs",
           "source_id": "15266110",
-          "observed_at": "2026-12-07T01:30:00+00:00",
+          "observed_at": "2026-12-07T12:30:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-07T02:33:25.980314+00:00",
+          "observed_at": "2026-12-07T13:24:56.358935+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
@@ -1393,7 +1401,7 @@
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-07T02:33:22.824936Z",
+        "checked_at": "2026-12-07T13:24:54.464535Z",
         "point": "60.4870,-151.0580",
         "verified": true,
         "reason": "",
@@ -1415,25 +1423,25 @@
       "lon": -151.058,
       "fishing_context": "High-use bank and boat access near Soldotna.",
       "access_pin": null,
-      "condition_score": 64,
+      "condition_score": 61,
       "status": "fair",
-      "score": 64,
+      "score": 61,
       "confidence": 0.62,
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 2590.0,
-        "gage_height_ft": 6.15,
-        "stage_observed_at": "2026-12-07T02:00:00+00:00",
-        "water_temp_c": 1.5,
-        "water_temp_f": 34.7,
+        "discharge_cfs": 2570.0,
+        "gage_height_ft": 6.14,
+        "stage_observed_at": "2026-12-07T13:00:00+00:00",
+        "water_temp_c": 1.8,
+        "water_temp_f": 35.24,
         "turbidity_fnu": null,
         "specific_conductance_us_cm": null,
         "dissolved_oxygen_mg_l": null,
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-07T02:00:00+00:00",
+        "observed_at": "2026-12-07T13:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
         "tide_stage": null
@@ -1445,28 +1453,28 @@
           {
             "hours": 3,
             "inches": -0.12,
-            "start": "2026-12-06T23:00:00Z",
-            "end": "2026-12-07T02:00:00Z"
+            "start": "2026-12-07T10:00:00Z",
+            "end": "2026-12-07T13:00:00Z"
           },
           {
             "hours": 6,
-            "inches": -0.24,
-            "start": "2026-12-06T20:00:00Z",
-            "end": "2026-12-07T02:00:00Z"
+            "inches": 0.0,
+            "start": "2026-12-07T07:00:00Z",
+            "end": "2026-12-07T13:00:00Z"
           }
         ]
       },
       "weather": {
-        "recent_rain_inches_24h": 0.0,
-        "wind_mph": 4.6,
+        "recent_rain_inches_24h": 0.03,
+        "wind_mph": 19.6,
         "wind_direction": "NE",
-        "temperature_f": 22.0,
-        "short_forecast": "Mostly Cloudy",
-        "precipitation_probability": 13,
+        "temperature_f": 28.0,
+        "short_forecast": "Slight Chance Light Snow",
+        "precipitation_probability": 20,
         "detailed_forecast": "",
-        "weather_summary": "Mostly Cloudy",
-        "wind": "4.6 mph NE",
-        "rain_chance": "13%",
+        "weather_summary": "Slight Chance Light Snow",
+        "wind": "19.6 mph NE",
+        "rain_chance": "20%",
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
@@ -1476,54 +1484,57 @@
         "Homer / Southern Kenai"
       ],
       "notes": [
-        "USGS 00060 at : 2590 ft^3/s",
-        "USGS 00065 at : 6.15 ft",
-        "USGS 00010 at : 1.5 degC",
-        "NWS forecast rain: 0 inches in 24h.",
-        "NWS wind: 4.6 mph.",
-        "NOAA tide stage: unknown.",
+        "USGS 00060 at : 2570 ft^3/s",
+        "USGS 00010 at : 1.8 degC",
+        "USGS 00065 at : 6.14 ft",
+        "NWS forecast rain: 0.03 inches in 24h.",
+        "NWS wind: 19.6 mph.",
+        "NOAA tide stage: outgoing.",
         "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
-        "Very cold air reduces angler safety and practical fishing quality.",
+        "Cold air reduces angler comfort and practical fishing quality.",
+        "Moderate wind can reduce casting and boat control.",
         "No active regulatory override found; using deterministic condition signals."
       ],
-      "bank_fishing_score": 64,
-      "boat_fishing_score": 64,
+      "bank_fishing_score": 61,
+      "boat_fishing_score": 61,
       "sockeye_score": null,
-      "chinook_score": 64,
-      "coho_score": 64,
-      "rainbow_trout_score": 64,
-      "dolly_varden_score": 64,
+      "chinook_score": 61,
+      "coho_score": 61,
+      "rainbow_trout_score": 61,
+      "dolly_varden_score": 61,
       "score_delta_reason": "Mixed or incomplete signals keep the score in a fair range.",
       "contributing_factors": [
+        "Cold air reduces angler comfort and practical fishing quality.",
         "No active regulatory override found; using deterministic condition signals."
       ],
       "limiting_factors": [
         "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
-        "Very cold air reduces angler safety and practical fishing quality."
+        "Cold air reduces angler comfort and practical fishing quality.",
+        "Moderate wind can reduce casting and boat control."
       ],
       "confidence_explanation": "Confidence is 0.62. Missing sources reduce confidence: usgs_statistics.",
       "legal_explanation": "No active closure or restriction was found in normalized records.",
       "recommended_user_action": "Check the limiting factors and choose conservative access or timing.",
       "component_scores": {
-        "environmental": 64,
-        "location": 64,
-        "species": 64,
-        "overall": 64
+        "environmental": 61,
+        "location": 61,
+        "species": 61,
+        "overall": 61
       },
       "source_provenance": [
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-07T02:00:00+00:00",
+          "observed_at": "2026-12-07T13:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-07T02:33:25.980314+00:00",
+          "observed_at": "2026-12-07T13:24:56.358935+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
@@ -1531,7 +1542,7 @@
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-07T02:33:22.997941Z",
+        "checked_at": "2026-12-07T13:24:54.591550Z",
         "point": "60.5530,-151.2580",
         "verified": true,
         "reason": "",
@@ -1553,28 +1564,28 @@
       "lon": -151.258,
       "fishing_context": "Lower river salmon movement influenced by tide stage and boat access.",
       "access_pin": null,
-      "condition_score": 64,
+      "condition_score": 56,
       "status": "fair",
-      "score": 64,
+      "score": 56,
       "confidence": 0.62,
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 2590.0,
-        "gage_height_ft": 6.15,
-        "stage_observed_at": "2026-12-07T02:00:00+00:00",
-        "water_temp_c": 1.5,
-        "water_temp_f": 34.7,
+        "discharge_cfs": 2570.0,
+        "gage_height_ft": 6.14,
+        "stage_observed_at": "2026-12-07T13:00:00+00:00",
+        "water_temp_c": 1.8,
+        "water_temp_f": 35.24,
         "turbidity_fnu": null,
         "specific_conductance_us_cm": null,
         "dissolved_oxygen_mg_l": null,
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-07T02:00:00+00:00",
+        "observed_at": "2026-12-07T13:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
-        "tide_stage": "unknown"
+        "tide_stage": "outgoing"
       },
       "gauge_context": {
         "station_id": "15266300",
@@ -1583,28 +1594,28 @@
           {
             "hours": 3,
             "inches": -0.12,
-            "start": "2026-12-06T23:00:00Z",
-            "end": "2026-12-07T02:00:00Z"
+            "start": "2026-12-07T10:00:00Z",
+            "end": "2026-12-07T13:00:00Z"
           },
           {
             "hours": 6,
-            "inches": -0.24,
-            "start": "2026-12-06T20:00:00Z",
-            "end": "2026-12-07T02:00:00Z"
+            "inches": 0.0,
+            "start": "2026-12-07T07:00:00Z",
+            "end": "2026-12-07T13:00:00Z"
           }
         ]
       },
       "weather": {
-        "recent_rain_inches_24h": 0.0,
-        "wind_mph": 4.6,
+        "recent_rain_inches_24h": 0.03,
+        "wind_mph": 19.6,
         "wind_direction": "NE",
-        "temperature_f": 22.0,
-        "short_forecast": "Mostly Cloudy",
-        "precipitation_probability": 13,
+        "temperature_f": 28.0,
+        "short_forecast": "Slight Chance Light Snow",
+        "precipitation_probability": 20,
         "detailed_forecast": "",
-        "weather_summary": "Mostly Cloudy",
-        "wind": "4.6 mph NE",
-        "rain_chance": "13%",
+        "weather_summary": "Slight Chance Light Snow",
+        "wind": "19.6 mph NE",
+        "rain_chance": "20%",
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
@@ -1614,54 +1625,57 @@
         "Homer / Southern Kenai"
       ],
       "notes": [
-        "USGS 00060 at : 2590 ft^3/s",
-        "USGS 00065 at : 6.15 ft",
-        "USGS 00010 at : 1.5 degC",
-        "NWS forecast rain: 0 inches in 24h.",
-        "NWS wind: 4.6 mph.",
-        "NOAA tide stage: unknown.",
+        "USGS 00060 at : 2570 ft^3/s",
+        "USGS 00010 at : 1.8 degC",
+        "USGS 00065 at : 6.14 ft",
+        "NWS forecast rain: 0.03 inches in 24h.",
+        "NWS wind: 19.6 mph.",
+        "NOAA tide stage: outgoing.",
         "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
-        "Very cold air reduces angler safety and practical fishing quality.",
+        "Cold air reduces angler comfort and practical fishing quality.",
+        "Moderate wind can reduce casting and boat control.",
         "No active regulatory override found; using deterministic condition signals."
       ],
-      "bank_fishing_score": 64,
-      "boat_fishing_score": 64,
+      "bank_fishing_score": 56,
+      "boat_fishing_score": 56,
       "sockeye_score": null,
-      "chinook_score": 64,
-      "coho_score": 64,
-      "rainbow_trout_score": 64,
-      "dolly_varden_score": 64,
+      "chinook_score": 61,
+      "coho_score": 61,
+      "rainbow_trout_score": 61,
+      "dolly_varden_score": 61,
       "score_delta_reason": "Mixed or incomplete signals keep the score in a fair range.",
       "contributing_factors": [
+        "Cold air reduces angler comfort and practical fishing quality.",
         "No active regulatory override found; using deterministic condition signals."
       ],
       "limiting_factors": [
         "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
-        "Very cold air reduces angler safety and practical fishing quality."
+        "Cold air reduces angler comfort and practical fishing quality.",
+        "Moderate wind can reduce casting and boat control."
       ],
       "confidence_explanation": "Confidence is 0.62. Missing sources reduce confidence: usgs_statistics.",
       "legal_explanation": "No active closure or restriction was found in normalized records.",
       "recommended_user_action": "Check the limiting factors and choose conservative access or timing.",
       "component_scores": {
-        "environmental": 64,
-        "location": 64,
-        "species": 64,
-        "overall": 64
+        "environmental": 61,
+        "location": 56,
+        "species": 61,
+        "overall": 60
       },
       "source_provenance": [
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-07T02:00:00+00:00",
+          "observed_at": "2026-12-07T13:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-07T02:33:25.980314+00:00",
+          "observed_at": "2026-12-07T13:24:56.358935+00:00",
           "retrieved_at": null,
           "role": "weather"
         },
@@ -1669,14 +1683,14 @@
           "source": "noaa_tides",
           "source_id": "9455742",
           "observed_at": null,
-          "retrieved_at": "2026-12-07T02:33:25.987961+00:00",
+          "retrieved_at": "2026-12-07T13:24:56.367334+00:00",
           "role": "tide_stage"
         }
       ]
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-07T02:33:23.148748Z",
+        "checked_at": "2026-12-07T13:24:54.705908Z",
         "point": "60.5540,-151.2700",
         "verified": true,
         "reason": "",
@@ -1698,28 +1712,28 @@
       "lon": -151.27,
       "fishing_context": "Mouth and dipnet-adjacent context; strongly tide and regulation sensitive.",
       "access_pin": null,
-      "condition_score": 64,
+      "condition_score": 56,
       "status": "fair",
-      "score": 64,
+      "score": 56,
       "confidence": 0.62,
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 2590.0,
-        "gage_height_ft": 6.15,
-        "stage_observed_at": "2026-12-07T02:00:00+00:00",
-        "water_temp_c": 1.5,
-        "water_temp_f": 34.7,
+        "discharge_cfs": 2570.0,
+        "gage_height_ft": 6.14,
+        "stage_observed_at": "2026-12-07T13:00:00+00:00",
+        "water_temp_c": 1.8,
+        "water_temp_f": 35.24,
         "turbidity_fnu": null,
         "specific_conductance_us_cm": null,
         "dissolved_oxygen_mg_l": null,
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-07T02:00:00+00:00",
+        "observed_at": "2026-12-07T13:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
-        "tide_stage": "unknown"
+        "tide_stage": "outgoing"
       },
       "gauge_context": {
         "station_id": "15266300",
@@ -1728,28 +1742,28 @@
           {
             "hours": 3,
             "inches": -0.12,
-            "start": "2026-12-06T23:00:00Z",
-            "end": "2026-12-07T02:00:00Z"
+            "start": "2026-12-07T10:00:00Z",
+            "end": "2026-12-07T13:00:00Z"
           },
           {
             "hours": 6,
-            "inches": -0.24,
-            "start": "2026-12-06T20:00:00Z",
-            "end": "2026-12-07T02:00:00Z"
+            "inches": 0.0,
+            "start": "2026-12-07T07:00:00Z",
+            "end": "2026-12-07T13:00:00Z"
           }
         ]
       },
       "weather": {
-        "recent_rain_inches_24h": 0.0,
-        "wind_mph": 4.6,
+        "recent_rain_inches_24h": 0.03,
+        "wind_mph": 19.6,
         "wind_direction": "NE",
-        "temperature_f": 22.0,
-        "short_forecast": "Mostly Cloudy",
-        "precipitation_probability": 13,
+        "temperature_f": 28.0,
+        "short_forecast": "Slight Chance Light Snow",
+        "precipitation_probability": 20,
         "detailed_forecast": "",
-        "weather_summary": "Mostly Cloudy",
-        "wind": "4.6 mph NE",
-        "rain_chance": "13%",
+        "weather_summary": "Slight Chance Light Snow",
+        "wind": "19.6 mph NE",
+        "rain_chance": "20%",
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
@@ -1759,54 +1773,57 @@
         "Homer / Southern Kenai"
       ],
       "notes": [
-        "USGS 00060 at : 2590 ft^3/s",
-        "USGS 00065 at : 6.15 ft",
-        "USGS 00010 at : 1.5 degC",
-        "NWS forecast rain: 0 inches in 24h.",
-        "NWS wind: 4.6 mph.",
-        "NOAA tide stage: unknown.",
+        "USGS 00060 at : 2570 ft^3/s",
+        "USGS 00010 at : 1.8 degC",
+        "USGS 00065 at : 6.14 ft",
+        "NWS forecast rain: 0.03 inches in 24h.",
+        "NWS wind: 19.6 mph.",
+        "NOAA tide stage: outgoing.",
         "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
-        "Very cold air reduces angler safety and practical fishing quality.",
+        "Cold air reduces angler comfort and practical fishing quality.",
+        "Moderate wind can reduce casting and boat control.",
         "No active regulatory override found; using deterministic condition signals."
       ],
-      "bank_fishing_score": 64,
-      "boat_fishing_score": 64,
+      "bank_fishing_score": 56,
+      "boat_fishing_score": 56,
       "sockeye_score": null,
-      "chinook_score": 64,
-      "coho_score": 64,
-      "rainbow_trout_score": 64,
-      "dolly_varden_score": 64,
+      "chinook_score": 61,
+      "coho_score": 61,
+      "rainbow_trout_score": 61,
+      "dolly_varden_score": 61,
       "score_delta_reason": "Mixed or incomplete signals keep the score in a fair range.",
       "contributing_factors": [
+        "Cold air reduces angler comfort and practical fishing quality.",
         "No active regulatory override found; using deterministic condition signals."
       ],
       "limiting_factors": [
         "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
-        "Very cold air reduces angler safety and practical fishing quality."
+        "Cold air reduces angler comfort and practical fishing quality.",
+        "Moderate wind can reduce casting and boat control."
       ],
       "confidence_explanation": "Confidence is 0.62. Missing sources reduce confidence: usgs_statistics.",
       "legal_explanation": "No active closure or restriction was found in normalized records.",
       "recommended_user_action": "Check the limiting factors and choose conservative access or timing.",
       "component_scores": {
-        "environmental": 64,
-        "location": 64,
-        "species": 64,
-        "overall": 64
+        "environmental": 61,
+        "location": 56,
+        "species": 61,
+        "overall": 60
       },
       "source_provenance": [
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-07T02:00:00+00:00",
+          "observed_at": "2026-12-07T13:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-07T02:33:25.980314+00:00",
+          "observed_at": "2026-12-07T13:24:56.358935+00:00",
           "retrieved_at": null,
           "role": "weather"
         },
@@ -1814,14 +1831,14 @@
           "source": "noaa_tides",
           "source_id": "9455742",
           "observed_at": null,
-          "retrieved_at": "2026-12-07T02:33:25.987961+00:00",
+          "retrieved_at": "2026-12-07T13:24:56.367334+00:00",
           "role": "tide_stage"
         }
       ]
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-07T02:33:23.311611Z",
+        "checked_at": "2026-12-07T13:24:54.855968Z",
         "point": "60.5358,-150.7509",
         "verified": true,
         "reason": "",
@@ -1847,25 +1864,25 @@
         "lon": -150.7509,
         "purpose": "facility_navigation"
       },
-      "condition_score": 64,
+      "condition_score": 61,
       "status": "fair",
-      "score": 64,
+      "score": 61,
       "confidence": 0.62,
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 2590.0,
-        "gage_height_ft": 6.15,
-        "stage_observed_at": "2026-12-07T02:00:00+00:00",
-        "water_temp_c": 1.5,
-        "water_temp_f": 34.7,
+        "discharge_cfs": 2570.0,
+        "gage_height_ft": 6.14,
+        "stage_observed_at": "2026-12-07T13:00:00+00:00",
+        "water_temp_c": 1.8,
+        "water_temp_f": 35.24,
         "turbidity_fnu": null,
         "specific_conductance_us_cm": null,
         "dissolved_oxygen_mg_l": null,
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-07T02:00:00+00:00",
+        "observed_at": "2026-12-07T13:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
         "tide_stage": null
@@ -1877,28 +1894,28 @@
           {
             "hours": 3,
             "inches": -0.12,
-            "start": "2026-12-06T23:00:00Z",
-            "end": "2026-12-07T02:00:00Z"
+            "start": "2026-12-07T10:00:00Z",
+            "end": "2026-12-07T13:00:00Z"
           },
           {
             "hours": 6,
-            "inches": -0.24,
-            "start": "2026-12-06T20:00:00Z",
-            "end": "2026-12-07T02:00:00Z"
+            "inches": 0.0,
+            "start": "2026-12-07T07:00:00Z",
+            "end": "2026-12-07T13:00:00Z"
           }
         ]
       },
       "weather": {
-        "recent_rain_inches_24h": 0.0,
-        "wind_mph": 4.6,
+        "recent_rain_inches_24h": 0.03,
+        "wind_mph": 19.6,
         "wind_direction": "NE",
-        "temperature_f": 22.0,
-        "short_forecast": "Mostly Cloudy",
-        "precipitation_probability": 13,
+        "temperature_f": 28.0,
+        "short_forecast": "Slight Chance Light Snow",
+        "precipitation_probability": 20,
         "detailed_forecast": "",
-        "weather_summary": "Mostly Cloudy",
-        "wind": "4.6 mph NE",
-        "rain_chance": "13%",
+        "weather_summary": "Slight Chance Light Snow",
+        "wind": "19.6 mph NE",
+        "rain_chance": "20%",
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
@@ -1908,54 +1925,57 @@
         "Homer / Southern Kenai"
       ],
       "notes": [
-        "USGS 00060 at : 2590 ft^3/s",
-        "USGS 00065 at : 6.15 ft",
-        "USGS 00010 at : 1.5 degC",
-        "NWS forecast rain: 0 inches in 24h.",
-        "NWS wind: 4.6 mph.",
-        "NOAA tide stage: unknown.",
+        "USGS 00060 at : 2570 ft^3/s",
+        "USGS 00010 at : 1.8 degC",
+        "USGS 00065 at : 6.14 ft",
+        "NWS forecast rain: 0.03 inches in 24h.",
+        "NWS wind: 19.6 mph.",
+        "NOAA tide stage: outgoing.",
         "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
-        "Very cold air reduces angler safety and practical fishing quality.",
+        "Cold air reduces angler comfort and practical fishing quality.",
+        "Moderate wind can reduce casting and boat control.",
         "No active regulatory override found; using deterministic condition signals."
       ],
-      "bank_fishing_score": 64,
-      "boat_fishing_score": 64,
+      "bank_fishing_score": 61,
+      "boat_fishing_score": 61,
       "sockeye_score": null,
-      "chinook_score": 64,
-      "coho_score": 64,
-      "rainbow_trout_score": 64,
-      "dolly_varden_score": 64,
+      "chinook_score": 61,
+      "coho_score": 61,
+      "rainbow_trout_score": 61,
+      "dolly_varden_score": 61,
       "score_delta_reason": "Mixed or incomplete signals keep the score in a fair range.",
       "contributing_factors": [
+        "Cold air reduces angler comfort and practical fishing quality.",
         "No active regulatory override found; using deterministic condition signals."
       ],
       "limiting_factors": [
         "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
-        "Very cold air reduces angler safety and practical fishing quality."
+        "Cold air reduces angler comfort and practical fishing quality.",
+        "Moderate wind can reduce casting and boat control."
       ],
       "confidence_explanation": "Confidence is 0.62. Missing sources reduce confidence: usgs_statistics.",
       "legal_explanation": "No active closure or restriction was found in normalized records.",
       "recommended_user_action": "Check the limiting factors and choose conservative access or timing.",
       "component_scores": {
-        "environmental": 64,
-        "location": 64,
-        "species": 64,
-        "overall": 64
+        "environmental": 61,
+        "location": 61,
+        "species": 61,
+        "overall": 61
       },
       "source_provenance": [
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-07T02:00:00+00:00",
+          "observed_at": "2026-12-07T13:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-07T02:33:25.980314+00:00",
+          "observed_at": "2026-12-07T13:24:56.358935+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
@@ -1963,7 +1983,7 @@
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-07T02:33:23.456573Z",
+        "checked_at": "2026-12-07T13:24:54.989887Z",
         "point": "60.5003,-150.8660",
         "verified": true,
         "reason": "",
@@ -1989,25 +2009,25 @@
         "lon": -150.86596,
         "purpose": "facility_navigation"
       },
-      "condition_score": 64,
+      "condition_score": 61,
       "status": "fair",
-      "score": 64,
+      "score": 61,
       "confidence": 0.62,
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 2590.0,
-        "gage_height_ft": 6.15,
-        "stage_observed_at": "2026-12-07T02:00:00+00:00",
-        "water_temp_c": 1.5,
-        "water_temp_f": 34.7,
+        "discharge_cfs": 2570.0,
+        "gage_height_ft": 6.14,
+        "stage_observed_at": "2026-12-07T13:00:00+00:00",
+        "water_temp_c": 1.8,
+        "water_temp_f": 35.24,
         "turbidity_fnu": null,
         "specific_conductance_us_cm": null,
         "dissolved_oxygen_mg_l": null,
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-07T02:00:00+00:00",
+        "observed_at": "2026-12-07T13:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
         "tide_stage": null
@@ -2019,28 +2039,28 @@
           {
             "hours": 3,
             "inches": -0.12,
-            "start": "2026-12-06T23:00:00Z",
-            "end": "2026-12-07T02:00:00Z"
+            "start": "2026-12-07T10:00:00Z",
+            "end": "2026-12-07T13:00:00Z"
           },
           {
             "hours": 6,
-            "inches": -0.24,
-            "start": "2026-12-06T20:00:00Z",
-            "end": "2026-12-07T02:00:00Z"
+            "inches": 0.0,
+            "start": "2026-12-07T07:00:00Z",
+            "end": "2026-12-07T13:00:00Z"
           }
         ]
       },
       "weather": {
-        "recent_rain_inches_24h": 0.0,
-        "wind_mph": 4.6,
+        "recent_rain_inches_24h": 0.03,
+        "wind_mph": 19.6,
         "wind_direction": "NE",
-        "temperature_f": 22.0,
-        "short_forecast": "Mostly Cloudy",
-        "precipitation_probability": 13,
+        "temperature_f": 28.0,
+        "short_forecast": "Slight Chance Light Snow",
+        "precipitation_probability": 20,
         "detailed_forecast": "",
-        "weather_summary": "Mostly Cloudy",
-        "wind": "4.6 mph NE",
-        "rain_chance": "13%",
+        "weather_summary": "Slight Chance Light Snow",
+        "wind": "19.6 mph NE",
+        "rain_chance": "20%",
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
@@ -2050,54 +2070,57 @@
         "Homer / Southern Kenai"
       ],
       "notes": [
-        "USGS 00060 at : 2590 ft^3/s",
-        "USGS 00065 at : 6.15 ft",
-        "USGS 00010 at : 1.5 degC",
-        "NWS forecast rain: 0 inches in 24h.",
-        "NWS wind: 4.6 mph.",
-        "NOAA tide stage: unknown.",
+        "USGS 00060 at : 2570 ft^3/s",
+        "USGS 00010 at : 1.8 degC",
+        "USGS 00065 at : 6.14 ft",
+        "NWS forecast rain: 0.03 inches in 24h.",
+        "NWS wind: 19.6 mph.",
+        "NOAA tide stage: outgoing.",
         "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
-        "Very cold air reduces angler safety and practical fishing quality.",
+        "Cold air reduces angler comfort and practical fishing quality.",
+        "Moderate wind can reduce casting and boat control.",
         "No active regulatory override found; using deterministic condition signals."
       ],
-      "bank_fishing_score": 64,
-      "boat_fishing_score": 64,
+      "bank_fishing_score": 61,
+      "boat_fishing_score": 61,
       "sockeye_score": null,
-      "chinook_score": 64,
-      "coho_score": 64,
-      "rainbow_trout_score": 64,
-      "dolly_varden_score": 64,
+      "chinook_score": 61,
+      "coho_score": 61,
+      "rainbow_trout_score": 61,
+      "dolly_varden_score": 61,
       "score_delta_reason": "Mixed or incomplete signals keep the score in a fair range.",
       "contributing_factors": [
+        "Cold air reduces angler comfort and practical fishing quality.",
         "No active regulatory override found; using deterministic condition signals."
       ],
       "limiting_factors": [
         "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
-        "Very cold air reduces angler safety and practical fishing quality."
+        "Cold air reduces angler comfort and practical fishing quality.",
+        "Moderate wind can reduce casting and boat control."
       ],
       "confidence_explanation": "Confidence is 0.62. Missing sources reduce confidence: usgs_statistics.",
       "legal_explanation": "No active closure or restriction was found in normalized records.",
       "recommended_user_action": "Check the limiting factors and choose conservative access or timing.",
       "component_scores": {
-        "environmental": 64,
-        "location": 64,
-        "species": 64,
-        "overall": 64
+        "environmental": 61,
+        "location": 61,
+        "species": 61,
+        "overall": 61
       },
       "source_provenance": [
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-07T02:00:00+00:00",
+          "observed_at": "2026-12-07T13:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-07T02:33:25.980314+00:00",
+          "observed_at": "2026-12-07T13:24:56.358935+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
@@ -2105,7 +2128,7 @@
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-07T02:33:24.243211Z",
+        "checked_at": "2026-12-07T13:24:55.124849Z",
         "point": "60.4945,-150.8618",
         "verified": true,
         "reason": "",
@@ -2131,25 +2154,25 @@
         "lon": -150.86182,
         "purpose": "facility_navigation"
       },
-      "condition_score": 64,
+      "condition_score": 61,
       "status": "fair",
-      "score": 64,
+      "score": 61,
       "confidence": 0.62,
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 2590.0,
-        "gage_height_ft": 6.15,
-        "stage_observed_at": "2026-12-07T02:00:00+00:00",
-        "water_temp_c": 1.5,
-        "water_temp_f": 34.7,
+        "discharge_cfs": 2570.0,
+        "gage_height_ft": 6.14,
+        "stage_observed_at": "2026-12-07T13:00:00+00:00",
+        "water_temp_c": 1.8,
+        "water_temp_f": 35.24,
         "turbidity_fnu": null,
         "specific_conductance_us_cm": null,
         "dissolved_oxygen_mg_l": null,
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-07T02:00:00+00:00",
+        "observed_at": "2026-12-07T13:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
         "tide_stage": null
@@ -2161,28 +2184,28 @@
           {
             "hours": 3,
             "inches": -0.12,
-            "start": "2026-12-06T23:00:00Z",
-            "end": "2026-12-07T02:00:00Z"
+            "start": "2026-12-07T10:00:00Z",
+            "end": "2026-12-07T13:00:00Z"
           },
           {
             "hours": 6,
-            "inches": -0.24,
-            "start": "2026-12-06T20:00:00Z",
-            "end": "2026-12-07T02:00:00Z"
+            "inches": 0.0,
+            "start": "2026-12-07T07:00:00Z",
+            "end": "2026-12-07T13:00:00Z"
           }
         ]
       },
       "weather": {
-        "recent_rain_inches_24h": 0.0,
-        "wind_mph": 4.6,
+        "recent_rain_inches_24h": 0.03,
+        "wind_mph": 19.6,
         "wind_direction": "NE",
-        "temperature_f": 22.0,
-        "short_forecast": "Mostly Cloudy",
-        "precipitation_probability": 13,
+        "temperature_f": 28.0,
+        "short_forecast": "Slight Chance Light Snow",
+        "precipitation_probability": 20,
         "detailed_forecast": "",
-        "weather_summary": "Mostly Cloudy",
-        "wind": "4.6 mph NE",
-        "rain_chance": "13%",
+        "weather_summary": "Slight Chance Light Snow",
+        "wind": "19.6 mph NE",
+        "rain_chance": "20%",
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
@@ -2192,54 +2215,57 @@
         "Homer / Southern Kenai"
       ],
       "notes": [
-        "USGS 00060 at : 2590 ft^3/s",
-        "USGS 00065 at : 6.15 ft",
-        "USGS 00010 at : 1.5 degC",
-        "NWS forecast rain: 0 inches in 24h.",
-        "NWS wind: 4.6 mph.",
-        "NOAA tide stage: unknown.",
+        "USGS 00060 at : 2570 ft^3/s",
+        "USGS 00010 at : 1.8 degC",
+        "USGS 00065 at : 6.14 ft",
+        "NWS forecast rain: 0.03 inches in 24h.",
+        "NWS wind: 19.6 mph.",
+        "NOAA tide stage: outgoing.",
         "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
-        "Very cold air reduces angler safety and practical fishing quality.",
+        "Cold air reduces angler comfort and practical fishing quality.",
+        "Moderate wind can reduce casting and boat control.",
         "No active regulatory override found; using deterministic condition signals."
       ],
-      "bank_fishing_score": 64,
-      "boat_fishing_score": 64,
+      "bank_fishing_score": 61,
+      "boat_fishing_score": 61,
       "sockeye_score": null,
-      "chinook_score": 64,
-      "coho_score": 64,
-      "rainbow_trout_score": 64,
-      "dolly_varden_score": 64,
+      "chinook_score": 61,
+      "coho_score": 61,
+      "rainbow_trout_score": 61,
+      "dolly_varden_score": 61,
       "score_delta_reason": "Mixed or incomplete signals keep the score in a fair range.",
       "contributing_factors": [
+        "Cold air reduces angler comfort and practical fishing quality.",
         "No active regulatory override found; using deterministic condition signals."
       ],
       "limiting_factors": [
         "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
-        "Very cold air reduces angler safety and practical fishing quality."
+        "Cold air reduces angler comfort and practical fishing quality.",
+        "Moderate wind can reduce casting and boat control."
       ],
       "confidence_explanation": "Confidence is 0.62. Missing sources reduce confidence: usgs_statistics.",
       "legal_explanation": "No active closure or restriction was found in normalized records.",
       "recommended_user_action": "Check the limiting factors and choose conservative access or timing.",
       "component_scores": {
-        "environmental": 64,
-        "location": 64,
-        "species": 64,
-        "overall": 64
+        "environmental": 61,
+        "location": 61,
+        "species": 61,
+        "overall": 61
       },
       "source_provenance": [
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-07T02:00:00+00:00",
+          "observed_at": "2026-12-07T13:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-07T02:33:25.980314+00:00",
+          "observed_at": "2026-12-07T13:24:56.358935+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
@@ -2247,7 +2273,7 @@
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-07T02:33:24.415198Z",
+        "checked_at": "2026-12-07T13:24:55.257059Z",
         "point": "60.4797,-151.0417",
         "verified": true,
         "reason": "",
@@ -2273,25 +2299,25 @@
         "lon": -151.0417,
         "purpose": "facility_navigation"
       },
-      "condition_score": 64,
+      "condition_score": 61,
       "status": "fair",
-      "score": 64,
+      "score": 61,
       "confidence": 0.62,
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 2590.0,
-        "gage_height_ft": 6.15,
-        "stage_observed_at": "2026-12-07T02:00:00+00:00",
-        "water_temp_c": 1.5,
-        "water_temp_f": 34.7,
+        "discharge_cfs": 2570.0,
+        "gage_height_ft": 6.14,
+        "stage_observed_at": "2026-12-07T13:00:00+00:00",
+        "water_temp_c": 1.8,
+        "water_temp_f": 35.24,
         "turbidity_fnu": null,
         "specific_conductance_us_cm": null,
         "dissolved_oxygen_mg_l": null,
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-07T02:00:00+00:00",
+        "observed_at": "2026-12-07T13:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
         "tide_stage": null
@@ -2303,28 +2329,28 @@
           {
             "hours": 3,
             "inches": -0.12,
-            "start": "2026-12-06T23:00:00Z",
-            "end": "2026-12-07T02:00:00Z"
+            "start": "2026-12-07T10:00:00Z",
+            "end": "2026-12-07T13:00:00Z"
           },
           {
             "hours": 6,
-            "inches": -0.24,
-            "start": "2026-12-06T20:00:00Z",
-            "end": "2026-12-07T02:00:00Z"
+            "inches": 0.0,
+            "start": "2026-12-07T07:00:00Z",
+            "end": "2026-12-07T13:00:00Z"
           }
         ]
       },
       "weather": {
-        "recent_rain_inches_24h": 0.0,
-        "wind_mph": 4.6,
+        "recent_rain_inches_24h": 0.03,
+        "wind_mph": 19.6,
         "wind_direction": "NE",
-        "temperature_f": 22.0,
-        "short_forecast": "Mostly Cloudy",
-        "precipitation_probability": 13,
+        "temperature_f": 28.0,
+        "short_forecast": "Slight Chance Light Snow",
+        "precipitation_probability": 20,
         "detailed_forecast": "",
-        "weather_summary": "Mostly Cloudy",
-        "wind": "4.6 mph NE",
-        "rain_chance": "13%",
+        "weather_summary": "Slight Chance Light Snow",
+        "wind": "19.6 mph NE",
+        "rain_chance": "20%",
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
@@ -2334,54 +2360,57 @@
         "Homer / Southern Kenai"
       ],
       "notes": [
-        "USGS 00060 at : 2590 ft^3/s",
-        "USGS 00065 at : 6.15 ft",
-        "USGS 00010 at : 1.5 degC",
-        "NWS forecast rain: 0 inches in 24h.",
-        "NWS wind: 4.6 mph.",
-        "NOAA tide stage: unknown.",
+        "USGS 00060 at : 2570 ft^3/s",
+        "USGS 00010 at : 1.8 degC",
+        "USGS 00065 at : 6.14 ft",
+        "NWS forecast rain: 0.03 inches in 24h.",
+        "NWS wind: 19.6 mph.",
+        "NOAA tide stage: outgoing.",
         "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
-        "Very cold air reduces angler safety and practical fishing quality.",
+        "Cold air reduces angler comfort and practical fishing quality.",
+        "Moderate wind can reduce casting and boat control.",
         "No active regulatory override found; using deterministic condition signals."
       ],
-      "bank_fishing_score": 64,
-      "boat_fishing_score": 64,
+      "bank_fishing_score": 61,
+      "boat_fishing_score": 61,
       "sockeye_score": null,
-      "chinook_score": 64,
-      "coho_score": 64,
-      "rainbow_trout_score": 64,
-      "dolly_varden_score": 64,
+      "chinook_score": 61,
+      "coho_score": 61,
+      "rainbow_trout_score": 61,
+      "dolly_varden_score": 61,
       "score_delta_reason": "Mixed or incomplete signals keep the score in a fair range.",
       "contributing_factors": [
+        "Cold air reduces angler comfort and practical fishing quality.",
         "No active regulatory override found; using deterministic condition signals."
       ],
       "limiting_factors": [
         "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
-        "Very cold air reduces angler safety and practical fishing quality."
+        "Cold air reduces angler comfort and practical fishing quality.",
+        "Moderate wind can reduce casting and boat control."
       ],
       "confidence_explanation": "Confidence is 0.62. Missing sources reduce confidence: usgs_statistics.",
       "legal_explanation": "No active closure or restriction was found in normalized records.",
       "recommended_user_action": "Check the limiting factors and choose conservative access or timing.",
       "component_scores": {
-        "environmental": 64,
-        "location": 64,
-        "species": 64,
-        "overall": 64
+        "environmental": 61,
+        "location": 61,
+        "species": 61,
+        "overall": 61
       },
       "source_provenance": [
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-07T02:00:00+00:00",
+          "observed_at": "2026-12-07T13:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-07T02:33:25.980314+00:00",
+          "observed_at": "2026-12-07T13:24:56.358935+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
@@ -2389,7 +2418,7 @@
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-07T02:33:24.954053Z",
+        "checked_at": "2026-12-07T13:24:55.394049Z",
         "point": "60.4836,-151.0586",
         "verified": true,
         "reason": "",
@@ -2415,25 +2444,25 @@
         "lon": -151.0586,
         "purpose": "facility_navigation"
       },
-      "condition_score": 64,
+      "condition_score": 61,
       "status": "fair",
-      "score": 64,
+      "score": 61,
       "confidence": 0.62,
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 2590.0,
-        "gage_height_ft": 6.15,
-        "stage_observed_at": "2026-12-07T02:00:00+00:00",
-        "water_temp_c": 1.5,
-        "water_temp_f": 34.7,
+        "discharge_cfs": 2570.0,
+        "gage_height_ft": 6.14,
+        "stage_observed_at": "2026-12-07T13:00:00+00:00",
+        "water_temp_c": 1.8,
+        "water_temp_f": 35.24,
         "turbidity_fnu": null,
         "specific_conductance_us_cm": null,
         "dissolved_oxygen_mg_l": null,
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-07T02:00:00+00:00",
+        "observed_at": "2026-12-07T13:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
         "tide_stage": null
@@ -2445,28 +2474,28 @@
           {
             "hours": 3,
             "inches": -0.12,
-            "start": "2026-12-06T23:00:00Z",
-            "end": "2026-12-07T02:00:00Z"
+            "start": "2026-12-07T10:00:00Z",
+            "end": "2026-12-07T13:00:00Z"
           },
           {
             "hours": 6,
-            "inches": -0.24,
-            "start": "2026-12-06T20:00:00Z",
-            "end": "2026-12-07T02:00:00Z"
+            "inches": 0.0,
+            "start": "2026-12-07T07:00:00Z",
+            "end": "2026-12-07T13:00:00Z"
           }
         ]
       },
       "weather": {
-        "recent_rain_inches_24h": 0.0,
-        "wind_mph": 4.6,
+        "recent_rain_inches_24h": 0.03,
+        "wind_mph": 19.6,
         "wind_direction": "NE",
-        "temperature_f": 22.0,
-        "short_forecast": "Mostly Cloudy",
-        "precipitation_probability": 13,
+        "temperature_f": 28.0,
+        "short_forecast": "Slight Chance Light Snow",
+        "precipitation_probability": 20,
         "detailed_forecast": "",
-        "weather_summary": "Mostly Cloudy",
-        "wind": "4.6 mph NE",
-        "rain_chance": "13%",
+        "weather_summary": "Slight Chance Light Snow",
+        "wind": "19.6 mph NE",
+        "rain_chance": "20%",
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
@@ -2476,54 +2505,57 @@
         "Homer / Southern Kenai"
       ],
       "notes": [
-        "USGS 00060 at : 2590 ft^3/s",
-        "USGS 00065 at : 6.15 ft",
-        "USGS 00010 at : 1.5 degC",
-        "NWS forecast rain: 0 inches in 24h.",
-        "NWS wind: 4.6 mph.",
-        "NOAA tide stage: unknown.",
+        "USGS 00060 at : 2570 ft^3/s",
+        "USGS 00010 at : 1.8 degC",
+        "USGS 00065 at : 6.14 ft",
+        "NWS forecast rain: 0.03 inches in 24h.",
+        "NWS wind: 19.6 mph.",
+        "NOAA tide stage: outgoing.",
         "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
-        "Very cold air reduces angler safety and practical fishing quality.",
+        "Cold air reduces angler comfort and practical fishing quality.",
+        "Moderate wind can reduce casting and boat control.",
         "No active regulatory override found; using deterministic condition signals."
       ],
-      "bank_fishing_score": 64,
-      "boat_fishing_score": 64,
+      "bank_fishing_score": 61,
+      "boat_fishing_score": 61,
       "sockeye_score": null,
-      "chinook_score": 64,
-      "coho_score": 64,
-      "rainbow_trout_score": 64,
-      "dolly_varden_score": 64,
+      "chinook_score": 61,
+      "coho_score": 61,
+      "rainbow_trout_score": 61,
+      "dolly_varden_score": 61,
       "score_delta_reason": "Mixed or incomplete signals keep the score in a fair range.",
       "contributing_factors": [
+        "Cold air reduces angler comfort and practical fishing quality.",
         "No active regulatory override found; using deterministic condition signals."
       ],
       "limiting_factors": [
         "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
-        "Very cold air reduces angler safety and practical fishing quality."
+        "Cold air reduces angler comfort and practical fishing quality.",
+        "Moderate wind can reduce casting and boat control."
       ],
       "confidence_explanation": "Confidence is 0.62. Missing sources reduce confidence: usgs_statistics.",
       "legal_explanation": "No active closure or restriction was found in normalized records.",
       "recommended_user_action": "Check the limiting factors and choose conservative access or timing.",
       "component_scores": {
-        "environmental": 64,
-        "location": 64,
-        "species": 64,
-        "overall": 64
+        "environmental": 61,
+        "location": 61,
+        "species": 61,
+        "overall": 61
       },
       "source_provenance": [
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-07T02:00:00+00:00",
+          "observed_at": "2026-12-07T13:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-07T02:33:25.980314+00:00",
+          "observed_at": "2026-12-07T13:24:56.358935+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
@@ -2531,7 +2563,7 @@
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-07T02:33:25.100985Z",
+        "checked_at": "2026-12-07T13:24:55.522136Z",
         "point": "60.4762,-151.0837",
         "verified": true,
         "reason": "",
@@ -2557,25 +2589,25 @@
         "lon": -151.08366,
         "purpose": "facility_navigation"
       },
-      "condition_score": 64,
+      "condition_score": 61,
       "status": "fair",
-      "score": 64,
+      "score": 61,
       "confidence": 0.62,
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 2590.0,
-        "gage_height_ft": 6.15,
-        "stage_observed_at": "2026-12-07T02:00:00+00:00",
-        "water_temp_c": 1.5,
-        "water_temp_f": 34.7,
+        "discharge_cfs": 2570.0,
+        "gage_height_ft": 6.14,
+        "stage_observed_at": "2026-12-07T13:00:00+00:00",
+        "water_temp_c": 1.8,
+        "water_temp_f": 35.24,
         "turbidity_fnu": null,
         "specific_conductance_us_cm": null,
         "dissolved_oxygen_mg_l": null,
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-07T02:00:00+00:00",
+        "observed_at": "2026-12-07T13:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
         "tide_stage": null
@@ -2587,28 +2619,28 @@
           {
             "hours": 3,
             "inches": -0.12,
-            "start": "2026-12-06T23:00:00Z",
-            "end": "2026-12-07T02:00:00Z"
+            "start": "2026-12-07T10:00:00Z",
+            "end": "2026-12-07T13:00:00Z"
           },
           {
             "hours": 6,
-            "inches": -0.24,
-            "start": "2026-12-06T20:00:00Z",
-            "end": "2026-12-07T02:00:00Z"
+            "inches": 0.0,
+            "start": "2026-12-07T07:00:00Z",
+            "end": "2026-12-07T13:00:00Z"
           }
         ]
       },
       "weather": {
-        "recent_rain_inches_24h": 0.0,
-        "wind_mph": 4.6,
+        "recent_rain_inches_24h": 0.03,
+        "wind_mph": 19.6,
         "wind_direction": "NE",
-        "temperature_f": 22.0,
-        "short_forecast": "Mostly Cloudy",
-        "precipitation_probability": 13,
+        "temperature_f": 28.0,
+        "short_forecast": "Slight Chance Light Snow",
+        "precipitation_probability": 20,
         "detailed_forecast": "",
-        "weather_summary": "Mostly Cloudy",
-        "wind": "4.6 mph NE",
-        "rain_chance": "13%",
+        "weather_summary": "Slight Chance Light Snow",
+        "wind": "19.6 mph NE",
+        "rain_chance": "20%",
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
@@ -2618,54 +2650,57 @@
         "Homer / Southern Kenai"
       ],
       "notes": [
-        "USGS 00060 at : 2590 ft^3/s",
-        "USGS 00065 at : 6.15 ft",
-        "USGS 00010 at : 1.5 degC",
-        "NWS forecast rain: 0 inches in 24h.",
-        "NWS wind: 4.6 mph.",
-        "NOAA tide stage: unknown.",
+        "USGS 00060 at : 2570 ft^3/s",
+        "USGS 00010 at : 1.8 degC",
+        "USGS 00065 at : 6.14 ft",
+        "NWS forecast rain: 0.03 inches in 24h.",
+        "NWS wind: 19.6 mph.",
+        "NOAA tide stage: outgoing.",
         "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
-        "Very cold air reduces angler safety and practical fishing quality.",
+        "Cold air reduces angler comfort and practical fishing quality.",
+        "Moderate wind can reduce casting and boat control.",
         "No active regulatory override found; using deterministic condition signals."
       ],
-      "bank_fishing_score": 64,
-      "boat_fishing_score": 64,
+      "bank_fishing_score": 61,
+      "boat_fishing_score": 61,
       "sockeye_score": null,
-      "chinook_score": 64,
-      "coho_score": 64,
-      "rainbow_trout_score": 64,
-      "dolly_varden_score": 64,
+      "chinook_score": 61,
+      "coho_score": 61,
+      "rainbow_trout_score": 61,
+      "dolly_varden_score": 61,
       "score_delta_reason": "Mixed or incomplete signals keep the score in a fair range.",
       "contributing_factors": [
+        "Cold air reduces angler comfort and practical fishing quality.",
         "No active regulatory override found; using deterministic condition signals."
       ],
       "limiting_factors": [
         "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
-        "Very cold air reduces angler safety and practical fishing quality."
+        "Cold air reduces angler comfort and practical fishing quality.",
+        "Moderate wind can reduce casting and boat control."
       ],
       "confidence_explanation": "Confidence is 0.62. Missing sources reduce confidence: usgs_statistics.",
       "legal_explanation": "No active closure or restriction was found in normalized records.",
       "recommended_user_action": "Check the limiting factors and choose conservative access or timing.",
       "component_scores": {
-        "environmental": 64,
-        "location": 64,
-        "species": 64,
-        "overall": 64
+        "environmental": 61,
+        "location": 61,
+        "species": 61,
+        "overall": 61
       },
       "source_provenance": [
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-07T02:00:00+00:00",
+          "observed_at": "2026-12-07T13:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-07T02:33:25.980314+00:00",
+          "observed_at": "2026-12-07T13:24:56.358935+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
@@ -2673,7 +2708,7 @@
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-07T02:33:25.287087Z",
+        "checked_at": "2026-12-07T13:24:55.647885Z",
         "point": "60.4789,-151.0969",
         "verified": true,
         "reason": "",
@@ -2699,25 +2734,25 @@
         "lon": -151.09687,
         "purpose": "facility_navigation"
       },
-      "condition_score": 64,
+      "condition_score": 61,
       "status": "fair",
-      "score": 64,
+      "score": 61,
       "confidence": 0.62,
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 2590.0,
-        "gage_height_ft": 6.15,
-        "stage_observed_at": "2026-12-07T02:00:00+00:00",
-        "water_temp_c": 1.5,
-        "water_temp_f": 34.7,
+        "discharge_cfs": 2570.0,
+        "gage_height_ft": 6.14,
+        "stage_observed_at": "2026-12-07T13:00:00+00:00",
+        "water_temp_c": 1.8,
+        "water_temp_f": 35.24,
         "turbidity_fnu": null,
         "specific_conductance_us_cm": null,
         "dissolved_oxygen_mg_l": null,
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-07T02:00:00+00:00",
+        "observed_at": "2026-12-07T13:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
         "tide_stage": null
@@ -2729,28 +2764,28 @@
           {
             "hours": 3,
             "inches": -0.12,
-            "start": "2026-12-06T23:00:00Z",
-            "end": "2026-12-07T02:00:00Z"
+            "start": "2026-12-07T10:00:00Z",
+            "end": "2026-12-07T13:00:00Z"
           },
           {
             "hours": 6,
-            "inches": -0.24,
-            "start": "2026-12-06T20:00:00Z",
-            "end": "2026-12-07T02:00:00Z"
+            "inches": 0.0,
+            "start": "2026-12-07T07:00:00Z",
+            "end": "2026-12-07T13:00:00Z"
           }
         ]
       },
       "weather": {
-        "recent_rain_inches_24h": 0.0,
-        "wind_mph": 4.6,
+        "recent_rain_inches_24h": 0.03,
+        "wind_mph": 19.6,
         "wind_direction": "NE",
-        "temperature_f": 22.0,
-        "short_forecast": "Mostly Cloudy",
-        "precipitation_probability": 13,
+        "temperature_f": 28.0,
+        "short_forecast": "Slight Chance Light Snow",
+        "precipitation_probability": 20,
         "detailed_forecast": "",
-        "weather_summary": "Mostly Cloudy",
-        "wind": "4.6 mph NE",
-        "rain_chance": "13%",
+        "weather_summary": "Slight Chance Light Snow",
+        "wind": "19.6 mph NE",
+        "rain_chance": "20%",
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
@@ -2760,54 +2795,57 @@
         "Homer / Southern Kenai"
       ],
       "notes": [
-        "USGS 00060 at : 2590 ft^3/s",
-        "USGS 00065 at : 6.15 ft",
-        "USGS 00010 at : 1.5 degC",
-        "NWS forecast rain: 0 inches in 24h.",
-        "NWS wind: 4.6 mph.",
-        "NOAA tide stage: unknown.",
+        "USGS 00060 at : 2570 ft^3/s",
+        "USGS 00010 at : 1.8 degC",
+        "USGS 00065 at : 6.14 ft",
+        "NWS forecast rain: 0.03 inches in 24h.",
+        "NWS wind: 19.6 mph.",
+        "NOAA tide stage: outgoing.",
         "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
-        "Very cold air reduces angler safety and practical fishing quality.",
+        "Cold air reduces angler comfort and practical fishing quality.",
+        "Moderate wind can reduce casting and boat control.",
         "No active regulatory override found; using deterministic condition signals."
       ],
-      "bank_fishing_score": 64,
-      "boat_fishing_score": 64,
+      "bank_fishing_score": 61,
+      "boat_fishing_score": 61,
       "sockeye_score": null,
-      "chinook_score": 64,
-      "coho_score": 64,
-      "rainbow_trout_score": 64,
-      "dolly_varden_score": 64,
+      "chinook_score": 61,
+      "coho_score": 61,
+      "rainbow_trout_score": 61,
+      "dolly_varden_score": 61,
       "score_delta_reason": "Mixed or incomplete signals keep the score in a fair range.",
       "contributing_factors": [
+        "Cold air reduces angler comfort and practical fishing quality.",
         "No active regulatory override found; using deterministic condition signals."
       ],
       "limiting_factors": [
         "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
-        "Very cold air reduces angler safety and practical fishing quality."
+        "Cold air reduces angler comfort and practical fishing quality.",
+        "Moderate wind can reduce casting and boat control."
       ],
       "confidence_explanation": "Confidence is 0.62. Missing sources reduce confidence: usgs_statistics.",
       "legal_explanation": "No active closure or restriction was found in normalized records.",
       "recommended_user_action": "Check the limiting factors and choose conservative access or timing.",
       "component_scores": {
-        "environmental": 64,
-        "location": 64,
-        "species": 64,
-        "overall": 64
+        "environmental": 61,
+        "location": 61,
+        "species": 61,
+        "overall": 61
       },
       "source_provenance": [
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-07T02:00:00+00:00",
+          "observed_at": "2026-12-07T13:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-07T02:33:25.980314+00:00",
+          "observed_at": "2026-12-07T13:24:56.358935+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
@@ -2815,7 +2853,7 @@
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-07T02:33:25.431965Z",
+        "checked_at": "2026-12-07T13:24:55.784621Z",
         "point": "60.5070,-151.1207",
         "verified": true,
         "reason": "",
@@ -2841,25 +2879,25 @@
         "lon": -151.1207,
         "purpose": "facility_navigation"
       },
-      "condition_score": 64,
+      "condition_score": 61,
       "status": "fair",
-      "score": 64,
+      "score": 61,
       "confidence": 0.62,
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 2590.0,
-        "gage_height_ft": 6.15,
-        "stage_observed_at": "2026-12-07T02:00:00+00:00",
-        "water_temp_c": 1.5,
-        "water_temp_f": 34.7,
+        "discharge_cfs": 2570.0,
+        "gage_height_ft": 6.14,
+        "stage_observed_at": "2026-12-07T13:00:00+00:00",
+        "water_temp_c": 1.8,
+        "water_temp_f": 35.24,
         "turbidity_fnu": null,
         "specific_conductance_us_cm": null,
         "dissolved_oxygen_mg_l": null,
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-07T02:00:00+00:00",
+        "observed_at": "2026-12-07T13:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
         "tide_stage": null
@@ -2871,28 +2909,28 @@
           {
             "hours": 3,
             "inches": -0.12,
-            "start": "2026-12-06T23:00:00Z",
-            "end": "2026-12-07T02:00:00Z"
+            "start": "2026-12-07T10:00:00Z",
+            "end": "2026-12-07T13:00:00Z"
           },
           {
             "hours": 6,
-            "inches": -0.24,
-            "start": "2026-12-06T20:00:00Z",
-            "end": "2026-12-07T02:00:00Z"
+            "inches": 0.0,
+            "start": "2026-12-07T07:00:00Z",
+            "end": "2026-12-07T13:00:00Z"
           }
         ]
       },
       "weather": {
-        "recent_rain_inches_24h": 0.0,
-        "wind_mph": 4.6,
+        "recent_rain_inches_24h": 0.03,
+        "wind_mph": 19.6,
         "wind_direction": "NE",
-        "temperature_f": 22.0,
-        "short_forecast": "Mostly Cloudy",
-        "precipitation_probability": 13,
+        "temperature_f": 28.0,
+        "short_forecast": "Slight Chance Light Snow",
+        "precipitation_probability": 20,
         "detailed_forecast": "",
-        "weather_summary": "Mostly Cloudy",
-        "wind": "4.6 mph NE",
-        "rain_chance": "13%",
+        "weather_summary": "Slight Chance Light Snow",
+        "wind": "19.6 mph NE",
+        "rain_chance": "20%",
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
@@ -2902,54 +2940,57 @@
         "Homer / Southern Kenai"
       ],
       "notes": [
-        "USGS 00060 at : 2590 ft^3/s",
-        "USGS 00065 at : 6.15 ft",
-        "USGS 00010 at : 1.5 degC",
-        "NWS forecast rain: 0 inches in 24h.",
-        "NWS wind: 4.6 mph.",
-        "NOAA tide stage: unknown.",
+        "USGS 00060 at : 2570 ft^3/s",
+        "USGS 00010 at : 1.8 degC",
+        "USGS 00065 at : 6.14 ft",
+        "NWS forecast rain: 0.03 inches in 24h.",
+        "NWS wind: 19.6 mph.",
+        "NOAA tide stage: outgoing.",
         "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
-        "Very cold air reduces angler safety and practical fishing quality.",
+        "Cold air reduces angler comfort and practical fishing quality.",
+        "Moderate wind can reduce casting and boat control.",
         "No active regulatory override found; using deterministic condition signals."
       ],
-      "bank_fishing_score": 64,
-      "boat_fishing_score": 64,
+      "bank_fishing_score": 61,
+      "boat_fishing_score": 61,
       "sockeye_score": null,
-      "chinook_score": 64,
-      "coho_score": 64,
-      "rainbow_trout_score": 64,
-      "dolly_varden_score": 64,
+      "chinook_score": 61,
+      "coho_score": 61,
+      "rainbow_trout_score": 61,
+      "dolly_varden_score": 61,
       "score_delta_reason": "Mixed or incomplete signals keep the score in a fair range.",
       "contributing_factors": [
+        "Cold air reduces angler comfort and practical fishing quality.",
         "No active regulatory override found; using deterministic condition signals."
       ],
       "limiting_factors": [
         "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
-        "Very cold air reduces angler safety and practical fishing quality."
+        "Cold air reduces angler comfort and practical fishing quality.",
+        "Moderate wind can reduce casting and boat control."
       ],
       "confidence_explanation": "Confidence is 0.62. Missing sources reduce confidence: usgs_statistics.",
       "legal_explanation": "No active closure or restriction was found in normalized records.",
       "recommended_user_action": "Check the limiting factors and choose conservative access or timing.",
       "component_scores": {
-        "environmental": 64,
-        "location": 64,
-        "species": 64,
-        "overall": 64
+        "environmental": 61,
+        "location": 61,
+        "species": 61,
+        "overall": 61
       },
       "source_provenance": [
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-07T02:00:00+00:00",
+          "observed_at": "2026-12-07T13:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-07T02:33:25.980314+00:00",
+          "observed_at": "2026-12-07T13:24:56.358935+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
@@ -2957,7 +2998,7 @@
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-07T02:33:25.569408Z",
+        "checked_at": "2026-12-07T13:24:55.956000Z",
         "point": "60.5343,-151.0961",
         "verified": true,
         "reason": "",
@@ -2983,28 +3024,28 @@
         "lon": -151.0961,
         "purpose": "facility_navigation"
       },
-      "condition_score": 64,
+      "condition_score": 56,
       "status": "fair",
-      "score": 64,
+      "score": 56,
       "confidence": 0.62,
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 2590.0,
-        "gage_height_ft": 6.15,
-        "stage_observed_at": "2026-12-07T02:00:00+00:00",
-        "water_temp_c": 1.5,
-        "water_temp_f": 34.7,
+        "discharge_cfs": 2570.0,
+        "gage_height_ft": 6.14,
+        "stage_observed_at": "2026-12-07T13:00:00+00:00",
+        "water_temp_c": 1.8,
+        "water_temp_f": 35.24,
         "turbidity_fnu": null,
         "specific_conductance_us_cm": null,
         "dissolved_oxygen_mg_l": null,
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-07T02:00:00+00:00",
+        "observed_at": "2026-12-07T13:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
-        "tide_stage": "unknown"
+        "tide_stage": "outgoing"
       },
       "gauge_context": {
         "station_id": "15266300",
@@ -3013,28 +3054,28 @@
           {
             "hours": 3,
             "inches": -0.12,
-            "start": "2026-12-06T23:00:00Z",
-            "end": "2026-12-07T02:00:00Z"
+            "start": "2026-12-07T10:00:00Z",
+            "end": "2026-12-07T13:00:00Z"
           },
           {
             "hours": 6,
-            "inches": -0.24,
-            "start": "2026-12-06T20:00:00Z",
-            "end": "2026-12-07T02:00:00Z"
+            "inches": 0.0,
+            "start": "2026-12-07T07:00:00Z",
+            "end": "2026-12-07T13:00:00Z"
           }
         ]
       },
       "weather": {
-        "recent_rain_inches_24h": 0.0,
-        "wind_mph": 4.6,
+        "recent_rain_inches_24h": 0.03,
+        "wind_mph": 19.6,
         "wind_direction": "NE",
-        "temperature_f": 22.0,
-        "short_forecast": "Mostly Cloudy",
-        "precipitation_probability": 13,
+        "temperature_f": 28.0,
+        "short_forecast": "Slight Chance Light Snow",
+        "precipitation_probability": 20,
         "detailed_forecast": "",
-        "weather_summary": "Mostly Cloudy",
-        "wind": "4.6 mph NE",
-        "rain_chance": "13%",
+        "weather_summary": "Slight Chance Light Snow",
+        "wind": "19.6 mph NE",
+        "rain_chance": "20%",
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
@@ -3044,54 +3085,57 @@
         "Homer / Southern Kenai"
       ],
       "notes": [
-        "USGS 00060 at : 2590 ft^3/s",
-        "USGS 00065 at : 6.15 ft",
-        "USGS 00010 at : 1.5 degC",
-        "NWS forecast rain: 0 inches in 24h.",
-        "NWS wind: 4.6 mph.",
-        "NOAA tide stage: unknown.",
+        "USGS 00060 at : 2570 ft^3/s",
+        "USGS 00010 at : 1.8 degC",
+        "USGS 00065 at : 6.14 ft",
+        "NWS forecast rain: 0.03 inches in 24h.",
+        "NWS wind: 19.6 mph.",
+        "NOAA tide stage: outgoing.",
         "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
-        "Very cold air reduces angler safety and practical fishing quality.",
+        "Cold air reduces angler comfort and practical fishing quality.",
+        "Moderate wind can reduce casting and boat control.",
         "No active regulatory override found; using deterministic condition signals."
       ],
-      "bank_fishing_score": 64,
-      "boat_fishing_score": 64,
+      "bank_fishing_score": 56,
+      "boat_fishing_score": 56,
       "sockeye_score": null,
-      "chinook_score": 64,
-      "coho_score": 64,
-      "rainbow_trout_score": 64,
-      "dolly_varden_score": 64,
+      "chinook_score": 61,
+      "coho_score": 61,
+      "rainbow_trout_score": 61,
+      "dolly_varden_score": 61,
       "score_delta_reason": "Mixed or incomplete signals keep the score in a fair range.",
       "contributing_factors": [
+        "Cold air reduces angler comfort and practical fishing quality.",
         "No active regulatory override found; using deterministic condition signals."
       ],
       "limiting_factors": [
         "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
-        "Very cold air reduces angler safety and practical fishing quality."
+        "Cold air reduces angler comfort and practical fishing quality.",
+        "Moderate wind can reduce casting and boat control."
       ],
       "confidence_explanation": "Confidence is 0.62. Missing sources reduce confidence: usgs_statistics.",
       "legal_explanation": "No active closure or restriction was found in normalized records.",
       "recommended_user_action": "Check the limiting factors and choose conservative access or timing.",
       "component_scores": {
-        "environmental": 64,
-        "location": 64,
-        "species": 64,
-        "overall": 64
+        "environmental": 61,
+        "location": 56,
+        "species": 61,
+        "overall": 60
       },
       "source_provenance": [
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-07T02:00:00+00:00",
+          "observed_at": "2026-12-07T13:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-07T02:33:25.980314+00:00",
+          "observed_at": "2026-12-07T13:24:56.358935+00:00",
           "retrieved_at": null,
           "role": "weather"
         },
@@ -3099,14 +3143,14 @@
           "source": "noaa_tides",
           "source_id": "9455742",
           "observed_at": null,
-          "retrieved_at": "2026-12-07T02:33:25.987961+00:00",
+          "retrieved_at": "2026-12-07T13:24:56.367334+00:00",
           "role": "tide_stage"
         }
       ]
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-07T02:33:25.704160Z",
+        "checked_at": "2026-12-07T13:24:56.076591Z",
         "point": "60.5414,-151.1834",
         "verified": true,
         "reason": "",
@@ -3132,28 +3176,28 @@
         "lon": -151.1834,
         "purpose": "facility_navigation"
       },
-      "condition_score": 64,
+      "condition_score": 56,
       "status": "fair",
-      "score": 64,
+      "score": 56,
       "confidence": 0.62,
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 2590.0,
-        "gage_height_ft": 6.15,
-        "stage_observed_at": "2026-12-07T02:00:00+00:00",
-        "water_temp_c": 1.5,
-        "water_temp_f": 34.7,
+        "discharge_cfs": 2570.0,
+        "gage_height_ft": 6.14,
+        "stage_observed_at": "2026-12-07T13:00:00+00:00",
+        "water_temp_c": 1.8,
+        "water_temp_f": 35.24,
         "turbidity_fnu": null,
         "specific_conductance_us_cm": null,
         "dissolved_oxygen_mg_l": null,
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-07T02:00:00+00:00",
+        "observed_at": "2026-12-07T13:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
-        "tide_stage": "unknown"
+        "tide_stage": "outgoing"
       },
       "gauge_context": {
         "station_id": "15266300",
@@ -3162,28 +3206,28 @@
           {
             "hours": 3,
             "inches": -0.12,
-            "start": "2026-12-06T23:00:00Z",
-            "end": "2026-12-07T02:00:00Z"
+            "start": "2026-12-07T10:00:00Z",
+            "end": "2026-12-07T13:00:00Z"
           },
           {
             "hours": 6,
-            "inches": -0.24,
-            "start": "2026-12-06T20:00:00Z",
-            "end": "2026-12-07T02:00:00Z"
+            "inches": 0.0,
+            "start": "2026-12-07T07:00:00Z",
+            "end": "2026-12-07T13:00:00Z"
           }
         ]
       },
       "weather": {
-        "recent_rain_inches_24h": 0.0,
-        "wind_mph": 4.6,
+        "recent_rain_inches_24h": 0.03,
+        "wind_mph": 19.6,
         "wind_direction": "NE",
-        "temperature_f": 22.0,
-        "short_forecast": "Mostly Cloudy",
-        "precipitation_probability": 13,
+        "temperature_f": 28.0,
+        "short_forecast": "Slight Chance Light Snow",
+        "precipitation_probability": 20,
         "detailed_forecast": "",
-        "weather_summary": "Mostly Cloudy",
-        "wind": "4.6 mph NE",
-        "rain_chance": "13%",
+        "weather_summary": "Slight Chance Light Snow",
+        "wind": "19.6 mph NE",
+        "rain_chance": "20%",
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
@@ -3193,54 +3237,57 @@
         "Homer / Southern Kenai"
       ],
       "notes": [
-        "USGS 00060 at : 2590 ft^3/s",
-        "USGS 00065 at : 6.15 ft",
-        "USGS 00010 at : 1.5 degC",
-        "NWS forecast rain: 0 inches in 24h.",
-        "NWS wind: 4.6 mph.",
-        "NOAA tide stage: unknown.",
+        "USGS 00060 at : 2570 ft^3/s",
+        "USGS 00010 at : 1.8 degC",
+        "USGS 00065 at : 6.14 ft",
+        "NWS forecast rain: 0.03 inches in 24h.",
+        "NWS wind: 19.6 mph.",
+        "NOAA tide stage: outgoing.",
         "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
-        "Very cold air reduces angler safety and practical fishing quality.",
+        "Cold air reduces angler comfort and practical fishing quality.",
+        "Moderate wind can reduce casting and boat control.",
         "No active regulatory override found; using deterministic condition signals."
       ],
-      "bank_fishing_score": 64,
-      "boat_fishing_score": 64,
+      "bank_fishing_score": 56,
+      "boat_fishing_score": 56,
       "sockeye_score": null,
-      "chinook_score": 64,
-      "coho_score": 64,
-      "rainbow_trout_score": 64,
-      "dolly_varden_score": 64,
+      "chinook_score": 61,
+      "coho_score": 61,
+      "rainbow_trout_score": 61,
+      "dolly_varden_score": 61,
       "score_delta_reason": "Mixed or incomplete signals keep the score in a fair range.",
       "contributing_factors": [
+        "Cold air reduces angler comfort and practical fishing quality.",
         "No active regulatory override found; using deterministic condition signals."
       ],
       "limiting_factors": [
         "Missing required source data: usgs_statistics.",
         "Cold water can slow fish movement and feeding.",
-        "Very cold air reduces angler safety and practical fishing quality."
+        "Cold air reduces angler comfort and practical fishing quality.",
+        "Moderate wind can reduce casting and boat control."
       ],
       "confidence_explanation": "Confidence is 0.62. Missing sources reduce confidence: usgs_statistics.",
       "legal_explanation": "No active closure or restriction was found in normalized records.",
       "recommended_user_action": "Check the limiting factors and choose conservative access or timing.",
       "component_scores": {
-        "environmental": 64,
-        "location": 64,
-        "species": 64,
-        "overall": 64
+        "environmental": 61,
+        "location": 56,
+        "species": 61,
+        "overall": 60
       },
       "source_provenance": [
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-07T02:00:00+00:00",
+          "observed_at": "2026-12-07T13:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-07T02:33:25.980314+00:00",
+          "observed_at": "2026-12-07T13:24:56.358935+00:00",
           "retrieved_at": null,
           "role": "weather"
         },
@@ -3248,7 +3295,7 @@
           "source": "noaa_tides",
           "source_id": "9455742",
           "observed_at": null,
-          "retrieved_at": "2026-12-07T02:33:25.987961+00:00",
+          "retrieved_at": "2026-12-07T13:24:56.367334+00:00",
           "role": "tide_stage"
         }
       ]
@@ -3404,8 +3451,8 @@
       "severity": "info",
       "user_title": "Tide data current",
       "user_message": "Fetched live source payload.",
-      "last_checked_at": "2026-12-07T02:33:25.906824Z",
-      "last_success_at": "2026-12-07T02:33:25.906824Z",
+      "last_checked_at": "2026-12-07T13:24:56.281495Z",
+      "last_success_at": "2026-12-07T13:24:56.281495Z",
       "freshness_minutes": 0,
       "freshness_status": "current",
       "last_error": null,
@@ -3419,8 +3466,8 @@
       "severity": "info",
       "user_title": "Weather data current",
       "user_message": "Fetched live source payload.",
-      "last_checked_at": "2026-12-07T02:33:22.337378Z",
-      "last_success_at": "2026-12-07T02:33:22.337378Z",
+      "last_checked_at": "2026-12-07T13:24:54.075708Z",
+      "last_success_at": "2026-12-07T13:24:54.075708Z",
       "freshness_minutes": 0,
       "freshness_status": "current",
       "last_error": null,
@@ -3434,8 +3481,8 @@
       "severity": "info",
       "user_title": "Fishing report data current",
       "user_message": "Fetched live source payload.",
-      "last_checked_at": "2026-12-07T02:33:21.342324Z",
-      "last_success_at": "2026-12-07T02:33:21.342324Z",
+      "last_checked_at": "2026-12-07T13:24:53.082570Z",
+      "last_success_at": "2026-12-07T13:24:53.082570Z",
       "freshness_minutes": 0,
       "freshness_status": "current",
       "last_error": null,
@@ -3449,8 +3496,8 @@
       "severity": "info",
       "user_title": "Fish count data current",
       "user_message": "Fetched live source payload.",
-      "last_checked_at": "2026-12-07T02:33:20.638885Z",
-      "last_success_at": "2026-12-07T02:33:20.638885Z",
+      "last_checked_at": "2026-12-07T13:24:52.139333Z",
+      "last_success_at": "2026-12-07T13:24:52.139333Z",
       "freshness_minutes": 0,
       "freshness_status": "current",
       "last_error": null,
@@ -3464,8 +3511,8 @@
       "severity": "info",
       "user_title": "Regulation source checked",
       "user_message": "ADF&G emergency orders checked.",
-      "last_checked_at": "2026-12-07T02:33:10.402879Z",
-      "last_success_at": "2026-12-07T02:33:10.402879Z",
+      "last_checked_at": "2026-12-07T13:24:41.887314Z",
+      "last_success_at": "2026-12-07T13:24:41.887314Z",
       "freshness_minutes": 0,
       "freshness_status": "current",
       "last_error": null,
@@ -3479,7 +3526,7 @@
       "severity": "warning",
       "user_title": "Historical flow data unavailable",
       "user_message": "Client error '400 ' for url 'https://waterservices.usgs.gov/nwis/stat/?format=rdb&sites=15258000%2C15266010%2C15266110%2C15266300&parameterCd=00060&statReportType=daily&statType=P25%2CP50%2CP75%2CP90%2CP95'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400",
-      "last_checked_at": "2026-12-07T02:32:59.405928Z",
+      "last_checked_at": "2026-12-07T13:24:27.834551Z",
       "last_success_at": null,
       "freshness_minutes": 0,
       "freshness_status": "missing",
@@ -3494,8 +3541,8 @@
       "severity": "info",
       "user_title": "Water data current",
       "user_message": "Fetched live source payload.",
-      "last_checked_at": "2026-12-07T02:32:59.051842Z",
-      "last_success_at": "2026-12-07T02:32:59.051842Z",
+      "last_checked_at": "2026-12-07T13:24:27.545423Z",
+      "last_success_at": "2026-12-07T13:24:27.545423Z",
       "freshness_minutes": 0,
       "freshness_status": "current",
       "last_error": null,

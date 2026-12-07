@@ -1014,5 +1014,395 @@
         "stage_observed_at": "2026-12-07T02:00:00+00:00"
       }
     }
+  },
+  {
+    "at": "2026-12-07T13:24:56.367334+00:00",
+    "expires_at": "2026-12-07T19:24:56.367334Z",
+    "spots": {
+      "cooper_landing_upper_kenai": {
+        "nws_check": {
+          "checked_at": "2026-12-07T13:24:54.083190Z",
+          "point": "60.4890,-149.8340",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Special Weather Statement",
+              "area": "Anchorage; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-06T13:47:00-09:00",
+              "expires": "2026-12-07T06:00:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 71,
+        "status": "good",
+        "station": "15258000",
+        "stage_ft": 6.89,
+        "observed_at": "2026-12-07T13:00:00+00:00",
+        "stage_observed_at": "2026-12-07T13:00:00+00:00"
+      },
+      "russian_river_confluence": {
+        "nws_check": {
+          "checked_at": "2026-12-07T13:24:54.210964Z",
+          "point": "60.4890,-149.9690",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Special Weather Statement",
+              "area": "Anchorage; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-06T13:47:00-09:00",
+              "expires": "2026-12-07T06:00:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 69,
+        "status": "fair",
+        "station": "15266010",
+        "stage_ft": null,
+        "observed_at": null,
+        "stage_observed_at": null
+      },
+      "middle_kenai_skilak_outlet": {
+        "nws_check": {
+          "checked_at": "2026-12-07T13:24:54.332040Z",
+          "point": "60.4770,-150.4700",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Special Weather Statement",
+              "area": "Anchorage; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-06T13:47:00-09:00",
+              "expires": "2026-12-07T06:00:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 69,
+        "status": "fair",
+        "station": "15266110",
+        "stage_ft": 7.15,
+        "observed_at": "2026-12-07T12:30:00+00:00",
+        "stage_observed_at": "2026-12-07T12:30:00+00:00"
+      },
+      "soldotna": {
+        "nws_check": {
+          "checked_at": "2026-12-07T13:24:54.464535Z",
+          "point": "60.4870,-151.0580",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Special Weather Statement",
+              "area": "Anchorage; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-06T13:47:00-09:00",
+              "expires": "2026-12-07T06:00:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 61,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.14,
+        "observed_at": "2026-12-07T13:00:00+00:00",
+        "stage_observed_at": "2026-12-07T13:00:00+00:00"
+      },
+      "lower_kenai_tidewater": {
+        "nws_check": {
+          "checked_at": "2026-12-07T13:24:54.591550Z",
+          "point": "60.5530,-151.2580",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Special Weather Statement",
+              "area": "Anchorage; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-06T13:47:00-09:00",
+              "expires": "2026-12-07T06:00:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 56,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.14,
+        "observed_at": "2026-12-07T13:00:00+00:00",
+        "stage_observed_at": "2026-12-07T13:00:00+00:00"
+      },
+      "kenai_river_mouth": {
+        "nws_check": {
+          "checked_at": "2026-12-07T13:24:54.705908Z",
+          "point": "60.5540,-151.2700",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Special Weather Statement",
+              "area": "Anchorage; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-06T13:47:00-09:00",
+              "expires": "2026-12-07T06:00:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 56,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.14,
+        "observed_at": "2026-12-07T13:00:00+00:00",
+        "stage_observed_at": "2026-12-07T13:00:00+00:00"
+      },
+      "izaak_walton": {
+        "nws_check": {
+          "checked_at": "2026-12-07T13:24:54.855968Z",
+          "point": "60.5358,-150.7509",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Special Weather Statement",
+              "area": "Anchorage; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-06T13:47:00-09:00",
+              "expires": "2026-12-07T06:00:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 61,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.14,
+        "observed_at": "2026-12-07T13:00:00+00:00",
+        "stage_observed_at": "2026-12-07T13:00:00+00:00"
+      },
+      "morgans_landing": {
+        "nws_check": {
+          "checked_at": "2026-12-07T13:24:54.989887Z",
+          "point": "60.5003,-150.8660",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Special Weather Statement",
+              "area": "Anchorage; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-06T13:47:00-09:00",
+              "expires": "2026-12-07T06:00:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 61,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.14,
+        "observed_at": "2026-12-07T13:00:00+00:00",
+        "stage_observed_at": "2026-12-07T13:00:00+00:00"
+      },
+      "funny_river_srs": {
+        "nws_check": {
+          "checked_at": "2026-12-07T13:24:55.124849Z",
+          "point": "60.4945,-150.8618",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Special Weather Statement",
+              "area": "Anchorage; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-06T13:47:00-09:00",
+              "expires": "2026-12-07T06:00:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 61,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.14,
+        "observed_at": "2026-12-07T13:00:00+00:00",
+        "stage_observed_at": "2026-12-07T13:00:00+00:00"
+      },
+      "gilman_river_center": {
+        "nws_check": {
+          "checked_at": "2026-12-07T13:24:55.257059Z",
+          "point": "60.4797,-151.0417",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Special Weather Statement",
+              "area": "Anchorage; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-06T13:47:00-09:00",
+              "expires": "2026-12-07T06:00:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 61,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.14,
+        "observed_at": "2026-12-07T13:00:00+00:00",
+        "stage_observed_at": "2026-12-07T13:00:00+00:00"
+      },
+      "soldotna_creek_park": {
+        "nws_check": {
+          "checked_at": "2026-12-07T13:24:55.394049Z",
+          "point": "60.4836,-151.0586",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Special Weather Statement",
+              "area": "Anchorage; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-06T13:47:00-09:00",
+              "expires": "2026-12-07T06:00:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 61,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.14,
+        "observed_at": "2026-12-07T13:00:00+00:00",
+        "stage_observed_at": "2026-12-07T13:00:00+00:00"
+      },
+      "visitor_center_boardwalk": {
+        "nws_check": {
+          "checked_at": "2026-12-07T13:24:55.522136Z",
+          "point": "60.4762,-151.0837",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Special Weather Statement",
+              "area": "Anchorage; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-06T13:47:00-09:00",
+              "expires": "2026-12-07T06:00:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 61,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.14,
+        "observed_at": "2026-12-07T13:00:00+00:00",
+        "stage_observed_at": "2026-12-07T13:00:00+00:00"
+      },
+      "centennial_park": {
+        "nws_check": {
+          "checked_at": "2026-12-07T13:24:55.647885Z",
+          "point": "60.4789,-151.0969",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Special Weather Statement",
+              "area": "Anchorage; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-06T13:47:00-09:00",
+              "expires": "2026-12-07T06:00:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 61,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.14,
+        "observed_at": "2026-12-07T13:00:00+00:00",
+        "stage_observed_at": "2026-12-07T13:00:00+00:00"
+      },
+      "big_eddy": {
+        "nws_check": {
+          "checked_at": "2026-12-07T13:24:55.784621Z",
+          "point": "60.5070,-151.1207",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Special Weather Statement",
+              "area": "Anchorage; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-06T13:47:00-09:00",
+              "expires": "2026-12-07T06:00:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 61,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.14,
+        "observed_at": "2026-12-07T13:00:00+00:00",
+        "stage_observed_at": "2026-12-07T13:00:00+00:00"
+      },
+      "pillars_launch": {
+        "nws_check": {
+          "checked_at": "2026-12-07T13:24:55.956000Z",
+          "point": "60.5343,-151.0961",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Special Weather Statement",
+              "area": "Anchorage; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-06T13:47:00-09:00",
+              "expires": "2026-12-07T06:00:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 56,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.14,
+        "observed_at": "2026-12-07T13:00:00+00:00",
+        "stage_observed_at": "2026-12-07T13:00:00+00:00"
+      },
+      "cunningham_park": {
+        "nws_check": {
+          "checked_at": "2026-12-07T13:24:56.076591Z",
+          "point": "60.5414,-151.1834",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Special Weather Statement",
+              "area": "Anchorage; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-06T13:47:00-09:00",
+              "expires": "2026-12-07T06:00:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 56,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.14,
+        "observed_at": "2026-12-07T13:00:00+00:00",
+        "stage_observed_at": "2026-12-07T13:00:00+00:00"
+      }
+    }
   }
 ]
