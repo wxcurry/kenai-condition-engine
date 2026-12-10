@@ -205,3 +205,34 @@ contributors (ODbL), extracted from the OpenFreeMap zoom-9 waterway layer
 for the fixed map extent. The trace is bundled locally. OpenStreetMap supplies
 the background tiles over the network. The markers,
 location controls, and charts remain usable without those tiles.
+
+### Peninsula-only context for web readers
+
+The v1 report adds optional fields without removing any existing fields:
+
+- `moon_phase`: Alaska date and named phase from bundled US Naval Observatory
+  primary phase times (2024–2033 UTC). Outside the supported interval the phase
+  is unavailable. It is informational and does not add points.
+- `lower_kenai_tides`: next NOAA predicted high and low at Kenai City Pier
+  (9455742), when available. Heights are in feet relative to MLLW, not depth or
+  a current reading at an access point.
+- `run_passage`: the Kenai late-run sockeye RM 19 counter's recent trend
+  (two consecutive three-day totals, 20% change threshold) and the range of
+  midpoint dates from comparable completed seasons. The latter is historical
+  context, not a projected date range or a catch forecast.
+- `fishery_coverage` and `kasilof_context`: fishery-specific source IDs and
+  separately sourced observations for Kasilof gauge 15242000 and sockeye
+  counter 41. Kasilof has no derived Kenai score or inferred legal status.
+- `locations[].water.flow_percentile` and `flow_percentile_status`: use
+  approved daily-mean discharge normals from the new USGS Statistics API for
+  the assigned gauge and Alaska date. Missing or invalid normals stay
+  unavailable; no borrowing across stations or from an older snapshot.
+
+The historical midpoint is the first reported date at or above half the
+season's final published cumulative count. We checked daily totals against
+those final counts for 2014–2026 for ADF&G location 40/run 420. A pilot
+comparison of a recent-daily-shape analog against a rolling historical
+midpoint on 2020–2026 did not consistently improve timing across forecast
+dates, so the adaptive model is not exposed. Moon phase is also not a proxy
+for passage or catch probability. Neither field changes regulations, safety
+notices, or scoring.

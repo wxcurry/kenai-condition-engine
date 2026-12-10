@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from datetime import timedelta
+from datetime import date, timedelta
 
 import httpx
 from pydantic import BaseModel
@@ -17,7 +17,7 @@ USGS_IV_URL = "https://waterservices.usgs.gov/nwis/iv/"
 USGS_LATEST_CONTINUOUS_URL = (
     "https://api.waterdata.usgs.gov/ogcapi/v0/collections/latest-continuous/items"
 )
-USGS_STATISTICS_URL = "https://waterservices.usgs.gov/nwis/stat/"
+USGS_STATISTICS_URL = "https://api.waterdata.usgs.gov/statistics/v0/observationNormals"
 CORE_USGS_PARAMETER_CODES = ("00060", "00065", "00010", "63680")
 EXPANDED_USGS_PARAMETER_CODES = (
     "00060",
@@ -157,11 +157,14 @@ class UsgsStatisticsAdapter:
             response = client.get(
                 USGS_STATISTICS_URL,
                 params={
-                    "format": "rdb",
-                    "sites": ",".join(self._settings.usgs_site_ids),
-                    "parameterCd": "00060",
-                    "statReportType": "daily",
-                    "statType": "P25,P50,P75,P90,P95",
+                    "monitoring_location_id": [
+                        normalize_monitoring_location_id(site)[0]
+                        for site in self._settings.usgs_site_ids
+                    ],
+                    "parameter_code": "00060",
+                    "normal_type": "DOY",
+                    "computation_type": "percentile",
+                    "page_size": 1000,
                 },
             )
             response.raise_for_status()
@@ -344,6 +347,10 @@ def parse_usgs_statistics_payload(payload: str) -> list[UsgsFlowStatistic]:
         document = json.loads(payload)
     except json.JSONDecodeError:
         return _parse_usgs_statistics_rdb(payload)
+    if not isinstance(document, dict):
+        raise ValueError("USGS statistics response must be an object")
+    if document.get("type") == "FeatureCollection":
+        return _modern_flow_normals(document)
     statistics: list[UsgsFlowStatistic] = []
 
     for series in document.get("value", {}).get("timeSeries", []):
@@ -376,6 +383,46 @@ def parse_usgs_statistics_payload(payload: str) -> list[UsgsFlowStatistic]:
                     )
 
     return statistics
+
+
+def _modern_flow_normals(document: dict) -> list[UsgsFlowStatistic]:
+    features = document.get("features")
+    if not isinstance(features, list) or document.get("next"):
+        raise ValueError("Malformed or incomplete USGS daily normals")
+    records = {}
+    for feature in features:
+        props = feature["properties"]
+        site = normalize_monitoring_location_id(props["monitoring_location_id"])[1]
+        for series in props["data"]:
+            if (
+                series.get("parameter_code") != "00060"
+                or series.get("parent_statistic_id") != "00003"
+                or series.get("unit_of_measure") not in {"ft^3/s", "ft3/s"}
+            ):
+                continue
+            for row in series["values"]:
+                if (
+                    row.get("time_of_year_type") != "day_of_year"
+                    or row.get("approval_status") != "approved"
+                    or row.get("computation") != "percentile"
+                ):
+                    continue
+                day = date.fromisoformat(f"2000-{row['time_of_year']}")
+                pairs = dict(zip(map(str, row["percentiles"]), row["values"], strict=True))
+                values = [_float_value(pairs.get(str(q))) for q in (25, 50, 75, 90, 95)]
+                if any(v is None or not 0 <= v < float("inf") for v in values):
+                    continue
+                if values != sorted(values):
+                    continue
+                key = site, day.month, day.day
+                record = UsgsFlowStatistic(
+                    site_id=site, month=day.month, day=day.day, unit="ft3/s",
+                    p25=values[0], p50=values[1], p75=values[2], p90=values[3], p95=values[4],
+                )
+                if key in records and records[key] != record:
+                    raise ValueError(f"Conflicting USGS normals for {site} on {day:%m-%d}")
+                records[key] = record
+    return list(records.values())
 
 
 def _parse_usgs_statistics_rdb(payload: str) -> list[UsgsFlowStatistic]:

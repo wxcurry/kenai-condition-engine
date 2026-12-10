@@ -200,7 +200,60 @@ def _spot_rules_html(report: Report) -> str:
 
 
 def _local_context_html(report: Report) -> str:
-    parts = ["<h2>Gauge readings by location</h2>"]
+    parts = []
+    if report.moon_phase:
+        moon = report.moon_phase
+        label = moon.phase or "Unavailable"
+        parts.append(
+            f"<h2>Moon phase</h2><p>{escape(label)} for {moon.alaska_date} (Alaska). "
+            'Does not affect the rating. <a href="https://aa.usno.navy.mil/data/MoonPhases">'
+            "U.S. Naval Observatory</a>.</p>"
+        )
+    if report.lower_kenai_tides:
+        tides = report.lower_kenai_tides
+        parts.append("<h2>Lower Kenai tide predictions</h2><p>Kenai City Pier (NOAA 9455742).")
+        for label, event in (("Next high", tides.next_high), ("Next low", tides.next_low)):
+            if event:
+                time = event.predicted_at.astimezone(ZoneInfo("America/Anchorage"))
+                parts.append(f" {label}: {time:%b %d, %I:%M %p %Z} ({event.height_ft:g} ft MLLW).")
+        parts.append(" Predictions at the pier, not measured currents at a fishing spot.</p>")
+    if report.run_passage:
+        run = report.run_passage
+        parts.append(
+            f"<h2>{escape(run.run)} passage</h2><p>"
+            "River mile 19 sonar. Passage is not catch odds. "
+        )
+        if run.trend != "unavailable":
+            parts.append(f"Recent passage: {run.trend} as of {run.observed_on}. ")
+        else:
+            parts.append("Recent trend unavailable. ")
+        if run.historical_midpoint_start and run.historical_midpoint_end:
+            parts.append(
+                f"Historical midpoint dates: {run.historical_midpoint_start:%b %d} to "
+                f"{run.historical_midpoint_end:%b %d} "
+                f"({len(run.historical_years)} completed seasons). Not a forecast."
+            )
+        parts.append("</p>")
+    if report.kasilof_context:
+        river = report.kasilof_context
+        parts.append("<h2>Kasilof River observations</h2><p>Separate from the Kenai rating. ")
+        if river.gage_height_ft is not None and river.stage_observed_at:
+            t = river.stage_observed_at.astimezone(ZoneInfo("America/Anchorage"))
+            parts.append(
+                f"Gauge height: {river.gage_height_ft:g} ft (USGS {river.gauge_id}, "
+                f"{t:%b %d, %I:%M %p %Z}). Not local depth. "
+            )
+        else:
+            parts.append("Recent gauge height unavailable. ")
+        if river.sockeye_daily_count is None:
+            parts.append("No recent sockeye count in this snapshot.")
+        else:
+            parts.append(
+                f"Sockeye passage: {river.sockeye_daily_count:,} at the RM 8 counter "
+                f"on {river.sockeye_observed_on}."
+            )
+        parts.append("</p>")
+    parts.append("<h2>Gauge readings by location</h2>")
     for location in report.locations:
         gauge = location.gauge_context
         if gauge is None:
@@ -209,6 +262,11 @@ def _local_context_html(report: Report) -> str:
             f"<h3>{escape(location.name)}</h3><p>{escape(gauge.relationship)} "
             f"(USGS {escape(gauge.station_id)}).</p><ul>"
         )
+        percentile = location.water.get("flow_percentile")
+        if isinstance(percentile, int | float):
+            parts.append(f"<li>Flow percentile: {percentile:g} for this date</li>")
+        elif location.water.get("flow_percentile_status") == "unavailable":
+            parts.append("<li>Flow percentile unavailable</li>")
         for change in gauge.stage_changes:
             if change.inches is None:
                 label = "Not enough recent readings"

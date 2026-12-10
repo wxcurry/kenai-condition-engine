@@ -490,6 +490,61 @@ class SpotRulesReport(BaseModel):
     spots: list[SpotRules]
 
 
+class MoonPhase(BaseModel):
+    phase: str | None = None
+    alaska_date: date
+    primary_phase_at: datetime | None = None
+    source_url: str = "https://aa.usno.navy.mil/data/MoonPhases"
+    affects_score: Literal[False] = False
+
+
+class PierTides(BaseModel):
+    station_id: Literal["9455742"] = "9455742"
+    station_name: str = "Kenai City Pier"
+    next_high: TidePrediction | None = None
+    next_low: TidePrediction | None = None
+    datum: Literal["MLLW"] = "MLLW"
+    official_url: str = "https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id=9455742"
+    affects_score: Literal[False] = False
+
+
+class Coverage(BaseModel):
+    id: str
+    water: str
+    reach: str
+    species: str
+    run: str | None = None
+    gauge_id: str | None = None
+    count_station_id: str
+    count_run_id: str
+    count_source_url: str
+    orders_url: str = "https://www.adfg.alaska.gov/sf/EONR/"
+    status: Literal["monitored", "context_only"]
+
+
+class Passage(BaseModel):
+    run: str = "Kenai River late-run sockeye"
+    station_id: Literal["40"] = "40"
+    run_id: Literal["420"] = "420"
+    observed_on: date | None = None
+    trend: Literal["rising", "steady", "fading", "unavailable"] = "unavailable"
+    historical_midpoint_start: date | None = None
+    historical_midpoint_end: date | None = None
+    historical_years: list[int] = Field(default_factory=list)
+    affects_score: Literal[False] = False
+
+
+class KasilofContext(BaseModel):
+    gauge_id: Literal["15242000"] = "15242000"
+    count_station_id: Literal["41"] = "41"
+    run_id: Literal["420"] = "420"
+    gage_height_ft: float | None = None
+    stage_observed_at: datetime | None = None
+    sockeye_daily_count: int | None = None
+    sockeye_observed_on: date | None = None
+    affects_score: Literal[False] = False
+
+
 class Report(BaseModel):
     """App-facing latest report."""
 
@@ -518,6 +573,11 @@ class Report(BaseModel):
     regulations: list[Regulation]
     fish_counts: list[FishCount]
     run_comparisons: list[RunComparison] = Field(default_factory=list)
+    moon_phase: MoonPhase | None = None
+    lower_kenai_tides: PierTides | None = None
+    fishery_coverage: list[Coverage] = Field(default_factory=list)
+    run_passage: Passage | None = None
+    kasilof_context: KasilofContext | None = None
     alerts: list[Alert]
     warnings: list[SourceWarning] = Field(default_factory=list)
     source_health: list[SourceHealth]

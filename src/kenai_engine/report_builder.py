@@ -32,6 +32,7 @@ from kenai_engine.models import (
     UsgsObservation,
     WeatherObservation,
 )
+from kenai_engine.peninsula_context import coverage, moon_phase, pier_tides, sockeye_passage
 from kenai_engine.public_access import FACILITIES
 from kenai_engine.report_context import compare_runs, gauge_context
 from kenai_engine.scoring import FRESHNESS_LIMIT_HOURS, score_conditions
@@ -288,6 +289,9 @@ def build_condition_report(
         ]
 
     comparison_history = fish_history if fish_history is not None else (fish_counts or [])
+    alaska_day = generated_at.astimezone(ZoneInfo("America/Anchorage")).date()
+    if not _source_is_usable(active_source_health, "adfg_fish_counts"):
+        comparison_history = []
     report = Report(
         schema_version=SCHEMA_VERSION,
         engine_version=ENGINE_VERSION,
@@ -331,12 +335,14 @@ def build_condition_report(
         emergency_orders=active_regulations,
         regulations=active_regulations,
         fish_counts=active_fish_counts,
-        run_comparisons=compare_runs(
-            generated_at.astimezone(ZoneInfo("America/Anchorage")).date(),
-            comparison_history
-            if _source_is_usable(active_source_health, "adfg_fish_counts")
-            else [],
+        run_comparisons=compare_runs(alaska_day, comparison_history),
+        moon_phase=moon_phase(generated_at),
+        lower_kenai_tides=(
+            pier_tides(generated_at, active_tides)
+            if _source_is_usable(active_source_health, "noaa_tides") else None
         ),
+        fishery_coverage=coverage(),
+        run_passage=sockeye_passage(alaska_day, comparison_history),
         alerts=active_alerts,
         warnings=warnings,
         source_health=active_source_health,
@@ -553,8 +559,14 @@ def _build_locations(
         location_notes = [
             *site_usgs_notes,
             *fallback_usgs_notes,
-            *[note for note in notes if not note.startswith("USGS 000")],
+            *[note for note in notes if not note.startswith(("USGS 000", "USGS flow percentile:"))],
         ]
+        if local_score_input.flow_percentile is not None:
+            location_notes.append(
+                f"USGS flow percentile: {local_score_input.flow_percentile:g} for this date."
+            )
+        elif flow is not None:
+            location_notes.append("USGS flow percentile unavailable for this gauge and date.")
         if not observations:
             location_notes = [
                 "No current USGS water reading matched this location; confidence reduced.",
@@ -579,6 +591,11 @@ def _build_locations(
                     "nwis_site_id": location.get("nwis_site_id")
                     or (flow.site_id if flow else None),
                     "discharge_cfs": flow.value if flow else None,
+                    "flow_percentile": local_score_input.flow_percentile,
+                    "flow_percentile_status": (
+                        "available" if local_score_input.flow_percentile is not None
+                        else "unavailable"
+                    ),
                     "gage_height_ft": stage.value if stage else None,
                     "stage_observed_at": stage.observed_at.isoformat() if stage else None,
                     "water_temp_c": temp.value if temp and _is_celsius(temp.unit) else None,
@@ -1175,12 +1192,13 @@ def _current_flow_percentile(
     flow_observation = latest_observations.get("00060")
     if flow_observation is None:
         return None
+    alaska_day = generated_at.astimezone(ZoneInfo("America/Anchorage")).date()
     matching_stats = [
         statistic
         for statistic in statistics
         if statistic.site_id == flow_observation.site_id
-        and statistic.month == generated_at.month
-        and statistic.day == generated_at.day
+        and statistic.month == alaska_day.month
+        and statistic.day == alaska_day.day
     ]
     if not matching_stats:
         return None
