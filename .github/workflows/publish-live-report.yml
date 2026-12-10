@@ -9,6 +9,8 @@ on:
     paths:
       - ".github/workflows/publish-live-report.yml"
       - "data/config/**"
+      - "data/public/assets/**"
+      - "data/public/index.html"
       - "pyproject.toml"
       - "src/**"
 
