@@ -1,251 +1,5 @@
 [
   {
-    "at": "2026-12-09T20:58:04.452144+00:00",
-    "expires_at": "2026-12-10T02:58:04.452144Z",
-    "spots": {
-      "cooper_landing_upper_kenai": {
-        "nws_check": {
-          "checked_at": "2026-12-09T20:57:58.902513Z",
-          "point": "60.4890,-149.8340",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 74,
-        "status": "good",
-        "station": "15258000",
-        "stage_ft": 6.8,
-        "observed_at": "2026-12-09T20:00:00+00:00",
-        "stage_observed_at": "2026-12-09T20:00:00+00:00"
-      },
-      "russian_river_confluence": {
-        "nws_check": {
-          "checked_at": "2026-12-09T20:57:59.052303Z",
-          "point": "60.4890,-149.9690",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266010",
-        "stage_ft": null,
-        "observed_at": null,
-        "stage_observed_at": null
-      },
-      "middle_kenai_skilak_outlet": {
-        "nws_check": {
-          "checked_at": "2026-12-09T20:57:59.271290Z",
-          "point": "60.4770,-150.4700",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 80,
-        "status": "good",
-        "station": "15266110",
-        "stage_ft": 7.07,
-        "observed_at": "2026-12-09T20:30:00+00:00",
-        "stage_observed_at": "2026-12-09T20:30:00+00:00"
-      },
-      "soldotna": {
-        "nws_check": {
-          "checked_at": "2026-12-09T20:57:59.538175Z",
-          "point": "60.4870,-151.0580",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 6.11,
-        "observed_at": "2026-12-09T20:00:00+00:00",
-        "stage_observed_at": "2026-12-09T20:00:00+00:00"
-      },
-      "lower_kenai_tidewater": {
-        "nws_check": {
-          "checked_at": "2026-12-09T20:57:59.799710Z",
-          "point": "60.5530,-151.2580",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 6.11,
-        "observed_at": "2026-12-09T20:00:00+00:00",
-        "stage_observed_at": "2026-12-09T20:00:00+00:00"
-      },
-      "kenai_river_mouth": {
-        "nws_check": {
-          "checked_at": "2026-12-09T20:57:59.999001Z",
-          "point": "60.5540,-151.2700",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 6.11,
-        "observed_at": "2026-12-09T20:00:00+00:00",
-        "stage_observed_at": "2026-12-09T20:00:00+00:00"
-      },
-      "izaak_walton": {
-        "nws_check": {
-          "checked_at": "2026-12-09T20:58:00.269771Z",
-          "point": "60.5358,-150.7509",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 6.11,
-        "observed_at": "2026-12-09T20:00:00+00:00",
-        "stage_observed_at": "2026-12-09T20:00:00+00:00"
-      },
-      "morgans_landing": {
-        "nws_check": {
-          "checked_at": "2026-12-09T20:58:00.578413Z",
-          "point": "60.5003,-150.8660",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 6.11,
-        "observed_at": "2026-12-09T20:00:00+00:00",
-        "stage_observed_at": "2026-12-09T20:00:00+00:00"
-      },
-      "funny_river_srs": {
-        "nws_check": {
-          "checked_at": "2026-12-09T20:58:00.821296Z",
-          "point": "60.4945,-150.8618",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 6.11,
-        "observed_at": "2026-12-09T20:00:00+00:00",
-        "stage_observed_at": "2026-12-09T20:00:00+00:00"
-      },
-      "gilman_river_center": {
-        "nws_check": {
-          "checked_at": "2026-12-09T20:58:01.091389Z",
-          "point": "60.4797,-151.0417",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 6.11,
-        "observed_at": "2026-12-09T20:00:00+00:00",
-        "stage_observed_at": "2026-12-09T20:00:00+00:00"
-      },
-      "soldotna_creek_park": {
-        "nws_check": {
-          "checked_at": "2026-12-09T20:58:01.522571Z",
-          "point": "60.4836,-151.0586",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 6.11,
-        "observed_at": "2026-12-09T20:00:00+00:00",
-        "stage_observed_at": "2026-12-09T20:00:00+00:00"
-      },
-      "visitor_center_boardwalk": {
-        "nws_check": {
-          "checked_at": "2026-12-09T20:58:01.710323Z",
-          "point": "60.4762,-151.0837",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 6.11,
-        "observed_at": "2026-12-09T20:00:00+00:00",
-        "stage_observed_at": "2026-12-09T20:00:00+00:00"
-      },
-      "centennial_park": {
-        "nws_check": {
-          "checked_at": "2026-12-09T20:58:01.873920Z",
-          "point": "60.4789,-151.0969",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 6.11,
-        "observed_at": "2026-12-09T20:00:00+00:00",
-        "stage_observed_at": "2026-12-09T20:00:00+00:00"
-      },
-      "big_eddy": {
-        "nws_check": {
-          "checked_at": "2026-12-09T20:58:02.247183Z",
-          "point": "60.5070,-151.1207",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 6.11,
-        "observed_at": "2026-12-09T20:00:00+00:00",
-        "stage_observed_at": "2026-12-09T20:00:00+00:00"
-      },
-      "pillars_launch": {
-        "nws_check": {
-          "checked_at": "2026-12-09T20:58:02.453671Z",
-          "point": "60.5343,-151.0961",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 6.11,
-        "observed_at": "2026-12-09T20:00:00+00:00",
-        "stage_observed_at": "2026-12-09T20:00:00+00:00"
-      },
-      "cunningham_park": {
-        "nws_check": {
-          "checked_at": "2026-12-09T20:58:02.747057Z",
-          "point": "60.5414,-151.1834",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 6.11,
-        "observed_at": "2026-12-09T20:00:00+00:00",
-        "stage_observed_at": "2026-12-09T20:00:00+00:00"
-      }
-    }
-  },
-  {
     "at": "2026-12-10T09:36:45.585065+00:00",
     "expires_at": "2026-12-10T15:36:45.585065Z",
     "spots": {
@@ -1904,6 +1658,396 @@
         "stage_ft": 6.14,
         "observed_at": "2026-12-12T14:00:00+00:00",
         "stage_observed_at": "2026-12-12T14:00:00+00:00"
+      }
+    }
+  },
+  {
+    "at": "2026-12-13T05:57:40.857323+00:00",
+    "expires_at": "2026-12-13T11:57:40.857323Z",
+    "spots": {
+      "cooper_landing_upper_kenai": {
+        "nws_check": {
+          "checked_at": "2026-12-13T05:57:36.973624Z",
+          "point": "60.4890,-149.8340",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Winter Weather Advisory",
+              "area": "NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-12T18:01:00-09:00",
+              "expires": "2026-12-12T22:00:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 68,
+        "status": "fair",
+        "station": "15258000",
+        "stage_ft": 6.66,
+        "observed_at": "2026-12-13T05:00:00+00:00",
+        "stage_observed_at": "2026-12-13T05:00:00+00:00"
+      },
+      "russian_river_confluence": {
+        "nws_check": {
+          "checked_at": "2026-12-13T05:57:37.146010Z",
+          "point": "60.4890,-149.9690",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Winter Weather Advisory",
+              "area": "NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-12T18:01:00-09:00",
+              "expires": "2026-12-12T22:00:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 68,
+        "status": "fair",
+        "station": "15266010",
+        "stage_ft": null,
+        "observed_at": null,
+        "stage_observed_at": null
+      },
+      "middle_kenai_skilak_outlet": {
+        "nws_check": {
+          "checked_at": "2026-12-13T05:57:37.288520Z",
+          "point": "60.4770,-150.4700",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Winter Weather Advisory",
+              "area": "NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-12T18:01:00-09:00",
+              "expires": "2026-12-12T22:00:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 76,
+        "status": "good",
+        "station": "15266110",
+        "stage_ft": 7.0,
+        "observed_at": "2026-12-13T05:30:00+00:00",
+        "stage_observed_at": "2026-12-13T05:30:00+00:00"
+      },
+      "soldotna": {
+        "nws_check": {
+          "checked_at": "2026-12-13T05:57:37.404636Z",
+          "point": "60.4870,-151.0580",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Winter Weather Advisory",
+              "area": "NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-12T18:01:00-09:00",
+              "expires": "2026-12-12T22:00:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 68,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.05,
+        "observed_at": "2026-12-13T05:00:00+00:00",
+        "stage_observed_at": "2026-12-13T05:00:00+00:00"
+      },
+      "lower_kenai_tidewater": {
+        "nws_check": {
+          "checked_at": "2026-12-13T05:57:37.527910Z",
+          "point": "60.5530,-151.2580",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Winter Weather Advisory",
+              "area": "NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-12T18:01:00-09:00",
+              "expires": "2026-12-12T22:00:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 63,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.05,
+        "observed_at": "2026-12-13T05:00:00+00:00",
+        "stage_observed_at": "2026-12-13T05:00:00+00:00"
+      },
+      "kenai_river_mouth": {
+        "nws_check": {
+          "checked_at": "2026-12-13T05:57:37.650207Z",
+          "point": "60.5540,-151.2700",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Winter Weather Advisory",
+              "area": "NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-12T18:01:00-09:00",
+              "expires": "2026-12-12T22:00:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 63,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.05,
+        "observed_at": "2026-12-13T05:00:00+00:00",
+        "stage_observed_at": "2026-12-13T05:00:00+00:00"
+      },
+      "izaak_walton": {
+        "nws_check": {
+          "checked_at": "2026-12-13T05:57:37.776723Z",
+          "point": "60.5358,-150.7509",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Winter Weather Advisory",
+              "area": "NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-12T18:01:00-09:00",
+              "expires": "2026-12-12T22:00:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 68,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.05,
+        "observed_at": "2026-12-13T05:00:00+00:00",
+        "stage_observed_at": "2026-12-13T05:00:00+00:00"
+      },
+      "morgans_landing": {
+        "nws_check": {
+          "checked_at": "2026-12-13T05:57:37.904216Z",
+          "point": "60.5003,-150.8660",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Winter Weather Advisory",
+              "area": "NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-12T18:01:00-09:00",
+              "expires": "2026-12-12T22:00:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 68,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.05,
+        "observed_at": "2026-12-13T05:00:00+00:00",
+        "stage_observed_at": "2026-12-13T05:00:00+00:00"
+      },
+      "funny_river_srs": {
+        "nws_check": {
+          "checked_at": "2026-12-13T05:57:38.020809Z",
+          "point": "60.4945,-150.8618",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Winter Weather Advisory",
+              "area": "NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-12T18:01:00-09:00",
+              "expires": "2026-12-12T22:00:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 68,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.05,
+        "observed_at": "2026-12-13T05:00:00+00:00",
+        "stage_observed_at": "2026-12-13T05:00:00+00:00"
+      },
+      "gilman_river_center": {
+        "nws_check": {
+          "checked_at": "2026-12-13T05:57:38.140027Z",
+          "point": "60.4797,-151.0417",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Winter Weather Advisory",
+              "area": "NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-12T18:01:00-09:00",
+              "expires": "2026-12-12T22:00:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 68,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.05,
+        "observed_at": "2026-12-13T05:00:00+00:00",
+        "stage_observed_at": "2026-12-13T05:00:00+00:00"
+      },
+      "soldotna_creek_park": {
+        "nws_check": {
+          "checked_at": "2026-12-13T05:57:38.260883Z",
+          "point": "60.4836,-151.0586",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Winter Weather Advisory",
+              "area": "NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-12T18:01:00-09:00",
+              "expires": "2026-12-12T22:00:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 68,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.05,
+        "observed_at": "2026-12-13T05:00:00+00:00",
+        "stage_observed_at": "2026-12-13T05:00:00+00:00"
+      },
+      "visitor_center_boardwalk": {
+        "nws_check": {
+          "checked_at": "2026-12-13T05:57:38.381572Z",
+          "point": "60.4762,-151.0837",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Winter Weather Advisory",
+              "area": "NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-12T18:01:00-09:00",
+              "expires": "2026-12-12T22:00:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 68,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.05,
+        "observed_at": "2026-12-13T05:00:00+00:00",
+        "stage_observed_at": "2026-12-13T05:00:00+00:00"
+      },
+      "centennial_park": {
+        "nws_check": {
+          "checked_at": "2026-12-13T05:57:38.503404Z",
+          "point": "60.4789,-151.0969",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Winter Weather Advisory",
+              "area": "NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-12T18:01:00-09:00",
+              "expires": "2026-12-12T22:00:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 68,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.05,
+        "observed_at": "2026-12-13T05:00:00+00:00",
+        "stage_observed_at": "2026-12-13T05:00:00+00:00"
+      },
+      "big_eddy": {
+        "nws_check": {
+          "checked_at": "2026-12-13T05:57:38.632329Z",
+          "point": "60.5070,-151.1207",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Winter Weather Advisory",
+              "area": "NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-12T18:01:00-09:00",
+              "expires": "2026-12-12T22:00:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 68,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.05,
+        "observed_at": "2026-12-13T05:00:00+00:00",
+        "stage_observed_at": "2026-12-13T05:00:00+00:00"
+      },
+      "pillars_launch": {
+        "nws_check": {
+          "checked_at": "2026-12-13T05:57:38.751026Z",
+          "point": "60.5343,-151.0961",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Winter Weather Advisory",
+              "area": "NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-12T18:01:00-09:00",
+              "expires": "2026-12-12T22:00:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 63,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.05,
+        "observed_at": "2026-12-13T05:00:00+00:00",
+        "stage_observed_at": "2026-12-13T05:00:00+00:00"
+      },
+      "cunningham_park": {
+        "nws_check": {
+          "checked_at": "2026-12-13T05:57:38.868109Z",
+          "point": "60.5414,-151.1834",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Winter Weather Advisory",
+              "area": "NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-12T18:01:00-09:00",
+              "expires": "2026-12-12T22:00:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 63,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.05,
+        "observed_at": "2026-12-13T05:00:00+00:00",
+        "stage_observed_at": "2026-12-13T05:00:00+00:00"
       }
     }
   }
