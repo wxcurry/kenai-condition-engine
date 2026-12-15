@@ -288,6 +288,71 @@ async function checkRecovery(page) {
   assert.match(await live.locator("pre").textContent(),/DATED FISHING BRIEF/)
 }
 
+async function checkJourney(browser) {
+  const page = await testPage(browser,{viewport:{width:320,height:760},timezoneId:"Asia/Tokyo"})
+  page.setDefaultTimeout(8000)
+  const requests = []
+  page.on("request",r=>requests.push(r.url()+" "+(r.postData()||"")))
+  await page.route(readings,route=>route.fulfill({status:503}))
+  await page.goto(base.href+"#itinerary")
+  const panel = page.locator("#itinerary")
+  const field = name=>panel.locator("[data-journey="+name+"]")
+  await field("state").selectOption("Booked")
+  const day="2027-07-01T", next="2027-07-02T"
+  for (const [key,value] of Object.entries({
+    operator:"PrivateTestCharter",checkin:day+"06:30",sailing:day+"07:00",
+    return:day+"15:00",processor:"PrivateTestProcessor",transfer:"30",intake:day+"14:00",collection:next+"07:30",cutoff:day+"15:30",
+    freeze:"960",pickup:next+"08:00",close:next+"09:00",carrier:"Flight",drive:"90",
+    carrierCutoff:next+"09:30",alternate:"Town visit",available:day+"08:00",outbound:"15",
+    start:day+"08:15",end:day+"12:00",back:"25",fixed:day+"12:25"
+  })) await field(key).fill(value)
+  await page.locator("#charters summary").click()
+  for (const [key,value] of Object.entries({finished:"40",payload:"25",gross:"23",tare:"2",coolant:"1"}))
+    await page.locator("#packing [name="+key+"]").fill(value)
+  await page.locator("#attachBoxes").check()
+  await page.locator("#saveJourney").click()
+  const result = page.locator("#journeyResult")
+  assert.match(await result.innerText(),/Entered times fit[\s\S]*2 boxes/)
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  await page.reload()
+  await page.locator("#library summary").click()
+  await page.getByRole("button",{name:"Edit a copy"}).click()
+  assert.equal(await field("operator").inputValue(),"PrivateTestCharter")
+  await field("state").selectOption("Delayed")
+  await field("revised").fill(day+"15:10")
+  await panel.getByText("Check timing",{exact:true}).click()
+  assert.match(await result.innerText(),/Missed by 10 min/)
+  await field("state").selectOption("Canceled")
+  assert.ok(await result.isHidden())
+  await page.locator("#saveJourney").click()
+  assert.match(await result.innerText(),/Charter canceled[\s\S]*Backup times fit/)
+  assert.equal(await page.locator("#library pre").count(),2)
+  assert.match(await page.locator("#library pre").last().textContent(),/Entered times fit/)
+  const file = page.waitForEvent("download")
+  await page.locator("#downloadJourney").click()
+  const downloaded = await file
+  assert.equal(downloaded.suggestedFilename(),"charter-2027-07-01.txt")
+  assert.match(require("node:fs").readFileSync(await downloaded.path(),"utf8"),/Charter canceled/)
+  await downloaded.delete()
+  const originalText = await page.locator("#printout").textContent()
+  await page.evaluate(()=>{window.print=()=>{window.printed=document.querySelector("#printout").textContent}})
+  await page.locator("#printJourney").click()
+  assert.match(await page.evaluate(()=>window.printed),/PrivateTestCharter/)
+  assert.equal(await page.locator("#printout").textContent(),originalText)
+  assert.ok(requests.every(r=>!r.includes("PrivateTest")))
+  await page.locator("#offline").click()
+  await page.getByText(/Offline reader ready/).waitFor()
+  await page.reload()
+  await page.context().setOffline(true)
+  await page.reload()
+  await page.getByText(/Saved trips · Offline/).first().waitFor()
+  assert.match(await page.locator("pre").first().textContent(),/Charter canceled/)
+  await page.locator("summary").first().click()
+  await page.locator("button").first().click()
+  assert.equal(await page.locator("details").count(),1)
+  await page.close()
+}
+
 async function checkPacking(page) {
   const panel = page.locator("#charters")
   await panel.locator("summary").click()
@@ -630,6 +695,8 @@ async function main() {
       await checkPublicationGap(browser)
       console.log("Expired publication recovery and edit cancellation passed")
     }
+    await checkJourney(browser)
+    console.log("Charter cutoff, disruption, local and offline copies passed")
     await checkReference(browser)
     console.log("No-script references, delayed readings and keyboard navigation passed")
     const routes = await testPage(browser,{viewport:{width:320,height:750},hasTouch:true,isMobile:true})

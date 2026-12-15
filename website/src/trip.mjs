@@ -41,7 +41,7 @@ function alaskaOffset(instant) {
   return Date.parse(local) - instant
 }
 
-function alaskaInstant(day, time) {
+export function alaskaInstant(day, time) {
   const wall = Date.parse(day + "T" + time + "Z")
   if (!Number.isFinite(wall) || new Date(wall).toISOString().slice(0,16)!==day+"T"+time) return null
   // Try both sides of a possible transition. A skipped time has no match, a repeated time two.

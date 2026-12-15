@@ -112,9 +112,25 @@ Choose **Charters & packing** or open [Homer charters and fish packing](http://1
 The operator links are research leads. Confirm details directly. The box
 estimator uses finished weight and the smaller of rated payload and gross
 limit less box and coolant. Enter all five weights in the same unit, including
-explicit zeros. Changing units clears them. These inputs stay out of trip
-saves, URLs and engine requests. The [private quote review](../docs/design/peninsula-website/quotes.md)
+explicit zeros. Changing units clears them. Weights are attached to a charter copy only
+when explicitly selected. They stay out of fishing briefs, URLs and engine requests. The [private quote review](../docs/design/peninsula-website/quotes.md)
 is separate. No public prices, seat inventory or booking are enabled.
+
+## Charter itinerary
+
+Choose **Charter itinerary** or open [Charter to freezer](http://127.0.0.1:8766/#itinerary).
+Enter dated Alaska times for the booking, processor windows, frozen pickup
+and carrier acceptance. Include unloading, transport and buffer minutes.
+A delayed or rerouted charter needs its own revised return. Canceled trips
+skip the catch handoff. Enter an independent backup and return buffer.
+The earlier carrier deadline or fixed commitment limits the backup.
+
+The form works without fishing readings. All times and reservations are
+user estimates. Confirm cutoffs, storage, rules and transport directly.
+Attach the packing estimate only if needed. Saving adds a browser-local
+copy under Saved trips. Editing never changes an earlier copy. Print
+and download include the private entries. Delete downloads separately.
+Enable the offline reader before disconnecting to view or delete copies.
 
 ## Saved trips and recovery
 

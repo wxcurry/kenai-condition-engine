@@ -203,3 +203,12 @@ dialog::backdrop{background:#21120988}
 .operators a{margin-top:auto;min-height:44px;display:flex;align-items:center}
 #packing .fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));align-items:end}
 #packing output:not(:empty){display:block;margin-top:14px;background:white;padding:12px;border-radius:8px;color:#184e42;font-weight:bold}
+
+#itinerary fieldset{min-width:0;border:1px solid #d8c6b9;border-radius:10px;padding:14px;margin:18px 0;background:var(--cream)}
+#itinerary legend{font:22px Georgia;padding:0 6px}
+#itinerary .fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));align-items:end;gap:12px}
+#itinerary label{min-width:0}
+#itinerary .attach{display:flex;align-items:center;gap:10px;min-height:44px}
+#attachBoxes{width:22px;height:22px;flex:none;margin:0}
+#journeyResult{padding:14px;background:var(--cream);border-radius:10px}
+#itinerary .actions button{height:auto;min-height:46px;padding:10px 16px;margin-top:4px}

@@ -1,5 +1,19 @@
 # 10 · A day on the Peninsula and a backup plan
 
+## P24 · Charter handoff
+
+The [local itinerary](../../../website/README.md#charter-itinerary) evaluates
+entered constraints without making a booking. Elapsed minutes use Alaska
+instants and reject skipped or ambiguous local times. Intake and pickup
+windows include their endpoints. A missed handoff stops dependent estimates.
+Arriving before intake requires a storage or timing check. Never assume
+a processor can hold fish or a carrier will accept a package.
+
+Use a new copy for a disruption. Verify that a delayed return missing
+intake by ten minutes blocks pickup, cancellation leaves the original booking
+intact, and an independent backup respects the earlier fixed commitment.
+No itinerary field enters the hourly publication, public links or engine queries.
+
 ## I1 · Activity catalog
 
 Organize activities around departure hubs and verified travel connections. An activity is a dated opportunity with time, suitability and access constraints. A place may host several activities with different opening hours, costs and rules.

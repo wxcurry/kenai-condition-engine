@@ -34,6 +34,7 @@ ASSETS = {
             "brief.mjs",
             "contract.mjs",
             "library.mjs",
+            "itinerary.mjs",
             "trip.mjs",
         )
     },
