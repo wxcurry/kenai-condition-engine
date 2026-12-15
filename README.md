@@ -1,0 +1,33 @@
+# Kenai Peninsula Decision Engine
+
+The standalone browser project for the Kenai Peninsula trip planner. Phase 0 tests
+the engine handoff using synthetic records. This is a developer preview only.
+
+## Local checks
+
+Run `node --test` then `python3 -m http.server 8766 --bind 127.0.0.1` from
+this folder. Open [the local preview](http://127.0.0.1:8766/). No account, install,
+SDK or external feed is required. The fixture includes an intentional zero and two
+observation dates. Use the scenario selector to check winter and failed-source states.
+
+## Project handoff
+
+- [Master plan](../../../.codex/worktrees/peninsula-plan/kenai-condition-engine/docs/design/peninsula-website/README.md)
+- [Phase 0 evidence and remaining gates](../../../.codex/worktrees/peninsula-plan/kenai-condition-engine/docs/design/peninsula-website/phase-0.md)
+- [First build specification](../../../.codex/worktrees/peninsula-plan/kenai-condition-engine/docs/design/peninsula-website/16-pilot.md)
+
+These local links assume the sibling engine worktree on this Mac. Its branch is
+`codex/peninsula-phase-0`. The portable plan path in the engine repo is
+`docs/design/peninsula-website/`. Keep that as the single master copy.
+
+For each of `summer`, `winter` and `outage`, run
+`python -m kenai_engine.peninsula fixture summer` (substitute the scenario) in the
+engine environment. Verify the printed directory with `python -m kenai_engine.peninsula
+verify RELEASE`. Copy only its synthetic `web/v1/manifest.json` and
+`web/v1/evidence.json` to `fixtures/SCENARIO/`. Run the tests before consuming.
+The digest detects accidental mismatch, it does not establish publisher identity.
+
+Phase 1 will center the planner on destination or “Help me choose,” one date or a
+range, activity and optional departure town. Offer check-in or return deadlines and
+mobility constraints when relevant. A trip search returns choices and limitations.
+There is no inventory or reservation service.
