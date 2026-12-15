@@ -122,3 +122,14 @@ test("private calendar rechecks convert Alaska times without sharing itinerary d
   for (const value of ["2025-12-31T12:00","2026-12-15T12:00","2026-12-14T12:00",
     "2026-03-08T02:15","2026-11-01T01:15","bad"]) assert.throws(()=>reminder(plan,value,now))
 })
+
+test("a same-day reminder respects the return deadline even without a departure",()=>{
+  const now = Date.parse("2026-01-01T00:00Z")
+  const plan = {...trip,departure:"",deadline:"13:00"}
+  assert.match(reminder(plan,trip.start+"T12:59",now),/BEGIN:VEVENT/)
+  for (const time of ["13:00","14:00"]) {
+    assert.throws(()=>reminder(plan,trip.start+"T"+time,now),/return/)
+  }
+  assert.throws(()=>reminder({...plan,departure:"15:00"},trip.start+"T14:00",now),/return/)
+  assert.throws(()=>reminder(plan,"2026-02-30T10:00",now))
+})

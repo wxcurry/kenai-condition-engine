@@ -83,7 +83,8 @@ It never caches the live feed. A text download works without browser storage.
 Clearing site data removes the reader and saves.
 
 In **Trip brief**, choose **Set a recheck reminder** to download a calendar
-event for a future Alaska time. Import it and check your calendar’s alert
+event for a future Alaska time. On the start date it must precede any
+departure or return time you entered. Import it and check your calendar’s alert
 settings. The calendar controls delivery and sync. The file omits the
 itinerary, saved inputs and source readings. Change imported events manually
 after trip edits. The planner never sends an outbound alert.

@@ -43,7 +43,7 @@ function alaskaOffset(instant) {
 
 function alaskaInstant(day, time) {
   const wall = Date.parse(day + "T" + time + "Z")
-  if (!Number.isFinite(wall)) return null
+  if (!Number.isFinite(wall) || new Date(wall).toISOString().slice(0,16)!==day+"T"+time) return null
   // Try both sides of a possible transition. A skipped time has no match, a repeated time two.
   const dayMs = 86400000
   const offsets = new Set([alaskaOffset(wall - dayMs),alaskaOffset(wall + dayMs)])
@@ -197,6 +197,8 @@ export function reminder(trip, local, now = Date.now()) {
   const instant = alaskaInstant(day,clock)
   if (instant===null) throw Error("Choose another time. The Alaska clock change skips or repeats this time.")
   if (instant<=now) throw Error("Choose a future time.")
+  if (day===trip.start && trip.deadline && clock>=trip.deadline)
+    throw Error("Choose a reminder before your return deadline.")
   if (day>trip.start || (day===trip.start && trip.departure && clock>=trip.departure))
     throw Error("Choose a reminder before departure or on an earlier date.")
   const stamp = value=>new Date(value).toISOString().slice(0,19).replace(/[-:]/g,"")+"Z"
