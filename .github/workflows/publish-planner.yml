@@ -1,19 +1,37 @@
 name: Publish planner readings
 on:
   workflow_dispatch:
+    inputs:
+      test_notification:
+        description: "Test failure delivery only (intentionally fails without publishing)"
+        type: boolean
+        default: false
   schedule:
-    - cron: "11 * * * *"
+    - cron: "49 * * * *"
 
 permissions:
   contents: read
 
-concurrency:
-  group: kenai-planner-publisher
-  cancel-in-progress: false
-
 jobs:
+  notification-test:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.test_notification
+    permissions: {}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Intentional notification test without publication
+        run: |
+          echo "::error::Intentional planner notification test. No readings were collected or changed."
+          exit 1
+
   publish:
-    if: github.ref == 'refs/heads/main' && vars.KENAI_PLANNER_ENABLED == 'true'
+    if: github.ref == 'refs/heads/main' && vars.KENAI_PLANNER_ENABLED == 'true' && !inputs.test_notification
+    concurrency:
+      group: kenai-planner-publisher
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      actions: read
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -32,3 +50,10 @@ jobs:
         env:
           PUBLISH_TOKEN: ${{ secrets.KENAI_PLANNER_PUBLISH_TOKEN }}
         run: python .github/scripts/publish-planner.py "$RUNNER_TEMP/issue.json"
+      - name: Check hourly schedule after publication
+        if: github.event_name == 'schedule' && github.run_attempt == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/publish-planner.yml/runs?event=schedule&branch=main&per_page=2" > "$RUNNER_TEMP/schedule.json"
+          python .github/scripts/publish-planner.py --check-schedule "$RUNNER_TEMP/schedule.json"

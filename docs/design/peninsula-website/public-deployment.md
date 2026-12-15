@@ -6,8 +6,8 @@ Keep public traffic disabled until the pilot and support checks below are met.
 
 ## Deployment
 
-- GitHub Actions runs [Publish planner readings](../../../.github/workflows/publish-planner.yml)
-  hourly at minute 11 or by dispatch on main. Set repository variable
+- GitHub Actions schedules [Publish planner readings](../../../.github/workflows/publish-planner.yml)
+  hourly at minute 49 or by dispatch on main. Set repository variable
   `KENAI_PLANNER_ENABLED` to `false` to stop new jobs. Cancel any running job
   separately. Only this serialized writer may promote an issue.
 - The job sends the [approved projection](contract.md) to the separate
@@ -158,8 +158,18 @@ Inspect each Actions summary for release, deadline and source status.
 A warning flags failed receipts or less than 75 minutes of remaining coverage.
 A successful readback verifies storage at the responding edge only. Check
 the actual planner separately. A missing run produces no job warning.
-Confirm a scheduled run, assign someone to monitor gaps and verify alert
-delivery before public launch. Use the earliest applicable
+After a scheduled publication the job compares the last two scheduled start
+times. A gap over 75 minutes fails the run after storage verification. Manual
+refreshes and drills do not count. Check the first two scheduled starts and
+their hosted release IDs. Assign someone to monitor gaps independently since
+the check cannot run during a scheduler outage.
+
+To test GitHub Actions failure delivery, dispatch the workflow on main with
+`test_notification=true`. Only the intentional failure job should run. Match
+its run ID to the received notification and confirm publication was skipped.
+Check that the account receiving scheduled failures is the last editor of
+the [cron expression](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+Warnings alone do not trigger a failed run. Use the earliest applicable
 report, gauge or tide deadline. Never reset it on refresh.
 
 On a bad promotion, stop promotion and restore a compatible application and

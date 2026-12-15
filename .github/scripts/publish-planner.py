@@ -56,7 +56,25 @@ def report(issue):
             print("\n".join(rows), file=output)
 
 
+def check_schedule(history, run_id):
+    # The Actions API query excludes manual refreshes and notification tests.
+    runs = history["workflow_runs"]
+    if not runs or runs[0]["id"] != run_id or not runs[0]["run_started_at"]:
+        raise RuntimeError("Cannot verify the current scheduled planner run")
+    if len(runs) == 1:
+        print("First scheduled planner run. An hourly interval requires two starts.")
+        return
+    current, previous = (datetime.fromisoformat(r["run_started_at"]) for r in runs[:2])
+    minutes = (current - previous).total_seconds() / 60
+    print(f"Scheduled planner starts were {minutes:.1f} minutes apart.")
+    if not 0 < minutes <= 75:
+        raise RuntimeError("Planner published, but scheduled starts were outside hourly tolerance")
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "--check-schedule":
+        check_schedule(json.loads(Path(sys.argv[2]).read_bytes()), int(os.environ["GITHUB_RUN_ID"]))
+        sys.exit(0)
     raw = Path(sys.argv[1]).read_bytes()
     with httpx.Client(
         headers={"Authorization": "Bearer " + os.environ["PUBLISH_TOKEN"]},

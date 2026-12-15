@@ -178,3 +178,23 @@ def test_release_confirmation_retries_reads_only(monkeypatch, tmp_path):
     assert "| usgs | failed |" in summary.read_text()
     with pytest.raises(RuntimeError, match="expired"):
         job["report"]({**issue, "deadline": 0})
+
+
+def test_publisher_detects_missing_schedule_after_refresh(capsys):
+    from pathlib import Path
+    from runpy import run_path
+
+    job = run_path(str(Path(__file__).resolve().parents[1] / ".github/scripts/publish-planner.py"))
+    current = {"id": 2, "run_started_at": "2026-12-15T11:49:00Z"}
+    history = {"workflow_runs": [current]}
+    job["check_schedule"](history, 2)
+    assert "First scheduled" in capsys.readouterr().out
+    with pytest.raises(RuntimeError, match="Cannot verify"):
+        job["check_schedule"](history, 3)
+    prior = {"id": 1, "run_started_at": "2026-12-15T10:49:00Z"}
+    history["workflow_runs"].append(prior)
+    job["check_schedule"](history, 2)
+    assert "60.0 minutes" in capsys.readouterr().out
+    prior["run_started_at"] = "2026-12-15T09:49:00Z"
+    with pytest.raises(RuntimeError, match="hourly tolerance"):
+        job["check_schedule"](history, 2)
