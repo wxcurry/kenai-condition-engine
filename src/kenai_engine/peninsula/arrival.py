@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 import sqlite3
 import sys
 from collections import Counter, defaultdict
@@ -86,9 +87,13 @@ class Observation(Contract):
     @field_validator("observed_at", mode="before")
     @classmethod
     def normalize(cls, value: object) -> datetime:
-        # A numeric string otherwise silently becomes a Unix timestamp.
+        # fromisoformat silently carries invalid offset minutes into the next hour.
         try:
-            if isinstance(value, str) and "T" in value:
+            if isinstance(value, str) and re.fullmatch(
+                r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}(:[0-9]{2}(\.[0-9]{1,6})?)?"
+                r"(Z|[+-][0-9]{2}:[0-5][0-9])",
+                value,
+            ):
                 value = datetime.fromisoformat(value)
             if isinstance(value, datetime) and value.utcoffset() is not None:
                 return value.astimezone(UTC)

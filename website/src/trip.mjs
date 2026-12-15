@@ -119,7 +119,7 @@ function estimate(trip, suffix) {
         facts.push((low===high ? low : low+"–"+high) + " minutes left after travel and buffer, using your estimates.")
       }
     } else if (available < minimum) blocks.push("Not enough time even before travel.")
-  } else if ((!trip.departure || !trip.deadline) && (!trip.end || trip.start===trip.end) &&
+  } else if (!block && (!trip.end || trip.start===trip.end) &&
       Number(travel)+minimum > Number(trip.hours)*60) {
     blocks.push("Not enough time for travel and fishing within your available hours.")
   }

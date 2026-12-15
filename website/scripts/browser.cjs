@@ -2,6 +2,9 @@ const {chromium} = require("playwright")
 const assert = require("node:assert/strict")
 
 const {createHash} = require("node:crypto")
+const launches = new Set(JSON.parse(require("node:child_process").execFileSync("python3", ["-c",
+  'import json; from kenai_engine.public_access import FACILITIES; print(json.dumps([k for k,v in FACILITIES.items() if "boat" in v.modes]))'
+], {cwd:require("node:path").resolve(__dirname,"../../src"),encoding:"utf8"})))
 const base = new URL(process.argv[2] || "http://127.0.0.1:8766/")
 assert.ok(["127.0.0.1","localhost"].includes(base.hostname))
 const readings = "**/api/v1/readings"
@@ -290,7 +293,7 @@ async function checkArrival(page, places) {
     const source = await panel.locator("#facilityCheck a").getAttribute("href")
     assert.ok(source.startsWith("https://"))
     assert.equal(await panel.getByText("Launch",{exact:true}).count(),
-      ["izaak_walton","centennial_park","pillars_launch"].includes(place.id) ? 1 : 0)
+      launches.has(place.id) ? 1 : 0)
     const text = await brief.textContent()
     assert.ok(text.includes(source) && text.includes("https://511.alaska.gov/"))
     assert.doesNotMatch(text, /dipnet-cameras|dipnet-app/)

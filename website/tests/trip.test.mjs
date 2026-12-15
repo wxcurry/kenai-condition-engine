@@ -180,3 +180,14 @@ test("a quiet preference tests the travel allowance without claiming crowd knowl
   assert.match(compare("quiet",{travel41:"65",quietExtra:"0"}),/overlap/)
   assert.doesNotMatch(compare("quiet",{quietExtra:"",travelLimit:"100"}),/fits your allowance/)
 })
+
+test("an ambiguous Alaska clock cannot erase a known hours violation",()=>{
+  for (const [start,departure] of [["2026-03-08","02:15"],["2026-11-01","01:15"]]) {
+    const limits = {start,departure,hours:"1",minimum:"10",travel40:"80",longest40:"90",travel41:"20",longest41:"30"}
+    const [kenai,kasilof] = routeEstimates({...preferences,...limits},rivers)
+    assert.equal(kenai.state,"Blocked")
+    assert.match(kenai.checks.join(" "),/clock change/)
+    assert.equal(kasilof.state,"Planning only")
+    assert.match(compare("cost",limits),/withheld/)
+  }
+})

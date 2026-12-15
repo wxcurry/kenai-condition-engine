@@ -54,6 +54,8 @@ def db(tmp_path):
         dict(facility_id="russian_river_confluence"),
         dict(observed_at=NOW.replace(tzinfo=None)),
         dict(observed_at="1234567890"),
+        dict(observed_at="2026-07-17T10:00:00-07:99"),
+        dict(observed_at="2026-07-11T06:12:23+00:60"),
         dict(observed_at="0001-01-01T01:00:00+08:00"),
         dict(observed_at="2026-07-20T09:00:00"),
         dict(zone=0),
