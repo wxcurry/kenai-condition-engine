@@ -1254,3 +1254,50 @@ def test_method_specific_fishing_confirmations(origin):
     assert check(guided, [drift], departure_day).state == "match"
     assert check(guided, [drift], departure_day, guide_confirmed=False).state == "no_match"
     assert not any(c.fishery for c in catalog.candidates(date(2027, 7, 15), now))
+
+
+def test_wildlife_hold_on_alaska_day(sample, monkeypatch):
+    import json
+
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "website/scripts"))
+    from cloudflare_site import directory_versions
+
+    sample.update(mode="research")
+    sample["places"][0].update(hub="soldotna")
+    sample["activities"][0].update(category="wildlife", listed=True)
+    sample["windows"][0].update(wildlife_reviewed=True)
+    close_for_holiday(sample, "wildlife_hubs", "unknown")
+    with pytest.raises(ValueError, match="Unknown wildlife hub"):
+        parse(sample)
+    close_for_holiday(sample, "wildlife_hubs", "soldotna")
+    catalog = parse(sample)
+    assert decision(catalog).state == "no_match"
+    before = NOW.replace(hour=7, minute=59)
+    versions = directory_versions(catalog, before)
+    for moment, count in [(before, 1), (NOW.replace(hour=8), 0), (NOW.replace(day=18, hour=8), 1)]:
+        body = json.loads(versions[int(moment.timestamp())])
+        assert len(body["items"]) == count
+    assert not ac.directory(catalog, NOW.replace(day=18, hour=7))["items"]
+
+
+def test_seasonal_guide_has_only_broad_reviewed_copy():
+    from kenai_engine.peninsula.wildlife import CHECKED, REVIEW_BY, SEASONS, seasonal_guide
+
+    cards = seasonal_guide(CHECKED, set())
+    assert {s for card in cards for s in card["seasons"]} == set(SEASONS)
+    assert {c["topic"] for c in cards} == {"Exhibits", "Marine life", "Birds", "Salmon"}
+    for card in cards:
+        assert set(card) == {
+            "area",
+            "topic",
+            "seasons",
+            "title",
+            "description",
+            "publisher",
+            "source",
+            "checked",
+            "review_by",
+        }
+        assert card["source"].startswith("https://")
+    assert not seasonal_guide(REVIEW_BY, set())
+    assert not seasonal_guide(CHECKED, {"kachemak_bay", "seward", "soldotna", "cooper_landing"})

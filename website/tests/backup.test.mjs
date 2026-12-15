@@ -47,7 +47,7 @@ const menuHtml = readFileSync(new URL("../index.html",import.meta.url),"utf8")
 
 test("the drive selector offers each reviewed visit once",async t=>{
   const menu = menuHtml.split('id="backupVisit">')[1].split("</select>")[0]
-  const pairs = Array.from(menu.matchAll(/<option value="([^"]+)" data-scope="([^"]+)"(?: data-admission="([^"]+)")?/g))
+  const pairs = Array.from(menu.matchAll(/<option value="([^"]+)"(?: data-wildlife hidden disabled)? data-scope="([^"]+)"(?: data-admission="([^"]+)")?/g))
   const options = pairs.map(m=>m[1])
   assert.ok(options.length > 0)
   assert.equal(new Set(options).size,options.length)

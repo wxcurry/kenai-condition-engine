@@ -4,19 +4,27 @@ import argparse
 import json
 import re
 import shutil
-from datetime import datetime, time
+from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
 from cloudflare_trial import SITE, copy_assets, runtime
 
 from kenai_engine.peninsula.activity_catalog import DATABASE, INVENTORY, directory, load, replay
+from kenai_engine.peninsula.wildlife import CHECKED, REVIEW_BY
 from kenai_engine.peninsula_context import ALASKA
 from kenai_engine.utils.time import utc_now
 
 
 def directory_versions(catalog, now):
     """Compile only reviewed directory copy, including Alaska review-day downgrades."""
-    moments = {datetime.combine(s.next_review, time.min, ALASKA) for s in catalog.sources}
+    dates = {s.next_review for s in catalog.sources}
+    for closure in catalog.closures:
+        dates.add(closure.start)
+        if closure.end < date.max:
+            dates.add(closure.end + timedelta(days=1))
+    if any(a.category == "wildlife" for a in catalog.activities):
+        dates.update((CHECKED, REVIEW_BY))
+    moments = {datetime.combine(day, time.min, ALASKA) for day in dates}
     versions = {}
     previous = None
     for moment in [now, *sorted(d for d in moments if d > now)]:

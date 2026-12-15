@@ -49,7 +49,7 @@ and replay establish provenance. The response digest checks transport integrity.
 
 | Same-origin endpoint | Behavior |
 |---|---|
-| GET `/api/v1/activities` | Private directory 1.0.0. Return `items` from the replayed loopback catalog or the authenticated build’s dated projection with [directory levels](10-itineraries.md#directory-levels). Accept no trip criteria. Return 503 on missing or mismatched snapshots |
+| GET `/api/v1/activities` | Private directory 1.0.0. Return closure-filtered `items` and `wildlife` (regional seasonal cards with agency links and review dates, empty when expired or withheld) from the replayed loopback catalog or the authenticated build’s dated projection with [directory levels](10-itineraries.md#directory-levels). Accept no trip criteria. Return 503 on missing or mismatched snapshots |
 | GET `/api/v1/readings` | Collect if needed. Envelope 1.0.0 carries `release`, `data`, `context`, `planning` and a nullable `delta` against the previous verified issue |
 | POST `/api/v1/refresh` | Empty request. Recheck the same envelope, with a two-minute minimum between successful collections unless a dependency expires |
 | POST `/api/v1/backup` | Local only. Same origin, size limit and release header as vacation. Accept a single-day trip request. Return `release` and a versioned `backup` decision with checks, deadline and nullable alternative from the [replayed pilot](10-itineraries.md#running-the-pilot). Recheck on reopen. Never cache private requests |

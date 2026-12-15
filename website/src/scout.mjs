@@ -81,7 +81,6 @@ form.addEventListener("invalid", event=>{
 
 const ideas = {
   Hiking:"Choose a trail for your group’s walking distance and return time. Check the route and trailhead before leaving.",
-  Wildlife:"Plan a quiet stop to look for birds or moose from a designated viewing area. Sightings are unpredictable.",
   Camping:"Compare campground opening dates, reservation requirements and amenities before planning an overnight stay.",
   Boating:"Ask your operator about launch access, boarding time and the cancellation policy.",
   Winter:"Consider a short ski outing. Check daylight, grooming and trail openings before choosing a route."

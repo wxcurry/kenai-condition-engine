@@ -1,3 +1,4 @@
+import {localDay} from "./day-plan.mjs"
 import {setCatalog} from "./today.mjs"
 import {readDirectory} from "./contract.mjs"
 import {element} from "./pilot.mjs"
@@ -79,7 +80,8 @@ async function load() {
   try {
     const next = await readDirectory()
     if (revision !== token) return
-    items = next
+    items = next.items
+    showGuide(next.guide)
     setCatalog(items)
     for (const [select,key] of [[hub,"hub"],[type,"category"]]) {
       const previous = select.value
@@ -94,6 +96,7 @@ async function load() {
   } catch {
     if (revision !== token) return
     items = []
+    showGuide([])
     setCatalog(items)
     results.replaceChildren()
     filters.hidden = more.hidden = reset.hidden = true
@@ -105,6 +108,62 @@ async function load() {
 function updateTown() {
   history.replaceState(history.state,"",hub.value ? townHash(hub.value) : "#explore")
 }
+const wildlife = document.querySelector("#wildlife")
+const season = document.querySelector("#wildSeason")
+const topic = document.querySelector("#wildTopic")
+const browse = document.querySelector("#wildListings")
+let guides = []
+function showGuide(rows) {
+  guides = rows
+  const available = new Set(items.filter(item=>item.category==="Wildlife").map(item=>item.id))
+  browse.disabled = !available.size
+  for (const option of document.querySelectorAll("#backupVisit option[data-wildlife]")) {
+    option.hidden = option.disabled = !available.has(option.value)
+    if (option.disabled && option.selected) {
+      const visit = document.querySelector("#backupVisit")
+      visit.value = ""
+      visit.dispatchEvent(new Event("change",{bubbles:true}))
+    }
+  }
+  const date = localDay(Date.now())
+  const current = rows.filter(row=>row.checked<=date && date<row.review_by)
+  const matches = current.filter(row=>(!season.value || row.seasons.includes(season.value)) &&
+    (!topic.value || row.topic===topic.value))
+  const cards = document.querySelector("#wildCards")
+  cards.replaceChildren()
+  for (const row of matches) {
+    const box = element("article")
+    const source = element("a",row.publisher+" ↗")
+    source.href = row.source
+    source.target = "_blank"
+    source.rel = "noopener noreferrer"
+    box.append(element("b",row.area+" · "+row.seasons.join(" / ")),element("h3",row.title),
+      element("p",row.description),element("time","Reviewed "+row.checked+" · Review by "+row.review_by),source)
+    cards.append(box)
+  }
+  document.querySelector("#wildStatus").textContent = !current.length ?
+    "No current seasonal guide. Check manager notices before visiting." : matches.length ?
+    "Showing "+matches.length+" regional guides. Check opening and access separately." :
+    "No reviewed guide for this selection. Try all seasons or another interest."
+}
+wildlife.hidden = false
+wildlife.open = location.hash==="#wildlife"
+season.onchange = topic.onchange = ()=>showGuide(guides)
+document.querySelector("#openWildlife").onclick = ()=>{
+  wildlife.open = true
+  history.replaceState(history.state,"","#wildlife")
+  wildlife.querySelector("summary").focus()
+  wildlife.scrollIntoView()
+}
+browse.onclick = ()=>{
+  search.value = hub.value = level.value = setting.value = ""
+  type.value = "Wildlife"
+  updateTown()
+  render()
+  type.focus()
+  document.querySelector("#explore").scrollIntoView()
+}
+
 filters.addEventListener("input", event => {
   if (event.target === hub) updateTown()
   render()
@@ -121,6 +180,7 @@ window.addEventListener("hashchange",openTown)
 function recheck(event) {
   if (event?.persisted || day !== alaska.format()) {
     items = []
+    showGuide([])
     setCatalog(items)
     render()
     load()
