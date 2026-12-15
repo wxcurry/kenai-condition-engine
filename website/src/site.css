@@ -206,14 +206,14 @@ dialog::backdrop{background:#21120988}
 #packing .fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));align-items:end}
 #packing output:not(:empty){display:block;margin-top:14px;background:white;padding:12px;border-radius:8px;color:#184e42;font-weight:bold}
 
-:is(#itinerary,#seward,#bay) fieldset{min-width:0;border:1px solid #d8c6b9;border-radius:10px;padding:14px;margin:18px 0;background:var(--cream)}
-:is(#itinerary,#seward,#bay) legend{font:22px Georgia;padding:0 6px}
-:is(#itinerary,#seward,#bay) .fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));align-items:end;gap:12px}
-:is(#itinerary,#seward,#bay) label{min-width:0}
-:is(#itinerary,#seward,#bay) .attach{display:flex;align-items:center;gap:10px;min-height:44px}
+:is(#itinerary,#seward,#bay,#dayPlan) fieldset{min-width:0;border:1px solid #d8c6b9;border-radius:10px;padding:14px;margin:18px 0;background:var(--cream)}
+:is(#itinerary,#seward,#bay,#dayPlan) legend{font:22px Georgia;padding:0 6px}
+:is(#itinerary,#seward,#bay,#dayPlan) .fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));align-items:end;gap:12px}
+:is(#itinerary,#seward,#bay,#dayPlan) label{min-width:0}
+:is(#itinerary,#seward,#bay,#dayPlan) .attach{display:flex;align-items:center;gap:10px;min-height:44px}
 #attachBoxes{width:22px;height:22px;flex:none;margin:0}
 #journeyResult{padding:14px;background:var(--cream);border-radius:10px}
-:is(#itinerary,#seward,#bay) .actions button{height:auto;min-height:46px;padding:10px 16px;margin-top:4px}
+:is(#itinerary,#seward,#bay,#dayPlan) .actions button{height:auto;min-height:46px;padding:10px 16px;margin-top:4px}
 
 #seasons .fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));align-items:end}
 #seasons output{display:block;background:var(--cream);padding:14px;border-radius:10px;margin-top:16px;overflow-wrap:anywhere}
@@ -232,10 +232,15 @@ dialog::backdrop{background:#21120988}
 #activity-results .Verified{color:#115543;background:#deeee5}
 #activity-results a{margin-top:auto;padding-top:10px}
 
-:is(#seward,#bay) input[type=checkbox]{width:22px;height:22px;flex:none}
-:is(#seward,#bay) button{min-height:46px;height:auto;padding:10px 14px;margin:10px 6px 0 0}
-:is(#seward,#bay) output{display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;margin:16px 0;background:var(--cream)}
-:is(#seward,#bay) a{display:inline-block;padding:9px 0}
+:is(#seward,#bay,#dayPlan) input[type=checkbox]{width:22px;height:22px;flex:none}
+:is(#seward,#bay,#dayPlan) button{min-height:46px;height:auto;padding:10px 14px;margin:10px 6px 0 0}
+:is(#seward,#bay,#dayPlan) output{display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;margin:16px 0;background:var(--cream)}
+:is(#seward,#bay,#dayPlan) a{display:inline-block;padding:9px 0}
 
 #bay output{border-left:4px solid var(--red)}
 #bay fieldset{overflow-wrap:anywhere}
+
+#dayPlan pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+#dayPlan .shore,#dayPlan .dayResult article{background:var(--cream);border-radius:10px;padding:14px;margin-top:14px}
+#dayPlan select{max-width:100%}
+#dayPlan .choices legend{overflow-wrap:anywhere;max-width:100%}
