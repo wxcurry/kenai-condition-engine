@@ -33,7 +33,12 @@ class Default(WorkerEntrypoint):
         ):
             return reply(403)
         token = getattr(self.env, "PREVIEW_PASSWORD", None)
-        if not token or len(token) < 32 or (not site and time() >= int(self.env.TEST_UNTIL)):
+        minimum_length = 8 if site else 32
+        if (
+            not token
+            or len(token) < minimum_length
+            or (not site and time() >= int(self.env.TEST_UNTIL))
+        ):
             return reply(503)
         expected = b"Basic " + base64.b64encode(("scout:" + token).encode())
         if not hmac.compare_digest(request.headers.get("Authorization", "").encode(), expected):
