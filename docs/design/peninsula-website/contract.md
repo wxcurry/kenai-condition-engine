@@ -34,7 +34,26 @@ Never serve the archive or copy real research examples into the website.
 For a local inspection of one trusted capture, use the
 [loopback snapshot preview](../../../website/README.md#local-snapshot-preview).
 It replays a complete research release before rendering selected observations
-in memory. Only the rendered page is served. The planner stays synthetic.
+in memory. Only the rendered page is served on the snapshot port.
+
+## Local planner transport
+
+The [planner server](../../../website/README.md#run-the-planner) runs on
+loopback. It verifies the complete archive with `planning_inputs` before
+installing one issue in memory. Responses use `Cache-Control: no-store`
+and `X-Kenai-SHA256` over the original JSON bytes. The trusted local engine
+and replay establish provenance. The response digest checks transport integrity.
+
+| Same-origin endpoint | Behavior |
+|---|---|
+| GET `/api/v1/readings` | Collect if needed. Envelope 1.0.0 carries `release`, `data`, `context`, `planning` and a nullable `delta` against the previous verified issue |
+| POST `/api/v1/refresh` | Empty request. Recheck the same envelope, with a two-minute minimum between successful collections unless a dependency expires |
+| POST `/api/v1/vacation` | Up to 8 KiB of [date criteria](calendar.md) and `X-Kenai-Release`. Return `release` and `vacation` for that exact active issue. Reject invalid or superseded requests |
+
+No browser request is archived. Reject foreign hosts and cross-site API calls.
+Accept top-level navigation to the planner from an external link. An unavailable
+collection yields HTTP 503. Clear current results and retry after 30 seconds.
+Restrict examples, manifests, benchmarks and frozen inputs to local tools.
 
 ## Compatibility
 
