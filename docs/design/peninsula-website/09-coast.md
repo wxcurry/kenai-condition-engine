@@ -23,6 +23,33 @@ This local tool does not retrieve live forecasts, validate operators, assess
 advisories or authorize publication. R13 route review, official notices,
 R14 site review and the separate M09 decision remain open.
 
+### Official port references
+
+Run `python -m kenai_engine.peninsula.coast --tide-date 2027-07-01` locally.
+Only the station prediction day changes. The NWS bulletin and alert feed
+describe the current issue. Keep output private. Never substitute a port
+reference for an operator-confirmed route or use it to determine departure.
+
+| Port | [Anchorage forecast zone](https://www.weather.gov/marine/afcmz) | [NOAA prediction station](https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations.json?type=tidepredictions) |
+|---|---|---|
+| Seward | PKZ714 Resurrection Bay | 9455090 Seward |
+| Homer | PKZ741 Kachemak Bay | 9455558 Coal Point |
+| Kenai | PKZ740 Cook Inlet north of Kalgin Island | 9455742 Kenai City Pier |
+
+Keep the [zone bulletin](https://tgftp.nws.noaa.gov/data/raw/fz/fzak51.pafc.cwf.aer.txt)
+in its original wording. The review excludes expired and canceled alert
+records and reports the count. It rejects incomplete or stale feeds.
+An empty result cannot verify the absence of warnings. Check official pages
+and Coast Guard notices directly. NOAA high and low events use GMT input,
+local Alaska dates, feet and MLLW. These are predictions, not observations.
+Site restrictions, daylight, access, buoy applicability and operator review
+remain separate. No route-specific safety window is calculated.
+
+Route duration bounds sum segment durations. Unknown exposure contributes
+only to the upper bound. Preserve wind direction per period. Do not average
+directions across north. Verify period alignment manually before using
+structured inputs. No official bulletin is converted into invented times.
+
 ### Build the route catalog
 
 | Area | Route families to research | Required confirmation |
