@@ -10,7 +10,8 @@ export default {
     // A timeout can follow a successful dispatch. Do not repeat the write.
     const response = await fetch(endpoint, {
       method: "POST",
-      redirect: "error",
+      // Workers returns the redirect itself in manual mode. Only HTTP 200 is accepted.
+      redirect: "manual",
       signal: AbortSignal.timeout(15000),
       headers: {
         "User-Agent": "kenai-scout-scheduler",
