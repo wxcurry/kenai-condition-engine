@@ -452,7 +452,7 @@ form.addEventListener("submit", async event => {
     if (!mode.closest("fieldset").disabled) { mode.value = "My trip was canceled"; mode.onchange() }
   }
   if (!["itinerary","seward","bay","dayPlan"].includes(target) && !await compare()) return
-  markNav("#fish")
+  markNav(target==="dayPlan" ? "#today" : target==="estimate" ? "#plan" : "#fish")
   if (target==="fish" && active.routes.length) target = "estimate"
   const section = find(target === "fish" ? "#heading" : "#" + target)
   if (section instanceof HTMLDetailsElement) section.open=true
@@ -518,6 +518,7 @@ document.addEventListener("click", event => {
   const section = find(target)
   if (section instanceof HTMLDetailsElement) section.open = true
   if (target === "#drive") markNav("#plan")
+  if (target === "#legend") find("#facilities").open = true
   section.tabIndex = -1
   section.focus()
   section.scrollIntoView()

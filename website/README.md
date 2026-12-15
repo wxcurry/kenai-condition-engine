@@ -316,6 +316,16 @@ root. The [fixture procedure](../docs/design/peninsula-website/website-handoff.m
 retains four deterministic scenarios for tests only. Run
 `node website/scripts/browser.cjs` against the running planner with Playwright
 available to Node and Chrome installed. The muted suite uses isolated profiles.
+Its 320px check covers keyboard skips, date dismissal, long selections,
+denied storage, touch selection through the map and list, print layout and
+reflow with 200% text and increased spacing.
+
+For PL04, repeat the pilot on iPhone Safari with VoiceOver and Android Chrome
+with TalkBack. With enlarged text, select dates and an entrance using only
+the list, submit, save and reopen. Confirm the selected value, results and
+failure notices are announced, focus stays clear of the bottom bar and the
+page fits in portrait and landscape. Record device, browser and any missed
+or confusing steps separately from automated checks.
 
 Before public use, follow the [pilot specification](../docs/design/peninsula-website/16-pilot.md).
 Observe a four-hour Soldotna comparison, short deadline, step-free request,

@@ -11,6 +11,7 @@
 <noscript><style>
 #feed,nav,#plan,.outlook,.backup,#activities,#fish>h2,.links,#update,#saved,#explore,.browse{display:none}
 </style></noscript>
+<a class="skip" href="#plan">Skip to trip planner</a>
 <header>
   <div class="hero">
     <div class="top"><svg aria-hidden="true"><use href="./src/icons.svg#mountain"/></svg>
@@ -24,11 +25,11 @@
   <nav aria-label="Trip planner"><a href="#today"><svg aria-hidden="true"><use href="./src/icons.svg#date"/></svg>Today</a><a href="#fish"><svg aria-hidden="true"><use href="./src/icons.svg#fish"/></svg>Fish</a><a href="#explore" aria-current="location"><svg aria-hidden="true"><use href="./src/icons.svg#mountain"/></svg>Explore</a><a href="#plan"><svg aria-hidden="true"><use href="./src/icons.svg#date"/></svg>Plan</a><a href="#saved"><svg aria-hidden="true"><use href="./src/icons.svg#save"/></svg>Saved</a></nav>
 </header>
 <main>
-  <section id="plan">
+  <section id="plan" tabindex="-1" aria-labelledby="planTitle">
     <div class="wrap">
       <div hidden id="reopened" tabindex="-1"></div>
       <a hidden id="urgent" href="#alerts">Fishing notices need review ↓</a>
-      <form>
+      <form aria-labelledby="planTitle">
         <details id="drive"><summary><svg aria-hidden="true"><use href="./src/icons.svg#clock"/></svg><span id="duration">4 hours available</span><span id="return">Set return time</span></summary>
           <div class="fields"><label>Hours available<input name="hours" type="number" min="1" max="24" required value="4"></label><label>Return by (Alaska time)<input name="deadline" type="time"></label></div>
           <label>Outing length preset<select id="preset"><option value="">Use hours above</option><option value="2">Short outing · 2 hours</option><option value="4">Half day · 4 hours</option><option value="8">Full day · 8 hours</option></select></label>
@@ -81,7 +82,7 @@
           </div>
         </details>
         <div class="planner">
-          <h2>Trip planner</h2>
+          <h2 id="planTitle">Trip planner</h2>
           <div class="fields">
             <label>Destination<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#pin"/></svg><select name="destination"><option value="both">Kenai Peninsula</option><option value="40">Kenai River</option><option value="41">Kasilof River</option></select></span></label>
             <label>Help me choose<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#spark"/></svg><select id="focus"><option value="fish">Help me choose</option><option value="estimate">Worth the drive</option><option value="comparison">Compare rivers</option><option value="access">Find access</option><option value="vacation">Explore dates</option><option value="charters">Charters &amp; packing</option><option value="dayPlan">My trip was canceled</option><option value="bay">Homer &amp; bay pickups</option><option value="seward">Seward train connections</option><option value="itinerary">Charter itinerary</option></select></span></label>
@@ -486,7 +487,8 @@
           <p>Kasilof access has yet to be verified. No entrance, route or amenity is confirmed.</p>
           <details id="facilities"><summary>Facility map and numbered list</summary>
             <p>Schematic · North up. Markers show facility locations only. No entrance, path or fishing boundary is mapped.</p>
-            <div class="map-scroll" tabindex="0" role="region" aria-label="Facility map. Scroll horizontally or use the numbered list below."><div id="map"></div></div><div id="legend"></div>
+            <a class="list-jump" href="#legend">Skip map and choose from the list</a>
+            <div class="map-scroll" tabindex="0" role="region" aria-label="Facility map. Pan the map or use the numbered list below."><div id="map"></div></div><div id="legend" role="group" aria-label="Facilities by map number" tabindex="-1"></div>
           </details>
           <label>Explore locations<select id="place"></select></label>
           <a href="#arrival">Parking, crowds and road checks ↓</a>
@@ -510,7 +512,7 @@
           <h2>Trip brief</h2>
           <p>Saves and downloads include your inputs and dated readings. Recheck before leaving. Anyone using this browser may see saved trips. Delete downloaded files separately.</p>
           <div class="actions">
-            <button id="save">Save on device</button><button id="download">Download offline</button>
+            <button id="save" aria-describedby="message">Save on device</button><button id="download">Download offline</button>
             <button id="print">Print brief</button><button id="share">Preview link</button>
             <button id="refresh">Check for changes</button>
           </div>
