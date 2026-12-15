@@ -153,6 +153,14 @@ The three endpoints and the test page require a private password, even
 locally. See the [restricted test procedure](../docs/design/peninsula-website/public-deployment.md#restricted-cloudflare-test)
 before preparing a hosted package. Keep the full planner on loopback.
 
+Run `PYTHONPATH=src python website/scripts/check_cloudflare.py` on macOS or
+Linux with port 8788 available. It generates its own short-lived credentials,
+checks the Worker against temporary local KV, replaces the value with a
+damaged copy, verifies withdrawal and restores the original. The
+[Actions rehearsal](../.github/workflows/check-planner-worker.yml) runs on relevant
+pull requests or manual dispatch with read-only repository access. It
+requires no Cloudflare credentials and cannot update the hosted namespace.
+
 ## Verification and pilot review
 
 Run `ruff check .`, `python -m pytest -q` and `node --test` from the repository
