@@ -41,7 +41,7 @@ Keep public traffic disabled until the pilot and support checks below are met.
 The repository variable `KENAI_PLANNER_SCHEDULER` selects the timer.
 When unset, GitHub schedules publication at minute 49. With `cloudflare`,
 the [Cron Trigger](../../../website/cloudflare/scheduler.jsonc) dispatches
-the same workflow at minute 29 UTC each hour. GitHub's timer then checks
+the same workflow at the top of every hour. GitHub's timer then checks
 for a recent successful publication and cannot publish. The Worker has no
 HTTP route, storage or access to the planner login or upload secret.
 
@@ -180,6 +180,8 @@ Follow the [source-specific cadence](12-operations.md#collection-and-publication
 once rights and service limits are known. Monitor issue age, time to expiry,
 failed jobs, response errors, mismatched releases and disappearing notices.
 Inspect each Actions summary for release, deadline and source status.
+The midnight Alaska refresh starts a new day. Comparisons stay unavailable
+until the new issue arrives. No deadline is extended.
 A warning flags failed receipts or less than 75 minutes of remaining coverage.
 A successful readback verifies storage at the responding edge only. Check
 the actual planner separately.

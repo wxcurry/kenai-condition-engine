@@ -12,7 +12,7 @@ test("a route-free hourly trigger can only dispatch the main planner workflow",a
   assert.equal(config.preview_urls,false)
   assert.equal(config.routes,undefined)
   assert.equal(scheduler.fetch,undefined)
-  assert.deepEqual(config.triggers.crons,["29 * * * *"])
+  assert.deepEqual(config.triggers.crons,["0 * * * *"])
   const send = t.mock.method(globalThis,"fetch",async (url,request)=>{
     assert.equal(url,"https://api.github.com/repos/wxcurry/kenai-condition-engine/actions/workflows/publish-planner.yml/dispatches")
     assert.equal(request.method,"POST")

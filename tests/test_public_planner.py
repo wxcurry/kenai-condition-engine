@@ -233,3 +233,39 @@ def test_cloudflare_monitor_ignores_drills_manual_refreshes_and_failed_publicati
     prior["run_started_at"] = "2026-12-15T10:29:00Z"
     with pytest.raises(RuntimeError, match="hourly tolerance"):
         job["check_schedule"](history, 4, cloudflare=True)
+
+
+def test_optional_references_cannot_interrupt_the_next_refresh():
+    from kenai_engine.models import PierTides, TidePrediction
+    from kenai_engine.peninsula.local_conditions import LocalConditions, Stage
+    from kenai_engine.peninsula.public import publication_conditions
+
+    now = datetime(2026, 12, 15, 16, 29, tzinfo=UTC)
+    expiry = now + timedelta(hours=6)
+    high = TidePrediction(predicted_at=now + timedelta(minutes=55), height_ft=4, tide_type="H")
+    low = TidePrediction(predicted_at=now + timedelta(hours=3), height_ft=1, tide_type="L")
+    stage = Stage(
+        station_id="40",
+        gauge_id="15266300",
+        source="usgs",
+        state="observed",
+        feet=5,
+        observed_at=now,
+        expires_at=now + timedelta(minutes=75),
+    )
+    original = LocalConditions(
+        navigation={},
+        stages=[stage],
+        lower_kenai_pier=PierTides(next_high=high, next_low=low),
+    )
+    filtered, deadline = publication_conditions(original, now, expiry)
+    assert deadline == low.predicted_at
+    assert filtered.lower_kenai_pier.next_high is None
+    assert filtered.lower_kenai_pier.next_low == low
+    omitted = filtered.stages[0]
+    assert omitted.state == "unverified"
+    assert omitted.feet is omitted.observed_at is omitted.expires_at is None
+    assert original.stages[0].feet == 5
+    midnight = now + timedelta(minutes=31)
+    intact, deadline = publication_conditions(original, now, midnight)
+    assert intact == original and deadline == midnight

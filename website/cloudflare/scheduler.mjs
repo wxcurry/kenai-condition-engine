@@ -3,7 +3,7 @@ const endpoint = "https://api.github.com/repos/wxcurry/kenai-condition-engine/ac
 
 export default {
   async scheduled(event, env) {
-    if (event.cron !== "29 * * * *") throw new Error("Unexpected planner schedule")
+    if (event.cron !== "0 * * * *") throw new Error("Unexpected planner schedule")
     const token = env.PLANNER_DISPATCH_TOKEN
     if (!token?.startsWith("github_pat_")) throw new Error("Missing fine-grained dispatch token")
 
