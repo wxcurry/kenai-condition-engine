@@ -194,7 +194,7 @@ def fixture(root: Path, scenario: str) -> Path:
     return archive(root, report, attempts, synthetic=True, history=_demo_history(now))
 
 
-def collect(root: Path) -> Path:
+def collect(root: Path, *, only: frozenset[str] | None = None) -> Path:
     # A cold build avoids stale normalized rows and never writes to the Pages tree.
     with TemporaryDirectory() as tmp:
         folder = Path(tmp)
@@ -205,7 +205,10 @@ def collect(root: Path) -> Path:
             public_dir=folder / "public",
             output_dir=folder / "reports",
         )
-        cli.fetch(settings)
+        if only is None:
+            cli.fetch(settings)
+        else:
+            cli.fetch(settings, only=only)
         cli.normalize(settings)
         history = collect_history(settings)
         report = cli.build_report(settings)

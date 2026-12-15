@@ -128,3 +128,22 @@ and each relevant current fishery before drawing a conclusion.
 - External gates remain open for direct interviews, municipal or field review,
   seasonal rules, permissions, retention, hosting and in-season labels. No
   publication, permanent storage provider or model promotion is authorized.
+
+## R04 · Hosted planner publication scope
+
+This scope covers the independent Kenai Scout planner and dated personal
+briefs. It does not expand Android v1, grant third-party syndication or
+authorize advertising. Recheck the applicable source when adding a field.
+
+| Material | Allowed use and limits |
+|---|---|
+| [ADF&G](https://www.adfg.alaska.gov/index.cfm?adfg=home.copyright) station 40 and 41, run 420 | The project owner confirmed reuse for current and historical counts. Attribute ADF&G and link each station. Use checked daily observations, dates, gaps and derived comparisons only. Keep four prior seasons for comparisons. Exclude reports, regulation text, figures, maps and logos. Permission is project-specific, not a general license from the website. |
+| [USGS](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits) 15266300 and 15242000 | USGS-produced gauge heights, feet and observation times only. Credit USGS and show [provisional status](https://waterdata.usgs.gov/provisional-data-statement/). No third-party media, safety inference or access claim. |
+| [NOAA NOS](https://tidesandcurrents.noaa.gov/disclaimers.html) 9455742 | Credit NOAA for the next Kenai City Pier high and low, time and MLLW height. Mark as predictions, not navigation guidance. No extrapolation to other waters. |
+| [NWS](https://www.weather.gov/disclaimer), rules, orders, local facilities and providers | Use direct official links. Do not mirror weather bulletins, maps, camera images, guide excerpts or operator copy. Retain the project's own location labels and navigation references. Do not infer permission, current conditions or availability from them. |
+| Planner assets | Project owner cleared sockeye.webp and outdoors.webp for web publication. Use the existing planner assets only. |
+
+Keep provider fetches in scheduled builds. Discard the build's raw workspace.
+Publish only the approved projection with its original freshness limits.
+Saved briefs remain on the device and retain dates and cautions. Withdraw
+the affected projection and stop collection if a permission changes.

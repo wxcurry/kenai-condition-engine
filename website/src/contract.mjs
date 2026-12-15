@@ -59,7 +59,7 @@ export function validate(data, context, planning, manifest) {
     (context.unresolved_orders?.length ?? null) === data.unresolved_orders)
   check(planning.conditions.stages.length === 2 && planning.calendar.stations.length === 2 &&
     planning.methods.every(m=>m.forecast==="withheld" && m.accuracy===null) &&
-    (data.mode === "local_research" ? planning.vacation_example === null :
+    (data.mode !== "synthetic" ? planning.vacation_example === null :
       planning.vacation_example.mode===data.mode && planning.vacation_example.alaska_date===data.alaska_date) &&
     new Set(data.places.map(p=>p.id)).size === data.places.length)
   const waters = new Set()
@@ -151,9 +151,28 @@ export function validateEvents(events, data) {
 }
 
 export function validateLive(record, now = Date.now()) {
+  check(record.schema_version==="1.0.0" && record.data.mode==="local_research")
+  return validateCurrent(record,now)
+}
+
+export function validatePublished(record, now = Date.now()) {
+  const {data,context,planning} = record
+  check(record.schema_version==="2.0.0" && data.mode==="public" && record.delta===null &&
+    data.rule_check==="unavailable" && data.unresolved_orders===null &&
+    context.unresolved_orders===null && !context.waters.length &&
+    !context.access_references.length && !context.emergency_orders.length &&
+    !context.alerts.length && Object.values(context.point_checks).every(v=>v===null) &&
+    context.priority_notices.every(n=>n.label==="Source needs review") &&
+    context.sources.every(s=>["usgs","kasilof_usgs","noaa_tides","adfg_fish_counts",
+      "kasilof_adfg_fish_counts"].includes(s.source)) &&
+    planning.presets.every(p=>p.request.origin==="Soldotna" && p.request.access===null))
+  return validateCurrent(record,now)
+}
+
+function validateCurrent(record,now) {
   const {release,data,context,planning,delta} = record
-  check(record.schema_version === "1.0.0" && /^[a-f0-9]{64}$/.test(release) &&
-    data.mode === "local_research" && Date.parse(data.issued_at) <= now && now < validUntil(record))
+  check(/^[a-f0-9]{64}$/.test(release) &&
+    Date.parse(data.issued_at) <= now && now < validUntil(record))
   checkEvidence(data)
   validate(data,context,planning,{release_id:release})
   check(planning.presets.every(p=>p.request.estimates.length===0 &&
@@ -198,7 +217,8 @@ async function request(path, options) {
 }
 
 export async function readLive(refresh = false) {
-  return validateLive(await request(refresh ? "refresh" : "readings", refresh ? {method:"POST"} : {}))
+  const validateResponse = globalThis.location?.protocol === "https:" ? validatePublished : validateLive
+  return validateResponse(await request(refresh ? "refresh" : "readings", refresh ? {method:"POST"} : {}))
 }
 
 export async function compareDates(record, dates) {
@@ -209,7 +229,7 @@ export async function compareDates(record, dates) {
   const v = result.vacation
   const windows = 2 + (Date.parse(dates.end)-Date.parse(dates.start))/86400000 - dates.length_days
   check(result.release===record.release && Date.now()<validUntil(record) &&
-    v.mode==="local_research" && v.schema_version==="1.0.0" &&
+    v.mode===record.data.mode && v.schema_version==="1.0.0" &&
     v.alaska_date===record.data.alaska_date && windows>0 && v.windows.length===2*windows &&
     JSON.stringify(v.prior_years)===JSON.stringify(record.planning.calendar.prior_years) &&
     Object.entries(dates).every(([key,value])=>JSON.stringify(value)===JSON.stringify(v.request[key])))
