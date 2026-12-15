@@ -48,6 +48,14 @@ body{background:white}
 #expiry{color:#84331e}
 #place,#water{display:block;max-width:100%}
 #estimate,#checks,#forecast,#tide:not(:empty){background:#f7f0ea;border-radius:10px;padding:16px;margin:18px 0}
+#arrival{margin:18px 0;padding:16px;background:var(--cream);border-radius:10px;overflow-wrap:anywhere}
+#arrival h3{margin-bottom:4px}
+#arrival a,#cityChecks a,#access>a[href="#arrival"]{display:flex;align-items:center;min-height:44px;padding:6px 0}
+#arrival dl{margin:8px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:6px}
+#arrival dl div{display:grid;grid-template-columns:4.6em 1fr;background:white;padding:10px;border-radius:6px}
+#arrival dt{font-weight:bold;color:#184e42}
+#arrival dd{margin:0}
+#arrival p{margin:8px 0 12px}
 #localWarnings{padding:16px;border-left:4px solid var(--red);overflow-wrap:anywhere}
 #localWarnings,#alerts{border-color:#a63c1e;margin-top:12px;background:#fce0cf}
 .map-scroll{overflow-x:auto}

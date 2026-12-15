@@ -67,6 +67,12 @@ time as needed. Only sport bank fishing for sockeye has decision coverage.
   The selected location’s weather notices also appear above the time budget.
   A gauge or source check cannot verify safety, permission or a step-free path.
   The Kasilof has no verified access point in this pilot.
+- **Arrival checks** under **Access** follow the selected Kenai facility. Open
+  its listing or contact page and Alaska 511, then allow for delays in your
+  own travel estimate. A river reach has no facility listing. Saved briefs
+  retain the checklist and links. Opening a link requires a connection.
+  The separate Kenai beaches and City Dock links work without engine readings.
+  The planner does not fetch camera images or estimate availability or waits.
 
 ## Saved trips and recovery
 

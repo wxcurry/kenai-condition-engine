@@ -114,6 +114,12 @@
           <a href="https://www.adfg.alaska.gov/index.cfm?adfg=fishregulations.sport">sport regulations</a>
           and <a href="https://www.adfg.alaska.gov/sf/EONR/index.cfm?adfg=region.r2">regional emergency orders</a>.
         </aside>
+      <details id="cityChecks">
+        <summary>Kenai beaches and City Dock</summary>
+        <p>For these city sites only. Check the date and camera view before relying on an update. An open facility can still have a full lot.</p>
+        <a href="https://www.kenai.city/dipnet/page/dipnet-app">City of Kenai facility status app ↗</a>
+        <a href="https://www.kenai.city/dipnet/page/dipnet-cameras">Beach, parking and launch cameras ↗</a>
+      </details>
       <div id="content" hidden>
         <div id="localWarnings" hidden></div>
         <p id="expiry"></p><div id="estimate"></div><div id="summary"></div>
@@ -155,9 +161,20 @@
             <div class="map-scroll" tabindex="0" role="region" aria-label="Facility map. Scroll horizontally or use the numbered list below."><div id="map"></div></div><div id="legend"></div>
           </details>
           <label>Explore locations<select id="place"></select></label>
+          <a href="#arrival">Parking, crowds and road checks ↓</a>
           <div id="waters"></div>
           <label>Water to recheck<select id="water"></select></label>
           <p id="scope" role="status"></p><div id="checks"></div>
+          <section id="arrival" aria-labelledby="arrivalTitle">
+            <small>Arrival checks</small>
+            <h3 id="arrivalTitle"></h3>
+            <div id="facilityCheck"></div>
+            <a href="https://511.alaska.gov/">Alaska 511 road reports ↗</a>
+            <p id="arrivalNote"></p>
+            <dl></dl>
+            <a href="#drive">Allow extra travel time →</a>
+            <a href="#cityChecks">Going to Kenai beaches or City Dock?</a>
+          </section>
           <p>Location and water relationships only. Entrance coordinates and travel routes are unavailable.</p>
           <details><summary>Browse Kenai locations and waters</summary><ul></ul></details>
         </section>
