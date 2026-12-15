@@ -16,6 +16,12 @@ test("refunds, support and no demand can each prevent break-even", () => {
     assert.equal(estimate({...peak,...edit}).required,null)
 })
 
+test("accept fractional dollar entry and identify the field that needs attention", () => {
+  assert.deepEqual(estimate({...peak,data:".50"}),estimate(peak))
+  assert.throws(() => estimate({...peak,messaging:""}),/Messaging/)
+  assert.throws(() => estimate({...peak,fees:"."}),/Payment fees/)
+})
+
 test("unknown or impossible inputs never produce a projection", () => {
   for (const edit of [{fees:""},{support:"-1"},{fixed:"1e3"},{data:"0.003"},{hosting:undefined},
     {refunds:"15"},{customers:"0"},{customers:"1.2"}])

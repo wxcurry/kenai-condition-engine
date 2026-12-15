@@ -6,10 +6,13 @@ const labels = {
 export function estimate(values) {
   const cents = {}
   for (const key of Object.keys(labels)) {
-    const raw = values[key]
+    let raw = values[key]
+    if (typeof raw !== "string" || !raw) throw new Error("Next total needed · " + labels[key])
+    if (key !== "customers" && raw.startsWith(".")) raw = "0" + raw
     const pattern = key === "customers" ? /^\d{1,9}$/ : /^\d{1,9}(?:\.\d{1,2})?$/
-    if (typeof raw !== "string" || !pattern.test(raw))
-      throw new Error("Enter all totals using up to nine whole digits. Use whole customers and at most two decimal places for dollars.")
+    if (!pattern.test(raw))
+      throw new Error(key === "customers" ? "Enter a whole customer count up to nine digits." :
+        labels[key] + " needs up to nine whole digits and at most two decimal places.")
     const [whole, fraction=""] = raw.split(".")
     cents[key] = key === "customers" ? BigInt(whole) : BigInt(whole + fraction.padEnd(2,"0"))
   }
@@ -56,7 +59,7 @@ function season(name) {
       const {contribution,net,required} = estimate(Object.fromEntries(new FormData(form)))
       result.value = "Contribution " + dollars(contribution) + " · After fixed costs " + dollars(net) +
         (required === null ? " · Defer until contribution is positive." :
-          " · Break-even at " + required.toLocaleString("en-US") + " customers.")
+          " · Break-even at " + required.toLocaleString("en-US") + (required === 1n ? " customer." : " customers."))
     } catch (error) {
       result.value = error.message
     }
