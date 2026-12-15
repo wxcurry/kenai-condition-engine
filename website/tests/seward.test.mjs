@@ -57,3 +57,9 @@ test("a tight intermediate transfer counts even with hours left before the train
   assert.equal(routes[0].slack,1)
   assert.equal(solve(day,[town,{...next,report:"09:44"}]).routes[0].count,1)
 })
+
+test("derived deadlines in the repeated hour include the offset",()=>{
+  const result = solve({...day,date:"2027-11-07",ready:"00:01",train:"03:00"},
+    [{...town,report:"00:30",early:"00:50",late:"00:55"}])
+  assert.match(result.summary[1],/01:30 GMT-9/)
+})

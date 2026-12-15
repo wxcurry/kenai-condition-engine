@@ -2,7 +2,14 @@ import {alaskaInstant} from "./trip.mjs"
 
 const minute = 60000
 const clock = new Intl.DateTimeFormat("en-GB",{timeZone:"America/Anchorage",hour:"2-digit",minute:"2-digit"})
-const at = time => clock.format(time)
+function at(time) {
+  const value = clock.format(time)
+  // A derived deadline may land in the repeated hour even with unambiguous inputs.
+  if (clock.format(time-3600000)===value || clock.format(time+3600000)===value)
+    return new Intl.DateTimeFormat("en-GB",{timeZone:"America/Anchorage",hour:"2-digit",
+      minute:"2-digit",timeZoneName:"shortOffset"}).format(time)
+  return value
+}
 const money = cents => "$"+(cents/100).toFixed(2)
 const modes = ["Walk","City shuttle","Glacier shuttle","Taxi","Private car","Operator transfer"]
 function requireValue(ok,message) {
@@ -131,7 +138,7 @@ const outing = [
   ["early","Earliest finish","time"],["late","Latest finish","time"],
   ...transfer("out","Outbound"),...transfer("back","Return"),
   ["cost","Visit and both transfers · $","number"],["source","Operator and route sources"],
-  ["locked","Required booking · keep in every plan","checkbox"],
+  ["locked","Required booking · enter times first, then lock them in every plan","checkbox"],
   ["step","Step-free route and visit checked","checkbox"],
   ["bagOK","Carry-on bags accepted throughout","checkbox"],
   ["confirm","Visit, stops, dates, exceptions, reservations and maximum waits confirmed both ways","checkbox"]
@@ -190,6 +197,13 @@ function mount(panel) {
     result.textContent = ""
     result.hidden = true
   }
+  function protectTimes(group) {
+    const lock = group.querySelector("[data-key=locked]")
+    const times = [...group.querySelectorAll("input[type=time]")]
+    lock.disabled = times.some(field=>!field.value)
+    for (const field of times) field.readOnly = lock.checked
+    group.lastElementChild.disabled = lock.checked || list.children.length===1
+  }
   function draw(rows,focus) {
     invalidate()
     list.replaceChildren()
@@ -214,6 +228,7 @@ function mount(panel) {
       }
       list.append(group)
     })
+    for (const group of list.children) protectTimes(group)
     add.disabled = rows.length>=4
     undo.disabled = !previous
     visibility()
@@ -237,8 +252,7 @@ function mount(panel) {
     previous = null
     undo.disabled = true
     const field = event.target
-    if (field.dataset.key==="locked") field.closest("fieldset").lastElementChild.disabled =
-      list.children.length===1 || field.checked
+    if (list.contains(field)) protectTimes(field.closest("fieldset"))
     if (!["confirm","step","bagOK","locked","priority","budget"].includes(field.dataset.key)) {
       const scope = base.contains(field) ? form : field.closest("fieldset")
       for (const input of scope.querySelectorAll('[data-key=confirm],[data-key=step],[data-key=bagOK]'))
