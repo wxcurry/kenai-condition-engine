@@ -25,7 +25,9 @@ that artifact with GitHub Pages. Each attempt builds from the current tip of
 `main` and uses a normal fast-forward push for the report and run history.
 If another commit wins the race, the job discards its temporary checkout and
 regenerates from the updated code, assets, and history. It makes at most three
-attempts. Other push errors and exhausted retries fail the build before upload.
+attempts. The runner verifies the remote tip after each push. If the connection
+drops after GitHub accepts the new report commit, that exact commit can still
+supply the artifact without appending another history entry. Other push errors and exhausted retries fail the build before upload.
 Pages receives the public directory from the successful checkout, including the
 generated HTML report.
 

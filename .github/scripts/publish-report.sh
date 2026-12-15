@@ -17,16 +17,22 @@ for attempt in 1 2 3; do
     git -C "$tree" commit -m 'Update live public report [skip ci]'
   fi
   commit=$(git -C "$tree" rev-parse HEAD)
+  pushed=false
   if git push origin "$commit:refs/heads/main"; then
+    pushed=true
+  fi
+  # A push may reach GitHub even if the runner loses its acknowledgement.
+  git fetch --no-tags origin refs/heads/main
+  tip=$(git rev-parse FETCH_HEAD)
+  if [[ "$tip" == "$commit" && ( "$pushed" == true || "$commit" != "$base" ) ]]; then
     echo "public_dir=$tree/data/public" >> "$GITHUB_OUTPUT"
     exit 0
   fi
-  git fetch --no-tags origin refs/heads/main
-  if [[ $(git rev-parse FETCH_HEAD) == "$base" ]]; then
+  git worktree remove --force "$tree"
+  if [[ "$tip" == "$base" ]]; then
     echo "Report push failed without a change to main." >&2
     exit 1
   fi
-  git worktree remove --force "$tree"
   echo "main changed during attempt $attempt; discarding the obsolete build." >&2
 done
 echo "main changed on all three attempts; skipping deployment." >&2

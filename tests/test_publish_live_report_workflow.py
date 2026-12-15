@@ -1,4 +1,5 @@
 import os
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -20,7 +21,7 @@ def test_workflow_uploads_only_successful_checkout():
     assert "needs: build" in workflow
 
 
-@pytest.mark.parametrize("race", ["once", "always", "denied", "unchanged"])
+@pytest.mark.parametrize("race", ["once", "always", "denied", "unchanged", "lost_ack"])
 def test_publish_against_concurrent_main(tmp_path, race):
     remote, editor, runner = (tmp_path / name for name in ("remote", "editor", "runner"))
     git(tmp_path, "init", "--bare", "-b", "main", str(remote))
@@ -41,6 +42,13 @@ def test_publish_against_concurrent_main(tmp_path, race):
         hook = remote / "hooks/pre-receive"
         hook.write_text("#!/bin/sh\nexit 1\n")
         hook.chmod(0o755)
+    if race == "lost_ack":
+        # Publish to the test remote but lose the success response.
+        wrapper = tmp_path / "git"
+        wrapper.write_text(
+            '#!/bin/sh\nset -e\n"$REAL_GIT" "$@"\nif [ "$1" = push ]; then exit 1; fi\n'
+        )
+        wrapper.chmod(0o755)
     output = tmp_path / "output"
     attempts = tmp_path / "attempts"
     build = """
@@ -65,6 +73,8 @@ def test_publish_against_concurrent_main(tmp_path, race):
         text=True,
         env={
             **os.environ,
+            "REAL_GIT": shutil.which("git"),
+            "PATH": str(tmp_path) + os.pathsep + os.environ["PATH"],
             "RUNNER_TEMP": str(tmp_path),
             "GITHUB_OUTPUT": str(output),
             "ATTEMPTS": str(attempts),
@@ -79,6 +89,7 @@ def test_publish_against_concurrent_main(tmp_path, race):
             "always": 3,
             "denied": 1,
             "unchanged": 1,
+            "lost_ack": 1,
         }[race]
     )
     history = git(remote, "show", "main:data/public/v1/run-history.json").splitlines()
@@ -96,6 +107,8 @@ def test_publish_against_concurrent_main(tmp_path, race):
     assert (artifact / "v1/run-history.json").read_text().splitlines() == history
     if race == "unchanged":
         assert git(remote, "rev-list", "--count", "main") == "1"
+    elif race == "lost_ack":
+        assert history == ["original", "generated"]
     else:
         assert history == ["original", "concurrent", "generated"]
         assert git(remote, "log", "-2", "--format=%s", "main").splitlines() == [
