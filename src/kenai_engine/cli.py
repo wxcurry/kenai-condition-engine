@@ -20,6 +20,7 @@ from kenai_engine.models import (
     FishCount,
     RegionalOrderCheck,
     Regulation,
+    Report,
     SourceHealth,
     SpotWeatherCheck,
     TidePrediction,
@@ -73,20 +74,20 @@ def fetch(settings: Settings) -> None:
     settings.raw_dir.mkdir(parents=True, exist_ok=True)
     with connect(settings.db_path) as connection:
         initialize_database(connection)
+        today = utc_now().astimezone(ALASKA).date()
         adapters = [
             UsgsModernAdapter(settings),
             StageHistoryAdapter(settings),
             UsgsStatisticsAdapter(settings),
             AdfgEmergencyOrdersAdapter(settings),
             RegionalOrdersAdapter(settings),
-            AdfgFishCountsAdapter(settings),
+            AdfgFishCountsAdapter(settings, active_on=today),
             AdfgFishingReportsAdapter(settings),
             NwsAdapter(settings),
             SpotWeatherAdapter(settings, DEFAULT_LOCATIONS),
             NoaaTidesAdapter(settings),
             KasilofGaugeAdapter(settings),
         ]
-        today = utc_now().astimezone(ALASKA).date()
         if today.month in {6, 7, 8}:
             adapters.append(KasilofCountsAdapter(settings, today.year))
         for adapter in adapters:
@@ -146,7 +147,7 @@ def normalize(settings: Settings) -> None:
         _normalize_noaa_tides(connection)
 
 
-def build_report(settings: Settings) -> None:
+def build_report(settings: Settings) -> Report:
     """Build and write the latest app-facing report."""
 
     with connect(settings.db_path) as connection:
@@ -297,6 +298,7 @@ def build_report(settings: Settings) -> None:
     public_path = prepare_public_report(report, settings.public_dir)
     LOGGER.info("wrote report to %s", path)
     LOGGER.info("wrote public report to %s", public_path)
+    return report
 
 
 def validate(settings: Settings) -> None:
