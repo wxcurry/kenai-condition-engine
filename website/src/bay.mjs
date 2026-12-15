@@ -25,7 +25,7 @@ const groups = [
     ["pickup","Exact pickup point"],["opens","Earliest pickup","datetime-local"],
     ["closes","Latest pickup","datetime-local"],["advance","Operator pickup lead · min (30 min minimum applied)","number"],
     ["overnight","Camp or lodging and dates"],["stay","Each night and any camping permissions confirmed","checkbox"],
-    ["home","Latest Homer arrival","datetime-local"],["deadline","Hard return deadline","datetime-local"],
+    ["returnDock","Homer return dock"],["home","Latest Homer arrival","datetime-local"],["deadline","Hard return deadline","datetime-local"],
     ["instructions","Operator instructions for delay, cancellation or missed pickup"],
     ["backup","Independent fallback without phone service"]
   ]],
@@ -67,8 +67,9 @@ export function assess(plan) {
   }
   if (plan.tram || routes.slice(5).includes(plan.route))
     problems.push("Disputed or tram-dependent connection. No through route available.")
-  if (plan.trip && plan.route && plan.route!==routes[0] &&
-      (plan.trip===destinations[0]) !== (plan.route!==routes[1]))
+  const seldovia = plan.trip==="Seldovia ferry" || plan.trip==="Seldovia water taxi"
+  const town = plan.route==="Seldovia town transfer"
+  if (plan.trip && plan.route && plan.route!=="Landing only" && seldovia!==town)
     problems.push("Route and destination do not match. Check both endpoints.")
   if (plan.route===routes[0] && plan.landing?.trim().toLowerCase()!==plan.pickup?.trim().toLowerCase())
     problems.push("Different landings need a reviewed connection.")
@@ -95,7 +96,7 @@ export function assess(plan) {
 export function bayText(plan) {
   const {fits,problems,lines} = assess(plan)
   const text = [fits ? "Entered times fit · recheck before departure" : "Hold · unresolved transfer",
-    ...problems,...lines,"Timing only. No route clearance, availability or booking.",
+    "Checked "+alaskaClock.format(Date.now()),...problems,...lines,"Timing only. No route clearance, availability or booking.",
     "No phone service or replacement pickup assumed. Keep the latest copy offline."]
   for (const [title,rows] of groups) {
     text.push("",title+" · Alaska time")
@@ -147,7 +148,9 @@ export function mountBay(panel,download) {
   form.onsubmit = event=>{event.preventDefault();show()}
   panel.querySelector(".copy").onclick = () => {
     const text = show()
-    download(new Blob([text],{type:"text/plain;charset=utf-8"}),"kenai-bay-plan.txt")
+    const date = read().depart.slice(0,10)
+    const label = text.startsWith("Hold") ? "hold" : "plan"
+    download(new Blob([text],{type:"text/plain;charset=utf-8"}),"kenai-bay-"+label+"-"+(date || "undated")+".txt")
   }
   change()
   panel.hidden = false

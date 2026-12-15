@@ -333,7 +333,7 @@ async function checkBay(browser) {
     depart:"2027-07-10T09:00",lead:"30",landing:"Dock",ashore:"2027-07-10T10:00",
     variant:"Town",start:"2027-07-11T14:00",duration:"20",buffer:"10",
     carrier:"Test operator",pickup:"Pier",opens:"2027-07-11T15:00",closes:"2027-07-11T15:30",
-    advance:"30",overnight:"Test stay",home:"2027-07-11T17:00",deadline:"2027-07-11T18:00",instructions:"Operator plan",
+    advance:"30",overnight:"Test stay",returnDock:"Dock B",home:"2027-07-11T17:00",deadline:"2027-07-11T18:00",instructions:"Operator plan",
     backup:"Offline fallback"})) await field(key).fill(value)
   for (const key of ["stay","path","conditions","service"]) await field(key).check()
   await run()
@@ -342,6 +342,7 @@ async function checkBay(browser) {
   const pending = page.waitForEvent("download")
   await panel.locator(".copy").click()
   const file = await pending
+  assert.equal(file.suggestedFilename(),"kenai-bay-plan-2027-07-10.txt")
   const copy = require("node:fs").readFileSync(await file.path(),"utf8")
   for (const item of ["2027-07-10","2027-07-11","Test operator","Operator plan","Offline fallback"])
     assert.ok(copy.includes(item))
@@ -351,6 +352,11 @@ async function checkBay(browser) {
   assert.ok(!await field("service").isChecked())
   await run()
   assert.match(await output.innerText(),/^Hold.*Canceled/s)
+  const held = page.waitForEvent("download")
+  await panel.locator(".copy").click()
+  const draft = await held
+  assert.equal(draft.suggestedFilename(),"kenai-bay-hold-2027-07-10.txt")
+  await draft.delete()
   await page.close()
 }
 

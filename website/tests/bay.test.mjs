@@ -8,7 +8,7 @@ const trip = {
   ashore:"2027-07-10T10:00",route:"Saddle Trail",variant:"Test junction",path:true,
   start:"2027-07-10T13:00",duration:"60",buffer:"15",inbound:"Booked",carrier:"Test return",
   pickup:"Cove",opens:"2027-07-10T14:45",closes:"2027-07-10T15:00",advance:"30",
-  home:"2027-07-10T16:00",deadline:"2027-07-10T16:00",instructions:"Operator fallback",
+  returnDock:"Dock B",home:"2027-07-10T16:00",deadline:"2027-07-10T16:00",instructions:"Operator fallback",
   backup:"Offline instructions",service:true,conditions:true
 }
 
@@ -26,7 +26,7 @@ test("no substitute boat, signal, tram or disputed trail is assumed",()=>{
     for (const status of ["Canceled","Delayed","Unconfirmed",""])
       assert.equal(assess({...trip,[key]:status}).fits,false)
   for (const edit of [{route:"Emerald Lake Loop"},{route:"Other or disputed"},{tram:true},
-    {path:false},{pickup:" "},{instructions:""},{backup:""},{conditions:false},
+    {path:false},{pickup:" "},{returnDock:""},{instructions:""},{backup:""},{conditions:false},
     {route:"Landing only"},{route:"Seldovia town transfer"},{trip:"Seldovia ferry"}])
     assert.equal(assess({...trip,...edit}).fits,false)
 })
@@ -39,7 +39,7 @@ test("Seldovia overnight requires lodging, retains dates, contacts and fallback"
   const full = {...overnight,stay:true,overnight:"Test lodging"}
   assert.ok(assess(full).fits)
   const copy = bayText(full)
-  for (const value of [full.ashore,full.opens,full.closes,full.carrier,full.instructions,full.backup])
+  for (const value of [full.ashore,full.opens,full.closes,full.carrier,full.returnDock,full.instructions,full.backup])
     assert.ok(copy.includes(value))
   assert.match(bayText({...full,inbound:"Canceled"}),/^Hold/)
 })
