@@ -1,5 +1,9 @@
 # 11 · Charters, Catch to Home and sustainable revenue
 
+The [P22 pilot](quotes.md) covers two Homer charter references, a weight-only
+packing estimate and private quote checks. Prices remain withheld pending
+independent reproduction of real provider invoices.
+
 ## B1 · Charter and guide comparison
 
 Help visitors choose an experience before selecting a business. Ask for dates, port or travel radius, target species, freshwater or saltwater, party size, fishing experience, available time, comfort preferences, mobility needs, budget and interest in a private or shared trip. Include a DIY public-access alternative where supported.

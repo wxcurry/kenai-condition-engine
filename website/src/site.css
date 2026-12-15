@@ -189,3 +189,11 @@ dialog::backdrop{background:#21120988}
 #quietHelp{display:block;font-weight:normal;margin-top:6px}
 #tradeoff{background:#e9f4ee;color:#184e42;border-radius:8px;margin-top:14px;padding:14px}
 #tradeoff a{display:inline-flex;align-items:center;min-height:44px}
+
+.operators,#packing .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.operators article,#packing{padding:14px;background:var(--cream);border-radius:10px}
+.operators article{display:flex;flex-direction:column}
+.operators strong{margin-top:8px}
+.operators a{margin-top:auto;min-height:44px;display:flex;align-items:center}
+#packing .fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));align-items:end}
+#packing output:not(:empty){display:block;margin-top:14px;background:white;padding:12px;border-radius:8px;color:#184e42;font-weight:bold}

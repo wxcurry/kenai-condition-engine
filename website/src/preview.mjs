@@ -321,7 +321,7 @@ form.addEventListener("submit", async event => {
   let target = find("#focus").value
   if (target==="fish" && active.routes.length) target = "estimate"
   const section = find(target === "fish" ? "#heading" : "#" + target)
-  if (target==="vacation") section.open=true
+  if (section instanceof HTMLDetailsElement) section.open=true
   section.tabIndex = -1
   section.focus()
   section.scrollIntoView()

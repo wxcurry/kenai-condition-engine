@@ -82,6 +82,16 @@ time as needed. Only sport bank fishing for sockeye has decision coverage.
   The separate Kenai beaches and City Dock links work without engine readings.
   The planner does not fetch camera images or estimate availability or waits.
 
+## Charters and packing
+
+Choose **Charters & packing** or open [Homer charters and fish packing](http://127.0.0.1:8766/#charters).
+The operator links are research leads. Confirm details directly. The box
+estimator uses finished weight and the smaller of rated payload and gross
+limit less box and coolant. Enter all five weights in the same unit, including
+explicit zeros. Changing units clears them. These inputs stay out of trip
+saves, URLs and engine requests. The [private quote review](../docs/design/peninsula-website/quotes.md)
+is separate. No public prices, seat inventory or booking are enabled.
+
 ## Saved trips and recovery
 
 The link preview carries destination, dates, hours and activity only. Other

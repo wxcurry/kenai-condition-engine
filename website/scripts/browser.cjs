@@ -281,6 +281,33 @@ async function checkRecovery(page) {
   assert.match(await live.locator("pre").textContent(),/DATED FISHING BRIEF/)
 }
 
+async function checkPacking(page) {
+  const panel = page.locator("#charters")
+  await panel.locator("summary").click()
+  assert.equal(await panel.locator("article a[href^=https]").count(),2)
+  assert.doesNotMatch(await panel.innerText(),/\$|per person/i)
+  const form = panel.locator("form")
+  const result = form.locator("output")
+  const field = name=>form.locator("[name="+name+"]")
+  for (const [key,value] of Object.entries({finished:"40",payload:"25",gross:"23",tare:"2",coolant:"1"}))
+    await field(key).fill(value)
+  await form.locator("button").click()
+  assert.match(await result.innerText(),/2 boxes.*20 lb/)
+  await field("finished").fill("40.001")
+  assert.equal(await result.textContent(),"")
+  await form.locator("button").click()
+  assert.match(await result.innerText(),/3 boxes/)
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  assert.doesNotMatch(await page.locator("#printout").textContent(),/40\.001|boxes/)
+  await field("gross").fill("3")
+  await form.locator("button").click()
+  assert.match(await result.innerText(),/No room/)
+  await field("unit").selectOption("kg")
+  assert.equal(await field("finished").inputValue(),"")
+  assert.equal(await result.textContent(),"")
+  await panel.locator("summary").click()
+}
+
 async function checkArrival(page, places) {
   const panel = page.locator("#arrival")
   const brief = page.locator("#printout")
@@ -347,6 +374,7 @@ async function check(page) {
     await page.locator("#urgent").click()
     assert.equal(await page.evaluate(() => document.activeElement.id), "alerts")
   }
+  await checkPacking(page)
   await checkArrival(page,data.places)
   await checkWindows(page,record)
   await page.locator("#dates summary").click()
@@ -503,6 +531,9 @@ async function checkReference(browser) {
   assert.equal(await reference.locator("#rules a:visible").count(),2)
   await reference.locator("#cityChecks summary").click()
   assert.equal(await reference.locator("#cityChecks a[href^='https://www.kenai.city/dipnet/']:visible").count(),2)
+  await reference.locator("#charters summary").click()
+  assert.equal(await reference.locator("#charters a:visible").count(),4)
+  assert.equal(await reference.locator("#packing").isVisible(),false)
   await reference.close()
 
   const page = await browser.newPage({viewport:{width:390,height:850}})
@@ -510,7 +541,9 @@ async function checkReference(browser) {
   let resume
   const pending = new Promise(resolve=>{resume=resolve})
   await page.route(readings,async route=>{await pending; await route.continue()},{times:1})
-  await page.goto(base.href)
+  await page.goto(base.href+"#charters")
+  assert.ok(await page.locator("#charters").evaluate(node=>node.open))
+  await page.locator("#charters summary").click()
   await page.locator("#status").getByText(/Checking USGS/).waitFor()
   assert.equal(await page.locator("#rules a:visible").count(),2)
   assert.equal(await page.locator("#outlookBody").isVisible(),false)
