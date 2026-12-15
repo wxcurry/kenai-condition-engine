@@ -4,6 +4,25 @@
 
 A harbor forecast cannot describe every stretch of a long tour. A passenger wants to know which portions may feel exposed, how long they last and which alternative better fits the party. Keep the captain, operator and official marine authorities responsible for departure and navigation.
 
+### P23 private coverage review
+
+Run `python -m kenai_engine.peninsula.marine < review.json` with a private
+request up to 64 KiB. See [synthetic examples](../../../tests/test_peninsula_marine.py)
+and the [strict input contract](../../../src/kenai_engine/peninsula/marine.py).
+Supply an offset-aware review time, operator-reviewed route windows and
+dated zone forecasts. Use opaque identifiers. Keep contact details and
+coordinates out of requests. Review status is supplied by the editor.
+
+The review uses the earliest possible entry and latest possible exit of
+each leg. Periods ending exactly at entry or starting at exit do not count.
+Reported ranges cover supplied values only. Inspect gaps, overlapping periods
+and missing fields before comparing routes. The output preserves individual
+periods and leaves conflicting sources unresolved.
+
+This local tool does not retrieve live forecasts, validate operators, assess
+advisories or authorize publication. R13 route review, official notices,
+R14 site review and the separate M09 decision remain open.
+
 ### Build the route catalog
 
 | Area | Route families to research | Required confirmation |
