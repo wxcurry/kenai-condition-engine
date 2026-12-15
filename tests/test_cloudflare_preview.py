@@ -38,6 +38,7 @@ def test_preview_separates_assets_and_publication_target(preview, tmp_path):
     assert {p.name for p in (folder / "assets").iterdir()} == {
         "index.html",
         "check.mjs",
+        "sample.mjs",
         "contract.mjs",
         "_headers",
     }
@@ -99,7 +100,14 @@ def test_authentication_precedes_assets_and_kv(preview, monkeypatch):
     assert request("/").status_code == 503
     env.PREVIEW_PASSWORD = secrets.token_urlsafe(32)
     auth = "Basic " + base64.b64encode(("scout:" + env.PREVIEW_PASSWORD).encode()).decode()
-    for path in ("/", "/check.mjs", "/contract.mjs", "/api/v1/readings", "/api/v1/vacation"):
+    for path in (
+        "/",
+        "/check.mjs",
+        "/sample.mjs",
+        "/contract.mjs",
+        "/api/v1/readings",
+        "/api/v1/vacation",
+    ):
         assert request(path).status_code == 401
         assert request(path, "Basic invalid").status_code == 401
     assert request("/", auth, origin="https://example.org").status_code == 403
@@ -111,9 +119,15 @@ def test_authentication_precedes_assets_and_kv(preview, monkeypatch):
     readings = request("/api/v1/readings", auth)
     assert readings.json()["data"]["mode"] == "synthetic"
     assert request("/api/v1/refresh", auth, body=b"").content == readings.content
-    dates = b'{"start":"2027-07-13","end":"2027-07-15","length_days":3,"minimum_count":100}'
+    assert readings.json()["schema_version"] == "1.0.0"
+    assert [s["day"] for s in readings.json()["data"]["stations"]] == ["2026-07-17", "2026-07-16"]
+    dates = json.dumps(readings.json()["criteria"]).encode()
     result = request("/api/v1/vacation", auth, body=dates).json()
     assert result["vacation"]["mode"] == "synthetic"
+    assert [(r["matched_years"], r["complete_years"]) for r in result["vacation"]["windows"]] == [
+        (0, 4),
+        (1, 4),
+    ]
     assert result["release"] == pair["release"]
     for invalid in (dict(pair, mode="local_research"), dict(pair, release="0" * 64)):
         get.return_value = json.dumps(invalid)

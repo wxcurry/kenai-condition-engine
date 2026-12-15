@@ -90,13 +90,17 @@ def check(folder: Path):
             assert current.json() == json.loads(issue["readings"])
             assert digest(current.content) == current.headers["X-Kenai-SHA256"]
             assert client.post("/api/v1/refresh").content == current.content
-            dates = dict(start="2027-07-13", end="2027-07-15", length_days=3, minimum_count=100)
+            dates = current.json()["criteria"]
+            assert dates["minimum_days"] == 2
             assert client.post("/api/v1/vacation", json=dates).status_code == 409
             client.headers["X-Kenai-Release"] = issue["release"]
             result = client.post("/api/v1/vacation", json=dates).json()
             assert result["release"] == issue["release"]
             assert result["vacation"]["mode"] == "synthetic"
-            assert len(result["vacation"]["windows"]) == 2
+            assert [
+                (r["station_id"], r["matched_years"], r["complete_years"])
+                for r in result["vacation"]["windows"]
+            ] == [("40", 0, 4), ("41", 1, 4)]
             (folder / "invalid.json").write_text("{}")
             publish("invalid.json")
             assert client.get("/api/v1/readings").status_code == 503

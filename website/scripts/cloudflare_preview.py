@@ -30,7 +30,11 @@ def test_pair() -> bytes:
         "mode": "synthetic",
         "alaska_date": data.alaska_date.isoformat(),
         "stations": [
-            {"station_id": s.station_id, "daily_count": s.observation.daily_count}
+            {
+                "station_id": s.station_id,
+                "daily_count": s.observation.daily_count,
+                "day": s.observation.day.isoformat(),
+            }
             for s in data.stations
         ],
     }
@@ -47,7 +51,21 @@ def test_pair() -> bytes:
             "issued": issued,
             "deadline": issued + 86400,
             "alaska_date": sample["alaska_date"],
-            "readings": json.dumps({"release": release, "data": sample}),
+            "readings": json.dumps(
+                {
+                    "schema_version": "1.0.0",
+                    "release": release,
+                    "data": sample,
+                    "criteria": {
+                        "start": "2027-07-13",
+                        "end": "2027-07-15",
+                        "length_days": 3,
+                        "minimum_count": 100,
+                        "minimum_days": 2,
+                        "unavailable": [],
+                    },
+                }
+            ),
             "series": rows,
         }
     )
@@ -75,7 +93,7 @@ def build(folder: Path, *, namespace=None, subdomain=None):
     shutil.copyfile(SITE / "cloudflare/restricted.py", folder / "src/entry.py")
     assets = folder / "assets"
     assets.mkdir()
-    for name in ("index.html", "check.mjs"):
+    for name in ("index.html", "check.mjs", "sample.mjs"):
         shutil.copyfile(SITE / "cloudflare" / name, assets / name)
     shutil.copyfile(SITE / "src/contract.mjs", assets / "contract.mjs")
     (assets / "_headers").write_text(

@@ -33,7 +33,12 @@ class Default(WorkerEntrypoint):
                     "Referrer-Policy": "no-referrer",
                 },
             )
-        if request.method == "GET" and url.path in ("/", "/check.mjs", "/contract.mjs"):
+        if request.method == "GET" and url.path in (
+            "/",
+            "/check.mjs",
+            "/sample.mjs",
+            "/contract.mjs",
+        ):
             # Fetch by URL only, so the browser's Authorization header stops here.
             return await self.env.ASSETS.fetch(request.url)
         return await serve_api(request, self.env, origin, "synthetic")
