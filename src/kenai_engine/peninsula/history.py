@@ -10,6 +10,7 @@ from pydantic import AwareDatetime, Field
 from kenai_engine.config import Settings
 from kenai_engine.peninsula.counts import CountAudit, audit_counts
 from kenai_engine.peninsula.evidence import SOURCES, Contract, Evidence, Receipt
+from kenai_engine.peninsula.monitoring import prior_years as prior_years
 from kenai_engine.peninsula_context import ALASKA
 from kenai_engine.sources.adfg_fish_counts import AdfgFishCountsAdapter, fish_count_export_url
 from kenai_engine.utils.time import utc_now
@@ -21,10 +22,6 @@ class HistoricalExport(Contract):
     station: Literal["40", "41"]
     sha256: str | None = Field(default=None, pattern="^[a-f0-9]{64}$")
     audit: CountAudit | None = None
-
-
-def prior_years(year: int) -> range:
-    return range(year - 4, year)
 
 
 def collect_history(

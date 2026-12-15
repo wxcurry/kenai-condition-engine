@@ -1,11 +1,15 @@
 """Exercise the planner boundary offline. All archives here stay in pytest's temp directory."""
 
+import asyncio
 import json
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 from pathlib import Path
 from runpy import run_path
 from threading import Thread
+from types import SimpleNamespace
+from unittest.mock import AsyncMock
 
 import httpx
 import pytest
@@ -168,3 +172,90 @@ def test_private_planner_and_release_bound_calendar(tmp_path, capture):
         finally:
             server.shutdown()
             thread.join()
+
+
+def test_trial_projects_only_paired_readings_and_read_only_code(tmp_path, capture, monkeypatch):
+    _, issued, build = capture
+    path = build()
+    feed = Feed(release=path, clock=lambda: issued)
+    site = planner["SITE"]
+    monkeypatch.syspath_prepend(str(site / "scripts"))
+    trial = run_path(str(site / "scripts/cloudflare_trial.py"))
+    trial["stage"](tmp_path, feed)
+    config = json.loads((tmp_path / "wrangler.jsonc").read_text())
+    assert not config["workers_dev"] and not config["preview_urls"]
+    public = tmp_path / config["assets"]["directory"]
+    files = {str(p.relative_to(public)) for p in public.rglob("*") if p.is_file()}
+    assert files == set(planner["ASSETS"].values()) | {"_headers"}
+    assert {p.name for p in (tmp_path / "src").rglob("*.py")} == {
+        "entry.py",
+        "base.py",
+        "monitoring.py",
+        "windows.py",
+        "seasonal_sources.py",
+    }
+
+    raw = (tmp_path / "issue.json").read_text()
+    assert digest(raw.encode()) == config["vars"]["PAIR_SHA256"]
+    pair = json.loads(raw)
+    assert set(pair) == {
+        "mode",
+        "issued",
+        "deadline",
+        "alaska_date",
+        "series",
+        "readings",
+        "release",
+    }
+    assert pair["readings"].encode() == feed.payload
+    assert pair["deadline"] == feed.deadline(feed.issue).timestamp()
+
+    # Exercise the staged handler without a network connection or a Cloudflare account.
+    def response(body, status, headers):
+        return httpx.Response(status, content=body, headers=headers)
+
+    monkeypatch.setitem(
+        sys.modules, "workers", SimpleNamespace(Response=response, WorkerEntrypoint=object)
+    )
+    worker = run_path(str(tmp_path / config["main"]))["Default"]()
+    get = AsyncMock(return_value=raw)
+    worker.env = SimpleNamespace(RELEASES=SimpleNamespace(get=get), **config["vars"])
+    _now = issued
+    monkeypatch.setitem(worker.fetch.__globals__, "datetime", SimpleNamespace(now=lambda tz: _now))
+    origin = "http://127.0.0.1:8787"
+
+    def call(route, body=b"", **headers):
+        request = SimpleNamespace(
+            url=f"{origin}/api/v1/{route}",
+            method="GET" if route == "readings" else "POST",
+            headers={
+                "Origin": origin,
+                "Content-Length": str(len(body)),
+                "Content-Type": "application/json",
+                "X-Kenai-Release": path.name,
+                **headers,
+            },
+            bytes=AsyncMock(return_value=body),
+        )
+        return asyncio.run(worker.fetch(request))
+
+    for route in ("readings", "refresh"):
+        result = call(route)
+        assert result.content == feed.payload
+        assert result.headers["X-Kenai-SHA256"] == digest(feed.payload)
+        assert result.headers["Cache-Control"] == "no-store"
+    body = json.dumps(DATES).encode()
+    assert call("vacation", body).json() == json.loads(feed.vacation(path.name, body))
+    assert call("vacation", body, **{"X-Kenai-Release": "old"}).status_code == 409
+    assert call("vacation", body, Origin="https://example.org").status_code == 403
+    assert call("vacation", b" " * 8193).status_code == 413
+    assert call("vacation", b"{}").status_code == 400
+    assert call("refresh", b"{}").status_code == 400
+    assert call("issue.json").status_code == 404
+    for invalid in (None, raw + " "):
+        get.return_value = invalid
+        assert call("readings").status_code == 503
+    get.return_value = raw
+    for _now in (issued - timedelta(seconds=1), feed.deadline(feed.issue)):
+        assert call("refresh").status_code == 503
+        assert call("vacation", body).status_code == 503

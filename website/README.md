@@ -120,6 +120,47 @@ For an issue-time inspection, run
 The separate [snapshot](http://127.0.0.1:8767/) shows one verified capture.
 It has no shared saves, refresh, scripts or offline cache.
 
+## Local Cloudflare trial
+
+With the activated engine environment, Node/npm and uv available, run
+
+```sh
+PYTHONPATH=src python -m kenai_engine.peninsula collect
+PYTHONPATH=src python website/scripts/cloudflare_trial.py --release data/reports/peninsula/RELEASE_ID
+```
+
+Use the directory printed by the first command as the second command's
+`--release` argument. An existing verified, current capture works too.
+Startup downloads the pinned Wrangler and Python tooling. Open the
+[loopback trial](http://127.0.0.1:8787/) or run
+`node website/scripts/browser.cjs http://127.0.0.1:8787/` with the browser
+prerequisites below. This origin has separate browser saves from port 8766.
+
+Wrangler serves the allowlisted UI and Python Worker with local KV. Refresh
+checks the same issue until its original deadline. To change issues, stop
+with Ctrl-C and relaunch with a newer capture. The temporary directory is
+removed on normal shutdown. No account, remote KV or publisher is used.
+Never upload the staged files. See the [deployment plan](../docs/design/peninsula-website/public-deployment.md)
+for the remaining work before hosted testing.
+
+## Restricted hosting test
+
+`PYTHONPATH=src python website/scripts/cloudflare_preview.py NEW_TEMP_DIRECTORY`
+builds a separate synthetic API check. The directory must not exist. The
+default config targets local Wrangler on port 8788. The builder does not
+start a server or deploy. The test uses no planner photos or real readings.
+The three endpoints and the test page require a private password, even
+locally. See the [restricted test procedure](../docs/design/peninsula-website/public-deployment.md#restricted-cloudflare-test)
+before preparing a hosted package. Keep the full planner on loopback.
+
+Run `PYTHONPATH=src python website/scripts/check_cloudflare.py` on macOS or
+Linux with port 8788 available. It generates its own short-lived credentials,
+checks the Worker against temporary local KV, replaces the value with a
+damaged copy, verifies withdrawal and restores the original. The
+[Actions rehearsal](../.github/workflows/check-planner-worker.yml) runs on relevant
+pull requests or manual dispatch with read-only repository access. It
+requires no Cloudflare credentials and cannot update the hosted namespace.
+
 ## Verification and pilot review
 
 Run `ruff check .`, `python -m pytest -q` and `node --test` from the repository

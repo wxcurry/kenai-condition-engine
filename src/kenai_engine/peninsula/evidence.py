@@ -5,14 +5,15 @@ import sqlite3
 from datetime import date, datetime, timedelta
 from typing import Literal
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
+from pydantic import AwareDatetime, Field
 
 from kenai_engine.models import Report
+from kenai_engine.peninsula.base import Contract as Contract
 from kenai_engine.peninsula.counts import CountAudit, audit_counts
+from kenai_engine.peninsula.monitoring import in_window as in_window
 from kenai_engine.peninsula_context import ALASKA, coverage
 from kenai_engine.public_access import FACILITIES
 from kenai_engine.scoring import FRESHNESS_LIMIT_HOURS
-from kenai_engine.seasonal_sources import active_fish_count_runs
 from kenai_engine.sources.adfg_fish_counts import AdfgFishCountsAdapter
 from kenai_engine.sources.kasilof import KasilofCountsAdapter, KasilofGaugeAdapter
 from kenai_engine.spot_rules import WATERS
@@ -20,10 +21,6 @@ from kenai_engine.spot_rules import WATERS
 KENAI = AdfgFishCountsAdapter.source_name
 KASILOF = KasilofCountsAdapter.source_name
 SOURCES = {"40": KENAI, "41": KASILOF}
-
-
-class Contract(BaseModel):
-    model_config = ConfigDict(extra="forbid", frozen=True, strict=True, allow_inf_nan=False)
 
 
 class Receipt(Contract):
@@ -116,14 +113,6 @@ class Evidence(Contract):
     decision: Literal["information_only"] = "information_only"
     ranking: None = None
     catch_prediction: None = None
-
-
-def in_window(station: str, day: date) -> bool:
-    if station == "41":
-        return day.month in {6, 7, 8}
-    return any(
-        (run.count_location_id, run.species_id) == (40, 420) for run in active_fish_count_runs(day)
-    )
 
 
 def station_evidence(report: Report, station: str, checks: dict[str, Receipt]) -> Station:

@@ -1,0 +1,39 @@
+name: Check planner Worker
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/check-planner-worker.yml"
+      - "website/cloudflare/**"
+      - "website/scripts/*cloudflare*.py"
+      - "website/scripts/live.py"
+      - "website/src/contract.mjs"
+      - "src/kenai_engine/peninsula/**"
+      - "src/kenai_engine/seasonal_sources.py"
+      - "pyproject.toml"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Rehearse synthetic updates in local KV
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - name: Install engine and Python Worker tools
+        run: python -m pip install -e . uv==0.12.19
+      - name: Test authentication, publication and recovery without remote access
+        run: python website/scripts/check_cloudflare.py

@@ -4,19 +4,26 @@ from bisect import bisect_left
 from datetime import date, timedelta
 from itertools import accumulate
 from statistics import median
-from typing import Literal, Self
+from typing import Literal
 
-from pydantic import Field, model_validator
+from pydantic import Field
 
 from kenai_engine.peninsula.evidence import SOURCES, Contract, Evidence, Station, in_window
-from kenai_engine.peninsula.history import prior_years
-
-Counts = dict[date, int | None]
-Series = dict[str, Counts]
-MIN_YEARS = 3
-LIMIT = (
-    "Station passage only. Matching station and run IDs assume comparable methods across "
-    "years. Independent review is pending. Catch, access and fishing rules need separate evidence."
+from kenai_engine.peninsula.monitoring import prior_years
+from kenai_engine.peninsula.windows import (
+    LIMIT as LIMIT,
+)
+from kenai_engine.peninsula.windows import (
+    MIN_YEARS,
+    Counts,
+    HistoricalContext,
+    Series,
+    VacationComparison,
+    VacationRequest,
+    compare_windows,
+)
+from kenai_engine.peninsula.windows import (
+    HistoricalWindow as HistoricalWindow,
 )
 
 
@@ -68,15 +75,6 @@ class StationCalendar(Contract):
     excluded_seasons: dict[str, Literal["incomplete", "zero_total"]]
     observed_trend: ObservedTrend | None
     forecast: list[ForecastDay] = Field(min_length=7, max_length=7)
-
-
-class HistoricalContext(Contract):
-    schema_version: Literal["1.0.0"] = "1.0.0"
-    mode: Literal["synthetic", "local_research"]
-    alaska_date: date
-    prior_years: list[int]
-    minimum_years: int = MIN_YEARS
-    limitation: str = LIMIT
 
 
 class Calendar(HistoricalContext):
@@ -265,103 +263,18 @@ def build_calendar(evidence: Evidence, series: Series) -> Calendar:
     )
 
 
-class VacationRequest(Contract):
-    start: date
-    end: date
-    length_days: int = Field(ge=1, le=31)
-    minimum_count: int = Field(ge=1)
-    minimum_days: int = Field(default=1, ge=1)
-    unavailable: list[date] = Field(default_factory=list, max_length=62)
-
-    @model_validator(mode="after")
-    def check_dates(self) -> Self:
-        if (
-            self.start.year != self.end.year
-            or not self.length_days <= (self.end - self.start).days + 1 <= 62
-        ):
-            raise ValueError("Choose up to 62 days in one year containing the requested trip")
-        if self.minimum_days > self.length_days:
-            raise ValueError("Requested minimum days exceed trip length")
-        if len(set(self.unavailable)) != len(self.unavailable) or any(
-            not self.start <= day <= self.end for day in self.unavailable
-        ):
-            raise ValueError("Unavailable dates must be unique and inside the requested range")
-        return self
-
-
-class HistoricalWindow(Contract):
-    station_id: Literal["40", "41"]
-    run_id: Literal["420"] = "420"
-    start: date
-    end: date
-    available_days: int
-    state: Literal["unavailable", "off_season", "insufficient_history", "supported"]
-    qualifying_days_by_year: dict[str, int | None]
-    matched_years: int
-    complete_years: int
-    historical_fraction: float | None = Field(ge=0, le=1)
-
-
-class VacationComparison(HistoricalContext):
-    request: VacationRequest
-    windows: list[HistoricalWindow]
-    method: str = (
-        "Count available days reaching the chosen station threshold within each historical "
-        "window. Exclude a year if any required day is missing. Compare like years only."
-    )
+def historical_series(evidence: Evidence, series: Series) -> Series:
+    """Validate the archive join and retain only years used by date comparisons."""
+    years = prior_years(evidence.alaska_date.year)
+    return {
+        station.station_id: {day: n for day, n in counts.items() if day.year in years}
+        for station, counts in _stations(evidence, series)
+    }
 
 
 def compare_dates(
     request: VacationRequest, evidence: Evidence, series: Series
 ) -> VacationComparison:
-    if request.start.year not in (evidence.alaska_date.year, evidence.alaska_date.year + 1):
-        raise ValueError("Choose the issue year or following year")
-    years = list(prior_years(evidence.alaska_date.year))
-    stations = _stations(evidence, series)
-    windows = []
-    day_count = (request.end - request.start).days + 1
-    for offset in range(day_count - request.length_days + 1):
-        start = request.start + timedelta(days=offset)
-        dates = [start + timedelta(days=i) for i in range(request.length_days)]
-        available = [d for d in dates if d not in request.unavailable]
-        for station, counts in stations:
-            state = "insufficient_history"
-            by_year = {}
-            if len(available) < request.minimum_days:
-                state = "unavailable"
-            elif not all(in_window(station.station_id, d) for d in available):
-                state = "off_season"
-            else:
-                for year in years:
-                    sample = [
-                        n for d in available if (n := counts.get(d.replace(year=year))) is not None
-                    ]
-                    by_year[str(year)] = (
-                        sum(n >= request.minimum_count for n in sample)
-                        if len(sample) == len(available)
-                        else None
-                    )
-            complete = [n for n in by_year.values() if n is not None]
-            matched = sum(n >= request.minimum_days for n in complete)
-            if len(complete) >= MIN_YEARS:
-                state = "supported"
-            windows.append(
-                HistoricalWindow(
-                    station_id=station.station_id,
-                    start=start,
-                    end=dates[-1],
-                    available_days=len(available),
-                    state=state,
-                    qualifying_days_by_year=by_year,
-                    matched_years=matched,
-                    complete_years=len(complete),
-                    historical_fraction=matched / len(complete) if state == "supported" else None,
-                )
-            )
-    return VacationComparison(
-        mode=evidence.mode,
-        alaska_date=evidence.alaska_date,
-        prior_years=years,
-        request=request,
-        windows=windows,
+    return compare_windows(
+        request, evidence.mode, evidence.alaska_date, historical_series(evidence, series)
     )

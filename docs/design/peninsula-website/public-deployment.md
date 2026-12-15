@@ -1,6 +1,6 @@
 # Kenai Scout · Separate public deployment plan
 
-**Proposal only.** Keep the current report and Android v1 URLs on GitHub Pages.
+**Public launch remains a proposal.** Keep the current report and Android v1 URLs on GitHub Pages.
 Keep the full planner on loopback until the deployment design and launch are
 approved. No separate charter page, hosting account, domain or spending is
 part of this plan.
@@ -80,6 +80,50 @@ does not exist yet. Repeat the measurement with peak-season data, test the
 15-minute browser recheck and measure historical query CPU time before
 requesting a hosting quote. Compare idle cost and a peak month against the
 approved cap, including monitoring and backup retention.
+
+## Local Cloudflare trial
+
+The [trial launcher](../../../website/README.md#local-cloudflare-trial)
+replays one local issue. It stages allowlisted assets, the shared Python
+comparison code and a single local KV value containing readings and history.
+The Worker verifies the pinned hash and original expiry on each request.
+Refresh never collects. There is no remote namespace, account binding,
+automatic promotion, Cloudflare deployment or scheduled planner workflow.
+
+A winter rehearsal used 154,650 bytes in KV and a 6.09 MiB uncompressed
+Worker bundle. For 60 warm requests per case on one development machine,
+median loopback latency was 5.0 ms for readings and 5.5 ms for a 62-day
+search with 31-day trips. Hosted startup, billed CPU, traffic and seasonal
+load remain unmeasured. Check the [Workers limits](https://developers.cloudflare.com/workers/platform/limits/)
+and [KV limits](https://developers.cloudflare.com/kv/platform/limits/)
+against real usage before committing to free hosting. One valid API call
+uses one KV read. A visible page can recheck every 30 seconds once a
+pinned issue is 15 minutes old. Set a suitable polling interval before hosting.
+
+## Restricted Cloudflare test
+
+The [test builder](../../../website/scripts/cloudflare_preview.py) generates
+a small, separate browser test for the three operations. It accepts no input
+release. It replays the synthetic summer scenario, exports two sample counts
+and their generated history, and displays the original example dates. The
+24-hour access window starts at build time. This test cannot certify the
+production planner, agency permissions or performance with real payloads.
+
+1. Confirm the free account and a dedicated, empty test KV namespace. Build in
+   a new private temporary directory with the account's workers.dev subdomain.
+   Keep local research, archives, production assets and the Pages workflow out.
+2. Pin the test release and its digest together. Store only the generated
+   `issue.json` as `current` in that namespace with an expiry. Deploy the
+   matching Worker with a unique random `PREVIEW_PASSWORD` secret. The login
+   name is `scout`. Do not put credentials in Git, URLs or command arguments.
+3. Verify anonymous requests cannot retrieve the HTML, scripts or API.
+   [Worker-first routing](https://developers.cloudflare.com/workers/static-assets/routing/worker-script/)
+   applies to every asset. A missing password or expired test denies access.
+   Test credentials over HTTPS only on the exact test host. Measure edge CPU,
+   test mismatched releases and confirm recovery after [KV propagation](https://developers.cloudflare.com/kv/concepts/how-kv-works/).
+4. Remove the test deployment and test data when finished. A scheduled GitHub
+   Actions publisher for the planner follows hosted verification, source
+   permissions and logging review. Never automate uploads of loopback releases.
 
 ## Delivery sequence and acceptance
 

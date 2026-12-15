@@ -9,3 +9,8 @@ data/raw/*
 !data/raw/.gitkeep
 data/reports/*
 !data/reports/.gitkeep
+
+# Cloudflare local state and developer secrets
+.wrangler/
+.dev.vars
+.dev.vars.*

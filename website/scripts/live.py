@@ -83,14 +83,18 @@ class Feed:
         self.issue = new
 
     @staticmethod
-    def current(issue, now):
+    def deadline(issue):
         data, _, plan, _ = issue
         pier = plan.conditions.lower_kenai_pier
         ends = [data.expires_at]
         ends.extend(g.expires_at for g in plan.conditions.stages if g.expires_at)
         if pier:
             ends.extend(t.predicted_at for t in (pier.next_low, pier.next_high) if t)
-        return data.issued_at <= now < min(ends)
+        return min(ends)
+
+    @staticmethod
+    def current(issue, now):
+        return issue[0].issued_at <= now < Feed.deadline(issue)
 
     def readings(self, *, refresh=False) -> bytes:
         with self.lock:
