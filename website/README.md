@@ -62,11 +62,25 @@ time as needed. Only sport bank fishing for sockeye has decision coverage.
   Route inputs stay in the browser and any private briefs you save. The shorter of available hours
   and the elapsed Alaska time to return limits the outing. Deduct round-trip
   travel and buffer. Overnight, skipped or repeated clock times need another choice.
+- **Your priorities** appears under **Estimate each river separately**.
+  Select a starting town and both rivers. Compare round-trip minutes, usable
+  fishing time or party cost. A preferred round trip is a soft target. A hard
+  maximum blocks trips that exceed it even without delays. **Quieter spot**
+  compares the travel difference against your extra-minute allowance. Crowd
+  levels stay unknown. [Comparison rules](../docs/design/peninsula-website/trips.md)
+  use no weights. Preferences stay in the browser and saved briefs. Earlier
+  briefs reopen with no priority selected.
 - **Bank access** maps facility references to named waters. Review notices,
   exact waters, current rules, entrances, weather and travel before departure.
   The selected location’s weather notices also appear above the time budget.
   A gauge or source check cannot verify safety, permission or a step-free path.
   The Kasilof has no verified access point in this pilot.
+- **Arrival checks** under **Access** follow the selected Kenai facility. Open
+  its listing or contact page and Alaska 511, then allow for delays in your
+  own travel estimate. A river reach has no facility listing. Saved briefs
+  retain the checklist and links. Opening a link requires a connection.
+  The separate Kenai beaches and City Dock links work without engine readings.
+  The planner does not fetch camera images or estimate availability or waits.
 
 ## Saved trips and recovery
 

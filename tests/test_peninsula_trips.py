@@ -7,6 +7,7 @@ from pydantic import ValidationError
 from kenai_engine.peninsula.__main__ import fixture
 from kenai_engine.peninsula.context import Context
 from kenai_engine.peninsula.evidence import Evidence
+from kenai_engine.peninsula.preferences import PersonalDecision, PersonalRequest, personalize
 from kenai_engine.peninsula.trips import TripDecision, TripRequest, plan_trip, presets
 
 
@@ -183,3 +184,112 @@ def test_notice_and_source_gaps_are_visible(tmp_path):
     outage = presets(*inputs(tmp_path, "outage"))[1]
     assert "No current count" in " ".join(outage.options[1].checks)
     assert "No current count" not in " ".join(outage.options[0].checks)
+
+
+def personal(bundle, **patch):
+    values = {
+        "start": "2026-07-17",
+        "origin": "Soldotna",
+        "departure": "12:00",
+        "deadline": "16:00",
+        "minimum": 45,
+        "estimates": [
+            {
+                "station_id": "40",
+                "travel_minutes": 50,
+                "travel_max_minutes": 70,
+                "cost_cents": 2601,
+                "before_fishing_minutes": 20,
+            },
+            {
+                "station_id": "41",
+                "travel_minutes": 100,
+                "travel_max_minutes": 120,
+                "cost_cents": 1000,
+                "cost_max_cents": 1500,
+            },
+        ],
+        **patch,
+    }
+    return personalize(PersonalRequest.model_validate_json(json.dumps(values)), *bundle)
+
+
+def test_private_compare_is_one_explicit_measure_with_no_weights(summer):
+    baseline = personal(summer)
+    assert baseline.comparison.state == "not_requested"
+    for key, lower, gap in [
+        ("travel", "40", (30, 70)),
+        ("time", "41", (30, 70)),
+        ("cost", "41", (1101, 1601)),
+    ]:
+        result = personal(summer, priority=key)
+        assert result.options == baseline.options
+        assert result.ranking is None and result.comparison.state == "separated"
+        assert result.comparison.lower_station_id == lower
+        assert (result.comparison.gap_min, result.comparison.gap_max) == gap
+        assert result.comparison.unit == ("party_cents" if key == "cost" else "minutes")
+        assert PersonalDecision.model_validate_json(result.model_dump_json()) == result
+    with pytest.raises(ValidationError):
+        personal(summer, weights={"cost": 1})
+    with pytest.raises(ValidationError):
+        personal(summer, preferred_travel_minutes=70, max_travel_minutes=69)
+    with pytest.raises(ValidationError):
+        personal(summer, priority="cost", quiet_extra_minutes=0)
+
+
+@pytest.mark.parametrize(
+    ("extra", "state"),
+    [
+        (0, "exceeds"),
+        (29, "exceeds"),
+        (30, "uncertain"),
+        (45, "uncertain"),
+        (70, "within"),
+        (None, None),
+    ],
+)
+def test_quiet_trip_only_compares_travel_allowance(summer, extra, state):
+    result = personal(summer, priority="quiet", quiet_extra_minutes=extra)
+    assert result.comparison.state == "crowds_unknown"
+    assert result.comparison.quiet_allowance == state
+    assert result.comparison.crowd_evidence == "unavailable"
+    assert all("Crowd level unknown" in " ".join(o.checks) for o in result.options)
+    assert result.ranking is None
+
+
+def test_personal_hard_limits_precede_comparison(summer):
+    result = personal(summer, priority="cost", preferred_travel_minutes=55, max_travel_minutes=60)
+    first, second = result.options
+    assert first.state == "needs_verification"
+    assert "longer than preferred" in " ".join(first.checks)
+    assert "could exceed" in " ".join(first.checks)
+    assert second.state == "blocked" and result.comparison.state == "blocked"
+    assert result.comparison.gap_min is None
+    assert personal(summer, max_travel_minutes=0).options[0].window_start is None
+    assert personal(summer, priority="time", budget_cents=2600).comparison.state == "blocked"
+    assert personal(summer, priority="quiet", activity="boat").comparison.state == "unsupported"
+    assert personal(summer, priority="cost", end="2026-07-18").comparison.state == "unsupported"
+    assert personal(summer, priority="travel", origin=None).comparison.state == "missing"
+    assert personal(summer, priority="time", departure=None).comparison.state == "missing"
+    single = personal(summer, priority="quiet", destination="40", estimates=[])
+    assert single.comparison.state == "single_route"
+
+
+def test_touching_ranges_and_unknown_costs_never_break_ties(summer):
+    rows = [
+        {"station_id": "41", "travel_minutes": 70, "cost_cents": 0},
+        {
+            "station_id": "40",
+            "travel_minutes": 50,
+            "travel_max_minutes": 70,
+            "cost_cents": 0,
+            "cost_incomplete": True,
+        },
+    ]
+    comparison = personal(summer, priority="travel", estimates=rows).comparison
+    assert comparison.state == "overlap" and comparison.lower_station_id is None
+    assert (comparison.gap_min, comparison.gap_max) == (0, 20)
+    assert personal(summer, priority="cost", estimates=rows).comparison.state == "missing"
+    rows[1]["cost_incomplete"] = False
+    equal = personal(summer, priority="cost", estimates=rows).comparison
+    assert equal.state == "overlap" and equal.gap_max == 0

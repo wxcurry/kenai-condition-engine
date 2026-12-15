@@ -8,7 +8,7 @@ let current
 
 function snapshot() {
   const place = current.data.places.find(p => p.id === find("#place").value)
-  const links = [...document.querySelectorAll("aside a, #cards a[href^=https], #checks a, #tide a")].map(a => a.textContent + " " + a.href)
+  const links = [...document.querySelectorAll("aside a, #cards a[href^=https], #checks a, #arrival a[href^=https], #tide a")].map(a => a.textContent + " " + a.href)
   return brief(current, place, links) + "\nWater to recheck · " +
     (find("#water").value ? find("#water").selectedOptions[0].text : "Unresolved")
 }

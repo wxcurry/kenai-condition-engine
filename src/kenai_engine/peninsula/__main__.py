@@ -42,6 +42,7 @@ from kenai_engine.peninsula.history import (
     station_series,
 )
 from kenai_engine.peninsula.planning import Planning
+from kenai_engine.peninsula.preferences import PersonalRequest, personalize
 from kenai_engine.peninsula.trips import TripDecision, TripRequest, plan_trip
 from kenai_engine.report_builder import build_condition_report
 from kenai_engine.sources.kasilof import KasilofGaugeAdapter
@@ -286,7 +287,7 @@ def main() -> None:
     compare = commands.add_parser("reconcile", help="Check private day-ahead targets")
     compare.add_argument("origin", type=Path)
     compare.add_argument("followups", type=Path, nargs="+")
-    for command in ("plan", "vacation"):
+    for command in ("plan", "personalize", "vacation"):
         request = commands.add_parser(command, help="Read a private JSON request from stdin")
         request.add_argument("release", type=Path)
     diff = commands.add_parser("changes", help="Compare two complete local planning releases")
@@ -295,7 +296,7 @@ def main() -> None:
     args = parser.parse_args()
     if args.command == "verify":
         print(verify(args.release).model_dump_json(indent=2))
-    elif args.command in ("plan", "vacation"):
+    elif args.command in ("plan", "personalize", "vacation"):
         data, context, _, frozen = planning_inputs(args.release)
         raw = sys.stdin.buffer.read(65537)
         if len(raw) > 65536:
@@ -304,6 +305,8 @@ def main() -> None:
             if args.command == "plan":
                 request = TripRequest.model_validate_json(raw)
                 result = plan_trip(request, data, context)
+            elif args.command == "personalize":
+                result = personalize(PersonalRequest.model_validate_json(raw), data, context)
             else:
                 request = VacationRequest.model_validate_json(raw)
                 series = station_series(data, frozen.receipts, frozen.history or [])

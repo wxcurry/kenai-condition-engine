@@ -42,7 +42,27 @@
             <label>Trip cost ($)<input type="number" name="cost" min="0" max="999999" step="0.01"></label>
           </div>
           <div id="routes" hidden>
-            <p>Use your own round-trip totals for each river. Add an outbound time for a fishing window. Leave unknowns blank. These estimates stay in your browser.</p>
+            <fieldset id="preferences">
+              <legend>Your priorities</legend>
+              <label>Compare the two rivers by
+                <select name="priority">
+                  <option value="">Side by side only</option>
+                  <option value="travel">Shorter round trip</option>
+                  <option value="time">More fishing time</option>
+                  <option value="cost">Lower party cost</option>
+                  <option value="quiet">Quieter spot</option>
+                </select>
+              </label>
+              <label id="quiet" hidden>Extra minutes you'd travel for a quieter spot
+                <input name="quietExtra" type="number" min="0" max="1440" aria-describedby="quietHelp">
+                <span id="quietHelp">Crowds are unknown. Compare the extra travel only. Your maximum still applies.</span>
+              </label>
+              <div class="fields">
+                <label>Preferred round trip (min)<input name="preferred" type="number" min="0" max="1440"></label>
+                <label>Hard maximum (min)<input name="travelLimit" type="number" min="0" max="1440"></label>
+              </div>
+            </fieldset>
+            <p>Include parking, setup and return in each round trip. Add outbound time for a fishing window. Leave unknowns blank. These estimates stay in your browser.</p>
             <template id="route">
               <fieldset>
                 <legend></legend>
@@ -114,6 +134,12 @@
           <a href="https://www.adfg.alaska.gov/index.cfm?adfg=fishregulations.sport">sport regulations</a>
           and <a href="https://www.adfg.alaska.gov/sf/EONR/index.cfm?adfg=region.r2">regional emergency orders</a>.
         </aside>
+      <details id="cityChecks">
+        <summary>Kenai beaches and City Dock</summary>
+        <p>For these city sites only. Check the date and camera view before relying on an update. An open facility can still have a full lot.</p>
+        <a href="https://www.kenai.city/dipnet/page/dipnet-app">City of Kenai facility status app ↗</a>
+        <a href="https://www.kenai.city/dipnet/page/dipnet-cameras">Beach, parking and launch cameras ↗</a>
+      </details>
       <div id="content" hidden>
         <div id="localWarnings" hidden></div>
         <p id="expiry"></p><div id="estimate"></div><div id="summary"></div>
@@ -155,9 +181,20 @@
             <div class="map-scroll" tabindex="0" role="region" aria-label="Facility map. Scroll horizontally or use the numbered list below."><div id="map"></div></div><div id="legend"></div>
           </details>
           <label>Explore locations<select id="place"></select></label>
+          <a href="#arrival">Parking, crowds and road checks ↓</a>
           <div id="waters"></div>
           <label>Water to recheck<select id="water"></select></label>
           <p id="scope" role="status"></p><div id="checks"></div>
+          <section id="arrival" aria-labelledby="arrivalTitle">
+            <small>Arrival checks</small>
+            <h3 id="arrivalTitle"></h3>
+            <div id="facilityCheck"></div>
+            <a href="https://511.alaska.gov/">Alaska 511 road reports ↗</a>
+            <p id="arrivalNote"></p>
+            <dl></dl>
+            <a href="#drive">Allow extra travel time →</a>
+            <a href="#cityChecks">Going to Kenai beaches or City Dock?</a>
+          </section>
           <p>Location and water relationships only. Entrance coordinates and travel routes are unavailable.</p>
           <details><summary>Browse Kenai locations and waters</summary><ul></ul></details>
         </section>

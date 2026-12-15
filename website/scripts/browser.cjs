@@ -2,6 +2,9 @@ const {chromium} = require("playwright")
 const assert = require("node:assert/strict")
 
 const {createHash} = require("node:crypto")
+const launches = new Set(JSON.parse(require("node:child_process").execFileSync("python3", ["-c",
+  'import json; from kenai_engine.public_access import FACILITIES; print(json.dumps([k for k,v in FACILITIES.items() if "boat" in v.modes]))'
+], {cwd:require("node:path").resolve(__dirname,"../../src"),encoding:"utf8"})))
 const base = new URL(process.argv[2] || "http://127.0.0.1:8766/")
 assert.ok(["127.0.0.1","localhost"].includes(base.hostname))
 const readings = "**/api/v1/readings"
@@ -82,6 +85,8 @@ async function checkRoutes(page) {
   await page.evaluate(()=>{
     const key = Object.keys(localStorage).find(k=>k.startsWith("kenai.fishing.v1."))
     const copy = JSON.parse(localStorage.getItem(key))
+    // Reopen a pre-P21 copy with route inputs but no preference controls.
+    for (const key of ["priority","preferred","travelLimit","quietExtra"]) delete copy.plan.trip[key]
     copy.release = "0".repeat(64)
     localStorage.setItem(key,JSON.stringify(copy))
   })
@@ -99,7 +104,44 @@ async function checkRoutes(page) {
   await page.reload()
   await cards.nth(1).waitFor()
   assert.equal(await field("cost40").inputValue(),"26.25")
-  assert.doesNotMatch(requests.join(" "),/26\.25|33\.33|exclude41|Soldotna/)
+  assert.equal(await field("priority").inputValue(),"")
+  await field("exclude41").selectOption("")
+  await field("cost41").fill("15")
+  await field("priority").selectOption("quiet")
+  await field("quietExtra").fill("47")
+  await field("preferred").fill("80")
+  await field("travelLimit").fill("79")
+  assert.equal(await field("travelLimit").evaluate(el=>el.checkValidity()),false)
+  await field("travelLimit").fill("125")
+  await page.locator(submit).click()
+  const trade = page.locator("#tradeoff")
+  await trade.waitFor()
+  assert.match(await trade.innerText(),/Crowd levels are unknown.*Kasilof River adds 40–60 min.*over your allowance/s)
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  assert.match(await page.locator("#printout").textContent(),/Extra travel allowance · 47 min/)
+  await page.locator("#share").click()
+  assert.doesNotMatch(await page.locator("#link input").inputValue(), /quiet|priority|preferred|travelLimit/)
+  await page.locator("#save").click()
+  await field("priority").selectOption("cost")
+  assert.equal(await field("quietExtra").isVisible(),false)
+  await page.locator(submit).click()
+  await trade.waitFor()
+  assert.match(await trade.innerText(),/Kasilof River · \$11.25 lower party cost/)
+  assert.doesNotMatch(await page.locator("#printout").textContent(),/Extra travel allowance/)
+  const saved = page.locator("#library details").first()
+  await saved.locator("summary").click()
+  await saved.getByRole("button",{name:"Reopen in planner"}).click()
+  await page.locator("#reopened").waitFor()
+  assert.equal(await field("quietExtra").inputValue(),"47")
+  assert.equal(await field("priority").inputValue(),"quiet")
+  await page.reload()
+  await trade.waitFor()
+  assert.match(await trade.innerText(),/Hard maximum · 125/)
+  await field("routes").selectOption("")
+  await page.locator(submit).click()
+  await page.locator("#save").waitFor()
+  assert.equal(await trade.count(),0)
+  assert.doesNotMatch(requests.join(" "),/26\.25|33\.33|exclude41|Soldotna|quiet|preferred|priority|travelLimit/)
 }
 
 async function checkReopen(page) {
@@ -239,6 +281,41 @@ async function checkRecovery(page) {
   assert.match(await live.locator("pre").textContent(),/DATED FISHING BRIEF/)
 }
 
+async function checkArrival(page, places) {
+  const panel = page.locator("#arrival")
+  const brief = page.locator("#printout")
+  const facilities = places.filter(p=>p.kind === "navigation_only")
+  assert.equal(facilities.length,10)
+  for (const place of facilities) {
+    await page.selectOption("#place",place.id)
+    assert.equal(await panel.locator("h3").innerText(),place.name)
+    assert.match(await panel.innerText(), /Facility status and arrival conditions unknown/)
+    const source = await panel.locator("#facilityCheck a").getAttribute("href")
+    assert.ok(source.startsWith("https://"))
+    assert.equal(await panel.getByText("Launch",{exact:true}).count(),
+      launches.has(place.id) ? 1 : 0)
+    const text = await brief.textContent()
+    assert.ok(text.includes(source) && text.includes("https://511.alaska.gov/"))
+    assert.doesNotMatch(text, /dipnet-cameras|dipnet-app/)
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth))
+  }
+  await page.selectOption("#place","pillars_launch")
+  await page.locator("a[href='#arrival']").press("Enter")
+  assert.equal(await page.evaluate(()=>document.activeElement.id),"arrival")
+  assert.match(await brief.textContent(), /parks\/asp\/open\.htm/)
+  await panel.locator("a[href='#cityChecks']").click()
+  assert.ok(await page.locator("#cityChecks").evaluate(node=>node.open))
+  await page.locator("#cityChecks summary").click()
+  await page.selectOption("#place","russian_river_confluence")
+  assert.equal(await panel.locator("#facilityCheck a").count(),0)
+  assert.deepEqual(await panel.locator("dt").allTextContents(),["Roads"])
+  assert.doesNotMatch(await brief.textContent(), /parks\/asp\/open\.htm|Launch ·/)
+  await panel.locator("a[href='#drive']").press("Enter")
+  assert.ok(await page.locator("#drive").evaluate(node=>node.open))
+  await page.locator("#drive summary").click()
+  await page.selectOption("#place","soldotna_creek_park")
+}
+
 async function check(page) {
   page.setDefaultTimeout(8000)
   const requests = []
@@ -270,6 +347,7 @@ async function check(page) {
     await page.locator("#urgent").click()
     assert.equal(await page.evaluate(() => document.activeElement.id), "alerts")
   }
+  await checkArrival(page,data.places)
   await checkWindows(page,record)
   await page.locator("#dates summary").click()
   await page.locator("#applyDates").click()
@@ -290,6 +368,8 @@ async function check(page) {
   assert.equal(await page.locator("#map button").count(),10)
   await page.locator("#legend [data-pin=izaak_walton]").press("Enter")
   assert.equal(await page.locator("#water option").count(),3)
+  assert.match(await page.locator("#arrivalTitle").innerText(), /Izaak Walton/)
+  assert.match(await page.locator("#facilityCheck").innerText(), /State Parks/)
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
   await page.locator("#feed").focus()
   await page.keyboard.press("Tab")
@@ -339,7 +419,10 @@ async function check(page) {
   const downloaded = page.waitForEvent("download")
   await page.locator("#download").click()
   const file = await downloaded
-  assert.match(require("node:fs").readFileSync(await file.path(),"utf8"), /DATED FISHING BRIEF/)
+  const copy = require("node:fs").readFileSync(await file.path(),"utf8")
+  assert.match(copy, /DATED FISHING BRIEF/)
+  assert.match(copy, /Arrival checks · Road delay unknown/)
+  assert.ok((await page.locator("#library pre").textContent()).includes("https://511.alaska.gov/"))
   await page.emulateMedia({media:"print"})
   assert.ok(await page.locator("#printout").isVisible())
   await page.emulateMedia({media:"screen"})
@@ -391,6 +474,7 @@ async function check(page) {
   assert.equal(await page.locator("#cards article").count(),0)
   await page.locator(submit).click()
   await page.locator("#cards article").first().waitFor()
+  assert.ok(requests.every(u=>new URL(u).origin === base.origin))
   assert.ok(requests.every(u=>!u.includes("/fixtures/") && !u.includes("practice.json") && !u.includes("pins.mjs")))
   await page.locator("#save").click()
   assert.equal(await page.locator("#library pre").count(), 2)
@@ -417,6 +501,8 @@ async function checkReference(browser) {
   assert.equal(await reference.locator("#plan").isVisible(),false)
   assert.equal(await reference.locator("#feed").isVisible(),false)
   assert.equal(await reference.locator("#rules a:visible").count(),2)
+  await reference.locator("#cityChecks summary").click()
+  assert.equal(await reference.locator("#cityChecks a[href^='https://www.kenai.city/dipnet/']:visible").count(),2)
   await reference.close()
 
   const page = await browser.newPage({viewport:{width:390,height:850}})
@@ -443,6 +529,15 @@ async function checkReference(browser) {
   const first = page.locator("#map button").first()
   await first.press("Enter")
   assert.equal(await page.locator("#place").inputValue(),await first.getAttribute("data-pin"))
+  await page.selectOption("[name=activity]","boat")
+  await page.locator(submit).click()
+  await page.selectOption("#place","soldotna_creek_park")
+  await page.locator("#arrival").getByText("Launch",{exact:true}).waitFor()
+  await page.locator("#save").click()
+  const saved = await page.locator("#library pre").textContent()
+  assert.match(saved,/Launch · Confirm a usable ramp/)
+  assert.match(saved,/www\.soldotna\.org\/departments\/parks_recreation/)
+  assert.doesNotMatch(saved,/dipnet-cameras|dipnet-app/)
   await page.close()
 }
 

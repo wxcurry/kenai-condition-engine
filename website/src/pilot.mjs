@@ -134,6 +134,16 @@ export function renderPilot(record) {
     edit.href = "#drive"
     estimate.append(edit)
   }
+  if (record.comparison.length) {
+    const box = element("div")
+    box.id = "tradeoff"
+    const [heading,...details] = record.comparison
+    box.append(element("h3",heading),...details.map(paragraph))
+    const edit = element("a","Edit travel preferences")
+    edit.href = "#drive"
+    box.append(edit)
+    estimate.append(box)
+  }
   for (const route of record.routes) {
     const card = element("article")
     card.toggleAttribute("data-blocked",route.blocks.length>0)
@@ -282,6 +292,54 @@ export function drawPins(data, conditions, picker) {
   })
 }
 
+// Fixed navigation targets only. No engine-supplied URL or trip input goes to these sites.
+const stateParks = ["Alaska State Parks opening list", "https://dnr.alaska.gov/parks/asp/open.htm"]
+const soldotna = ["Soldotna parks directory", "https://www.soldotna.org/departments/parks_recreation/parks_directory.php"]
+const arrivalSources = new Map([
+  ["izaak_walton", stateParks],
+  ["morgans_landing", stateParks],
+  ["funny_river_srs", stateParks],
+  ["gilman_river_center", ["Ask the Borough River Center",
+    "https://www.kpb.us/local-governance-and-permitting/land-use/streams-rivers-lakes/river-center/contact-river-center"]],
+  ["soldotna_creek_park", soldotna],
+  ["visitor_center_boardwalk", ["Soldotna Chamber contacts", "https://visitsoldotna.com/chamber/contact/staff/"]],
+  ["centennial_park", soldotna],
+  ["big_eddy", ["Big Eddy Day Use Area", "https://dnr.alaska.gov/parks/aspunits/kenai/bigeddysrs.htm"]],
+  ["pillars_launch", stateParks],
+  ["cunningham_park", ["City of Kenai park information", "https://www.kenai.city/parksrec/page/cunningham-park"]]
+])
+
+function arrival(place, activity) {
+  const facility = place.kind === "navigation_only"
+  const source = facility && arrivalSources.get(place.id)
+  find("#arrivalTitle").textContent = place.name
+  const check = find("#facilityCheck")
+  check.replaceChildren()
+  if (source) {
+    const agency = element("a", source[0]+" ↗")
+    agency.href = source[1]
+    check.append(agency)
+  }
+  const checks = []
+  if (facility) {
+    checks.push(["Parking", "Check spaces for your vehicle or trailer."],
+      ["Crowds", "Check crowding where you plan to fish."])
+    if (activity === "boat" || ["izaak_walton","centennial_park","pillars_launch"].includes(place.id))
+      checks.push(["Launch", "Confirm a usable ramp and wait times in and out."])
+  }
+  checks.push(["Roads", "Look for delays in both directions."])
+  find("#arrival dl").replaceChildren(...checks.map(([name,action])=>{
+    const row = element("div")
+    row.append(element("dt",name),element("dd",action))
+    return row
+  }))
+  const note = facility
+    ? "Facility status and arrival conditions unknown. Check for dated updates before leaving."
+    : "Road delay unknown. Select a facility to check parking and access for this river reach."
+  find("#arrivalNote").textContent = note
+  return ["Arrival checks · " + note, ...checks.map(([name,action])=>name+" · "+action)]
+}
+
 export function scope(record, place, water) {
   const {context:c,planning:p} = record
   for (const button of document.querySelectorAll("[data-pin]"))
@@ -320,7 +378,7 @@ export function scope(record, place, water) {
   for (const order of w?.orders ?? []) if (order.source_url)
     panel.append(" · ",link("Check order ↗",order.source_url))
   if (ref) panel.append(" · ",link("Official map",ref.official_map)," · ",link("Visitor guide",ref.visitor_guide))
-  record.scope = lines
+  record.scope = [...lines,...arrival(place,record.trip.activity)]
 }
 
 // Only the dates and historical passage criteria go to the same loopback engine.
