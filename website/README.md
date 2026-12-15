@@ -187,6 +187,8 @@ before local directory use or private deployment. The private research files
 are excluded from Git. A fresh checkout runs the fixture suite without them.
 Rebuild and verify the catalog after editing, then rebuild the private package.
 The hourly fishing publication does not update directory content.
+Use the [private catalog maintenance procedure](../docs/design/peninsula-website/public-deployment.md#catalog-maintenance)
+to inspect upcoming deadlines, closures, event checks and directory changes.
 
 **Check a fishing outing** compares a same-day itinerary with trip times, origin,
 access needs and budget. Choose a reviewed method and confirm current rules,

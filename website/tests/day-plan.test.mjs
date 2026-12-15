@@ -70,3 +70,10 @@ test("a later opening preserves a valid departure and never extends its deadline
   const result = compareDay(locked,[{item,checks:later}],now)
   assert.equal(result.expires,Date.parse(day+"12:10:00-09:00")+1)
 })
+
+test("a dated event must match the visit day and end no earlier than the visit",()=>{
+  const event = end=>check({},{event_end:end,category:"Event"})
+  assert.equal(event("2026-12-16T12:40:00-09:00").length,0)
+  assert.equal(event("2026-12-15T12:39:00-09:00").length,0)
+  assert.equal(event("2026-12-15T12:40:00-09:00").length,1)
+})
