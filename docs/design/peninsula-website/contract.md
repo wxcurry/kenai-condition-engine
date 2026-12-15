@@ -31,6 +31,11 @@ in-season daily count audit, prior-year samples and private benchmark. Original 
 the temporary database. This permits projection replay, not full parser replay.
 Never serve the archive or copy real research examples into the website.
 
+For a local inspection of one trusted capture, use the
+[loopback snapshot preview](../../../website/README.md#local-snapshot-preview).
+It replays a complete research release before rendering selected observations
+in memory. Only the rendered page is served. The planner stays synthetic.
+
 ## Compatibility
 
 | Consumer | Change | Required action |

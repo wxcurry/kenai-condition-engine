@@ -9,7 +9,8 @@ Android and Pages consumers.
   and chapters 14 and 16 before advancing a delivery package.
 - Use a central destination, dates and activity selector with optional origin for
   the planner. Keep hard return and access constraints visible when relevant.
-- The planner accepts synthetic examples only. Keep research archives and personal data
+- The planner accepts synthetic examples only. The separate loopback snapshot page may
+  render verified research releases in memory. Keep archives and personal data
   outside `website/`. Never present example dates or conditions as current.
 - Run `node --test` and serve only `website/` for the local preview. Keep audio muted.
 - No deployment, remote push, framework change or service adoption without approval.

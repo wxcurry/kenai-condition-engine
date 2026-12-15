@@ -33,6 +33,19 @@ Never serve the repository root or copy the private archive into this directory.
 The Python integration test compares the browser examples against a fresh build
 without rewriting pins. Browser checks validate hashes over the original bytes.
 
+## Local snapshot preview
+
+From the repository root with the engine environment active, run
+`python website/scripts/snapshot.py data/reports/peninsula/RELEASE_ID` with
+a trusted research release from the [engine workflow](../docs/design/peninsula-website/contract.md).
+Open [the snapshot](http://127.0.0.1:8767/) on the same computer. For a connected
+test phone use USB reverse forwarding of port 8767. Stop the command to end access.
+
+This separate page serves one in-memory rendering after full replay verification.
+It shows conditions as recorded at issue time, including the release expiry.
+Restart with a newer release to update. It has no shared saves, scripts, offline
+cache or trip recommendations. Never expose the preview outside loopback.
+
 ## Fishing pilot
 
 Start with the four-hour Soldotna example. Plan trip keeps the requested
