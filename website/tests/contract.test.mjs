@@ -3,7 +3,7 @@ import {readFile} from "node:fs/promises"
 import test from "node:test"
 
 import {readEvidence,readPilot,scenarios,validate} from "../src/contract.mjs"
-import {matchPreset,notices,presetLines} from "../src/pilot.mjs"
+import {matchPreset,notices,presetLines,vacationPeriods} from "../src/pilot.mjs"
 import {knownSelection,passageComparison,readings,savedDifference,savedTime} from "../src/brief.mjs"
 
 async function fixture(name) {
@@ -95,6 +95,24 @@ test("four complete releases include historical windows, ten pins and withheld m
     assert.equal(p.calendar.stations[0].forecast.length,7)
     if (scenario==="winter") assert.ok(p.conditions.stages.every(s=>s.observed_at))
   }
+})
+
+test("vacation windows pair exact dates and runs without ranking or filling gaps", async () => {
+  const {data,planning} = await readPilot("winter",read)
+  const vacation = planning.vacation_example
+  vacation.windows.reverse()
+  const periods = () => vacationPeriods(vacation,data.stations)
+  const rows = periods()
+  assert.equal(rows.length,5)
+  assert.deepEqual(rows[0].stations.map(s=>s.matched_years),[0,1])
+  assert.equal(rows[1].start,"2027-07-14")
+  assert.equal(rows[1].stations[0].qualifying_days_by_year[2024],null)
+  assert.equal(rows[1].stations[0].qualifying_days_by_year[2022],0)
+  vacation.windows[0].run_id = "999"
+  assert.throws(periods)
+  vacation.windows[0].run_id = "420"
+  vacation.windows[0].end = "2027-07-18"
+  assert.throws(periods)
 })
 
 test("reject mixed or damaged index, companions and notices", async () => {

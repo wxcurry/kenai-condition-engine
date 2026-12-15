@@ -36,7 +36,17 @@ async function checkReopen(page) {
 }
 
 async function checkAlaskaTime(page) {
-  await page.goto(process.argv[2] || "http://127.0.0.1:8766")
+  const base = process.argv[2] || "http://127.0.0.1:8766"
+  await page.goto(base + "?example=winter&start=2027-07-15&end=2027-07-17")
+  await page.locator("#focus").selectOption("vacation")
+  await page.locator("form [type=submit]").click()
+  const choice = page.locator("#vacation button").nth(2)
+  await choice.waitFor()
+  assert.equal(await choice.getAttribute("aria-pressed"),"true")
+  await page.locator("#vacation button").first().click()
+  assert.equal(await page.locator("[name=start]").inputValue(),"2027-07-15")
+  assert.equal(await page.locator("[name=end]").inputValue(),"2027-07-17")
+  await page.goto(base)
   await page.locator("#drive summary").click()
   await page.locator("[name=hours]").fill("6")
   await page.locator("[name=departure]").fill("00:00")
@@ -118,6 +128,17 @@ async function check(page) {
     if (scenario === "winter") {
       assert.match(await page.locator("#station-40").textContent(), /2 ft at 2026-12-17/)
       assert.match(await page.locator("#tide").innerText(), /Kenai City Pier/)
+      await page.locator("#vacation summary").click()
+      const windows = page.locator("#vacation tbody").first().locator("tr")
+      assert.equal(await windows.count(),5)
+      assert.deepEqual(await windows.first().locator("td").allTextContents(),["0 of 4","1 of 4"])
+      await windows.nth(1).getByRole("button").press("Enter")
+      assert.equal(await windows.nth(1).getByRole("button").getAttribute("aria-pressed"),"true")
+      assert.match(await page.locator("#yearBreakdown").innerText(),/2022\s+0\s+0.*2024\s+Missing\s+Missing/s)
+      assert.equal(await page.locator("[name=start]").inputValue(),"2026-07-17")
+      assert.equal(await page.locator("[name=end]").inputValue(),"")
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+      await page.locator("#vacation summary").click()
     }
   }
   await menu.selectOption("summer")

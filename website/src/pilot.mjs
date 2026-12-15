@@ -155,14 +155,80 @@ export function renderPilot(record) {
   for (const s of stations) forecast.append(paragraph("Station " + s.station_id + " · " +
     s.forecast[0].day + " to " + s.forecast.at(-1).day + " · " +
     [...new Set(s.forecast.map(f=>label(f.state)))].join(", ")))
-  const vacation = p.vacation_example
-  const r = vacation.request
-  find("#vacation").replaceChildren(element("summary","Vacation dates · Historical example"),
-    paragraph("Fixed example " + r.start + " to " + r.end + ". At least " + r.minimum_count +
-      " fish passed the counter on " + r.minimum_days + " of " + r.length_days +
-      " days. These historical matches cannot predict catches or opening dates."),
-    ...vacation.windows.map(w=>paragraph("Station " + w.station_id + " · " + w.start + " to " +
-      w.end + " · " + w.matched_years + " of " + w.complete_years + " complete years matched · " + label(w.state))))
+  renderVacation(p.vacation_example,data.stations,trip)
+}
+
+export function vacationPeriods(vacation, stations) {
+  const dates = [...new Set(vacation.windows.map(w=>w.start))].sort()
+  return dates.map(start=>{
+    const pair = vacation.windows.filter(w=>w.start===start)
+    const rows = stations.map(s=>pair.find(w=>w.station_id===s.station_id && w.run_id===s.run_id))
+    if (pair.length !== stations.length || rows.some(w=>!w || w.end !== pair[0].end))
+      throw Error("Incomplete vacation comparison")
+    return {start,end:pair[0].end,stations:rows}
+  })
+}
+
+function comparisonTable(caption, labels) {
+  const table = element("table")
+  table.append(element("caption",caption))
+  const heading = table.createTHead().insertRow()
+  for (const text of labels) {
+    const th = element("th",text)
+    th.scope = "col"
+    heading.append(th)
+  }
+  table.createTBody()
+  return table
+}
+
+function renderVacation(vacation, stations, trip) {
+  const {request:r,prior_years:years} = vacation
+  const panel = find("#vacation")
+  const periods = vacationPeriods(vacation,stations)
+  const names = stations.map(s=>s.river)
+  const dates = new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",timeZone:"UTC"})
+  const range = p=>dates.formatRange(new Date(p.start),new Date(p.end))
+  const table = comparisonTable("Matching years out of complete years", [r.start.slice(0,4),...names])
+  const detail = element("div")
+  detail.id = "yearBreakdown"
+  detail.setAttribute("aria-live","polite")
+  const buttons = periods.map(period=>{
+    const row = table.tBodies[0].insertRow()
+    const th = element("th")
+    th.scope = "row"
+    const button = element("button",range(period))
+    button.setAttribute("aria-controls",detail.id)
+    button.onclick = () => {
+      for (const b of buttons) b.setAttribute("aria-pressed",String(b===button))
+      const breakdown = comparisonTable("Days reaching the threshold · " + range(period), ["Year",...names])
+      for (const year of years) {
+        const tr = breakdown.tBodies[0].insertRow()
+        const header = element("th",year)
+        header.scope = "row"
+        tr.append(header)
+        for (const w of period.stations) {
+          const days = w.qualifying_days_by_year[year]
+          tr.append(element("td",days ?? (Object.hasOwn(w.qualifying_days_by_year,year) ? "Missing" : label(w.state))))
+        }
+      }
+      detail.replaceChildren(breakdown)
+    }
+    th.append(button)
+    row.append(th)
+    for (const w of period.stations) row.append(element("td",w.state === "supported"
+      ? w.matched_years + " of " + w.complete_years : label(w.state)))
+    return button
+  })
+  const exact = periods.findIndex(p=>p.start===trip.start && p.end===trip.end)
+  panel.replaceChildren(element("summary","Vacation dates · Historical example"),
+    paragraph("A year matches when at least " + r.minimum_count + " sockeye passed that counter on " +
+      r.minimum_days + " or more of the " + r.length_days + " days. This cannot predict catches or opening dates."),
+    paragraph((exact < 0 ? "These sample dates are separate from your trip. " :
+      "Your trip covers " + range(periods[exact]) + ", " + r.start.slice(0,4) + ". ") +
+      "Choose a range to inspect its history. Your trip dates stay fixed."),
+    table,detail,paragraph("Missing means a day was unrecorded, so the year is excluded. Zero means every day was recorded and none reached the threshold. Compare the same years across stations."))
+  buttons[exact < 0 ? 0 : exact].click()
 }
 
 export function drawPins(data, conditions, picker) {

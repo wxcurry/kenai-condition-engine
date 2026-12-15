@@ -57,7 +57,10 @@ conditions remain unverified. There is no reservation service.
 The default Soldotna example uses the engine's four-hour preset. Select two
 or eight hours for other estimates. Changing the origin, activity, destination,
 date or private assumptions removes the match. Custom arithmetic runs locally.
-The vacation example has fixed dates and thresholds. The website does not
+Explore dates compares five three-day windows using a fixed historical
+threshold. Choose a window to see which years are complete and how many
+days met the threshold at each counter. An exact date match opens first.
+Exploring other windows leaves trip dates and saves untouched. The website does not
 send private plan or vacation requests to an HTTP service.
 
 The Observed tab flags mismatched dates. The comparison and saved brief

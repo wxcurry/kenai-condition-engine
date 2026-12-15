@@ -63,6 +63,12 @@ body{background:white}
 #alerts details[open] summary{color:#10615b}
 #estimate p,#checks p{margin:9px 0}
 #forecast p{font-variant-numeric:tabular-nums}
+#vacation table{table-layout:fixed;text-align:center}
+#vacation th,#vacation td{text-align:center;font-size:clamp(14px,3.7cqw,17px)}
+#vacation caption{text-align:left;color:#184e42;margin:8px 0}
+#vacation button{background:var(--cream);color:#83280e;font-size:inherit;margin:0;padding:6px;min-height:44px;height:auto;width:100%}
+#vacation button[aria-pressed=true]{background:var(--red);color:white}
+#yearBreakdown{margin-top:18px}
 #map button:focus-visible{z-index:1}
 :root{--red:#a83210;--cream:#f6efe9;--nav:calc(62px + env(safe-area-inset-bottom));scroll-padding:10px 0 calc(var(--nav) + 12px)}
 body{color:#161210;background:#fffdfc;font:16px/1.42 Arial,sans-serif}
