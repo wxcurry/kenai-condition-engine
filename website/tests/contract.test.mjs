@@ -1,0 +1,189 @@
+import assert from "node:assert/strict"
+import {readFile} from "node:fs/promises"
+import test from "node:test"
+
+import {readEvidence,readPilot,scenarios} from "../scripts/fixtures.mjs"
+import {validate,validateLive,validUntil} from "../src/contract.mjs"
+import {notices,vacationPeriods} from "../src/pilot.mjs"
+import {knownSelection,passageComparison,readings,savedDifference,savedTime} from "../src/brief.mjs"
+
+async function fixture(name) {
+  const path = new URL("../fixtures/" + name + "/", import.meta.url)
+  return [JSON.parse(await readFile(new URL("manifest.json", path))),
+          await readFile(new URL("evidence.json", path)), name]
+}
+
+test("separate dated counters, including zero, and navigation-only facilities", async () => {
+  const data = await readEvidence(...await fixture("summer"))
+  const [kenai, kasilof] = data.stations
+  assert.notEqual(kenai.observation.day, kasilof.observation.day)
+  assert.equal(kasilof.observation.daily_count, 0)
+  assert.equal(data.places.filter(p => p.kind === "navigation_only").length, 10)
+  assert.equal(Object.keys(data.places.find(p => p.id === "izaak_walton").waters).length, 2)
+})
+
+test("winter never becomes a zero", async () => {
+  const data = await readEvidence(...await fixture("winter"))
+  assert.ok(data.stations.every(s => s.state === "off_season" && s.observation === null))
+})
+
+test("the first gauge or pier deadline ends the current view and saved brief", async () => {
+  const record = await readPilot("winter",read)
+  const issue = Date.parse(record.data.issued_at)
+  const {lower_kenai_pier:pier,stages} = record.planning.conditions
+  stages[0].expires_at = new Date(issue + 60000).toISOString()
+  assert.equal(validUntil(record),issue + 60000)
+  pier.next_high.predicted_at = new Date(issue + 30000).toISOString()
+  assert.equal(validUntil(record),issue + 30000)
+})
+
+test("failed Kasilof source does not blank Kenai", async () => {
+  const data = await readEvidence(...await fixture("outage"))
+  assert.deepEqual(data.stations.map(s => s.state), ["observed","failed"])
+})
+
+test("reject incompatible, mixed, private or damaged examples", async () => {
+  const [m, bytes] = await fixture("summer")
+  for (const patch of [{mode:"local_research"},{schema_version:"2.0.0"},{file:"../input.json"},
+                       {issued_at:"invalid"},{sha256:"0".repeat(64)}]) {
+    await assert.rejects(readEvidence({...m,...patch},bytes,"summer"))
+  }
+  await assert.rejects(readEvidence(m,(await fixture("winter"))[1],"summer"))
+  bytes[0] ^= 1
+  await assert.rejects(readEvidence(m,bytes,"summer"))
+})
+
+test("reject swapped complete pairs and changed release identities", async () => {
+  const [m, bytes] = await fixture("summer")
+  await assert.rejects(readEvidence(m, bytes, "winter"))
+  await assert.rejects(readEvidence({...m, release_id:"0".repeat(64)}, bytes, "summer"))
+})
+
+const read = path => readFile(new URL("../fixtures/" + path,import.meta.url))
+test("different observation dates use the last shared day, preserving a measured zero", async () => {
+  const {data,planning,context,release} = await readPilot("summer",read)
+  const calendar = planning.calendar
+  calendar.stations.reverse()
+  const check = () => validate(data,context,planning,{release_id:release})
+  check()
+  const lines = passageComparison(data,calendar)
+  assert.match(lines[0],/different dates/)
+  assert.match(lines[1],/2026-07-16.*Kenai River 140.*Kasilof River 0/)
+  assert.doesNotMatch(lines[1],/150/)
+  calendar.latest_shared_day = "2026-07-17"
+  assert.throws(check)
+  calendar.latest_shared_day = null
+  assert.throws(check)
+  calendar.latest_shared_day = "2026-07-16"
+  calendar.latest_observations = "same_date"
+  assert.throws(check)
+  const kenai = calendar.stations.find(s=>s.station_id==="40")
+  Object.assign(kenai.days.find(d=>d.day==="2026-07-17"), {state:"gap",daily_count:null})
+  data.stations[0].observation = {day:"2026-07-16",daily_count:140}
+  check()
+  assert.match(passageComparison(data,calendar)[0],/same date/)
+  const latest = kenai.days.findIndex(d=>d.day==="2026-07-16")
+  kenai.days.splice(latest,0,{day:"2026-07-16",state:"gap",daily_count:null})
+  assert.throws(check)
+})
+
+test("winter and a failed source explain why there is no paired count", async () => {
+  for (const scenario of ["winter","outage"]) {
+    const {data,planning} = await readPilot(scenario,read)
+    const lines = passageComparison(data,planning.calendar)
+    assert.match(lines[0],/No shared/)
+    assert.match(lines[1],scenario==="winter" ? /Outside monitoring season/ : /Kasilof River.*Source check failed/)
+    assert.doesNotMatch(lines[1],/0 fish/)
+  }
+})
+
+test("four complete releases include historical windows, ten pins and withheld methods", async () => {
+  for (const scenario of scenarios) {
+    const {planning:p} = await readPilot(scenario,read,undefined,true)
+    assert.equal(Object.keys(p.conditions.navigation).length,10)
+    assert.equal(p.vacation_example.windows.length,10)
+    assert.ok(p.methods.every(m=>m.forecast==="withheld"))
+    assert.equal(p.calendar.stations[0].forecast.length,7)
+    if (scenario==="winter") assert.ok(p.conditions.stages.every(s=>s.observed_at))
+  }
+})
+
+test("vacation windows pair exact dates and runs without ranking or filling gaps", async () => {
+  const {data,planning} = await readPilot("winter",read)
+  const vacation = planning.vacation_example
+  vacation.windows.reverse()
+  const periods = () => vacationPeriods(vacation,data.stations)
+  const rows = periods()
+  assert.equal(rows.length,5)
+  assert.deepEqual(rows[0].stations.map(s=>s.matched_years),[0,1])
+  assert.equal(rows[1].start,"2027-07-14")
+  assert.equal(rows[1].stations[0].qualifying_days_by_year[2024],null)
+  assert.equal(rows[1].stations[0].qualifying_days_by_year[2022],0)
+  vacation.windows[0].run_id = "999"
+  assert.throws(periods)
+  vacation.windows[0].run_id = "420"
+  vacation.windows[0].end = "2027-07-18"
+  assert.throws(periods)
+})
+
+test("reject mixed or damaged index, companions and notices", async () => {
+  for (const bad of ["pilot.json","advisory/planning.json","advisory/context.json","summer-to-advisory.json"]) {
+    await assert.rejects(readPilot("advisory",path=>path===bad?Buffer.from("{}"):read(path)))
+  }
+  await assert.rejects(readPilot("summer",path=>read(path.replace("summer/context","winter/context"))))
+  const {data,context,planning,release} = await readPilot("advisory",read)
+  const check = () => validate(data,context,planning,{release_id:release})
+  planning.presets[1].release_id = "0".repeat(64)
+  assert.throws(check)
+  planning.presets[1].release_id = release
+  context.priority_notices.pop()
+  assert.throws(check)
+})
+
+test("changes in notices surface when summer and advisory readings match", async () => {
+  const prior = await readPilot("summer",read)
+  const record = await readPilot("advisory",read)
+  record.cautions = notices(record.context)
+  assert.deepEqual(readings(prior.data),readings(record.data))
+  const row = {release:prior.release,readings:readings(prior.data)}
+  const diff = savedDifference(row,record)
+  assert.match(diff,/Example weather warning/)
+  assert.match(diff,/Recheck official orders/)
+  assert.match(savedDifference({...row,release:"older"},record),/No verified change list/)
+})
+
+test("saved changes follow the exact place and water, while regional warnings remain visible", async () => {
+  const prior = await readPilot("summer",read)
+  const record = await readPilot("advisory",read)
+  record.cautions = notices(record.context)
+  const plan = {version:1,place:"russian_river_confluence",water:"area_b"}
+  assert.equal(knownSelection(plan,record.data),true)
+  assert.equal(knownSelection({...plan,place:"soldotna_creek_park"},record.data),false)
+  assert.equal(knownSelection({...plan,water:"retired"},record.data),false)
+  const row = {plan,release:prior.release,readings:readings(prior.data),issued:prior.data.issued_at}
+  const change = {...record.delta.events[0],event_id:"water",action:"Check Area B",
+    waters:[{place_id:plan.place,water_id:plan.water}]}
+  record.delta.events.push(change,change)
+  const diff = savedDifference(row,record)
+  assert.match(diff,/Example weather warning.*Recheck official orders/s)
+  assert.ok(diff.includes(savedTime(row.issued)) && diff.includes(savedTime(record.data.issued_at)))
+  assert.match(savedTime("2026-07-18T00:00:00Z"),/Jul 17, 2026.*4:00 PM/)
+  assert.equal(savedTime("invalid"),"unknown")
+  assert.doesNotMatch(diff,/Recheck point weather coverage/)
+  assert.equal(diff.match(/Check Area B/g).length,1)
+  plan.water = "area_a"
+  assert.doesNotMatch(savedDifference(row,record),/Check Area B/)
+  plan.water = ""
+  assert.match(savedDifference(row,record),/Check Area B/)
+  plan.place = "soldotna_creek_park"
+  assert.match(savedDifference(row,record),/Recheck point weather coverage/)
+  plan.place = "retired"
+  assert.match(savedDifference(row,record),/Recheck point weather coverage/)
+})
+
+test("fictional costs and times remain confined to the test handoff", async () => {
+  const record = await readPilot("summer",read)
+  assert.deepEqual(record.planning.presets[1].options.map(o=>o.usable_minutes),[190,150])
+  assert.equal(record.planning.presets[0].options[1].state,"blocked")
+  assert.throws(()=>validateLive({...record,schema_version:"1.0.0"},Date.parse(record.data.issued_at)))
+})

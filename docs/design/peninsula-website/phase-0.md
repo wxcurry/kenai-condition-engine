@@ -2,19 +2,18 @@
 
 ## Scope and ownership
 
-The master plan applies to the Kenai Peninsula website. The separate local repository
-`kenai-peninsula-website` owns browser presentation. The existing Python repository
-owns ingestion, interpretation, scoring and the web contract. The local worktree is
-`~/.codex/worktrees/peninsula-plan/kenai-condition-engine` on
-`codex/peninsula-phase-1`. The Phase 0 branch preserves the earlier contract. The website checkout is
-`~/Documents/GitHub/kenai-peninsula-website`. Refresh its active branch before editing.
+The [website](../../../website/README.md) owns presentation in `website/`.
+The Python package in `src/kenai_engine/` owns ingestion, interpretation,
+scoring and the web contract. Both are in this repository. Keep the separate
+Android app and existing Pages reader compatible. See the [integration
+guide](website-handoff.md) for the supported transfer of synthetic fixtures.
 
 | Package | Evidence available | Remaining gate |
 |---|---|---|
 | P00 | Ownership selected, public question review, six products checked, data terms inventoried | Direct interviews, rights clarification and hosting decision before public release |
 | P01 | Frozen report, exact issue clock, content-addressed local receipts, two isolated collections, replay and restore tests | Decide durable off-machine retention and which raw bytes can be retained |
 | P02 | 16 named locations and their water IDs, 10 facilities, separate series, documented first boardwalk | Field verification, next-season booklets, separate Kasilof and personal-use coverage |
-| P03 | Synthetic static consumer and private web projection, strict replay, expiry, mixed-release and corruption tests | Integrate context and planning, verify warnings in the website and resolve distribution rights before any live release |
+| P03 | Synthetic static consumer and private web projection, strict replay, expiry, mixed-release and corruption tests | Review warning comprehension with pilot users and resolve distribution rights before any live release |
 | P04 | Reproduced failed experiments and started a private persistence archive | Winter supplies no active targets. Independent in-season validation and approved scheduling still needed |
 
 ## R01–R03 · Planner and site boundary
@@ -22,7 +21,7 @@ owns ingestion, interpretation, scoring and the web contract. The local worktree
 Use a central travel-search form for the first product screen. Start with destination
 or **Help me choose**, date or date range, activity and optional starting town. Preserve
 locked dates. Follow with a hard return or check-in, access needs and preferences.
-Use **Compare trips** as the action. Show evidence, limitations and a backup. Do not
+Use **Plan trip** as the action. Show evidence, limitations and a backup. Do not
 imply seat availability, issue reservations or collect payment.
 
 Public examples include [limited walking and a useful zero-catch trip](https://www.reddit.com/r/anchorage/comments/1lxmsh2/looking_for_a_spot_to_fish_for_reds_thats/),
@@ -123,10 +122,9 @@ and each relevant current fishery before drawing a conclusion.
   entries are navigation facilities. The new companion file carries warning details,
   point checks, water matches, source status and dated Soldotna access references.
   It gives no verified access or fishing permission.
-- The website has a synthetic trip planner with a budget, dated comparison and
-  offline reader. The [website handoff](website-handoff.md) covers the current
-  companion files and the fourth synthetic example. The existing three evidence
-  files remain compatible after refreshing their manifest pins.
+- The local planner uses replay-verified research readings, historical date
+  queries, trip budgets and dated offline briefs. The [website handoff](website-handoff.md)
+  keeps four pinned scenarios for automated regression tests only.
 - External gates remain open for direct interviews, municipal or field review,
   seasonal rules, permissions, retention, hosting and in-season labels. No
   publication, permanent storage provider or model promotion is authorized.

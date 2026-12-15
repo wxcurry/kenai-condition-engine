@@ -1,0 +1,115 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "active_minutes": {
+      "description": "One duration per angler or active net, after breaks.",
+      "items": {
+        "exclusiveMinimum": 0,
+        "type": "integer"
+      },
+      "title": "Active Minutes",
+      "type": "array"
+    },
+    "area": {
+      "enum": [
+        "kenai",
+        "kasilof"
+      ],
+      "title": "Area",
+      "type": "string"
+    },
+    "end": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "End"
+    },
+    "kept": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Kept"
+    },
+    "landed": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Landed"
+    },
+    "method": {
+      "enum": [
+        "sport_bank",
+        "personal_use_net"
+      ],
+      "title": "Method",
+      "type": "string"
+    },
+    "mode": {
+      "const": "synthetic",
+      "title": "Mode",
+      "type": "string"
+    },
+    "outcome": {
+      "enum": [
+        "fished",
+        "canceled"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "start": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Start"
+    },
+    "target": {
+      "const": "sockeye",
+      "title": "Target",
+      "type": "string"
+    }
+  },
+  "required": [
+    "mode",
+    "area",
+    "method",
+    "target",
+    "outcome"
+  ],
+  "title": "PracticeLog",
+  "type": "object"
+}

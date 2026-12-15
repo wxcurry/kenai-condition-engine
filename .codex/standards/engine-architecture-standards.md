@@ -14,9 +14,11 @@ workflow, or automation that changes engine behavior.
   scoring rules, confidence logic, parser behavior, or environmental
   interpretations.
 - Android presentation and navigation belong to the Kenai Pulse app repository.
-  New Peninsula browser UI belongs to the separate kenai-peninsula-website
-  repository. Preserve the engine's existing Pages reader and dashboard during
-  transition. Both consumers use engine-owned interpretation and versioned data.
+  The Peninsula browser UI belongs in `website/` in this repository.
+  The Python package in `src/kenai_engine/` owns environmental interpretation.
+  Keep the versioned contract between them. Only approved synthetic examples
+  belong in `website/fixtures/`. Preserve the existing Pages reader, dashboard
+  and publication directory at `data/public/`.
 - Engine reports must be app-consumable without requiring the app to infer hidden
   rules. If the app needs a label, warning, confidence explanation, source status,
   or deterministic action cue, the engine should emit it explicitly.

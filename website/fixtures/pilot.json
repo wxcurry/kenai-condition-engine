@@ -1,0 +1,110 @@
+{
+  "files": {
+    "advisory/context.json": {
+      "bytes": 13970,
+      "sha256": "02b206727fdafa2c1ac4aeb2f1891865720436ed5932ca84fc84ddd5a3a4a14d"
+    },
+    "advisory/evidence.json": {
+      "bytes": 7032,
+      "sha256": "936efd0f160c42e2a6b5f30406eb7f7b7b73d6cc2862c50171c76e078507d651"
+    },
+    "advisory/manifest.json": {
+      "bytes": 778,
+      "sha256": "35ada9fbd77770431957bfb8dd2f5dce02d599111cdea0c93323ca34f136843a"
+    },
+    "advisory/planning.json": {
+      "bytes": 57962,
+      "sha256": "b0c62340da7b1bfbccd54098f02c8de13bac2067da45ada7fcb93d24f0d13f71"
+    },
+    "changes.schema.json": {
+      "bytes": 4125,
+      "sha256": "9a11757f4819c79c5ef38aeeec2274e23e9c5fa4aa47afe5707127d3f1075848"
+    },
+    "context.schema.json": {
+      "bytes": 17827,
+      "sha256": "4768101809001c5358bbe48bcab04a4cc337887e0e5337c5e6bcba0fbd2693e3"
+    },
+    "evidence.schema.json": {
+      "bytes": 5316,
+      "sha256": "e8c4ec189437788b5a5c33c69711cf6e72c9cef64664b7d4c863f09548d0cb7f"
+    },
+    "outage/context.json": {
+      "bytes": 10387,
+      "sha256": "2f7dbccb9851e30934e0a33fc0ac193d05074b566f00fcf020686895362182d2"
+    },
+    "outage/evidence.json": {
+      "bytes": 6974,
+      "sha256": "772fbec32be208f443d69442b4ab85ce51a35ebc0637563fdcc0c949ac35242d"
+    },
+    "outage/manifest.json": {
+      "bytes": 778,
+      "sha256": "e5dedb9f489a354411c2efd2b641926d9fd7e42edeaf224fe9818b0d07959f75"
+    },
+    "outage/planning.json": {
+      "bytes": 57342,
+      "sha256": "434e4dce753b5a54891606f90961d86092e676eabe2f187b35bcdc6039ae0b07"
+    },
+    "planning.schema.json": {
+      "bytes": 36212,
+      "sha256": "6949a64b1d0bd99d569b829af9d9d84a329019c6a7b389d65ca792e5590fb749"
+    },
+    "practice-log.schema.json": {
+      "bytes": 2033,
+      "sha256": "ea5c62ffdb58b590acba26345043ab73755caa61403bce8726ca22522b3081e7"
+    },
+    "summer-to-advisory.json": {
+      "bytes": 2131,
+      "sha256": "ceff20bbd2050cb2bcd2388186f79716ac09631fb0d2fab348cac6e4dc0acff3"
+    },
+    "summer/context.json": {
+      "bytes": 10384,
+      "sha256": "33d798a0208876dfc140b8b4bc230bb474cb3df663e1490984c9fcdc67f89616"
+    },
+    "summer/evidence.json": {
+      "bytes": 7035,
+      "sha256": "7ace04dfd32ed33ef2f64bf54ce128592623d2b61103ccab21d2ede726c754fd"
+    },
+    "summer/manifest.json": {
+      "bytes": 778,
+      "sha256": "5f7695651ec033f2eaaa22d22a4392bd0c2a06146459d5cc86aad9a4e7a446dc"
+    },
+    "summer/planning.json": {
+      "bytes": 56742,
+      "sha256": "08057848e2f87d89f47724cf25d3d75fd38db8b03b25c1a25de8f299e50ed78b"
+    },
+    "trip-decision.schema.json": {
+      "bytes": 10975,
+      "sha256": "334247f687321adcc140a1918edf028bdd094298bebdba83944649b54eddcc57"
+    },
+    "trip-request.schema.json": {
+      "bytes": 6134,
+      "sha256": "0101b8e2adc68de4b1dc2bb21ad1c7999ac97b5da92d67f1bb123ae996ff1740"
+    },
+    "vacation-comparison.schema.json": {
+      "bytes": 4799,
+      "sha256": "4429b64a03425df07a0bf7d75379136e32590dcbec73c8504c09277fbb45ebac"
+    },
+    "vacation-request.schema.json": {
+      "bytes": 906,
+      "sha256": "9e23b27ffb89a96b05137149f8684f29fe74dfeaa422ee0496b75debc24c6756"
+    },
+    "winter/context.json": {
+      "bytes": 10665,
+      "sha256": "6822084d3c08413466fcc4dc53ac6e36b9b5bfd89d15889341cfca7f9263fb78"
+    },
+    "winter/evidence.json": {
+      "bytes": 6924,
+      "sha256": "7d9dc067158d82bd8ac050d3cf525c8d752710ea2d27d103d7cb20bbed91d0d1"
+    },
+    "winter/manifest.json": {
+      "bytes": 778,
+      "sha256": "04559ef0d72e896cf2b70b816aa2a74bd45cc2913e837cbd479f00fd5d4b0e21"
+    },
+    "winter/planning.json": {
+      "bytes": 58658,
+      "sha256": "8ad07cd47303d0f3eadd5fdd6d07b4f9edc2ec14116b1206a86244a8080cb216"
+    }
+  },
+  "mode": "synthetic",
+  "schema_version": "1.0.0"
+}

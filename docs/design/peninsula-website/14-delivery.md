@@ -7,7 +7,7 @@ The packages below are proposed work, not approved implementation tasks. Keep th
 | Decision | Recommended direction | Approval point |
 |---|---|---|
 | Product geography and identity | Peninsula destinations with external origins and logistics only. Test working name with locals | Before branding, domains or commitments |
-| Website ownership | Dedicated website owner consuming engine contracts, preserving current clients and URLs | Selected and recorded in the architecture standard |
+| Website ownership | Browser UI in `website/` consumes versioned engine contracts and preserves existing clients and URLs | Selected and recorded in the architecture standard |
 | First delivery method | Existing Python generation and static web files or a separately owned static consumer | Before framework, hosting or deployment changes |
 | Durable storage | Keep SQLite for local replay. Choose explicitly managed durable persistence for shared history and private data after sizing | Before adding storage or a new service |
 | Maps and offline | Licensed public diagrams first, evaluate route and tile providers by terms, cost and coverage | Before new provider, SDK or offline distribution |

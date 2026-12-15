@@ -1,0 +1,302 @@
+{
+  "access_references": [
+    {
+      "documented": [
+        "boardwalk",
+        "stairs",
+        "toilets",
+        "picnic tables"
+      ],
+      "guide_year": 2025,
+      "needs_field_check": [
+        "step-free route",
+        "walking distance",
+        "parking",
+        "open amenities"
+      ],
+      "official_map": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=6",
+      "place_id": "soldotna_creek_park",
+      "visitor_guide": "https://visitsoldotna.com/wp-content/uploads/2025/05/2025-Soldotna-Visitor-Guide-compressed.pdf#page=55",
+      "water_id": "soldotna_creek_park_kenai"
+    }
+  ],
+  "alerts": [],
+  "decision": "information_only",
+  "emergency_orders": [],
+  "expires_at": "2026-07-18T00:00:00Z",
+  "issued_at": "2026-07-17T18:00:00Z",
+  "mode": "synthetic",
+  "orders_url": "https://www.adfg.alaska.gov/sf/EONR/",
+  "point_checks": {
+    "big_eddy": null,
+    "centennial_park": null,
+    "cooper_landing_upper_kenai": null,
+    "cunningham_park": null,
+    "funny_river_srs": null,
+    "gilman_river_center": null,
+    "izaak_walton": null,
+    "kenai_river_mouth": null,
+    "lower_kenai_tidewater": null,
+    "middle_kenai_skilak_outlet": null,
+    "morgans_landing": null,
+    "pillars_launch": null,
+    "russian_river_confluence": null,
+    "soldotna": null,
+    "soldotna_creek_park": null,
+    "visitor_center_boardwalk": null
+  },
+  "priority_notices": [],
+  "release_id": "2b1dd07e1e99ef0efef101674dec911310870c931f1e136aca1f520fa288d5d2",
+  "reviewed_notices": [],
+  "schema_version": "1.0.0",
+  "sources": [
+    {
+      "count_audit": "checked",
+      "explicit_gaps": 0,
+      "fetched_at": "2026-07-17T18:00:00Z",
+      "freshness": null,
+      "last_success_at": null,
+      "report_status": null,
+      "rows_seen": 6,
+      "season_days": 6,
+      "source": "adfg_fish_counts",
+      "status": "ok"
+    },
+    {
+      "count_audit": null,
+      "explicit_gaps": null,
+      "fetched_at": "2026-07-17T18:00:00Z",
+      "freshness": null,
+      "last_success_at": null,
+      "report_status": null,
+      "rows_seen": null,
+      "season_days": null,
+      "source": "kasilof_adfg_fish_counts",
+      "status": "error"
+    }
+  ],
+  "unresolved_orders": [],
+  "warnings": [],
+  "waters": [
+    {
+      "attempted_at": null,
+      "checked_at": null,
+      "orders": [],
+      "orders_check_status": "not_checked",
+      "permission": "not_verified",
+      "place_id": "cooper_landing_upper_kenai",
+      "source": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=10",
+      "unmatched": 0,
+      "water_id": "cooper_main"
+    },
+    {
+      "attempted_at": null,
+      "checked_at": null,
+      "orders": [],
+      "orders_check_status": "not_checked",
+      "permission": "not_verified",
+      "place_id": "russian_river_confluence",
+      "source": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=11",
+      "unmatched": 0,
+      "water_id": "area_a"
+    },
+    {
+      "attempted_at": null,
+      "checked_at": null,
+      "orders": [],
+      "orders_check_status": "not_checked",
+      "permission": "not_verified",
+      "place_id": "russian_river_confluence",
+      "source": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=11",
+      "unmatched": 0,
+      "water_id": "area_b"
+    },
+    {
+      "attempted_at": null,
+      "checked_at": null,
+      "orders": [],
+      "orders_check_status": "not_checked",
+      "permission": "not_verified",
+      "place_id": "russian_river_confluence",
+      "source": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=11",
+      "unmatched": 0,
+      "water_id": "outside_ab"
+    },
+    {
+      "attempted_at": null,
+      "checked_at": null,
+      "orders": [],
+      "orders_check_status": "not_checked",
+      "permission": "not_verified",
+      "place_id": "russian_river_confluence",
+      "source": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=12",
+      "unmatched": 0,
+      "water_id": "russian_above"
+    },
+    {
+      "attempted_at": null,
+      "checked_at": null,
+      "orders": [],
+      "orders_check_status": "not_checked",
+      "permission": "not_verified",
+      "place_id": "middle_kenai_skilak_outlet",
+      "source": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=5",
+      "unmatched": 0,
+      "water_id": "skilak_below"
+    },
+    {
+      "attempted_at": null,
+      "checked_at": null,
+      "orders": [],
+      "orders_check_status": "not_checked",
+      "permission": "not_verified",
+      "place_id": "soldotna",
+      "source": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=5",
+      "unmatched": 0,
+      "water_id": "soldotna_main"
+    },
+    {
+      "attempted_at": null,
+      "checked_at": null,
+      "orders": [],
+      "orders_check_status": "not_checked",
+      "permission": "not_verified",
+      "place_id": "lower_kenai_tidewater",
+      "source": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=5",
+      "unmatched": 0,
+      "water_id": "tidewater_main"
+    },
+    {
+      "attempted_at": null,
+      "checked_at": null,
+      "orders": [],
+      "orders_check_status": "not_checked",
+      "permission": "not_verified",
+      "place_id": "kenai_river_mouth",
+      "source": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=5",
+      "unmatched": 0,
+      "water_id": "mouth_river"
+    },
+    {
+      "attempted_at": null,
+      "checked_at": null,
+      "orders": [],
+      "orders_check_status": "not_checked",
+      "permission": "not_verified",
+      "place_id": "izaak_walton",
+      "source": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=5",
+      "unmatched": 0,
+      "water_id": "izaak_walton_kenai"
+    },
+    {
+      "attempted_at": null,
+      "checked_at": null,
+      "orders": [],
+      "orders_check_status": "not_checked",
+      "permission": "not_verified",
+      "place_id": "izaak_walton",
+      "source": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=16",
+      "unmatched": 0,
+      "water_id": "izaak_walton_moose"
+    },
+    {
+      "attempted_at": null,
+      "checked_at": null,
+      "orders": [],
+      "orders_check_status": "not_checked",
+      "permission": "not_verified",
+      "place_id": "morgans_landing",
+      "source": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=5",
+      "unmatched": 0,
+      "water_id": "morgans_landing_kenai"
+    },
+    {
+      "attempted_at": null,
+      "checked_at": null,
+      "orders": [],
+      "orders_check_status": "not_checked",
+      "permission": "not_verified",
+      "place_id": "funny_river_srs",
+      "source": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=5",
+      "unmatched": 0,
+      "water_id": "funny_river_srs_kenai"
+    },
+    {
+      "attempted_at": null,
+      "checked_at": null,
+      "orders": [],
+      "orders_check_status": "not_checked",
+      "permission": "not_verified",
+      "place_id": "gilman_river_center",
+      "source": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=5",
+      "unmatched": 0,
+      "water_id": "gilman_river_center_kenai"
+    },
+    {
+      "attempted_at": null,
+      "checked_at": null,
+      "orders": [],
+      "orders_check_status": "not_checked",
+      "permission": "not_verified",
+      "place_id": "soldotna_creek_park",
+      "source": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=5",
+      "unmatched": 0,
+      "water_id": "soldotna_creek_park_kenai"
+    },
+    {
+      "attempted_at": null,
+      "checked_at": null,
+      "orders": [],
+      "orders_check_status": "not_checked",
+      "permission": "not_verified",
+      "place_id": "visitor_center_boardwalk",
+      "source": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=5",
+      "unmatched": 0,
+      "water_id": "visitor_center_boardwalk_kenai"
+    },
+    {
+      "attempted_at": null,
+      "checked_at": null,
+      "orders": [],
+      "orders_check_status": "not_checked",
+      "permission": "not_verified",
+      "place_id": "centennial_park",
+      "source": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=5",
+      "unmatched": 0,
+      "water_id": "centennial_park_kenai"
+    },
+    {
+      "attempted_at": null,
+      "checked_at": null,
+      "orders": [],
+      "orders_check_status": "not_checked",
+      "permission": "not_verified",
+      "place_id": "big_eddy",
+      "source": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=5",
+      "unmatched": 0,
+      "water_id": "big_eddy_kenai"
+    },
+    {
+      "attempted_at": null,
+      "checked_at": null,
+      "orders": [],
+      "orders_check_status": "not_checked",
+      "permission": "not_verified",
+      "place_id": "pillars_launch",
+      "source": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=5",
+      "unmatched": 0,
+      "water_id": "pillars_launch_kenai"
+    },
+    {
+      "attempted_at": null,
+      "checked_at": null,
+      "orders": [],
+      "orders_check_status": "not_checked",
+      "permission": "not_verified",
+      "place_id": "cunningham_park",
+      "source": "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=5",
+      "unmatched": 0,
+      "water_id": "cunningham_park_kenai"
+    }
+  ]
+}
