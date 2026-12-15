@@ -148,3 +148,5 @@ export function itineraryText(plan,weights,result = itinerary(plan)) {
   lines.push("","Recheck marine notices and weather, operator terms, processing hours, freezer capacity and carrier acceptance.")
   return lines.join("\n")
 }
+
+export {clock as alaskaClock, time as alaskaTime}

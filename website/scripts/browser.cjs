@@ -317,6 +317,49 @@ async function checkRecovery(page) {
   assert.match(await live.locator("pre").textContent(),/DATED FISHING BRIEF/)
 }
 
+async function checkBay(browser) {
+  const page = await testPage(browser,{viewport:{width:320,height:780},timezoneId:"Asia/Tokyo"})
+  page.setDefaultTimeout(9000)
+  await page.goto(base.href+"#bay")
+  const panel = page.locator("#bay")
+  const field = key=>panel.locator("[data-key="+key+"]")
+  const output = panel.locator("output")
+  const run = () => panel.locator("[type=submit]").click()
+  await field("trip").waitFor()
+  await page.context().setOffline(true)
+  for (const [key,value] of Object.entries({trip:"Seldovia ferry",outbound:"Booked",inbound:"Booked",
+    route:"Seldovia town transfer"})) await field(key).selectOption(value)
+  for (const [key,value] of Object.entries({operator:"Test outbound",dock:"Homer",ready:"2027-07-10T08:30",
+    depart:"2027-07-10T09:00",lead:"30",landing:"Dock",ashore:"2027-07-10T10:00",
+    variant:"Town",start:"2027-07-11T14:00",duration:"20",buffer:"10",
+    carrier:"Test operator",pickup:"Pier",opens:"2027-07-11T15:00",closes:"2027-07-11T15:30",
+    advance:"30",overnight:"Test stay",returnDock:"Dock B",home:"2027-07-11T17:00",deadline:"2027-07-11T18:00",instructions:"Operator plan",
+    backup:"Offline fallback"})) await field(key).fill(value)
+  for (const key of ["stay","path","conditions","service"]) await field(key).check()
+  await run()
+  assert.match(await output.innerText(),/^Entered times fit/)
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  const pending = page.waitForEvent("download")
+  await panel.locator(".copy").click()
+  const file = await pending
+  assert.equal(file.suggestedFilename(),"kenai-bay-plan-2027-07-10.txt")
+  const copy = require("node:fs").readFileSync(await file.path(),"utf8")
+  for (const item of ["2027-07-10","2027-07-11","Test operator","Operator plan","Offline fallback"])
+    assert.ok(copy.includes(item))
+  await file.delete()
+  await field("inbound").selectOption("Canceled")
+  assert.ok(await output.isHidden())
+  assert.ok(!await field("service").isChecked())
+  await run()
+  assert.match(await output.innerText(),/^Hold.*Canceled/s)
+  const held = page.waitForEvent("download")
+  await panel.locator(".copy").click()
+  const draft = await held
+  assert.equal(draft.suggestedFilename(),"kenai-bay-hold-2027-07-10.txt")
+  await draft.delete()
+  await page.close()
+}
+
 async function checkSeward(browser) {
   const page = await testPage(browser,{viewport:{width:320,height:760},timezoneId:"Asia/Tokyo"})
   page.setDefaultTimeout(9000)
@@ -911,6 +954,8 @@ async function checkDirectory(browser) {
 async function main() {
   const browser = await chromium.launch({channel:"chrome", args:["--mute-audio"]})
   try {
+    await checkBay(browser)
+    console.log("Bay overnight, offline download and cancellation passed")
     await checkSeward(browser)
     console.log("Seward train, luggage, edits and town fallback passed")
     await checkDirectory(browser)

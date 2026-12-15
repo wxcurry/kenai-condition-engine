@@ -1,3 +1,4 @@
+import {mountBay} from "./bay.mjs"
 import {groups,itinerary,itineraryText} from "./itinerary.mjs"
 import {backupLines} from "./backup.mjs"
 import {reminder} from "./trip.mjs"
@@ -280,3 +281,5 @@ for (const action of ["save","download","print"])
 journeyPanel.hidden = false
 if (location.hash==="#itinerary") journeyPanel.open = true
 invalidateJourney()
+
+mountBay(find("#bay"),download)

@@ -473,7 +473,7 @@ form.addEventListener("input", event => {
 form.addEventListener("submit", async event => {
   event.preventDefault()
   let target = find("#focus").value
-  if (target!=="itinerary" && target!=="seward" && !await compare()) return
+  if (!["itinerary","seward","bay"].includes(target) && !await compare()) return
   markNav("#fish")
   if (target==="fish" && active.routes.length) target = "estimate"
   const section = find(target === "fish" ? "#heading" : "#" + target)

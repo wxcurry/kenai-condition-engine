@@ -35,6 +35,15 @@ Run the same muted browser suite with the exact HTTPS URL as its argument
 and supply the pilot password from a credential manager on standard input.
 Never include it in a URL, command argument, file in the repository or log.
 
+## P32 · Homer and bay pickups
+
+Open `#bay` or choose Homer & bay pickups. Enter Alaska dates, both operators,
+exact landings, shore transfer time, pickup range and the latest return to Homer.
+Check pickup uses the earlier pickup boundary and a minimum 30-minute lead.
+Download the text plan again after changes. Confirm that the file opens offline.
+Entries stay in this tab and the downloaded copy remains on the device.
+See [route and evidence limits](../docs/design/peninsula-website/10-itineraries.md#homer-water-taxis-and-kachemak-bay).
+
 ## P31 · Seward train connections
 
 Open `#seward` or choose Seward train connections. Use one Alaska travel day

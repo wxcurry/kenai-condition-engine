@@ -352,6 +352,25 @@ Represent drop-off and pickup as separate booked or unconfirmed legs. Distinguis
 
 For Grewingk Glacier Lake, Saddle, Emerald Lake and other proposed routes verify official names, intersections, status, length, elevation, seasonal hazards, permitted camping, tide considerations, daylight and pickup contacts. A disputed trail connection blocks end-to-end routing. A phone signal or a future boat must never be assumed. Overnight plans retain both dates, confirmed return details, operator contingency instructions and an offline copy.
 
+The P32 private worksheet checks traveler-entered timing for Kachemak Bay
+water taxis, Seldovia water taxis and the [Seldovia Bay Ferry](https://seldoviabayferry.com/).
+Record both bookings and the separate Homer check-in. Work back from the
+earliest pickup using the greater of the operator lead and 30 minutes, plus
+the user's buffer and maximum transfer. Compare latest arrival with the hard
+return. A pickup window spanning another shore date requires overnight details.
+Delays and cancellations require reconfirmation. A downloaded hold remains a
+draft. Keep only the most recent copy before losing connectivity.
+
+**R16 remains open.** The state report reviewed above is stamped April 24,
+2026 at 10:16 AM. It flags impassable Emerald Lake sections and distinguishes
+the tram spur from the crossing. [Water taxi descriptions](https://inletadventures.com/)
+use Glacier Spit and Saddle as transport references. Neither proves an exact
+landing, an open connecting trail or a confirmed pickup. Compare the
+[operator's check-in instructions](https://www.kachemakbayadventures.com/faq/)
+with the booking. Require current manager and operator agreement before
+using an entered trail time. Hold Emerald Lake, disputed links and tram
+dependencies until separately reviewed. No automated through route is issued.
+
 ## I3 · My trip was canceled
 
 A traveler can start with just current town, time remaining, next fixed commitment, transportation and party needs. Allow a canceled item to be marked by the user or supplied by a confirmed provider. Weather alone cannot cancel a reservation.
