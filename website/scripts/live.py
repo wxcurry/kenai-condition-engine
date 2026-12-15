@@ -20,6 +20,7 @@ SITE = Path(__file__).resolve().parents[1]
 ASSETS = {
     "/": "index.html",
     "/index.html": "index.html",
+    "/economics": "economics.html",
     "/offline.js": "offline.js",
     **{
         "/src/" + path: "src/" + path
@@ -35,6 +36,7 @@ ASSETS = {
             "contract.mjs",
             "library.mjs",
             "itinerary.mjs",
+            "economics.mjs",
             "trip.mjs",
         )
     },
