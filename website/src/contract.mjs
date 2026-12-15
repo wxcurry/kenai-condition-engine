@@ -209,11 +209,20 @@ function validateCurrent(record,now) {
 }
 
 async function request(path, options) {
-  const response = await fetch("./api/v1/" + path, {cache:"no-store",...options})
-  check(response.ok && response.headers.get("Content-Type")?.startsWith("application/json"))
-  const bytes = await response.arrayBuffer()
-  check(await digest(bytes) === response.headers.get("X-Kenai-SHA256"))
-  return decode(bytes)
+  // Loopback readings may collect sources. Hosted requests only read the current issue.
+  const localCollection = globalThis.location?.protocol !== "https:" && path !== "vacation"
+  const controller = new AbortController()
+  const timer = setTimeout(()=>controller.abort(), localCollection ? 120000 : 15000)
+  try {
+    const response = await fetch("./api/v1/" + path, {cache:"no-store",signal:controller.signal,...options})
+    if (response.status === 503) throw new Error("Release unavailable",{cause:503})
+    check(response.ok && response.headers.get("Content-Type")?.startsWith("application/json"))
+    const bytes = await response.arrayBuffer()
+    check(await digest(bytes) === response.headers.get("X-Kenai-SHA256"))
+    return decode(bytes)
+  } finally {
+    clearTimeout(timer)
+  }
 }
 
 export async function readLive(refresh = false) {
@@ -233,5 +242,39 @@ export async function compareDates(record, dates) {
     v.alaska_date===record.data.alaska_date && windows>0 && v.windows.length===2*windows &&
     JSON.stringify(v.prior_years)===JSON.stringify(record.planning.calendar.prior_years) &&
     Object.entries(dates).every(([key,value])=>JSON.stringify(value)===JSON.stringify(v.request[key])))
+  validateWindows(v, record.data.stations)
   return v
+}
+
+// Check the response against the trip and its year-by-year evidence before displaying it.
+export function validateWindows(v, stations) {
+  const {start,end,length_days,minimum_days,unavailable} = v.request
+  const day = (date,offset)=>new Date(Date.parse(date)+offset*86400000).toISOString().slice(0,10)
+  const expected = new Map()
+  for (let offset=0;day(start,offset+length_days-1)<=end;offset++) {
+    const from = day(start,offset)
+    const to = day(from,length_days-1)
+    const available = length_days-unavailable.filter(d=>from<=d && d<=to).length
+    for (const s of stations) expected.set([from,s.station_id,s.run_id].join("/"),{to,available})
+  }
+  check(v.minimum_years===3 && expected.size===v.windows.length)
+  for (const row of v.windows) {
+    const key = [row.start,row.station_id,row.run_id].join("/")
+    const period = expected.get(key)
+    check(expected.delete(key) && row.end===period.to && row.available_days===period.available)
+    const counts = row.qualifying_days_by_year
+    const skipped = row.state==="off_season" || row.state==="unavailable"
+    check((row.state==="unavailable")===(period.available<minimum_days) &&
+      Object.keys(counts).length===(skipped ? 0 : v.prior_years.length))
+    if (!skipped) for (const year of v.prior_years) {
+      const n = counts[year]
+      check(n===null || (Number.isInteger(n) && n>=0 && n<=period.available))
+    }
+    const complete = Object.values(counts).filter(n=>n!==null)
+    const supported = complete.length>=v.minimum_years
+    check(row.complete_years===complete.length &&
+      row.matched_years===complete.filter(n=>n>=minimum_days).length &&
+      (skipped || row.state===(supported ? "supported" : "insufficient_history")) &&
+      row.historical_fraction===(supported ? row.matched_years/row.complete_years : null))
+  }
 }

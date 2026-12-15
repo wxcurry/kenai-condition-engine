@@ -19,6 +19,7 @@ COMPARE = "/api/v1/vacation"
 def reply(status, body=""):
     headers = {
         "Cache-Control": "no-store",
+        "X-Robots-Tag": "noindex, nofollow",
         "Referrer-Policy": "no-referrer",
         "X-Content-Type-Options": "nosniff",
         "Cross-Origin-Resource-Policy": "same-origin",

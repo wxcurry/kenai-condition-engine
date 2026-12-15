@@ -65,6 +65,8 @@ body{background:white}
 #legend button{background:#f7f0ea;color:#191512;margin:0;text-align:left;height:auto;padding:12px}
 #legend button[aria-pressed=true],#map button[aria-pressed=true]{color:white;background:#a63c1e}
 #checks,#sources,#alerts,#estimate,#cards,#vacation,#forecast{overflow-wrap:anywhere}
+#cards article>a{display:flex;align-items:center;min-height:44px}
+#reference{display:block;overflow-wrap:anywhere}
 #cards details details[open]{max-height:32rem;overflow:auto}
 #library details p{white-space:pre-line}
 #alerts a{display:inline-block;margin:6px}

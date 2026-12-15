@@ -22,9 +22,9 @@ function card(row, trip, planning) {
   const stage = planning.conditions.stages.find(g=>g.station_id===row.station_id)
   const series = element("details", "")
   series.id = "station-" + row.station_id
-  const permalink = element("a", "Open station link")
+  const permalink = element("a", "Open " + row.river + " station")
   permalink.href = "#" + series.id
-  series.append(element("summary", "Station details"), element("p",
+  series.append(element("summary", row.river + " station details"), element("p",
     "Sockeye · Run " + row.run_id + " · Station " + row.station_id +
     " · Independent station observations."))
   stationDetails(series, row, planning, trip.start)
@@ -146,11 +146,15 @@ async function load(previous, force = false) {
       if (force) status.scrollIntoView()
     }
     return true
-  } catch {
-    if (request === revision) {
-      clear("Verified readings unavailable. Check your connection and clock, then retry.")
-      find("#retry").hidden = false
-    }
+  } catch (error) {
+    if (request !== revision) return
+    const waiting = location.protocol === "https:" && error.cause === 503
+    clear(waiting
+      ? "No current release. Check official sources below. We’ll retry in five minutes while this page is open."
+      : "Verified readings unavailable. Check your connection and clock, then retry.")
+    find("#retry").hidden = false
+    // Trip edits, manual retries and navigation all cancel this timer through clear().
+    if (waiting) timer = setTimeout(()=>load(), 300000)
   }
 }
 
@@ -346,10 +350,10 @@ function alaskaDate() {
 }
 
 function today() {
-  clearTimeout(timer)
   find("#today").textContent = "Today in Alaska · " + alaskaDate() +
     (navigator.onLine ? "" : " · Offline")
   if (!active) return
+  clearTimeout(timer)
   const expires = validUntil(active)
   const issued = Date.parse(active.data.issued_at)
   const now = Date.now()

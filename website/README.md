@@ -2,8 +2,8 @@
 
 The mobile-first fishing planner uses the engine's current, replay-verified
 research releases. The Python engine owns collection, station identity, coverage,
-notices, trend classification and historical comparisons. The local server and the private hosted planner use
-separate contracts. Ranking and catch forecasts remain unavailable.
+notices, trend classification and historical comparisons. The local server
+and the private hosted planner use separate contracts. Ranking and catch forecasts remain unavailable.
 
 ## Private hosted planner
 
@@ -12,6 +12,13 @@ login on every route. It reads the latest approved export. Refresh checks
 that release again without initiating a collection. Weather, rules and
 access need independent checks. Local saves stay with the original browser
 and origin. Keep using the local server for earlier local briefs.
+
+Hosted API requests time out after 15 seconds. When the publisher has no
+current release, the planner hides comparisons and retries in five minutes.
+Official links and previously saved briefs remain available. A trip edit
+cancels the retry. Select Plan trip when the new inputs are ready. Check
+that the release reference and exact water are correct before copying a
+correction. The copy action sends nothing.
 
 See [deployment and recovery](../docs/design/peninsula-website/public-deployment.md).
 Run the same muted browser suite with the exact HTTPS URL as its argument
