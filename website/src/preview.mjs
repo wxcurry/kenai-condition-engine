@@ -1,3 +1,4 @@
+import {backupLines,checkBackup,checkFishing,renderBackup,renderOuting} from "./backup.mjs"
 import {outlook,markNav} from "./scout.mjs"
 import {readLive,validUntil} from "./contract.mjs"
 import {clearBrief, updateBrief} from "./library.mjs"
@@ -101,6 +102,9 @@ function render(record) {
   }))
   picker.onchange()
   content.hidden = false
+  const local = data.mode === "local_research"
+  if (local) renderBackup(record.backup)
+  find("#fishTrip").hidden = !local
   outlook(record)
   today()
   openStation()
@@ -117,6 +121,10 @@ function clear(message) {
   find("#alerts").hidden = true
   find("#alerts").replaceChildren()
   find("#alerts").before(find("#releaseStatus"))
+  resetDrive()
+  find(".backup").hidden = true
+  resetFish()
+  find("#fishTrip").hidden = true
   outlook(null)
   clearBrief()
   revision++
@@ -274,6 +282,141 @@ function validSavedTrip(trip) {
   return draft.checkValidity()
 }
 
+function resetDrive() {
+  const {scope,admission,journey} = find("#backupVisit").selectedOptions[0]?.dataset || {}
+  find("#trailField").hidden = !find("#backupVisit").selectedOptions[0]?.dataset.trail
+  find("#trailConfirmed").checked = false
+  find("#driveScope").textContent = scope || ""
+  find("#quoteField").hidden = !admission
+  find("#bookingFields").hidden = admission !== "reserved"
+  for (const id of ["partyQuote","bookedStart","bookedEnd","checkInLead"]) find("#"+id).value = ""
+  find("#transferFields").hidden = journey !== "transfer"
+  for (const id of ["shoreArrival","pickupTime","pickupLead"]) find("#"+id).value = ""
+  find("#returnChecks").hidden = !journey
+  find("#returnInstructions").textContent = journey==="camp"
+    ? "Choose the next day as the trip end date and set the return deadline for that day. Include the entire night in hours available (24 maximum). Confirm both days with the manager."
+    : journey==="transfer"
+      ? "Enter the complete round trip, arrival at the destination and departure back. Confirm local transport, weather, return check-in and an offline disruption plan."
+      : "Confirm weather, tides, sailing status and return to the original harbor with the operator. Keep a disruption plan offline."
+  find("#returnConfirmed").checked = false
+  find("#offlineReady").checked = false
+  find("#bookingConfirmed").checked = false
+  find("#backupConfirmed").checked = false
+  find("#backupCost").value = ""
+}
+let backupRevision = 0
+function invalidateBackup() {
+  backupRevision++
+  if (!active) return
+  const hadResult = active.backup!==undefined
+  delete active.backup
+  renderBackup(undefined)
+  find(".backup div").replaceChildren()
+  if (hadResult) updateBrief(active,reopen)
+}
+find(".backup").oninput = invalidateBackup
+find("#backupVisit").onchange = resetDrive
+
+async function refreshBackup(event,savedId) {
+  if (event && find("#backupVisit").value && !find("#backupConfirmed").checked) {
+    invalidateBackup()
+    find(".backup div").textContent = "Confirm the selected outing before checking it."
+    find("#backupConfirmed").focus()
+    return false
+  }
+  const cost = find("#backupCost")
+  if (event && ![cost,find("#partyQuote"),find("#bookedStart"),find("#bookedEnd"),find("#checkInLead"),find("#shoreArrival"),find("#pickupTime"),find("#pickupLead")]
+    .every(field=>field.reportValidity())) return false
+  const drive = event && {
+    activity:find("#backupVisit").value,
+    confirmed:find("#backupConfirmed").checked,
+    cost:cost.value,
+    trail:find("#trailConfirmed").checked,
+    quote:find("#partyQuote").value,
+    booked:find("#bookingConfirmed").checked,
+    shoreArrival:find("#shoreArrival").value,
+    pickup:find("#pickupTime").value,
+    pickupLead:find("#pickupLead").value,
+    returnConfirmed:find("#returnConfirmed").checked,
+    offlineReady:find("#offlineReady").checked,
+    start:find("#bookedStart").value,
+    end:find("#bookedEnd").value,
+    lead:find("#checkInLead").value
+  }
+  resetDrive()
+  invalidateBackup()
+  const token = backupRevision
+  const record = active
+  find("#checkBackup").disabled = true
+  find(".backup div").textContent = "Checking backup…"
+  const backup = await checkBackup(record,record.trip,drive,savedId)
+  if (active!==record || token!==backupRevision) return false
+  record.backup = backup
+  renderBackup(backup)
+  updateBrief(record,reopen)
+  today()
+  return active===record
+}
+find("#checkBackup").onclick = refreshBackup
+
+let fishRevision = 0
+const fishBody = find("#fishTrip div")
+function resetFish() {
+  fishRevision++
+  fishBody.replaceChildren()
+  find("#fishScope").textContent = find("#fishVisit").selectedOptions[0]?.dataset.scope || ""
+  const method = find("#fishVisit").selectedOptions[0]?.dataset.fishery?.split("_").at(-1)
+  find("#fishBank").closest("label").hidden = method!=="bank"
+  find("#iceFields").hidden = method!=="ice"
+  find("#anglerBooking").hidden = !["guided","offshore"].includes(method)
+  find("#marineField").hidden = method!=="offshore"
+  for (const input of find("#fishTrip").querySelectorAll("input")) {
+    if (input.type==="checkbox") input.checked = false
+    else input.value = ""
+  }
+  find("#checkFish").disabled = false
+}
+find("#fishVisit").onchange = resetFish
+find("#fishTrip").oninput = () => {
+  fishRevision++
+  fishBody.replaceChildren()
+  find("#checkFish").disabled = false
+}
+find("#checkFish").onclick = async () => {
+  const record = active
+  const select = find("#fishVisit")
+  const cost = find("#fishCost")
+  if (!record || !cost.reportValidity()) return
+  if (!find("#anglerBooking").hidden && ![...find("#anglerBooking").querySelectorAll("input")]
+    .every(input=>input.reportValidity())) return
+  const drive = {
+    confirmed:true,activity:select.value,fishery:select.selectedOptions[0]?.dataset.fishery,
+    cost:cost.value,rules:find("#fishRules").checked,bank:find("#fishBank").checked,
+    ice:find("#iceToday").checked,icePlan:find("#icePlan").checked,
+    quote:find("#anglerQuote").value,start:find("#anglerStart").value,
+    end:find("#anglerEnd").value,lead:find("#anglerLead").value,
+    booked:find("#anglerGuide").checked,guide:find("#anglerGuide").checked,
+    marine:find("#anglerMarine").checked,returnConfirmed:find("#anglerReturn").checked,
+    offlineReady:find("#anglerOffline").checked
+  }
+  resetFish()
+  const token = fishRevision
+  find("#checkFish").disabled = true
+  const result = await checkFishing(record,drive)
+  if (record!==active || token!==fishRevision) return
+  find("#checkFish").disabled = false
+  if (!result || result.blocked) {
+    fishBody.textContent = result?.blocked ? "A route exclusion prevents a fishing recommendation." :
+      "Fishing check unavailable. Choose an outing, enter all costs and verify the required conditions."
+    return
+  }
+  const lines = backupLines(result)
+  lines[0] = result.alternative ? "Recommended fishing outing · "+result.alternative.place : "No verified fishing outing"
+  renderOuting(fishBody,lines,result)
+  record.fishExpires = result.expires
+  today()
+}
+
 async function reopen(row) {
   let {trip,place,water} = row.plan
   // Old briefs can lack a whole group. Never silently repair a partial group.
@@ -294,9 +437,18 @@ async function reopen(row) {
     if (!find("#retry").hidden) find("#retry").focus()
     return
   }
+  const visits = find("#backupVisit")
+  visits.value = Array.from(visits.options).some(o=>o.value===row.backupId) ? row.backupId : ""
+  resetDrive()
+  if (row.backupId && !await refreshBackup(null,row.backupId)) return
   const notice = find("#reopened")
   notice.textContent = "Reopened with the latest readings. Review notices below. Your original brief is unchanged."
   const updates = reviewChanges(row,active)
+  if (row.backupId) {
+    if (row.backupId!==active.backup?.alternative?.activity_id)
+      updates.push("The saved backup is no longer verified. Check the new result before leaving.")
+    updates.push(...backupLines(active.backup))
+  }
   if (updates.length) {
     const list = element("ul")
     list.append(...updates.map(action=>element("li",action)))
@@ -354,7 +506,7 @@ function today() {
     (navigator.onLine ? "" : " · Offline")
   if (!active) return
   clearTimeout(timer)
-  const expires = validUntil(active)
+  const expires = Math.min(validUntil(active),active.backup?.expires ?? Infinity,active.fishExpires ?? Infinity)
   const issued = Date.parse(active.data.issued_at)
   const now = Date.now()
   // A device clock slightly ahead of the server must not cause a fetch loop.

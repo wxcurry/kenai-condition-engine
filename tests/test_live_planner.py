@@ -90,7 +90,10 @@ def test_refresh_serializes_retries_and_compares_only_intact_issues(tmp_path, ca
     assert recovered["delta"]["previous_release_id"] == second.name
 
 
-def test_private_planner_and_release_bound_calendar(tmp_path, capture):
+def test_private_planner_and_release_bound_calendar(tmp_path, capture, monkeypatch):
+    monkeypatch.setattr(
+        "kenai_engine.peninsula.activity_catalog.DATABASE", tmp_path / "missing.sqlite3"
+    )
     _, now, build = capture
     path = build()
     feed = Feed(tmp_path, release=path, clock=lambda: now, fetch=lambda root: None)
@@ -102,6 +105,8 @@ def test_private_planner_and_release_bound_calendar(tmp_path, capture):
             with httpx.Client(base_url=origin, trust_env=False) as client:
                 assert client.get("/?example=summer").status_code == 200
                 assert client.get("/src/preview.mjs").status_code == 200
+                assert client.get("/src/directory.mjs").status_code == 200
+                assert client.get("/api/v1/activities").status_code == 503
                 for url in (
                     "/input.json",
                     "/fixtures/pilot.json",
@@ -146,6 +151,21 @@ def test_private_planner_and_release_bound_calendar(tmp_path, capture):
                 assert payload["planning"]["vacation_example"] is None
                 assert payload["release"] == payload["context"]["release_id"] == path.name
                 assert payload["delta"] is None
+                route = "/api/v1/backup"
+                trip = dict(
+                    start="2027-07-17", origin="Soldotna", departure="12:00", deadline="16:00"
+                )
+                assert client.post(route, json=trip).status_code == 403
+                stale = {**headers, "X-Kenai-Release": "stale"}
+                assert client.post(route, headers=stale, json=trip).status_code == 400
+                backup = client.post(route, headers=headers, json=trip)
+                assert backup.status_code == 200
+                assert backup.headers["cache-control"] == "no-store"
+                assert backup.headers["x-kenai-sha256"] == digest(backup.content)
+                assert backup.json()["release"] == path.name
+                assert backup.json()["backup"]["state"] == "no_match"
+                assert backup.json()["backup"]["deadline"] == "16:00"
+                assert "Soldotna" not in backup.text
                 route = "/api/v1/vacation"
                 assert client.post(route, json=DATES).status_code == 403
                 assert client.post(route, headers={"Origin": origin}, json=DATES).status_code == 400

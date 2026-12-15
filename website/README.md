@@ -40,6 +40,8 @@ Never include it in a URL, command argument, file in the repository or log.
 From the repository root, activate the [engine environment](../README.md) and run
 
 ```sh
+PYTHONPATH=src python -m kenai_engine.peninsula.activity_catalog build
+PYTHONPATH=src python -m kenai_engine.peninsula.activity_catalog verify
 PYTHONPATH=src python website/scripts/live.py
 ```
 
@@ -137,6 +139,54 @@ Attach the packing estimate only if needed. Saving adds a browser-local
 copy under Saved trips. Editing never changes an earlier copy. Print
 and download include the private entries. Delete downloads separately.
 Enable the offline reader before disconnecting to view or delete copies.
+
+**Explore** searches the [Peninsula activity directory](../docs/design/peninsula-website/10-itineraries.md#directory-levels).
+The catalog is independent of fishing readings. Verified covers the displayed
+source detail. A recommendation requires a successful private trip check.
+Open `#explore/Homer` for a town view. Filter by indoor setting or Event
+and confirm hours, closures and reservations with the linked source.
+The authenticated Worker includes only dated directory fields. Alaska
+review dates retire details and indoor labels even between deployments.
+Personalized backup and fishing checks remain unavailable on the hosted planner.
+
+Follow the [inventory setup](../docs/design/peninsula-website/10-itineraries.md#running-the-pilot)
+before local directory use or private deployment. The private research files
+are excluded from Git. A fresh checkout runs the fixture suite without them.
+Rebuild and verify the catalog after editing, then rebuild the private package.
+The hourly fishing publication does not update directory content.
+
+**Check a fishing outing** compares a same-day itinerary with trip times, origin,
+access needs and budget. Choose a reviewed method and confirm current rules,
+licenses and orders. Include gear and stamps. A route exclusion blocks this check.
+Bank trips require open water and dry access. Ice trips require a professional
+check of the exact route that day and a separate safety plan. Guided river and
+offshore trips require a booked round trip, party quote, return and offline plan.
+Offshore trips also require marine and federal checks. Only approved dates qualify.
+The result checks scheduling and costs only. It stays out of saved backups.
+
+**Find a backup activity** checks a single day against the local engine.
+Choosing **Check backup** or reopening a saved alternative posts dates, destination,
+activity, origin, hours, departure, deadline, access needs and budget to loopback.
+For estimated drives choose a specific activity, enter the party’s round-trip
+driving cost and confirm current access and conditions. The check sends that
+activity ID and cost only when confirmed. Winter hikes require a new trail and turnaround confirmation. Paid outings also send the verified
+party total. Existing bookings require confirmation, start and finish times,
+and minutes needed before entry. Never enter a booking reference or payment
+credentials. The saved brief includes the displayed total and timing.
+Reopening sends the saved activity ID for a targeted closure check and requires
+fresh confirmation and cost entry for a drive. Editing any backup input clears
+the prior result from the working brief. Check on the departure day. For camping use the next
+day as the end date, a secured site, a confirmed checkout time and at most
+24 hours total. Boat trips need confirmed outbound and return arrangements.
+For Seldovia flights enter the Homer departure and return, then the Seldovia
+arrival and departure. Include both local rides in the confirmed party price.
+Allow at least 30 minutes for return check-in or more if the operator requires it.
+For all three, confirm the offline contingency plan and save the dated brief.
+Wildlife visits use public facilities or operator tours without sighting guarantees. Private river estimates stay in the browser.
+Road, access, weather and cancellation
+exclusions need an independent route check. A missing match preserves the return
+deadline and explains what remains unknown. Save the result with the trip brief.
+Offline copies are dated references. Reopen online to check closures again.
 
 ## Saved trips and recovery
 

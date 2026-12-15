@@ -1,4 +1,5 @@
 import {groups,itinerary,itineraryText} from "./itinerary.mjs"
+import {backupLines} from "./backup.mjs"
 import {reminder} from "./trip.mjs"
 import {brief, knownSelection, readings, reviewChanges, savedDifference, savedTime, shareURL} from "./brief.mjs"
 
@@ -11,7 +12,9 @@ function snapshot() {
   const place = current.data.places.find(p => p.id === find("#place").value)
   const links = [...document.querySelectorAll("aside a, #cards a[href^=https], #checks a, #arrival a[href^=https], #tide a")].map(a => a.textContent + " " + a.href)
   return brief(current, place, links) + "\nWater to recheck · " +
-    (find("#water").value ? find("#water").selectedOptions[0].text : "Unresolved")
+    (find("#water").value ? find("#water").selectedOptions[0].text : "Unresolved") +
+    (current.backup===undefined ? "" : "\n\nDated backup check · Reopen online to verify closures and access.\n" +
+    [...backupLines(current.backup),...current.backup?.alternative?.sources ?? []].join("\n"))
 }
 
 function offlineFile() {
@@ -68,6 +71,7 @@ function library() {
           if (!(Date.now() < Date.parse(row.expires))) title.textContent += " · Expired readings"
           const copy = document.createElement("pre")
           copy.textContent = row.text
+          if (row.backupId) title.textContent += Date.now()<row.backupExpires ? " · Recheck backup online" : " · Expired backup"
           const diff = document.createElement("p")
           if (current) {
             diff.textContent = savedDifference(row,current)
@@ -110,6 +114,7 @@ find("#save").onclick = () => {
   const saved = new Date().toISOString()
   try {
     localStorage.setItem(prefix + saved + crypto.randomUUID(), JSON.stringify({
+      backupId:current.backup?.alternative?.activity_id, backupExpires:current.backup?.expires,
       text:snapshot(), date:current.trip.start, saved,
       issued:current.data.issued_at, expires:current.expires,
       plan:{version:1,trip:current.trip,place:find("#place").value,water:find("#water").value},

@@ -20,6 +20,10 @@ Keep public traffic disabled until the pilot and support checks below are met.
   Deploy the publisher with HEAD support before enabling the
   [upload and readback job](../../../.github/scripts/publish-planner.py).
   Keep this support on rollback while that job is enabled.
+- Build and verify the [private directory](10-itineraries.md#running-the-pilot)
+  first. The package replays the local database and includes dated directory
+  projections only. Keep the research files and database out of Git and Pages.
+  Rebuild the private Worker to publish corrections or renew expired facts.
 - Run `PYTHONPATH=src python website/scripts/cloudflare_site.py NEW_DIRECTORY --namespace-file ID_FILE`
   from the repository root with a private file containing only the planner KV ID.
   The new directory contains allowlisted assets and the Python comparison code.
