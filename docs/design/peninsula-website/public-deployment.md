@@ -180,6 +180,10 @@ do not count as participant sessions.
 
 ## Catalog maintenance
 
+Apply the [catalog permissions review](12-operations.md#pl02--catalog-source-permissions)
+before any change of audience or reuse. The private worklist distinguishes
+directory dependencies from internal evidence and unlinked research.
+
 1. Run `PYTHONPATH=src python website/scripts/catalog_maintenance.py` locally each
    day and before deployment. Replay must match the private inventory. Keep
    output private. Review overdue, disputed and unreviewed records first, then

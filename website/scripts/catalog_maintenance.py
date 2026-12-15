@@ -3,13 +3,14 @@
 import argparse
 import hashlib
 import json
-from collections import Counter, defaultdict
+from collections import Counter
 from datetime import datetime, timedelta
 from pathlib import Path
 
 from cloudflare_site import directory_versions
 
 from kenai_engine.peninsula.activity_catalog import DATABASE, INVENTORY, load, replay
+from kenai_engine.peninsula.source_permissions import audit
 from kenai_engine.peninsula.wildlife import REVIEW_BY
 from kenai_engine.peninsula_context import ALASKA
 from kenai_engine.utils.time import utc_now
@@ -17,10 +18,7 @@ from kenai_engine.utils.time import utc_now
 
 def worklist(catalog, now):
     today = now.astimezone(ALASKA).date()
-    refs = defaultdict(Counter)
-    for kind, _, target, ref in catalog.links():
-        if target == "sources":
-            refs[ref][kind] += 1
+    evidence = {r["source"]: r for r in audit(catalog, now, [])["sources"]}
     rows = []
     for s in sorted(catalog.sources, key=lambda s: (s.next_review, s.id)):
         reasons = []
@@ -41,7 +39,9 @@ def worklist(catalog, now):
                     owner=s.review_owner,
                     check=s.refresh,
                     url=s.url,
-                    links=refs[s.id],
+                    links=evidence[s.id]["references"],
+                    scope=evidence[s.id]["scope"],
+                    listings=evidence[s.id]["listings"],
                 )
             )
     changes = []

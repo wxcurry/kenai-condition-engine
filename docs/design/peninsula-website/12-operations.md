@@ -107,3 +107,49 @@ PYTHONPATH=src python -m kenai_engine.peninsula.hub_audit soldotna --reviews "$P
    Exit 0 invites manual review only. Verify the referenced records independently
    before approving a single hub. Neither result publishes, changes planner access,
    nor authorizes adding another hub.
+
+## PL02 · Catalog source permissions
+
+The private catalog and the [limited readings authorization](phase-0.md)
+have separate scopes. The legacy `public_facts` field is an eligibility
+check for private trip calculations. It cannot clear public distribution.
+A Verified description indicates evidence review only.
+
+From the engine root, run these checks against a replayed inventory.
+Keep the resulting reports, reviewer identities and supporting documents
+outside Git, the website and build artifacts.
+
+```sh
+export PYTHONPATH=src
+python -m kenai_engine.peninsula.source_permissions
+python -m kenai_engine.peninsula.source_permissions --receipts "$PRIVATE_DECISIONS" --use directory
+```
+
+1. Resolve directory dependencies first, including identity, indoor setting,
+   dated events and suspended listings that can reappear without deployment.
+   For every disputed or unreviewed record, inspect the affected IDs before
+   restoring any fact. Preserve unlinked research for provenance. Internal
+   evidence needs a separate review before adding it to a public feature.
+2. Check the primary authority, applicable terms and exceptions for the exact
+   fields. Record who may fetch, at what rate, which transformations are
+   permitted, raw and derived retention limits, required credit and links,
+   scope of display, caching, commercial use and withdrawal terms. If unclear,
+   withhold the claim or replace it with an approved direct link. A working
+   URL, federal domain or acknowledgment of a request cannot establish consent.
+3. Use a private JSON array with one decision per source. Copy `source` and
+   `fingerprint` from the report. Record `reviewer`, `reviewed` and `expires`
+   (Alaska dates), `authority` (reference to the grant or applicable policy),
+   `attribution`, `fetch`, `transformation` and `retention` (specific terms).
+   Set `processing_allowed` true only when the collection and handling comply.
+   Record independent booleans for `directory`, `offline` and `commercial`.
+   Unknown means false. Revoke by withdrawing the receipt or denying the use.
+4. Repeat with `--use offline` or `--use commercial` for those additional uses.
+   Both require directory permission. Changes to the source, linked records or
+   listing scope invalidate the fingerprint. Recheck before the earlier expiry.
+   Exit 1 holds the proposed release, exit 2 indicates invalid input. Exit 0
+   requires independent manual review of the actual authority and rendered
+   credits. The command cannot publish or change the private login.
+5. Review wildlife copy, photos, maps, provider links, readings, saved exports
+   and any new surfaces separately. Require the [hub review](#p35--one-hub-expansion-review)
+   and explicit release approval. If rights are withdrawn, remove affected
+   material, rebuild and verify the private package, and address retained copies.
