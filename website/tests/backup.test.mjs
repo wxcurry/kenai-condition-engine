@@ -1,5 +1,5 @@
 import test from "node:test"
-import {readFileSync} from "node:fs"
+import {existsSync,readFileSync} from "node:fs"
 import assert from "node:assert/strict"
 import {backupInputs,backupLines,validateBackup,checkBackup,checkFishing} from "../src/backup.mjs"
 
@@ -42,19 +42,25 @@ test("drive costs and confirmation are scoped to the selected backup",()=>{
   assert.deepEqual(backupInputs(trip,{...drive,activity:""}),backupInputs(trip))
 })
 
-test("the drive selector offers each reviewed visit once",()=>{
-  const read = path => readFileSync(new URL(path,import.meta.url),"utf8")
-  const plans = JSON.parse(read("../../data/config/activities/day_visits.json"))
-  const menu = read("../index.html").split('id="backupVisit">')[1].split("</select>")[0]
+const inventory = new URL("../../data/config/activities/day_visits.json",import.meta.url)
+const menuHtml = readFileSync(new URL("../index.html",import.meta.url),"utf8")
+
+test("the drive selector offers each reviewed visit once",async t=>{
+  const menu = menuHtml.split('id="backupVisit">')[1].split("</select>")[0]
   const pairs = Array.from(menu.matchAll(/<option value="([^"]+)" data-scope="([^"]+)"(?: data-admission="([^"]+)")?/g))
   const options = pairs.map(m=>m[1])
-  for (const [,id,scope,mode] of pairs) {
-    const plan = plans.find(p=>p.approved && p.visit_minutes[id])
-    assert.equal(scope,plan.scope)
-    assert.equal(mode || "included",plan.admission || "included")
-  }
-  const visits = plans.filter(p=>p.approved && !p.fishery).flatMap(p=>Object.keys(p.visit_minutes))
-  assert.deepEqual(options.sort(),[...new Set(visits)].sort())
+  assert.ok(options.length > 0)
+  assert.equal(new Set(options).size,options.length)
+  await t.test("matches the private visit inventory",{skip:!existsSync(inventory)},()=>{
+    const plans = JSON.parse(readFileSync(inventory,"utf8"))
+    for (const [,id,scope,mode] of pairs) {
+      const plan = plans.find(p=>p.approved && p.visit_minutes[id])
+      assert.equal(scope,plan.scope)
+      assert.equal(mode || "included",plan.admission || "included")
+    }
+    const visits = plans.filter(p=>p.approved && !p.fishery).flatMap(p=>Object.keys(p.visit_minutes))
+    assert.deepEqual(options.sort(),[...new Set(visits)].sort())
+  })
 })
 
 test("a booking needs explicit confirmation and complete timing before transmission",()=>{
@@ -85,18 +91,21 @@ test("overnight dates, offline confirmation and transfer inputs are scoped to th
   assert.match(backupLines(result).join(" "),/2027-07-17 to 2027-07-18.*18 hr 30 min/)
 })
 
-test("fishing is separate from backups and respects route exclusions",async()=>{
+test("fishing is separate from backups and respects route exclusions",async t=>{
   const drive = {confirmed:true,activity:"johnson_lake_fishing",cost:"0",
     fishery:"johnson_lake_rainbow_bank",rules:true,bank:true}
   assert.deepEqual(await checkFishing({trip:{...trip,exclude40:"Rules"}},drive),{blocked:true})
   assert.equal(await checkFishing({trip},{...drive,rules:false}),null)
   assert.equal(await checkFishing({trip},{...drive,bank:false}),null)
-  const read = path => readFileSync(new URL(path,import.meta.url),"utf8")
-  const plans = JSON.parse(read("../../data/config/activities/day_visits.json"))
-  const menu = read("../index.html").split('id="fishVisit">')[1].split("</select>")[0]
+  const menu = menuHtml.split('id="fishVisit">')[1].split("</select>")[0]
   const entries = Array.from(menu.matchAll(/<option value="([^"]+)" data-fishery="([^"]+)" data-scope="([^"]+)"/g))
-  assert.deepEqual(entries.map(m=>m.slice(1)),plans.filter(p=>p.approved && p.fishery)
-    .map(p=>[Object.keys(p.visit_minutes)[0],p.fishery,p.scope]))
+  assert.ok(entries.length > 0)
+  assert.equal(new Set(entries.map(m=>m[1])).size,entries.length)
+  await t.test("matches the private visit inventory",{skip:!existsSync(inventory)},()=>{
+    const plans = JSON.parse(readFileSync(inventory,"utf8"))
+    assert.deepEqual(entries.map(m=>m.slice(1)),plans.filter(p=>p.approved && p.fishery)
+      .map(p=>[Object.keys(p.visit_minutes)[0],p.fishery,p.scope]))
+  })
   assert.equal(backupInputs(trip,{...drive,trail:true}).trail_confirmed,true)
   assert.equal(backupInputs(trip,{...drive,trail:true,confirmed:false}).trail_confirmed,undefined)
 })

@@ -9,7 +9,7 @@ from pathlib import Path
 
 from cloudflare_trial import SITE, copy_assets, runtime
 
-from kenai_engine.peninsula.activity_catalog import INVENTORY, directory, load
+from kenai_engine.peninsula.activity_catalog import DATABASE, INVENTORY, directory, load, replay
 from kenai_engine.peninsula_context import ALASKA
 from kenai_engine.utils.time import utc_now
 
@@ -30,6 +30,11 @@ def directory_versions(catalog, now):
 def build(folder: Path, namespace: str):
     if not re.fullmatch("[a-f0-9]{32}", namespace):
         raise ValueError("Expected the dedicated planner namespace")
+    catalog = replay(DATABASE, load(INVENTORY))
+    now = utc_now()
+    if any(s.captured_at > now for s in catalog.sources):
+        raise ValueError("Review future-dated sources before deployment")
+    versions = directory_versions(catalog, now)
     folder.mkdir(mode=0o700)
     config = runtime(folder, None)
     config.update(name="kenai-scout", workers_dev=True, observability={"enabled": False})
@@ -38,7 +43,6 @@ def build(folder: Path, namespace: str):
     config["assets"].update(binding="ASSETS", run_worker_first=True)
     copy_assets(folder)
     shutil.copyfile(SITE / "cloudflare/entry.py", folder / "src/api.py")
-    versions = directory_versions(load(INVENTORY), utc_now())
     with (folder / "src/api.py").open("a") as module:
         module.write(f"\nDIRECTORY = {versions!r}\n")
     shutil.copyfile(SITE / "cloudflare/restricted.py", folder / "src/entry.py")

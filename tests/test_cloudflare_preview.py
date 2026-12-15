@@ -4,6 +4,7 @@ import asyncio
 import base64
 import json
 import secrets
+import sqlite3
 import sys
 from pathlib import Path
 from runpy import run_path
@@ -183,6 +184,7 @@ def test_private_site_requires_auth_and_valid_current_pair(tmp_path, monkeypatch
         )
     )
     monkeypatch.setattr(ac, "INVENTORY", inventory)
+    monkeypatch.setattr(ac, "DATABASE", tmp_path / "inventory.sqlite3")
     package = run_path(str(scripts / "cloudflare_site.py"))
     build = package["build"]
     versions = package["directory_versions"](
@@ -195,6 +197,11 @@ def test_private_site_requires_auth_and_valid_current_pair(tmp_path, monkeypatch
     folder = tmp_path / "site"
     with pytest.raises(ValueError):
         build(folder, "local")
+    with pytest.raises(sqlite3.OperationalError):
+        build(folder, "a" * 32)
+    assert not folder.exists()
+    catalog = ac.load(inventory)
+    ac.replace_snapshot(ac.DATABASE, catalog.canonical(), set(catalog.links()))
     build(folder, "a" * 32)
     config = json.loads((folder / "wrangler.jsonc").read_text())
     assert config["assets"]["run_worker_first"] and not config["preview_urls"]
