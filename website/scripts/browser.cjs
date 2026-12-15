@@ -1,6 +1,83 @@
 const {chromium} = require("playwright")
 const assert = require("node:assert/strict")
 
+async function checkReopen(page) {
+  const entry = page.locator("#library details").first()
+  const original = await entry.locator("pre").textContent()
+  await page.locator("[name=origin]").selectOption("Anchorage")
+  await page.locator("[name=access]").selectOption("")
+  await page.locator("[name=deadline]").fill("18:00")
+  await page.locator("form [type=submit]").click()
+  await page.locator("#summary").getByText(/Return by 18:00/).waitFor()
+  await page.locator("#place").selectOption("soldotna_creek_park")
+  await entry.locator("summary").click()
+  await entry.getByRole("button",{name:"Reopen in planner"}).press("Enter")
+  await page.locator("#reopened").waitFor()
+  assert.match(await page.locator("#reopened").innerText(), /advisory/)
+  assert.equal(await page.locator("#scenario").inputValue(), "advisory")
+  assert.ok(await page.locator("#urgent").isVisible())
+  assert.match(await page.locator("#alerts").innerText(), /Example weather warning/)
+  assert.equal(await page.locator("[name=origin]").inputValue(), "Soldotna")
+  assert.equal(await page.locator("[name=access]").inputValue(), "Step-free route")
+  assert.equal(await page.locator("[name=deadline]").inputValue(), "14:30")
+  assert.equal(await page.locator("#water").inputValue(), "area_b")
+  assert.doesNotMatch(page.url(), /area_b|russian|Soldotna|access|deadline|departure|travel|cost|budget/)
+  assert.equal(await entry.locator("pre").textContent(), original)
+  assert.equal(await page.locator("#library details").count(), 1)
+  await page.reload()
+  await page.locator("#waters h3").getByText("Russian River Confluence").waitFor()
+  assert.equal(await page.locator("#water").inputValue(),"area_b")
+  await page.goBack()
+  await page.locator("#summary").getByText(/Return by 18:00/).waitFor()
+  assert.equal(await page.locator("#place").inputValue(),"soldotna_creek_park")
+  await page.goForward()
+  await page.locator("#summary").getByText(/Return by 14:30/).waitFor()
+  assert.equal(await page.locator("#water").inputValue(),"area_b")
+}
+
+async function checkRecovery(page) {
+  await page.clock.setFixedTime(new Date("2026-12-18T00:00:00Z"))
+  await page.goto(process.argv[2] || "http://127.0.0.1:8766")
+  await page.locator("#save").click()
+  await page.evaluate(() => {
+    const key = Object.keys(localStorage).find(k=>k.startsWith("kenai.example.v1."))
+    const row = JSON.parse(localStorage.getItem(key))
+    const {plan} = row
+    for (const [scenario,change] of Object.entries({
+      legacy:undefined, retired:{...plan,water:"retired"},
+      invalid:{...plan,trip:{...plan.trip,access:"invalid",hours:"50"}}
+    })) localStorage.setItem(key + scenario,JSON.stringify({...row,plan:change,scenario}))
+  })
+  await page.reload()
+  await page.locator("#cards article").first().waitFor()
+  const entry = name => page.locator("#library details").filter({
+    has:page.locator("summary",{hasText:"· " + name + " ·"})
+  })
+  for (const name of ["legacy","retired","invalid"]) {
+    const item = entry(name)
+    await item.locator("summary").click()
+    assert.match(await item.locator("summary").innerText(),/Expired example/)
+    assert.match(await item.locator("pre").innerText(),/SYNTHETIC SUMMER/)
+    if (name !== "invalid") assert.equal(await item.getByText("Reopen in planner").count(),0)
+  }
+  const url = page.url()
+  await entry("invalid").getByText("Reopen in planner").click()
+  await page.locator("#message").getByText(/incompatible/).waitFor()
+  assert.equal(page.url(),url)
+  assert.equal(await page.locator("[name=hours]").inputValue(),"4")
+  await entry("summer").locator("summary").click()
+  await page.route("**/summer/planning.json",route=>route.fulfill({body:"{}"}))
+  await entry("summer").getByText("Reopen in planner").click()
+  await page.locator("#retry").waitFor()
+  assert.equal(await page.locator("#reopened").isVisible(),false)
+  assert.equal(await page.locator("#library pre").count(),4)
+  assert.equal(await page.locator("#cards article").count(),0)
+  await page.unroute("**/summer/planning.json")
+  await page.locator("#retry").click()
+  await page.locator("#cards article").first().waitFor()
+  assert.match(await entry("summer").locator("pre").textContent(),/SYNTHETIC SUMMER/)
+}
+
 async function check(page) {
   page.setDefaultTimeout(4000)
   await page.goto(process.argv[2] || "http://127.0.0.1:8766")
@@ -101,6 +178,7 @@ async function check(page) {
   await page.locator("#alerts").waitFor()
   assert.match(await page.locator("#library details p").textContent(),/Example weather warning.*Recheck official orders/s)
   assert.match(await page.locator("#printout").textContent(), /Unresolved order/)
+  await checkReopen(page)
   await page.locator("#practice summary").click()
   await page.locator("#sample").getByText(/"landed": 0/).waitFor()
   await page.evaluate(() => {
@@ -175,6 +253,11 @@ async function main() {
       await page.close()
       console.log("Passed at", width)
     }
+    const recovery = await browser.newPage({viewport:{width:390,height:850}})
+    recovery.setDefaultTimeout(4000)
+    await checkRecovery(recovery)
+    await recovery.close()
+    console.log("Saved trip recovery passed")
   } finally {
     await browser.close()
   }

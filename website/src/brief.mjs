@@ -30,6 +30,35 @@ export function changes(before, after) {
   return after.map((value,i) => before[i] === value ? "" : before[i] + " → " + value).filter(Boolean)
 }
 
+export function knownSelection(selection, data) {
+  const place = data.places.find(p=>p.id===selection?.place)
+  return Boolean(place && typeof selection.water === "string" &&
+    (!selection.water || Object.hasOwn(place.waters,selection.water)))
+}
+
+const alaskaTime = new Intl.DateTimeFormat("en-US", {
+  timeZone:"America/Anchorage", month:"short", day:"numeric", year:"numeric",
+  hour:"numeric", minute:"2-digit", timeZoneName:"short"
+})
+
+export function savedTime(value) {
+  const instant = typeof value === "string" ? Date.parse(value) : NaN
+  return Number.isFinite(instant) ? alaskaTime.format(instant) : "unknown"
+}
+
+function changeActions(events, plan, data) {
+  // Older briefs lack scope. Keep all notices when the saved IDs cannot be resolved.
+  const scoped = plan?.version === 1 && knownSelection(plan,data)
+  const actions = new Map()
+  for (const event of events) {
+    if (scoped && event.places.length && !event.places.includes(plan.place)) continue
+    if (scoped && event.waters.length && !event.waters.some(w=>
+      w.place_id === plan.place && (!plan.water || w.water_id === plan.water))) continue
+    actions.set(event.event_id,event.action)
+  }
+  return [...actions.values()]
+}
+
 export function savedDifference(row, current) {
   const {release,delta,cautions,scenario,data} = current
   const different = row.release !== release
@@ -37,7 +66,9 @@ export function savedDifference(row, current) {
   return [
     "Compared with open " + scenario + " example · " + (different ? "Different release" : "Same release"),
     ...cautions,
-    ...(matched ? delta.events.map(e => e.action) :
+    ...(different ? ["Saved example issued " + savedTime(matched ? delta.previous_issued_at : row.issued)] : []),
+    "Open example issued " + savedTime(data.issued_at),
+    ...(matched ? changeActions(delta.events,row.plan,data) :
       different ? ["No verified change list for this pair. Review notices, access and dates again."] : []),
     ...changes(row.readings,readings(data))
   ].join("\n")

@@ -22,6 +22,7 @@
 <main>
   <section id="plan">
     <div class="wrap">
+      <p hidden id="reopened" tabindex="-1"></p>
       <a hidden id="urgent" href="#alerts">Example notices need review ↓</a>
       <form>
         <details id="drive"><summary><svg aria-hidden="true"><use href="./src/icons.svg#clock"/></svg><span id="duration">4 hours available</span><span id="return">Set return time</span></summary>
@@ -137,7 +138,13 @@
         </section>
       </div>
     </section>
-    <section id="saved"><h2>Saved trips</h2><p>Enable a small offline reader to reopen saved examples here without a connection. Clearing site data removes the reader and local copies.</p><button id="offline">Enable offline reader</button><p role="status" id="message"></p><div id="library"></div></section>
+    <section id="saved">
+      <h2>Saved trips</h2>
+      <p>Reopen a trip with the selected example to review changes. Saving again creates a separate copy.</p>
+      <p>The offline reader shows dated briefs without a connection. Clearing site data removes the reader and local copies.</p>
+      <button id="offline">Enable offline reader</button>
+      <p role="status" id="message"></p><div id="library"></div>
+    </section>
   </div>
 </main>
 <script type="module" src="./src/preview.mjs"></script>

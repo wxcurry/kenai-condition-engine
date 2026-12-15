@@ -26,6 +26,7 @@ try {
       const copy = JSON.parse(localStorage.getItem(key))
       if (typeof copy.text !== "string") throw Error()
       title.textContent = "Synthetic · " + copy.date + " · " + copy.scenario
+      if (Date.now() >= Date.parse(copy.expires)) title.textContent += " · Expired example"
       body.textContent = copy.text
     } catch { title.textContent = "Unreadable copy" }
     remove.textContent = "Delete local copy"

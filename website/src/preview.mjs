@@ -1,7 +1,7 @@
 import {outlook,markNav} from "./scout.mjs"
 import {readPilot} from "./contract.mjs"
 import {clearBrief, updateBrief} from "./library.mjs"
-import {changes, passageComparison, readings, shareURL} from "./brief.mjs"
+import {changes, knownSelection, passageComparison, readings, shareURL} from "./brief.mjs"
 import {describeTrip, states} from "./trip.mjs"
 import {element, link, notices, drawPins, renderPilot, scope, stationDetails} from "./pilot.mjs"
 
@@ -47,9 +47,10 @@ function render(record) {
   record.cautions = notices(record.context)
   renderPilot(record)
   const picker = find("#place")
-  const selected = picker.value || "soldotna_creek_park"
+  const selection = history.state?.selection
+  if (selection && !knownSelection(selection,data)) throw Error("Unknown saved water")
   picker.replaceChildren(...data.places.map(p => new Option(p.name, p.id)))
-  picker.value = selected
+  picker.value = selection?.place ?? "soldotna_creek_park"
   drawPins(data,record.planning.conditions,picker)
   picker.onchange = () => {
     const place = data.places.find(p => p.id === picker.value)
@@ -59,17 +60,19 @@ function render(record) {
       ...Object.values(place.waters).map(water => element("p", "↳ " + water))
     )
     const water = find("#water")
-    const last = water.value
+    const last = history.state?.selection
     water.replaceChildren(new Option("Choose the exact water", ""),
       ...Object.entries(place.waters).map(([id, name]) => new Option(name, id)))
-    if (Object.hasOwn(place.waters, last)) water.value = last
+    if (last?.place === place.id) water.value = last.water
     else if (water.options.length === 2) water.selectedIndex = 1
     water.onchange = () => {
       find("#scope").textContent = water.value
         ? water.selectedOptions[0].text + " · Rules unresolved. Check the official maps and orders."
         : "Several waters share this location. Choose one before checking restrictions."
       scope(record,place,water.value)
-      updateBrief(record)
+      const selection = {place:place.id,water:water.value}
+      history.replaceState({...history.state,selection},"")
+      updateBrief(record,reopen)
     }
     water.onchange()
   }
@@ -98,6 +101,7 @@ function render(record) {
 }
 
 function clear(message) {
+  find("#reopened").hidden = true
   find("#retry").hidden = true
   active = null
   find("#urgent").hidden = true
@@ -133,6 +137,7 @@ async function load(previous) {
         : " · Release changed. " + diff.join(" / ")
       find("#status").scrollIntoView()
     }
+    return true
   } catch {
     if (request === revision) {
       clear("Example unavailable. Check the files and local server.")
@@ -166,7 +171,7 @@ function restore() {
   find("#drive").open = privateFields.slice(2).some(name => form.elements[name].value)
   if (!validDates()) form.elements.end.value = ""
   validDates()
-  load()
+  return load()
 }
 
 function validDates() {
@@ -175,18 +180,60 @@ function validDates() {
   return end.validity.valid
 }
 
-function compare() {
-  validDates()
-  if (!form.reportValidity()) return
-  const trip = Object.fromEntries(new FormData(form))
+function remember(trip, selection) {
   currentId = crypto.randomUUID()
-  const local = {id: currentId}
+  const local = {id:currentId,selection}
   for (const name of privateFields) {
     local[name] = trip[name]
   }
   currentSearch = new URL(shareURL(location.href, trip, menu.value)).search
   history.pushState(local, "", currentSearch)
+}
+
+function compare() {
+  validDates()
+  if (!form.reportValidity()) return
+  remember(Object.fromEntries(new FormData(form)),history.state?.selection)
   return load()
+}
+
+// Validate the whole local request before changing any control or history entry.
+function validSavedTrip(trip) {
+  if (!trip || typeof trip !== "object") return false
+  const draft = form.cloneNode(true)
+  const fields = [...draft.elements].filter(field=>field.name)
+  if (Object.keys(trip).length !== fields.length) return false
+  for (const field of fields) {
+    const value = trip[field.name]
+    if (typeof value !== "string") return false
+    field.value = value
+    if (field.value !== value || field.selectedIndex === -1) return false
+  }
+  draft.elements.end.min = trip.start
+  return draft.checkValidity()
+}
+
+async function reopen({trip,place,water}) {
+  if (!validSavedTrip(trip)) {
+    const message = find("#message")
+    message.textContent = "Saved inputs are incompatible. The original brief is still available."
+    message.tabIndex = -1
+    message.focus()
+    return
+  }
+  // Keep the open scenario and verify its files again. Saved text is never a data source.
+  remember(trip,{place,water})
+  if (!await restore()) {
+    if (!find("#retry").hidden) find("#retry").focus()
+    return
+  }
+  const notice = find("#reopened")
+  notice.textContent = "Reopened with the " + active.scenario +
+    " example. Review the checks below. Your original brief is unchanged."
+  notice.hidden = false
+  markNav("#plan")
+  notice.focus()
+  notice.scrollIntoView()
 }
 
 find("#preset").addEventListener("input", event => {
@@ -200,8 +247,7 @@ form.addEventListener("input", event => {
 })
 form.addEventListener("submit", async event => {
   event.preventDefault()
-  await compare()
-  if (!active) return
+  if (!await compare()) return
   markNav("#fish")
   const target = find("#focus").value
   const section = find(target === "fish" ? "#heading" : "#" + target)

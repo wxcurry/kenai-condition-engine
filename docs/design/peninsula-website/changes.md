@@ -31,6 +31,13 @@ dated copy on failure and reload a complete release before comparing again.
   Deduplicate by event ID within the saved comparison, then start fresh when
   the reader accepts a new baseline. Never silently replace a reservation.
 
+The local reader restores a versioned trip request and place/water pair under
+the open example. It checks the saved fields against the form and the IDs
+against the verified directory, then reloads the pinned release. It never
+restores advisory text as current evidence. If no water was chosen, retain
+all water changes for that place. Earlier text-only copies keep the full
+change list. Saving edits creates another dated copy.
+
 The CLI and exported refresh example also supply the two validated planning
 companions via `plans=(before_plan, after_plan)`. This adds gauge readings
 and coverage by source, pier tide changes by source and historical range

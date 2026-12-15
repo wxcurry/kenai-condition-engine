@@ -84,8 +84,15 @@ Delete saved trips on shared devices and remove downloaded files separately.
 
 ## Offline and recovery
 
-Save on device writes one dated snapshot per action. Enable offline reader on
-localhost to install the optional worker under the site path. It handles only
+Save on device writes one dated snapshot per action. Reopen in planner
+restores the trip inputs, location and exact water against a fresh check of
+the selected example. Opening a summer trip under Advisory keeps the advisory
+visible. The original brief stays unchanged, even if verification fails.
+Browser history retains private settings and water choices for Back and reload.
+Earlier text-only copies and unknown locations remain available for reading.
+
+Enable offline reader on localhost to install the optional worker under
+the site path. It handles only
 failed navigations to the planner root and index.html, serving a self-contained
 reader for local copies. It never caches feeds or serves a fallback comparison.
 A downloaded text brief works independently of browser storage. Clearing site
@@ -105,8 +112,9 @@ and reload. Record the release reference for corrections without trip inputs.
 - Try a short deadline, a step-free requirement and two waters at one entrance.
   Confirm the visitor can identify missing checks and find the official sources.
 - Switch to winter and outage. Distinguish unavailable counts from the summer zero.
-- Save, enable offline reading, disconnect and reopen. Reconnect and compare a
-  changed example. Confirm the visitor can identify the old copy and delete it.
+- Save, enable offline reading, disconnect and reopen. Reconnect, switch to
+  Advisory and reopen the saved trip. Check that the selected water and private
+  inputs return, the warning remains visible and the old copy can be deleted.
 - Repeat with keyboard, screen reader, zoom and constrained mobile connectivity.
   Stop release review on any mistaken permission, false access assurance or
   confusion between synthetic and current conditions. Retest after correction.

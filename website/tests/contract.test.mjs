@@ -4,7 +4,7 @@ import test from "node:test"
 
 import {readEvidence,readPilot,scenarios,validate} from "../src/contract.mjs"
 import {matchPreset,notices,presetLines} from "../src/pilot.mjs"
-import {passageComparison,readings,savedDifference} from "../src/brief.mjs"
+import {knownSelection,passageComparison,readings,savedDifference,savedTime} from "../src/brief.mjs"
 
 async function fixture(name) {
   const path = new URL("../fixtures/" + name + "/", import.meta.url)
@@ -121,6 +121,35 @@ test("changes in notices surface when summer and advisory readings match", async
   assert.match(diff,/Example weather warning/)
   assert.match(diff,/Recheck official orders/)
   assert.match(savedDifference({...row,release:"older"},record),/No verified change list/)
+})
+
+test("saved changes follow the exact place and water, while regional warnings remain visible", async () => {
+  const prior = await readPilot("summer",read)
+  const record = await readPilot("advisory",read)
+  record.cautions = notices(record.context)
+  const plan = {version:1,place:"russian_river_confluence",water:"area_b"}
+  assert.equal(knownSelection(plan,record.data),true)
+  assert.equal(knownSelection({...plan,place:"soldotna_creek_park"},record.data),false)
+  assert.equal(knownSelection({...plan,water:"retired"},record.data),false)
+  const row = {plan,release:prior.release,readings:readings(prior.data),issued:prior.data.issued_at}
+  const change = {...record.delta.events[0],event_id:"water",action:"Check Area B",
+    waters:[{place_id:plan.place,water_id:plan.water}]}
+  record.delta.events.push(change,change)
+  const diff = savedDifference(row,record)
+  assert.match(diff,/Example weather warning.*Recheck official orders/s)
+  assert.ok(diff.includes(savedTime(row.issued)) && diff.includes(savedTime(record.data.issued_at)))
+  assert.match(savedTime("2026-07-18T00:00:00Z"),/Jul 17, 2026.*4:00 PM/)
+  assert.equal(savedTime("invalid"),"unknown")
+  assert.doesNotMatch(diff,/Recheck point weather coverage/)
+  assert.equal(diff.match(/Check Area B/g).length,1)
+  plan.water = "area_a"
+  assert.doesNotMatch(savedDifference(row,record),/Check Area B/)
+  plan.water = ""
+  assert.match(savedDifference(row,record),/Check Area B/)
+  plan.place = "soldotna_creek_park"
+  assert.match(savedDifference(row,record),/Recheck point weather coverage/)
+  plan.place = "retired"
+  assert.match(savedDifference(row,record),/Recheck point weather coverage/)
 })
 
 test("preset results stay bound to assumptions and include blocked alternatives", async () => {

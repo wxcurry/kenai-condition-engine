@@ -1,4 +1,4 @@
-import {brief, readings, savedDifference, shareURL} from "./brief.mjs"
+import {brief, knownSelection, readings, savedDifference, savedTime, shareURL} from "./brief.mjs"
 
 const find = selector => document.querySelector(selector)
 const prefix = "kenai.example.v1."
@@ -16,8 +16,8 @@ function offlineFile() {
   return new Blob([snapshot()], {type:"text/plain;charset=utf-8"})
 }
 
-export function updateBrief(record) {
-  current = record
+export function updateBrief(record, reopen) {
+  current = {...record,reopen}
   find("#link").hidden = true
   find("#reference").textContent = [record.scenario,record.release,
     find("#place").value, find("#water").value || "unresolved water",
@@ -45,8 +45,10 @@ function library() {
       item.append(title)
       try {
         const row = JSON.parse(localStorage.getItem(key))
-        if (typeof row.text !== "string" || !Array.isArray(row.readings)) throw Error()
-        title.textContent = "Synthetic · " + row.date + " · " + row.scenario + " · Saved " + row.saved
+        if (typeof row.text !== "string" || !Array.isArray(row.readings) ||
+            !row.readings.every(value=>typeof value==="string")) throw Error()
+        title.textContent = "Synthetic · " + row.date + " · " + row.scenario + " · Saved " + savedTime(row.saved)
+        if (Date.now() >= Date.parse(row.expires)) title.textContent += " · Expired example"
         const copy = document.createElement("pre")
         copy.textContent = row.text
         const diff = document.createElement("p")
@@ -55,7 +57,14 @@ function library() {
           if (current.delta?.previous_release_id === row.release)
             title.textContent += " · Advisory changed — review before use"
         } else diff.textContent = "No verified comparison available."
-        item.append(diff, copy)
+        item.append(diff)
+        if (current && row.plan?.version === 1 && knownSelection(row.plan,current.data)) {
+          item.append(button("Reopen in planner", () => current.reopen(row.plan)))
+        } else if (current) {
+          item.append(row.plan ? "Saved location or format unavailable. Recheck the original brief." :
+            "Earlier text-only copy. Enter the trip again to edit it.")
+        }
+        item.append(copy)
       } catch {
         title.textContent = "Unreadable local copy"
       }
@@ -84,6 +93,8 @@ find("#save").onclick = () => {
   try {
     localStorage.setItem(prefix + saved + crypto.randomUUID(), JSON.stringify({
       text:snapshot(), date:current.trip.start, scenario:current.scenario, saved,
+      issued:current.data.issued_at, expires:current.data.expires_at,
+      plan:{version:1,trip:current.trip,place:find("#place").value,water:find("#water").value},
       release:current.release, readings:readings(current.data)
     }))
     library()
