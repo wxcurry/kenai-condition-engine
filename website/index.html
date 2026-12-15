@@ -84,7 +84,7 @@
           <h2>Trip planner</h2>
           <div class="fields">
             <label>Destination<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#pin"/></svg><select name="destination"><option value="both">Kenai Peninsula</option><option value="40">Kenai River</option><option value="41">Kasilof River</option></select></span></label>
-            <label>Help me choose<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#spark"/></svg><select id="focus"><option value="fish">Help me choose</option><option value="estimate">Worth the drive</option><option value="comparison">Compare rivers</option><option value="access">Find access</option><option value="vacation">Explore dates</option><option value="charters">Charters &amp; packing</option></select></span></label>
+            <label>Help me choose<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#spark"/></svg><select id="focus"><option value="fish">Help me choose</option><option value="estimate">Worth the drive</option><option value="comparison">Compare rivers</option><option value="access">Find access</option><option value="vacation">Explore dates</option><option value="charters">Charters &amp; packing</option><option value="itinerary">Charter itinerary</option></select></span></label>
             <details id="dates"><summary>Dates<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#date"/></svg><span id="dateLabel">Select dates</span></span></summary>
               <div><label>Trip date<input name="start" type="date" max="9998-12-31" required></label><label>End date (optional)<input name="end" type="date"></label><button type="button" id="applyDates">Done</button></div>
             </details>
@@ -205,8 +205,23 @@
           </div>
           <button type="submit">Estimate boxes</button>
           <output role="status"></output>
-          <p>Weight estimate only. Confirm dimensions, bag limits and acceptance with your carrier. These inputs stay in this tab.</p>
+          <p>Weight estimate only. Confirm dimensions, bag limits and acceptance with your carrier. Weights stay in this tab unless you attach them to a charter itinerary.</p>
         </form>
+      </details>
+      <details id="itinerary" hidden>
+        <summary>Charter to freezer · Plan and save</summary>
+        <p>Use Alaska dates and times, including the next day for overnight processing. Enter your latest expected return and include transfer buffers. Leave unknowns blank.</p>
+        <p>These are your estimates. Nothing is booked or changed. Leave out names of travelers, booking codes and payment details.</p>
+        <form autocomplete="off">
+          <div id="legs"></div>
+          <label class="attach"><input type="checkbox" id="attachBoxes"> Include the packing weights and box estimate above</label>
+          <p>Saved itineraries stay in this browser. Downloaded copies remain on your device. Each save creates a new copy.</p>
+          <div class="actions"><button>Check timing</button><button type="button" id="saveJourney">Save itinerary</button>
+            <button type="button" id="downloadJourney">Download</button><button type="button" id="printJourney">Print</button></div>
+          <p role="status" id="journeyStatus"></p>
+          <pre id="journeyResult" hidden></pre>
+        </form>
+        <a href="#saved">View saved itineraries</a>
       </details>
       <div id="content" hidden>
         <div id="localWarnings" hidden></div>
@@ -299,7 +314,7 @@
     <section id="saved">
       <h2>Saved trips</h2>
       <p>Reopen a trip with the latest readings to review changes. Saving again creates a separate copy.</p>
-      <p>The offline reader shows dated briefs without a connection. Clearing site data removes the reader and local copies.</p>
+      <p>The offline reader shows itineraries and dated briefs without a connection. Clearing site data removes the reader and local copies.</p>
       <button id="offline">Enable offline reader</button>
       <p role="status" id="message"></p><div id="library"></div>
     </section>

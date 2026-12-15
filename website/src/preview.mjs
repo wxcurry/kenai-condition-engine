@@ -320,9 +320,9 @@ form.addEventListener("input", event => {
 })
 form.addEventListener("submit", async event => {
   event.preventDefault()
-  if (!await compare()) return
-  markNav("#fish")
   let target = find("#focus").value
+  if (target!=="itinerary" && !await compare()) return
+  markNav("#fish")
   if (target==="fish" && active.routes.length) target = "estimate"
   const section = find(target === "fish" ? "#heading" : "#" + target)
   if (section instanceof HTMLDetailsElement) section.open=true
