@@ -31,12 +31,22 @@ function reply(status) {
 
 export default {
   async fetch(request,env) {
-    if (request.method!=="PUT" || request.url!==env.UPLOAD_URL) return reply(404)
+    if (!["PUT","HEAD"].includes(request.method) || request.url!==env.UPLOAD_URL) return reply(404)
     const secret = env.PUBLISH_TOKEN
     const sent = new TextEncoder().encode(request.headers.get("Authorization") || "")
     const expected = new TextEncoder().encode("Bearer "+secret)
     if (!secret || secret.length<40 || sent.length!==expected.length ||
         !crypto.subtle.timingSafeEqual(sent,expected)) return reply(403)
+    // Confirm propagation without exposing the release or the pilot login to the caller.
+    if (request.method==="HEAD") {
+      const wanted = request.headers.get("If-Match") || ""
+      if (!/^"[0-9a-f]{64}"$/.test(wanted)) return reply(400)
+      const {value,metadata} = await env.RELEASES.getWithMetadata("current")
+      if (!value || !metadata || metadata.deadline*1000<=Date.now()) return reply(503)
+      const actual = await digest(new TextEncoder().encode(value))
+      if (metadata.sha256!==actual) return reply(503)
+      return reply(wanted==='"'+actual+'"' ? 204 : 412)
+    }
     const size = Number(request.headers.get("Content-Length"))
     if (!(size>0 && size<=2000000)) return reply(413)
     const raw = await request.text()
@@ -54,9 +64,10 @@ export default {
     const current = await env.RELEASES.getWithMetadata("current")
     const hash = await digest(new TextEncoder().encode(raw))
     if (current.value) {
-      if (current.metadata?.sha256===hash) return reply(204)
+      if (current.metadata?.sha256===hash && current.value===raw) return reply(204)
       if (!current.metadata?.issued || current.metadata.issued>=pair.issued) return reply(409)
-      if (current.metadata.deadline*1000>now+65000) {
+      if (current.metadata.deadline*1000>now+65000 &&
+          current.metadata.sha256===await digest(new TextEncoder().encode(current.value))) {
         await env.RELEASES.put("previous",current.value,{
           metadata:current.metadata,expiration:Math.ceil(current.metadata.deadline)
         })

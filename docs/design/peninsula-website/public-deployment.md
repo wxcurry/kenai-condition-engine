@@ -16,6 +16,9 @@ Keep public traffic disabled until the pilot and support checks below are met.
   Stage [publisher.jsonc](../../../website/cloudflare/publisher.jsonc) outside Git
   with the planner KV ID substituted for the placeholder and the relative paths
   to `publish.mjs` and `../src/contract.mjs` intact. Keep the test namespace separate.
+  Deploy the publisher with HEAD support before enabling the
+  [upload and readback job](../../../.github/scripts/publish-planner.py).
+  Keep this support on rollback while that job is enabled.
 - Run `PYTHONPATH=src python website/scripts/cloudflare_site.py NEW_DIRECTORY --namespace-file ID_FILE`
   from the repository root with a private file containing only the planner KV ID.
   The new directory contains allowlisted assets and the Python comparison code.
@@ -24,6 +27,8 @@ Keep public traffic disabled until the pilot and support checks below are met.
   at least eight characters. Prefer a long random secret. The separate synthetic
   test requires at least 32 characters. Missing credentials deny access.
   Worker-first routing covers every asset. Preview URLs and Worker logs are disabled.
+  Retain the private noindex directives and login until release approval.
+  Confirm the final hostname before configuring canonical URLs, redirects or a sitemap.
   Never upload a local trial directory.
 - After rollout, verify anonymous denial, run the [browser suite](../../../website/README.md#private-hosted-planner)
   and check the release ID on readings, refresh and date comparisons. A code
@@ -90,6 +95,12 @@ expiry. A gap between expiry and a successful update withdraws readings.
 Test peak season sizes, billed CPU and usage against [Workers limits](https://developers.cloudflare.com/workers/platform/limits/)
 and [KV limits](https://developers.cloudflare.com/kv/platform/limits/) before launch.
 
+For sizing, 24 hourly writes plus up to 24 previous copies cost at most 48
+writes per day without manual dispatches. Each run adds one initial KV read
+and up to six readbacks. Worker-first asset requests also count toward
+request volume. Measure requests per visit and CPU on representative traffic.
+Elapsed HTTP time and Worker startup time do not establish billed CPU.
+
 ## Local Cloudflare trial
 
 The [trial launcher](../../../website/README.md#local-cloudflare-trial)
@@ -143,7 +154,12 @@ do not count as participant sessions.
 Follow the [source-specific cadence](12-operations.md#collection-and-publication)
 once rights and service limits are known. Monitor issue age, time to expiry,
 failed jobs, response errors, mismatched releases and disappearing notices.
-Alert the assigned operator before expiry. Use the earliest applicable
+Inspect each Actions summary for release, deadline and source status.
+A warning flags failed receipts or less than 75 minutes of remaining coverage.
+A successful readback verifies storage at the responding edge only. Check
+the actual planner separately. A missing run produces no job warning.
+Confirm a scheduled run, assign someone to monitor gaps and verify alert
+delivery before public launch. Use the earliest applicable
 report, gauge or tide deadline. Never reset it on refresh.
 
 On a bad promotion, stop promotion and restore a compatible application and
