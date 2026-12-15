@@ -120,6 +120,29 @@ For an issue-time inspection, run
 The separate [snapshot](http://127.0.0.1:8767/) shows one verified capture.
 It has no shared saves, refresh, scripts or offline cache.
 
+## Local Cloudflare trial
+
+With the activated engine environment, Node/npm and uv available, run
+
+```sh
+PYTHONPATH=src python -m kenai_engine.peninsula collect
+PYTHONPATH=src python website/scripts/cloudflare_trial.py --release data/reports/peninsula/RELEASE_ID
+```
+
+Use the directory printed by the first command as the second command's
+`--release` argument. An existing verified, current capture works too.
+Startup downloads the pinned Wrangler and Python tooling. Open the
+[loopback trial](http://127.0.0.1:8787/) or run
+`node website/scripts/browser.cjs http://127.0.0.1:8787/` with the browser
+prerequisites below. This origin has separate browser saves from port 8766.
+
+Wrangler serves the allowlisted UI and Python Worker with local KV. Refresh
+checks the same issue until its original deadline. To change issues, stop
+with Ctrl-C and relaunch with a newer capture. The temporary directory is
+removed on normal shutdown. No account, remote KV or publisher is used.
+Never upload the staged files. See the [deployment plan](../docs/design/peninsula-website/public-deployment.md)
+for the remaining work before hosted testing.
+
 ## Verification and pilot review
 
 Run `ruff check .`, `python -m pytest -q` and `node --test` from the repository

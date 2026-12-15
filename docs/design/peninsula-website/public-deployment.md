@@ -1,6 +1,6 @@
 # Kenai Scout · Separate public deployment plan
 
-**Proposal only.** Keep the current report and Android v1 URLs on GitHub Pages.
+**Public launch remains a proposal.** Keep the current report and Android v1 URLs on GitHub Pages.
 Keep the full planner on loopback until the deployment design and launch are
 approved. No separate charter page, hosting account, domain or spending is
 part of this plan.
@@ -80,6 +80,31 @@ does not exist yet. Repeat the measurement with peak-season data, test the
 15-minute browser recheck and measure historical query CPU time before
 requesting a hosting quote. Compare idle cost and a peak month against the
 approved cap, including monitoring and backup retention.
+
+## Local Cloudflare trial
+
+The [trial launcher](../../../website/README.md#local-cloudflare-trial)
+replays one local issue. It stages allowlisted assets, the shared Python
+comparison code and a single local KV value containing readings and history.
+The Worker verifies the pinned hash and original expiry on each request.
+Refresh never collects. There is no remote namespace, account binding,
+automatic promotion, Cloudflare deployment or scheduled planner workflow.
+
+A winter rehearsal used 154,650 bytes in KV and a 6.09 MiB uncompressed
+Worker bundle. For 60 warm requests per case on one development machine,
+median loopback latency was 5.0 ms for readings and 5.5 ms for a 62-day
+search with 31-day trips. Hosted startup, billed CPU, traffic and seasonal
+load remain unmeasured. Check the [Workers limits](https://developers.cloudflare.com/workers/platform/limits/)
+and [KV limits](https://developers.cloudflare.com/kv/platform/limits/)
+against real usage before committing to free hosting. One valid API call
+uses one KV read. A visible page can recheck every 30 seconds once a
+pinned issue is 15 minutes old. Set a suitable polling interval before hosting.
+
+For a restricted hosted trial, use an authorized test dataset, a private
+origin and a separate namespace. Check edge CPU for cold and warm requests,
+expiry, delayed KV updates and rollback. A future scheduled publisher could
+use GitHub Actions after source and logging review. Keep it independent of
+the Pages workflow. Local research releases stay on loopback.
 
 ## Delivery sequence and acceptance
 
