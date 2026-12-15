@@ -103,7 +103,7 @@ export function markNav(hash) {
   }
 }
 
-if (location.hash==="#charters") find("#charters").open = true
+if (["#charters","#coastal"].includes(location.hash)) find(location.hash).open = true
 const packing = find("#packing")
 const packed = packing.querySelector("output")
 packing.addEventListener("input",event=>{
