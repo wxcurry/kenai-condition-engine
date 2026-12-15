@@ -33,6 +33,7 @@ from kenai_engine.peninsula.calendar import VacationComparison, VacationRequest,
 from kenai_engine.peninsula.changes import ChangeSet, compare_releases
 from kenai_engine.peninsula.context import Context
 from kenai_engine.peninsula.counts import CountAudit
+from kenai_engine.peninsula.effort import PracticeLog
 from kenai_engine.peninsula.evidence import KASILOF, KENAI, Evidence, Receipt, receipts
 from kenai_engine.peninsula.history import (
     HistoricalExport,
@@ -226,6 +227,7 @@ def handoff(root: Path) -> Path:
         "evidence": Evidence,
         "planning": Planning,
         "changes": ChangeSet,
+        "practice-log": PracticeLog,
         "trip-request": TripRequest,
         "trip-decision": TripDecision,
         "vacation-request": VacationRequest,

@@ -88,6 +88,9 @@ how to replay the engine and how to check a transferred copy independently.
 6. **Methods and corrections.** Explain the withheld methods, missing inputs
    and source dates. Provide a way to copy the public scenario, release ID
    and affected place or station for a correction. Omit private trip details.
+7. **Optional practice log.** Use the [synthetic example schema](08-community.md#phase-1-local-rehearsal)
+   for a printable exercise only. Keep it separate from saved trips and share
+   links. Leave off submission, public rates and notification controls.
 
 ## 4 · Acceptance and rollback
 

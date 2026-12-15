@@ -4,6 +4,23 @@
 
 Official counters cannot tell us what happened to two people fishing a particular beach for two hours. Capture comparable effort without revealing a fishing hole. A static site can show an example form and a printable trip log. Accept submissions only after an approved private write path, consent, moderation coverage and deletion process exist.
 
+### Phase 1 local rehearsal
+
+The handoff includes `practice-log.schema.json` for an example or printable log.
+Use fictional records only. Require `mode=synthetic`, broad river, sockeye and
+one method. A cancellation has no durations or catch totals. A fished example
+includes offset-aware start and end times, one active duration in whole minutes
+per angler or net, and fish landed including zero. Kept fish are optional.
+Check elapsed time and retained counts as well as the structural schema.
+
+The private `kenai_engine.peninsula.effort` rehearsal applies corrections in
+availability order, counts a retry once, excludes unapproved or nonconsenting
+examples and removes withdrawn entries from subsequent calculations. It pools
+landed fish over active hours within the same river and method. Tests cover
+clock changes, cancellations, explicit zeros, separate net-hours and withdrawal.
+No log, receipt, review decision or rate is bundled. There is no submission
+route or persistent deletion service. The following flow requires approval.
+
 ### Submission flow
 
 1. Offer “How did it go?” from the saved trip or a blank form. Explain what contributes to community summaries and separate optional research use, follow-up and notification consent. A person can decline without losing saved plans.
