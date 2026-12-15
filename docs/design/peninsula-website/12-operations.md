@@ -76,3 +76,34 @@ The ID is the original 64-character directory name. The command checks the tree
 and reports byte count and scenario release IDs without regenerating artifacts.
 Reject a mismatch, restore a verified copy, then test the browser pins separately.
 A digest from the recipient's copy alone does not verify the transfer.
+
+## P35 · One-hub expansion review
+
+Start with the Soldotna pilot. Run from the engine root with the private inventory
+and its matching SQLite snapshot. Keep reports and evidence outside the repository
+and hosted assets. The audit contains internal owners.
+
+```sh
+PYTHONPATH=src python -m kenai_engine.peninsula.hub_audit soldotna
+PYTHONPATH=src python -m kenai_engine.peninsula.hub_audit soldotna --reviews "$PRIVATE_REVIEW_FILE"
+```
+
+1. Check every location, including those without visible listings. Resolve manager
+   placeholders, source ownership, cadence, deadlines, disputed evidence and
+   current or upcoming closures. Renew sources before Alaska midnight on the due date.
+2. Record one JSON object per location in a private array. Copy `place` and
+   `fingerprint` from the report. Supply `reviewer`, `reviewed` and `expires`
+   (dates YYYY-MM-DD). Use non-sensitive evidence references for the three checks below.
+   Record actual boolean outcomes. Missing evidence keeps the hub on hold.
+   - `support_test`, `support_confirmed` — test a correction, escalation and
+     rollback with the assigned responder, including out-of-hours coverage.
+   - `community_evidence`, `impact_accepted` — document local manager and community
+     feedback, parking pressure, access, wildlife sensitivity and stop conditions.
+   - `surfaces_checked`, `surfaces_passed` — record the tested build and applicable
+     directory, Today, wildlife, itinerary, fishing, backup, saved and offline
+     journeys. Exercise expired evidence, withdrawal and recovery on each.
+3. Exit 1 means hold. Changed catalog evidence or expired reviews require a new
+   check. Repeat after a deployment, new concern or change to any enabled surface.
+   Exit 0 invites manual review only. Verify the referenced records independently
+   before approving a single hub. Neither result publishes, changes planner access,
+   nor authorizes adding another hub.

@@ -1301,3 +1301,73 @@ def test_seasonal_guide_has_only_broad_reviewed_copy():
         assert card["source"].startswith("https://")
     assert not seasonal_guide(REVIEW_BY, set())
     assert not seasonal_guide(CHECKED, {"kachemak_bay", "seward", "soldotna", "cooper_landing"})
+
+
+def test_location_audit_requires_current_per_place_evidence(sample):
+    from kenai_engine.peninsula.hub_audit import LocationReview, audit_hub
+
+    sample.update(mode="research")
+    catalog = parse(sample)
+
+    def audit(reviews, data=catalog):
+        return audit_hub(data, "Soldotna", NOW, reviews)
+
+    with pytest.raises(ValueError, match="Unknown hub"):
+        audit_hub(catalog, "missing", NOW, [])
+    first = audit([])
+    assert first["status"] == "hold"
+    assert {r["place"] for r in first["locations"]} == {"park", "museum"}
+    reviews = [
+        LocationReview(
+            place=r["place"],
+            fingerprint=r["fingerprint"],
+            reviewed=DAY,
+            expires=date(2027, 7, 19),
+            reviewer="Reviewer",
+            support_test="Drill A",
+            community_evidence="Record B",
+            surfaces_checked="Exercise C",
+            support_confirmed=True,
+            impact_accepted=True,
+            surfaces_passed=True,
+        )
+        for r in first["locations"]
+    ]
+    assert audit(reviews)["status"] == "ready_for_manual_review"
+    assert audit(reviews[:1])["status"] == "hold"
+    with pytest.raises(ValueError, match="Duplicate"):
+        audit(reviews * 2)
+    with pytest.raises(ValueError, match="out-of-hub"):
+        audit([reviews[0].model_copy(update={"place": "elsewhere"})])
+    for field, value in [
+        ("support_confirmed", False),
+        ("impact_accepted", False),
+        ("surfaces_passed", False),
+        ("expires", DAY),
+        ("reviewed", date(2027, 7, 15)),
+        ("reviewed", date(2027, 7, 18)),
+    ]:
+        assert audit([reviews[0].model_copy(update={field: value}), reviews[1]])["status"] == "hold"
+    close_for_holiday(sample, "entrances", "gate")
+    result = audit(reviews, parse(sample))
+    assert result["status"] == "hold"
+    park = next(r for r in result["locations"] if r["place"] == "park")
+    assert "closure_review" in park["issues"] and "renew_review" in park["issues"]
+
+
+@pytest.mark.parametrize("kind", ["places", "activities"])
+def test_secondary_detail_cannot_extend_primary_review(sample, kind):
+    sample.update(mode="research")
+    sample["sources"].append(dict(sample["sources"][0], id="short", next_review="2027-07-17"))
+    sample[kind][0]["source_id"] = "short"
+    sample["activities"][0].update(
+        listed=True,
+        verified_detail="Hours",
+        listing_note="Note",
+        fact_sources={"verified_detail": "agency", "listing_note": "agency"},
+    )
+    catalog = parse(sample)
+    before = ac.directory(catalog, NOW.replace(hour=7))["items"][0]
+    assert before["review_by"] == "2027-07-17"
+    after = ac.directory(catalog, NOW.replace(hour=8))["items"][0]
+    assert after["level"] == "Listed" and after["detail"] is None and after["note"] is None
