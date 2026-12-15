@@ -37,7 +37,12 @@ def check_site(now, login):
     record = json.loads(body)
     data = record["data"]
     age = (now - datetime.fromisoformat(data["issued_at"])).total_seconds()
-    if not 0 <= age <= 4500 or now >= datetime.fromisoformat(data["expires_at"]):
+    conditions = record["planning"]["conditions"]
+    pier = conditions["lower_kenai_pier"] or {}
+    deadlines = [data["expires_at"]]
+    deadlines.extend(g["expires_at"] for g in conditions["stages"] if g["state"] == "observed")
+    deadlines.extend(pier[k]["predicted_at"] for k in ("next_high", "next_low") if pier.get(k))
+    if not 0 <= age <= 4500 or now >= min(map(datetime.fromisoformat, deadlines)):
         raise RuntimeError("Stale readings")
 
 

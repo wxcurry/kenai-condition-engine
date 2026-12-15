@@ -289,6 +289,7 @@ def test_monitor_checks_the_site_and_scheduler_independently(monkeypatch):
     )
     runs = [run]
     data = dict(issued_at=now.isoformat(), expires_at=(now + timedelta(hours=1)).isoformat())
+    conditions = {"stages": [], "lower_kenai_pier": None}
     anonymous = 401
 
     def read(host, path, auth=None):
@@ -296,7 +297,7 @@ def test_monitor_checks_the_site_and_scheduler_independently(monkeypatch):
             return 200, None, json.dumps({"workflow_runs": runs}).encode()
         if not auth:
             return anonymous, None, b""
-        body = json.dumps({"data": data}).encode()
+        body = json.dumps({"data": data, "planning": {"conditions": conditions}}).encode()
         return 200, hashlib.sha256(body).hexdigest(), body
 
     problems = monitor["problems"]
@@ -310,5 +311,12 @@ def test_monitor_checks_the_site_and_scheduler_independently(monkeypatch):
     runs.append(run)
     assert problems(now) == ["Check private access and reading freshness"]
     data["issued_at"] = now.isoformat()
+    conditions["lower_kenai_pier"] = {"next_high": {"predicted_at": now.isoformat()}}
+    assert problems(now) == ["Check private access and reading freshness"]
+    conditions["lower_kenai_pier"] = None
+    conditions["stages"] = [{"state": "observed", "expires_at": now.isoformat()}]
+    assert problems(now) == ["Check private access and reading freshness"]
+    conditions["stages"] = []
+    assert problems(now) == []
     anonymous = 200
     assert problems(now) == ["Check private access and reading freshness"]
