@@ -39,6 +39,8 @@ ASSETS = {
             "library.mjs",
             "itinerary.mjs",
             "seward.mjs",
+            "transfer-fields.mjs",
+            "bay.mjs",
             "economics.mjs",
             "trip.mjs",
             "backup.mjs",
