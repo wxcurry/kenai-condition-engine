@@ -4,7 +4,7 @@ import test from "node:test"
 
 import {readEvidence,readPilot,scenarios,validate} from "../src/contract.mjs"
 import {matchPreset,notices,presetLines} from "../src/pilot.mjs"
-import {readings,savedDifference} from "../src/brief.mjs"
+import {passageComparison,readings,savedDifference} from "../src/brief.mjs"
 
 async function fixture(name) {
   const path = new URL("../fixtures/" + name + "/", import.meta.url)
@@ -49,6 +49,43 @@ test("reject swapped complete pairs and changed release identities", async () =>
 })
 
 const read = path => readFile(new URL("../fixtures/" + path,import.meta.url))
+test("different observation dates use the last shared day, preserving a measured zero", async () => {
+  const {data,planning,context,release} = await readPilot("summer",read)
+  const calendar = planning.calendar
+  calendar.stations.reverse()
+  const check = () => validate(data,context,planning,{release_id:release})
+  check()
+  const lines = passageComparison(data,calendar)
+  assert.match(lines[0],/different dates/)
+  assert.match(lines[1],/2026-07-16.*Kenai River 140.*Kasilof River 0/)
+  assert.doesNotMatch(lines[1],/150/)
+  calendar.latest_shared_day = "2026-07-17"
+  assert.throws(check)
+  calendar.latest_shared_day = null
+  assert.throws(check)
+  calendar.latest_shared_day = "2026-07-16"
+  calendar.latest_observations = "same_date"
+  assert.throws(check)
+  const kenai = calendar.stations.find(s=>s.station_id==="40")
+  Object.assign(kenai.days.find(d=>d.day==="2026-07-17"), {state:"gap",daily_count:null})
+  data.stations[0].observation = {day:"2026-07-16",daily_count:140}
+  check()
+  assert.match(passageComparison(data,calendar)[0],/same date/)
+  const latest = kenai.days.findIndex(d=>d.day==="2026-07-16")
+  kenai.days.splice(latest,0,{day:"2026-07-16",state:"gap",daily_count:null})
+  assert.throws(check)
+})
+
+test("winter and a failed source explain why there is no paired count", async () => {
+  for (const scenario of ["winter","outage"]) {
+    const {data,planning} = await readPilot(scenario,read)
+    const lines = passageComparison(data,planning.calendar)
+    assert.match(lines[0],/No shared/)
+    assert.match(lines[1],scenario==="winter" ? /Outside monitoring season/ : /Kasilof River.*Source check failed/)
+    assert.doesNotMatch(lines[1],/0 fish/)
+  }
+})
+
 test("four complete releases include historical windows, ten pins and withheld methods", async () => {
   for (const scenario of scenarios) {
     const {planning:p} = await readPilot(scenario,read,undefined,true)

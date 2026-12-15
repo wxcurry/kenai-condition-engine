@@ -1,5 +1,22 @@
 import {describeTrip, states} from "./trip.mjs"
 
+export function passageComparison(data, calendar) {
+  const day = calendar.latest_shared_day
+  if (!day) {
+    const missing = data.stations.filter(s=>!s.observation).map(s=>s.river + " · " + states[s.state])
+    return ["No shared observation date", missing.join(" / ") || "The two station records have no days in common."]
+  }
+  const counts = data.stations.map(s => {
+    const series = calendar.stations.find(r=>r.station_id===s.station_id && r.run_id===s.run_id)
+    return s.river + " " + series.days.find(d=>d.day===day).daily_count + " fish"
+  })
+  return [
+    calendar.latest_observations === "same_date"
+      ? "Both stations reported for the same date" : "The latest counts cover different dates",
+    "Last shared day · " + day + " · " + counts.join(" · ")
+  ]
+}
+
 export function readings(data) {
   return data.stations.map(row => {
     const value = row.observation
@@ -26,7 +43,7 @@ export function savedDifference(row, current) {
   ].join("\n")
 }
 
-export function brief({trip, data, scenario, release, checked, cautions, example, scope, stages}, place, links) {
+export function brief({trip, data, planning, scenario, release, checked, cautions, example, scope, stages}, place, links) {
   return [
     "KENAI PENINSULA · SYNTHETIC " + scenario.toUpperCase() + " · REFERENCE ONLY",
     "No live checks. Never use this example as permission to fish or travel.",
@@ -42,6 +59,7 @@ export function brief({trip, data, scenario, release, checked, cautions, example
       .filter(([key]) => trip[key]).map(([key,label]) => label + " · " + trip[key]),
     "",
     "Station counts cannot predict catches or rank rivers.",
+    ...passageComparison(data,planning.calendar),
     ...readings(data),
     ...stages,
     "",

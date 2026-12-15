@@ -1,5 +1,6 @@
 import {element,matchPreset} from "./pilot.mjs"
 import {states} from "./trip.mjs"
+import {passageComparison} from "./brief.mjs"
 
 const find = s => document.querySelector(s)
 const form = find("form")
@@ -48,7 +49,8 @@ export function outlook(record) {
   const box = find("#tabText")
   const icon = find("#dates svg").cloneNode(true)
   const heading = observed?"Sample observations":history?"Historical passage":"Forecast unavailable"
-  box.replaceChildren(icon,element("b",heading),observed?"Separate station counts, not catch estimates.":
+  box.replaceChildren(icon,element("b",heading),observed?passageComparison(data,planning.calendar)[0] +
+    ". Station counts cannot predict catches.":
     history?"Open either river for dates, gaps and sample sizes.":"A fishing forecast isn’t available for your selected dates.")
 }
 

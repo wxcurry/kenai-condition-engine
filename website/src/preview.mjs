@@ -1,7 +1,7 @@
 import {outlook,markNav} from "./scout.mjs"
 import {readPilot} from "./contract.mjs"
 import {clearBrief, updateBrief} from "./library.mjs"
-import {changes, readings, shareURL} from "./brief.mjs"
+import {changes, passageComparison, readings, shareURL} from "./brief.mjs"
 import {describeTrip, states} from "./trip.mjs"
 import {element, link, notices, drawPins, renderPilot, scope, stationDetails} from "./pilot.mjs"
 
@@ -77,6 +77,8 @@ function render(record) {
   find("#today").after(find("#releaseStatus"))
   status.textContent = "Synthetic example · Alaska date " + data.alaska_date + " · No live conditions"
   find("#summary").replaceChildren(...describeTrip(trip, data, record.example).map(line => element("p", line)))
+  const [alignment, paired] = passageComparison(data,record.planning.calendar)
+  find("#paired").replaceChildren(element("b",alignment),element("div",paired))
   cards.replaceChildren(...data.stations.map(row => card(row, trip.destination, record.planning)))
   const facilities = data.places.filter(place => place.kind === "navigation_only")
   const park = facilities.find(place => place.id === "soldotna_creek_park")

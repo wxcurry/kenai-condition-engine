@@ -15,6 +15,8 @@ button:hover{background:#822b15}
 :focus-visible{outline:3px solid #0874bd;outline-offset:3px;box-shadow:0 0 0 3px white}
 aside{background:#fbeace;color:#583a16;padding:16px;border-left:4px solid #a63c1e}
 #cards{grid-template-columns:1fr 1fr;margin-top:22px}
+#paired{padding:14px 16px;background:#e9f4ee;color:#184e42;border-radius:10px;font-variant-numeric:tabular-nums}
+#paired b{display:block;margin-bottom:4px}
 article{border-top:4px solid #ab3616}
 small{color:#91351c;letter-spacing:.05em;text-transform:uppercase}
 strong{display:block;font-size:21px}

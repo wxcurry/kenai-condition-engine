@@ -60,6 +60,11 @@ date or private assumptions removes the match. Custom arithmetic runs locally.
 The vacation example has fixed dates and thresholds. The website does not
 send private plan or vacation requests to an HTTP service.
 
+The Observed tab flags mismatched dates. The comparison and saved brief
+show the last day both counters measured passage, even when one recorded
+zero. If the series have no shared day, the independent readings remain
+visible. The reader checks these dates against the engine calendar.
+
 Station details show daily history, gaps, reference gauges and monitoring
 coverage. Winter includes pier predictions. Map markers are facility references
 only. The station forecast week remains withheld. The printable zero-catch

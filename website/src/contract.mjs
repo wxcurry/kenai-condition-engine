@@ -83,11 +83,19 @@ export function validate(data, context, planning, manifest) {
       Math.abs(pin.lat)<=90 && Math.abs(pin.lon)<=180)
   }
   check(!facilities.size && Object.keys(planning.conditions.navigation).length === 10)
+  const calendar = planning.calendar
+  const observedDays = []
   for (const s of data.stations) {
-    const rows = planning.calendar.stations.filter(r => r.station_id === s.station_id && r.run_id === s.run_id)
+    const rows = calendar.stations.filter(r => r.station_id === s.station_id && r.run_id === s.run_id)
     check(rows.length === 1 && rows[0].forecast.length === 7 &&
       rows[0].forecast.every(d => d.predicted_count === null))
-    const latest = rows[0].days.filter(d => d.daily_count !== null).at(-1)
+    const days = rows[0].days
+    check(days.every((d,i) => (!i || d.day > days[i-1].day) &&
+      (d.state === "observed" ? Number.isSafeInteger(d.daily_count) && d.daily_count >= 0 &&
+        d.day <= data.alaska_date : d.daily_count === null)))
+    const observed = days.filter(d => d.daily_count !== null)
+    observedDays.push(observed.map(d=>d.day))
+    const latest = observed.at(-1)
     check(latest?.day === s.observation?.day && latest?.daily_count === s.observation?.daily_count)
     const stages = planning.conditions.stages.filter(g => g.station_id === s.station_id)
     check(stages.length === 1)
@@ -99,6 +107,14 @@ export function validate(data, context, planning, manifest) {
       Date.parse(g.expires_at) <= Date.parse(data.expires_at))
     else check(g.feet === null)
   }
+  // Check the producer's alignment against the supplied station days before displaying it.
+  const [first,second] = observedDays
+  const alignment = !first.length || !second.length ? "unavailable" :
+    first.at(-1) === second.at(-1) ? "same_date" : "different_dates"
+  const otherDays = new Set(second)
+  check(calendar.comparison === "independent_station_counts_only" &&
+    calendar.latest_observations === alignment &&
+    calendar.latest_shared_day === (first.findLast(day=>otherDays.has(day)) ?? null))
   check(planning.presets.map(p=>p.request.hours).join() === "2,4,8")
   for (const preset of planning.presets) check(preset.ranking === null &&
     preset.request.start === data.alaska_date &&

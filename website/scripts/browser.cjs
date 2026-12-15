@@ -13,6 +13,9 @@ async function check(page) {
     await menu.selectOption(scenario)
     await page.getByText(expected[1], {exact:true}).first().waitFor()
     assert.deepEqual(await page.locator("#cards strong").allTextContents(), expected)
+    const paired = await page.locator("#paired").innerText()
+    if (scenario === "summer") assert.match(paired,/different dates.*2026-07-16.*140 fish.*0 fish/s)
+    else assert.match(paired,/No shared observation date/)
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     if (scenario === "winter") {
       assert.match(await page.locator("#station-40").textContent(), /2 ft at 2026-12-17/)
@@ -29,6 +32,7 @@ async function check(page) {
   assert.equal(await page.locator("#dates").evaluate(node => node.open), false)
   await page.locator("#tabs").getByText("Observed").click()
   assert.match(await page.locator("#rivers").innerText(), /150 fish.*0 fish/s)
+  assert.match(await page.locator("#tabText").innerText(), /different dates/)
   await page.locator("#tabs").getByText("History").click()
   assert.match(await page.locator("#tabText").innerText(), /Historical passage/)
   await page.locator("#tabs").getByText("Forecast").click()
@@ -85,6 +89,7 @@ async function check(page) {
   await page.locator("#save").click()
   await page.locator("#library summary").click()
   assert.match(await page.locator("#library pre").textContent(), /Russian River Confluence/)
+  assert.match(await page.locator("#library pre").textContent(), /Last shared day · 2026-07-16/)
   const downloaded = page.waitForEvent("download")
   await page.locator("#download").click()
   const file = await downloaded
