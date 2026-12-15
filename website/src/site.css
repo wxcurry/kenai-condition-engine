@@ -48,7 +48,8 @@ body{background:white}
 #expiry{color:#84331e}
 #place,#water{display:block;max-width:100%}
 #estimate,#checks,#forecast,#tide:not(:empty){background:#f7f0ea;border-radius:10px;padding:16px;margin:18px 0}
-#alerts{border-color:#a63c1e;margin-top:12px;background:#fce0cf}
+#localWarnings{padding:16px;border-left:4px solid var(--red);overflow-wrap:anywhere}
+#localWarnings,#alerts{border-color:#a63c1e;margin-top:12px;background:#fce0cf}
 .map-scroll{overflow-x:auto}
 #map{position:relative;min-width:930px;height:465px;background-color:#e5f1ed;background-image:linear-gradient(#17685c20 1px,transparent 1px),linear-gradient(90deg,#17685c20 1px,transparent 1px);background-size:38px 38px}
 #map button{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;padding:0;margin:0;background:#762611}

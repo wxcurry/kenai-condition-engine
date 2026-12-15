@@ -48,7 +48,8 @@ time as needed. Only sport bank fishing for sockeye has decision coverage.
   Only matching dates have observations, including measured zeros. The
   seven-day table shows only exact dated observations. Forecasts stay withheld.
 - **Explore fishing dates** compares 1–31 day trips within up to 62 days in one
-  calendar year, this year or next. Enter the minimum daily count, required
+  calendar year, this year or next. Protected dates survive temporary range
+  edits within the same itinerary. Changing the trip dates resets the search. Enter the minimum daily count, required
   days and fixed bookings. Inspect the matching and complete years for each
   station. Only the comparison dates, excluded days and thresholds go to the
   local engine. Changing the comparison leaves the original itinerary intact.
@@ -63,6 +64,7 @@ time as needed. Only sport bank fishing for sockeye has decision coverage.
   travel and buffer. Overnight, skipped or repeated clock times need another choice.
 - **Bank access** maps facility references to named waters. Review notices,
   exact waters, current rules, entrances, weather and travel before departure.
+  The selected location’s weather notices also appear above the time budget.
   A gauge or source check cannot verify safety, permission or a step-free path.
   The Kasilof has no verified access point in this pilot.
 

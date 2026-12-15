@@ -370,7 +370,7 @@ document.addEventListener("click", event => {
   history.replaceState(history.state, "", target)
   if (target.startsWith("#station-")) return openStation()
   const section = find(target)
-  if (target === "#vacation" || target === "#drive") section.open = true
+  if (section instanceof HTMLDetailsElement) section.open = true
   if (target === "#drive") markNav("#plan")
   section.tabIndex = -1
   section.focus()

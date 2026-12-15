@@ -290,13 +290,25 @@ export function scope(record, place, water) {
   const point = c.point_checks[place.id]
   const w = c.waters.find(row=>row.place_id === place.id && row.water_id === water)
   const ref = c.access_references.find(row=>row.place_id === place.id && row.water_id === water)
+  const weather = (point?.notices ?? []).map(n=>[
+    n.title,label(n.status),n.area,n.effective && "From "+n.effective,
+    n.expires && "Until "+n.expires,n.reason
+  ].filter(Boolean).join(" · "))
+  const local = find("#localWarnings")
+  local.hidden = !weather.length
+  local.replaceChildren()
+  if (weather.length) {
+    const review = element("a","Check the selected location and water")
+    review.href = "#access"
+    local.append(element("b","Weather notices · "+place.name),...weather.map(paragraph),review)
+  }
   const lines = [
     pin ? "Navigation only · " + pin.lat + ", " + pin.lon : "Reach only · No facility pin",
     "Point weather · " + (point?.verified ? "Checked" : "Unverified") +
-      " · " + (point?.checked_at ?? "No check time"),
-    ...(point?.notices ?? []).map(n=>n.title + " · " + label(n.status)),
+      " · " + (point?.checked_at ? savedTime(point.checked_at) : "No check time"),
+    ...weather,
     ...(w ? ["Orders · " + label(w.orders_check_status) + " · Checked " +
-      (w.checked_at ?? "unknown") + " · Unmatched notices " + w.unmatched,
+      (savedTime(w.checked_at)) + " · Unmatched notices " + w.unmatched,
       ...w.orders.map(o=>o.title + " · " + o.summary)] :
       [water ? "Order check unavailable for this water." : "No exact water check selected."]),
     ...(ref ? [ref.guide_year + " guide · " + ref.documented.join(", ") +
@@ -312,6 +324,7 @@ export function scope(record, place, water) {
 }
 
 // Only the dates and historical passage criteria go to the same loopback engine.
+const reservedDates = new Set()
 function setupDates(record) {
   const form = find("#windows")
   const fields = form.elements
@@ -321,6 +334,7 @@ function setupDates(record) {
   const year = Number(record.data.alaska_date.slice(0,4))
   const tripDates = [year,record.trip.start,record.trip.end].join("/")
   const draft = form.dataset.trip === tripDates ? new FormData(form) : null
+  if (!draft) reservedDates.clear()
   form.dataset.trip = tripDates
   find("#windowLimit").textContent = "Choose up to 62 days within " + year + " or " + (year+1) +
     ". The engine checks each possible start. Only these dates and thresholds go to the local engine."
@@ -333,9 +347,8 @@ function setupDates(record) {
   fields.end.value = draft?.get("end") ?? (record.trip.end || record.trip.start)
   let revision = 0
   const span = () => 1 + (fields.end.valueAsNumber-fields.start.valueAsNumber)/86400000
-  function datesChanged(values) {
+  function datesChanged() {
     const days = span()
-    const reserved = new Set(values?.getAll("unavailable"))
     fields.end.min = fields.start.value || year+"-01-01"
     bookings.replaceChildren()
     if (!(days>=1 && days<=62) || fields.start.value.slice(0,4)!==fields.end.value.slice(0,4)) {
@@ -351,14 +364,14 @@ function setupDates(record) {
       input.type = "checkbox"
       input.name = "unavailable"
       input.value = date
-      input.checked = reserved.has(date)
+      input.checked = reservedDates.has(date)
       label.append(input,date)
       bookings.append(label)
     }
   }
   status.textContent = draft && results.childElementCount ? "Readings updated. Compare dates again." : ""
   results.replaceChildren()
-  datesChanged(draft)
+  datesChanged()
   if (draft) {
     for (const name of ["minimum_count","minimum_days","length_days"])
       fields[name].value = draft.get(name)
@@ -367,7 +380,11 @@ function setupDates(record) {
     revision++
     results.replaceChildren()
     status.textContent = ""
-    if ([fields.start,fields.end].includes(event.target)) datesChanged(new FormData(form))
+    if (event.target.name==="unavailable") {
+      if (event.target.checked) reservedDates.add(event.target.value)
+      else reservedDates.delete(event.target.value)
+    }
+    if ([fields.start,fields.end].includes(event.target)) datesChanged()
   }
   form.onsubmit = async function submit(event) {
     event.preventDefault()

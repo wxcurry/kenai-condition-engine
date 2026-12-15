@@ -20,6 +20,7 @@ export function syncControls(record) {
   const fmt = date => new Date(date+"T12:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"})
   find("#dateLabel").textContent = start.value ? fmt(start.value)+(end.value?" – "+fmt(end.value):"") : "Select dates"
   const feed = find("#feed")
+  feed.href = record ? "#methods" : "#status"
   feed.toggleAttribute("data-ready",!!record)
   feed.textContent = record ? "Source checks" : "Check readings"
 }

@@ -19,6 +19,10 @@ async function checkWindows(page,record) {
   await form.locator("[name=minimum_days]").fill("2")
   await form.locator("summary").click()
   await form.locator("input[type=checkbox]").nth(2).check()
+  await form.locator("[name=end]").fill(year+"-07-14")
+  await form.locator("[name=end]").fill(year+"-07-19")
+  assert.ok(await form.locator("input[type=checkbox]").nth(2).isChecked())
+  await form.locator("[name=length_days]").fill("3")
   const done = page.waitForResponse(r=>r.url().endsWith("/api/v1/vacation"))
   await form.locator("button").click()
   const response = await done
@@ -272,7 +276,8 @@ async function check(page) {
   await page.locator("#idea button").click()
   await page.locator("nav a[href='#explore']").click()
   assert.equal(await page.locator("nav [aria-current]").getAttribute("href"), "#explore")
-  await page.locator("#facilities summary").click()
+  await page.getByRole("link",{name:"Map",exact:true}).click()
+  assert.ok(await page.locator("#facilities").evaluate(node=>node.open))
   assert.equal(await page.locator("#map button").count(),10)
   await page.locator("#legend [data-pin=izaak_walton]").press("Enter")
   assert.equal(await page.locator("#water option").count(),3)
@@ -397,6 +402,41 @@ async function check(page) {
   await page.context().setOffline(false)
 }
 
+async function checkReference(browser) {
+  const reference = await browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:780}})
+  await reference.goto(base.href)
+  assert.equal(await reference.locator("#plan").isVisible(),false)
+  assert.equal(await reference.locator("#feed").isVisible(),false)
+  assert.equal(await reference.locator("#rules a:visible").count(),2)
+  await reference.close()
+
+  const page = await browser.newPage({viewport:{width:390,height:850}})
+  page.setDefaultTimeout(8000)
+  let resume
+  const pending = new Promise(resolve=>{resume=resolve})
+  await page.route(readings,async route=>{await pending; await route.continue()},{times:1})
+  await page.goto(base.href)
+  await page.locator("#status").getByText(/Checking USGS/).waitFor()
+  assert.equal(await page.locator("#rules a:visible").count(),2)
+  assert.equal(await page.locator("#outlookBody").isVisible(),false)
+  await page.locator("#feed").press("Enter")
+  assert.equal(await page.evaluate(()=>document.activeElement.id),"status")
+  resume()
+  await page.locator("#save").waitFor()
+  await page.locator("#feed").press("Enter")
+  assert.ok(await page.locator("#methods").evaluate(el=>el.open))
+  await page.getByRole("button",{name:/Hiking/}).click()
+  await page.getByRole("dialog",{name:"Hiking"}).waitFor()
+  await page.keyboard.press("Escape")
+  assert.equal(await page.evaluate(()=>document.activeElement.dataset.idea),"Hiking")
+  await page.getByRole("link",{name:"Map",exact:true}).press("Enter")
+  await page.getByRole("region",{name:/Facility map/}).waitFor()
+  const first = page.locator("#map button").first()
+  await first.press("Enter")
+  assert.equal(await page.locator("#place").inputValue(),await first.getAttribute("data-pin"))
+  await page.close()
+}
+
 async function main() {
   const browser = await chromium.launch({channel:"chrome", args:["--mute-audio"]})
   try {
@@ -406,6 +446,8 @@ async function main() {
       await page.close()
       console.log("Passed at", width)
     }
+    await checkReference(browser)
+    console.log("No-script references, delayed readings and keyboard navigation passed")
     const routes = await browser.newPage({viewport:{width:320,height:750},hasTouch:true,isMobile:true})
     routes.setDefaultTimeout(5000)
     await checkRoutes(routes)

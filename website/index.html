@@ -6,6 +6,9 @@
 <title>Kenai Scout · Plan a trip to the Kenai Peninsula</title>
 <link rel="icon" type="image/svg+xml" href="./src/icons.svg">
 <link rel="stylesheet" href="./src/site.css">
+<noscript><style>
+#feed,nav,#plan,.outlook,.backup,#activities,#fish>h2,.links,#update,#saved{display:none}
+</style></noscript>
 <header id="explore">
   <div class="hero">
     <div class="top"><svg aria-hidden="true"><use href="./src/icons.svg#mountain"/></svg>
@@ -99,8 +102,8 @@
         <button data-idea="Camping" style="--tile:50%"><svg aria-hidden="true"><use href="./src/icons.svg#tent"/></svg>Camping →</button>
         <button data-idea="Boating" style="--tile:75%"><svg aria-hidden="true"><use href="./src/icons.svg#boat"/></svg>Boating →</button>
         <button data-idea="Winter" style="--tile:100%"><svg aria-hidden="true"><use href="./src/icons.svg#snow"/></svg>Winter →</button></div>
-      <dialog id="idea"><h2></h2><p></p><p>Planning idea only. Check local access, weather and opening times before leaving.</p><button>Close</button></dialog>
-      <div class="links"><a href="#access">Access</a><a href="#brief">Trip brief</a><a href="#saved">Saved trips</a></div>
+      <dialog id="idea" aria-labelledby="ideaTitle"><h2 id="ideaTitle"></h2><p></p><p>Planning idea only. Check local access, weather and opening times before leaving.</p><button>Close</button></dialog>
+      <div class="links"><a href="#access">Access</a><a href="#facilities">Map</a><a href="#brief">Trip brief</a><a href="#saved">Saved trips</a></div>
       <h2 id="comparison" tabindex="-1">River comparison</h2>
       <p id="today" tabindex="-1"></p>
       <button id="update" disabled>Refresh readings</button>
@@ -112,6 +115,7 @@
           and <a href="https://www.adfg.alaska.gov/sf/EONR/index.cfm?adfg=region.r2">regional emergency orders</a>.
         </aside>
       <div id="content" hidden>
+        <div id="localWarnings" hidden></div>
         <p id="expiry"></p><div id="estimate"></div><div id="summary"></div>
         <div id="paired"></div>
         <div id="cards"></div>
@@ -136,7 +140,7 @@
                 <label>Daily fish threshold<input name="minimum_count" type="number" min="1" max="9999999" placeholder="Enter a count" required></label>
               </div>
               <p id="windowLimit"></p>
-              <details><summary>Protect existing bookings and rest days</summary><div id="bookings"></div></details>
+              <details><summary>Protect existing bookings and rest days</summary><p>Marked days stay protected while you edit this search range. Only days within the range are sent for comparison.</p><div id="bookings"></div></details>
               <button type="submit">Compare dates</button>
             </form>
             <p id="windowStatus" role="status"></p>
@@ -148,7 +152,7 @@
           <p>Kasilof access has yet to be verified. No entrance, route or amenity is confirmed.</p>
           <details id="facilities"><summary>Facility map and numbered list</summary>
             <p>Schematic · North up. Markers show facility locations only. No entrance, path or fishing boundary is mapped.</p>
-            <div class="map-scroll"><div id="map"></div></div><div id="legend"></div>
+            <div class="map-scroll" tabindex="0" role="region" aria-label="Facility map. Scroll horizontally or use the numbered list below."><div id="map"></div></div><div id="legend"></div>
           </details>
           <label>Explore locations<select id="place"></select></label>
           <div id="waters"></div>
