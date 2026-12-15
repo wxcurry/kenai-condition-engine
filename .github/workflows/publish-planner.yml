@@ -1,7 +1,16 @@
 name: Publish planner readings
+run-name: >-
+  ${{ inputs.test_notification && 'Planner notification drill' ||
+      inputs.cloudflare_hourly && vars.KENAI_PLANNER_SCHEDULER == 'cloudflare' &&
+      vars.KENAI_PLANNER_ENABLED == 'true' && 'Kenai Scout hourly' ||
+      'Publish planner readings' }}
 on:
   workflow_dispatch:
     inputs:
+      cloudflare_hourly:
+        description: "Reserved for the Kenai Scout Cron Trigger"
+        type: boolean
+        default: false
       test_notification:
         description: "Test failure delivery only (intentionally fails without publishing)"
         type: boolean
@@ -24,8 +33,33 @@ jobs:
           echo "::error::Intentional planner notification test. No readings were collected or changed."
           exit 1
 
+  check-cloudflare:
+    if: >-
+      github.event_name == 'schedule' && vars.KENAI_PLANNER_ENABLED == 'true' &&
+      vars.KENAI_PLANNER_SCHEDULER == 'cloudflare'
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check for a recent successful Cloudflare publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/publish-planner.yml/runs?event=workflow_dispatch&branch=main&per_page=100" > "$RUNNER_TEMP/schedule.json"
+          python3 .github/scripts/publish-planner.py --check-cloudflare "$RUNNER_TEMP/schedule.json"
+
   publish:
-    if: github.ref == 'refs/heads/main' && vars.KENAI_PLANNER_ENABLED == 'true' && !inputs.test_notification
+    if: >-
+      github.ref == 'refs/heads/main' && vars.KENAI_PLANNER_ENABLED == 'true' &&
+      !inputs.test_notification &&
+      ((github.event_name == 'schedule' && vars.KENAI_PLANNER_SCHEDULER != 'cloudflare') ||
+       (github.event_name == 'workflow_dispatch' &&
+        (!inputs.cloudflare_hourly || vars.KENAI_PLANNER_SCHEDULER == 'cloudflare')))
     concurrency:
       group: kenai-planner-publisher
       cancel-in-progress: false
@@ -51,9 +85,9 @@ jobs:
           PUBLISH_TOKEN: ${{ secrets.KENAI_PLANNER_PUBLISH_TOKEN }}
         run: python .github/scripts/publish-planner.py "$RUNNER_TEMP/issue.json"
       - name: Check hourly schedule after publication
-        if: github.event_name == 'schedule' && github.run_attempt == '1'
+        if: (github.event_name == 'schedule' || inputs.cloudflare_hourly) && github.run_attempt == '1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/publish-planner.yml/runs?event=schedule&branch=main&per_page=2" > "$RUNNER_TEMP/schedule.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/publish-planner.yml/runs?event=$GITHUB_EVENT_NAME&branch=main&per_page=100" > "$RUNNER_TEMP/schedule.json"
           python .github/scripts/publish-planner.py --check-schedule "$RUNNER_TEMP/schedule.json"

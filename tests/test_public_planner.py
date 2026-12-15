@@ -198,3 +198,38 @@ def test_publisher_detects_missing_schedule_after_refresh(capsys):
     prior["run_started_at"] = "2026-12-15T09:49:00Z"
     with pytest.raises(RuntimeError, match="hourly tolerance"):
         job["check_schedule"](history, 2)
+
+
+def test_cloudflare_monitor_ignores_drills_manual_refreshes_and_failed_publications():
+    from pathlib import Path
+    from runpy import run_path
+
+    job = run_path(str(Path(__file__).resolve().parents[1] / ".github/scripts/publish-planner.py"))
+    now = datetime(2026, 12, 15, 12, 49, tzinfo=UTC)
+    current = {
+        "id": 4,
+        "event": "workflow_dispatch",
+        "display_title": "Kenai Scout hourly",
+        "run_started_at": "2026-12-15T12:29:00Z",
+        "conclusion": "success",
+    }
+    prior = dict(current, id=1, run_started_at="2026-12-15T11:29:00Z")
+    history = {
+        "workflow_runs": [
+            dict(current, id=6, display_title="Planner notification drill"),
+            dict(current, id=5, display_title="Publish planner readings"),
+            current,
+            dict(current, id=3, event="schedule"),
+            dict(current, id=2, display_title="Publish planner readings"),
+            prior,
+        ]
+    }
+    job["check_schedule"](history, 4, cloudflare=True)
+    job["check_cloudflare"](history, now)
+    for conclusion in ("failure", "cancelled", "skipped", None):
+        current["conclusion"] = conclusion
+        with pytest.raises(RuntimeError, match="No successful"):
+            job["check_cloudflare"](history, now)
+    prior["run_started_at"] = "2026-12-15T10:29:00Z"
+    with pytest.raises(RuntimeError, match="hourly tolerance"):
+        job["check_schedule"](history, 4, cloudflare=True)

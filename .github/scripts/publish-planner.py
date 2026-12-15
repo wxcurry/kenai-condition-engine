@@ -8,8 +8,6 @@ import time
 from datetime import UTC, datetime
 from pathlib import Path
 
-import httpx
-
 URL = "https://kenai-scout-publish.wxcurry.workers.dev/current"
 
 
@@ -56,9 +54,26 @@ def report(issue):
             print("\n".join(rows), file=output)
 
 
-def check_schedule(history, run_id):
-    # The Actions API query excludes manual refreshes and notification tests.
-    runs = history["workflow_runs"]
+def hourly_runs(history):
+    # Dispatch events include manual refreshes, drills and paused jobs.
+    return [
+        run for run in history["workflow_runs"]
+        if run["event"] == "workflow_dispatch" and run["display_title"] == "Kenai Scout hourly"
+    ]
+
+
+def check_cloudflare(history, now):
+    for run in hourly_runs(history):
+        if run["conclusion"] == "success" and run["run_started_at"]:
+            age = (now - datetime.fromisoformat(run["run_started_at"])).total_seconds()
+            if 0 <= age <= 4500:
+                print(f"Latest successful hourly run: {run['id']}")
+                return
+    raise RuntimeError("No successful Cloudflare planner publication in the last 75 minutes")
+
+
+def check_schedule(history, run_id, cloudflare=False):
+    runs = hourly_runs(history) if cloudflare else history["workflow_runs"]
     if not runs or runs[0]["id"] != run_id or not runs[0]["run_started_at"]:
         raise RuntimeError("Cannot verify the current scheduled planner run")
     if len(runs) == 1:
@@ -72,9 +87,18 @@ def check_schedule(history, run_id):
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "--check-schedule":
-        check_schedule(json.loads(Path(sys.argv[2]).read_bytes()), int(os.environ["GITHUB_RUN_ID"]))
+    if sys.argv[1] == "--check-cloudflare":
+        check_cloudflare(json.loads(Path(sys.argv[2]).read_bytes()), datetime.now(UTC))
         sys.exit(0)
+    if sys.argv[1] == "--check-schedule":
+        check_schedule(
+            json.loads(Path(sys.argv[2]).read_bytes()),
+            int(os.environ["GITHUB_RUN_ID"]),
+            cloudflare=os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch",
+        )
+        sys.exit(0)
+    import httpx
+
     raw = Path(sys.argv[1]).read_bytes()
     with httpx.Client(
         headers={"Authorization": "Bearer " + os.environ["PUBLISH_TOKEN"]},
