@@ -233,3 +233,90 @@ def test_cloudflare_monitor_ignores_drills_manual_refreshes_and_failed_publicati
     prior["run_started_at"] = "2026-12-15T10:29:00Z"
     with pytest.raises(RuntimeError, match="hourly tolerance"):
         job["check_schedule"](history, 4, cloudflare=True)
+
+
+def test_optional_references_cannot_interrupt_the_next_refresh():
+    from kenai_engine.models import PierTides, TidePrediction
+    from kenai_engine.peninsula.local_conditions import LocalConditions, Stage
+    from kenai_engine.peninsula.public import publication_conditions
+
+    now = datetime(2026, 12, 15, 16, 29, tzinfo=UTC)
+    expiry = now + timedelta(hours=6)
+    high = TidePrediction(predicted_at=now + timedelta(minutes=55), height_ft=4, tide_type="H")
+    low = TidePrediction(predicted_at=now + timedelta(hours=3), height_ft=1, tide_type="L")
+    stage = Stage(
+        station_id="40",
+        gauge_id="15266300",
+        source="usgs",
+        state="observed",
+        feet=5,
+        observed_at=now,
+        expires_at=now + timedelta(minutes=75),
+    )
+    original = LocalConditions(
+        navigation={},
+        stages=[stage],
+        lower_kenai_pier=PierTides(next_high=high, next_low=low),
+    )
+    filtered, deadline = publication_conditions(original, now, expiry)
+    assert deadline == low.predicted_at
+    assert filtered.lower_kenai_pier.next_high is None
+    assert filtered.lower_kenai_pier.next_low == low
+    omitted = filtered.stages[0]
+    assert omitted.state == "unverified"
+    assert omitted.feet is omitted.observed_at is omitted.expires_at is None
+    assert original.stages[0].feet == 5
+    midnight = now + timedelta(minutes=31)
+    intact, deadline = publication_conditions(original, now, midnight)
+    assert intact == original and deadline == midnight
+
+
+def test_monitor_checks_the_site_and_scheduler_independently(monkeypatch):
+    import hashlib
+    from pathlib import Path
+    from runpy import run_path
+
+    monitor = run_path(
+        str(Path(__file__).resolve().parents[1] / ".github/scripts/monitor-planner.py")
+    )
+    now = datetime(2026, 12, 15, 16, tzinfo=UTC)
+    run = dict(
+        id=1,
+        event="workflow_dispatch",
+        display_title="Kenai Scout hourly",
+        conclusion="success",
+        run_started_at=now.isoformat(),
+    )
+    runs = [run]
+    data = dict(issued_at=now.isoformat(), expires_at=(now + timedelta(hours=1)).isoformat())
+    conditions = {"stages": [], "lower_kenai_pier": None}
+    anonymous = 401
+
+    def read(host, path, auth=None):
+        if host == "api.github.com":
+            return 200, None, json.dumps({"workflow_runs": runs}).encode()
+        if not auth:
+            return anonymous, None, b""
+        body = json.dumps({"data": data, "planning": {"conditions": conditions}}).encode()
+        return 200, hashlib.sha256(body).hexdigest(), body
+
+    problems = monitor["problems"]
+    monkeypatch.setitem(problems.__globals__, "read", read)
+    monkeypatch.setitem(problems.__globals__, "login", lambda: True)
+    assert problems(now) == []
+    runs.clear()
+    assert problems(now) == ["Check hourly publication on GitHub"]
+    data["issued_at"] = (now - timedelta(minutes=76)).isoformat()
+    assert len(problems(now)) == 2
+    runs.append(run)
+    assert problems(now) == ["Check private access and reading freshness"]
+    data["issued_at"] = now.isoformat()
+    conditions["lower_kenai_pier"] = {"next_high": {"predicted_at": now.isoformat()}}
+    assert problems(now) == ["Check private access and reading freshness"]
+    conditions["lower_kenai_pier"] = None
+    conditions["stages"] = [{"state": "observed", "expires_at": now.isoformat()}]
+    assert problems(now) == ["Check private access and reading freshness"]
+    conditions["stages"] = []
+    assert problems(now) == []
+    anonymous = 200
+    assert problems(now) == ["Check private access and reading freshness"]

@@ -41,7 +41,7 @@ Keep public traffic disabled until the pilot and support checks below are met.
 The repository variable `KENAI_PLANNER_SCHEDULER` selects the timer.
 When unset, GitHub schedules publication at minute 49. With `cloudflare`,
 the [Cron Trigger](../../../website/cloudflare/scheduler.jsonc) dispatches
-the same workflow at minute 29 UTC each hour. GitHub's timer then checks
+the same workflow at the top of every hour. GitHub's timer then checks
 for a recent successful publication and cannot publish. The Worker has no
 HTTP route, storage or access to the planner login or upload secret.
 
@@ -180,6 +180,8 @@ Follow the [source-specific cadence](12-operations.md#collection-and-publication
 once rights and service limits are known. Monitor issue age, time to expiry,
 failed jobs, response errors, mismatched releases and disappearing notices.
 Inspect each Actions summary for release, deadline and source status.
+The midnight Alaska refresh starts a new day. Comparisons stay unavailable
+until the new issue arrives. No deadline is extended.
 A warning flags failed receipts or less than 75 minutes of remaining coverage.
 A successful readback verifies storage at the responding edge only. Check
 the actual planner separately.
@@ -188,6 +190,15 @@ times. A gap over 75 minutes fails the run after storage verification. Manual
 refreshes and drills do not count. In Cloudflare mode the GitHub timer also
 fails if no successful hourly publication started in the last 75 minutes.
 That check can itself be delayed. Monitor both providers independently.
+
+For a separate Mac check, run [monitor-planner.py](../../../.github/scripts/monitor-planner.py)
+with Python 3.11 or later and `PLANNER_KEYCHAIN_SERVICE` set to the local
+planner Keychain item name. It checks anonymous denial, authenticated
+readings, digest, age and successful hourly runs. For a ten-minute user
+LaunchAgent, install the monitor and publish-planner.py together in a private
+Application Support directory and set `PLANNER_MAC_ALERTS=1`. Only changes
+in failure state and recovery trigger notifications. The Mac must be awake,
+logged in and able to read the Keychain. Disable the agent before public launch.
 
 To test GitHub Actions failure delivery, dispatch the workflow on main with
 `test_notification=true`. Only the intentional failure job should run. Match

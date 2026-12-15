@@ -2,7 +2,7 @@
 
 import argparse
 import json
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -11,11 +11,13 @@ from kenai_engine.peninsula.archive import digest, planning_inputs
 from kenai_engine.peninsula.calendar import historical_series
 from kenai_engine.peninsula.evidence import SOURCES
 from kenai_engine.peninsula.history import station_series
+from kenai_engine.peninsula.local_conditions import LocalConditions, Stage
 from kenai_engine.peninsula.trips import presets
 from kenai_engine.utils.time import utc_now
 
 ALLOWED = frozenset({"usgs", "kasilof_usgs", "noaa_tides", *SOURCES.values()})
 VERSION = "2.0.0"
+COVERAGE_MINUTES = 75
 
 
 def encode(value: dict) -> bytes:
@@ -24,6 +26,40 @@ def encode(value: dict) -> bytes:
 
 def select(model, fields: str) -> dict:
     return model.model_dump(mode="json", include=set(fields.split()))
+
+
+def publication_conditions(
+    conditions: LocalConditions, issued: datetime, expires: datetime
+) -> tuple[LocalConditions, datetime]:
+    """Keep optional references only if they cover the next refresh plus 15 minutes."""
+    cutoff = min(issued + timedelta(minutes=COVERAGE_MINUTES), expires)
+    ends = [expires]
+    stages = []
+    for stage in conditions.stages:
+        if stage.expires_at and stage.expires_at <= cutoff and stage.expires_at < expires:
+            stage = Stage(
+                station_id=stage.station_id,
+                gauge_id=stage.gauge_id,
+                source=stage.source,
+                state="unverified",
+            )
+        if stage.expires_at:
+            ends.append(stage.expires_at)
+        stages.append(stage)
+
+    def event(row):
+        if not row or (row.predicted_at <= cutoff and row.predicted_at < expires):
+            return None
+        ends.append(row.predicted_at)
+        return TidePrediction(
+            predicted_at=row.predicted_at, height_ft=row.height_ft, tide_type=row.tide_type
+        )
+
+    pier = conditions.lower_kenai_pier
+    if pier:
+        high, low = event(pier.next_high), event(pier.next_low)
+        pier = PierTides(next_high=high, next_low=low) if high or low else None
+    return conditions.model_copy(update={"stages": stages, "lower_kenai_pier": pier}), min(ends)
 
 
 def export(path: Path) -> bytes:
@@ -61,23 +97,19 @@ def export(path: Path) -> bytes:
     series = {
         key: {d.isoformat(): count for d, count in rows.items()} for key, rows in historical.items()
     }
-    conditions = plan.conditions
+    conditions, deadline = publication_conditions(plan.conditions, data.issued_at, data.expires_at)
     pier = conditions.lower_kenai_pier
-    ends = [data.expires_at, *(s.expires_at for s in conditions.stages if s.expires_at)]
-    if pier:
-
-        def event(row):
-            if not row:
-                return None
-            ends.append(row.predicted_at)
-            return TidePrediction(
-                predicted_at=row.predicted_at, height_ft=row.height_ft, tide_type=row.tide_type
-            )
-
-        pier = PierTides(next_high=event(pier.next_high), next_low=event(pier.next_low))
-    deadline = min(ends)
     # A separate public identifier binds both the response and the server-only series.
-    release = digest(encode({"policy": VERSION, "input": path.name, "history": series}))
+    release = digest(
+        encode(
+            {
+                "policy": VERSION,
+                "coverage_minutes": COVERAGE_MINUTES,
+                "input": path.name,
+                "history": series,
+            }
+        )
+    )
     common = {"schema_version": "1.0.0", "mode": "public", **select(facts, "issued_at expires_at")}
     linked = {**common, "release_id": release}
     readings = {

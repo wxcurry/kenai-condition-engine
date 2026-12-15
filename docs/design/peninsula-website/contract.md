@@ -171,7 +171,9 @@ The single KV value contains browser readings, issue and deadline timestamps
 in epoch seconds, and server-only historical counts indexed by station and
 date. The browser receives the readings alone. A null order check means
 unavailable. A missing day stays missing. No private saved inputs enter
-the publication job. The first gauge, pier, report or Alaska midnight
+the publication job. Omit optional pier events and remove gauge values when
+they would shorten coverage within 75 minutes of issue. Keep later events
+and the original report deadline. The first included gauge, pier, report or Alaska midnight
 deadline withdraws the comparison.
 
 The hourly publisher runs on main with read-only repository permission
