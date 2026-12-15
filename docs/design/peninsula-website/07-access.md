@@ -40,7 +40,7 @@ Treat these as four different outcomes. A beach can be busy when the launch is q
 | Beach and platform | Site-specific density band | Staff rubric and independent counts for a defined public zone | Timestamped report or camera link |
 | Corridor | Travel delay or official incident | Actual trips or verified traffic feed | Published incident plus typical drive range |
 
-**P20 in the local planner** — The ten Kenai facility references link to park listings or contacts and [Alaska 511](https://511.alaska.gov/). The [City of Kenai status app](https://www.kenai.city/dipnet/page/dipnet-app) and [camera directory](https://www.kenai.city/dipnet/page/dipnet-cameras) are separate checks for the beaches and City Dock. No arrival observations enter the engine or change trip estimates. Source permissions and field checks are still required before publishing automated estimates.
+**P20 in the local planner** — The ten Kenai facility references link to park listings or contacts and [Alaska 511](https://511.alaska.gov/). The [City of Kenai status app](https://www.kenai.city/dipnet/page/dipnet-app) and [camera directory](https://www.kenai.city/dipnet/page/dipnet-cameras) are separate checks for the beaches and City Dock. The engine's [private field log](arrival.md) records manual observations and compares paired counts. No arrival records enter the planner, public reports or trip calculations. Source permissions and field validation remain prerequisites for live estimates.
 
 **Collection ladder**
 

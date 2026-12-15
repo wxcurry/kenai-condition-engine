@@ -1,5 +1,7 @@
 # Peninsula pilot contract and local operations
 
+For P20 manual observations, use the [private arrival field log](arrival.md). Its database is separate from the release archive and excluded from all handoffs.
+
 ## Generate, verify and transfer
 
 Use the engine checkout with its configured Python environment and repository root
