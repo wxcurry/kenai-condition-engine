@@ -72,6 +72,14 @@ class Place(Record):
     routine_hours: Text | None = None
     admission_notes: Text | None = None
 
+    @property
+    def manager_pending(self) -> bool:
+        return self.manager in {
+            "Manager confirmation pending",
+            "Manager to verify",
+            "Organizer to verify",
+        }
+
 
 class Entrance(Record):
     place_id: Id
@@ -641,7 +649,8 @@ def directory(catalog: Catalog, now: datetime) -> dict:
             for s in [source, place_source]
         ):
             continue
-        note = activity.listing_note
+        primary_due = min(source.next_review, place_source.next_review)
+        note = activity.listing_note if today < primary_due else None
         if note:
             reference = tables["sources"][
                 activity.fact_sources.get("listing_note", activity.source_id)
@@ -655,7 +664,7 @@ def directory(catalog: Catalog, now: datetime) -> dict:
                 source = reference
             else:
                 note = None
-        detail = activity.verified_detail
+        detail = activity.verified_detail if today < primary_due else None
         if detail:
             evidence = tables["sources"][activity.fact_sources["verified_detail"]]
             if (
@@ -693,7 +702,11 @@ def directory(catalog: Catalog, now: datetime) -> dict:
                 "checked": source.captured_at.astimezone(ALASKA).date().isoformat()
                 if detail
                 else None,
-                "review_by": source.next_review.isoformat() if detail else None,
+                "review_by": min(
+                    primary_due, source.next_review, setting.next_review if indoor else primary_due
+                ).isoformat()
+                if detail
+                else None,
             }
         )
     if not any(item["id"] == "refuge_exhibits" and item["detail"] for item in items):
@@ -912,11 +925,7 @@ def review_queue(catalog: Catalog, now: datetime) -> dict:
                 add(w.id, "recheck seasonal opening and exceptions")
     for p in catalog.places:
         counts[f"{p.hub}_places"] += 1
-        if p.manager in {
-            "Manager confirmation pending",
-            "Manager to verify",
-            "Organizer to verify",
-        }:
+        if p.manager_pending:
             counts["unresolved_managers"] += 1
             add(p.id, "verify responsible manager or organizer")
     seen = set()
