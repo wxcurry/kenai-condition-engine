@@ -1,7 +1,7 @@
 import test from "node:test"
 import {existsSync,readFileSync} from "node:fs"
 import assert from "node:assert/strict"
-import {backupInputs,backupLines,validateBackup,checkBackup,checkFishing} from "../src/backup.mjs"
+import {fishingInputs,backupInputs,backupLines,validateBackup,checkBackup,checkFishing} from "../src/backup.mjs"
 
 const trip = {start:"2027-07-17",origin:"Soldotna",activity:"bank",destination:"both",
   departure:"12:00",deadline:"16:00",hours:"4",budget:"0",travel40:"31"}
@@ -124,4 +124,24 @@ test("hosted planners reject personal outing projections before fetch", async ()
       globalThis.fetch = original
     }
   }
+})
+test("ice and charter checks cannot reuse bank consent",()=>{
+  const ice = {confirmed:true,activity:"stormy_lake_fishing_visit",fishery:"stormy_rainbow_ice",
+    cost:"40",rules:true,bank:true}
+  assert.equal(fishingInputs(trip,ice),null)
+  const request = fishingInputs(trip,{...ice,ice:true,icePlan:true})
+  assert.equal(request.ice_checked_on,trip.start)
+  assert.equal(request.bank_confirmed,undefined)
+  const boat = {...ice,activity:"homer_spit_fishing_charter",fishery:"homer_halibut_offshore",
+    booked:true,guide:true,quote:"550",start:"10:00",end:"16:00",lead:"60",
+    returnConfirmed:true,offlineReady:true}
+  assert.equal(fishingInputs(trip,boat),null)
+  const charter = fishingInputs(trip,{...boat,marine:true})
+  assert.equal(charter.marine_confirmed,true)
+  assert.equal(charter.party_quote_cents,55000)
+  assert.equal(charter.bank_confirmed,undefined)
+  assert.equal(fishingInputs(trip,{...boat,marine:true,returnConfirmed:false}),null)
+  const river = fishingInputs(trip,{...boat,fishery:"upper_kenai_rainbow_guided"})
+  assert.equal(river.guide_confirmed,true)
+  assert.equal(river.marine_confirmed,undefined)
 })

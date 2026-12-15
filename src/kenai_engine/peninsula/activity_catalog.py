@@ -141,6 +141,13 @@ class Window(Record):
 
     @model_validator(mode="after")
     def intervals(self) -> Self:
+        if self.fishery:
+            method = self.fishery.rsplit("_", 1)[-1]
+            if method in {"guided", "offshore"}:
+                if self.journey != "boat" or self.admission != "reserved" or not self.minimum_quote:
+                    raise ValueError("Guided fishing needs a reserved boat and price floor")
+            elif method not in {"ice", "bank"} or self.journey != "day":
+                raise ValueError("Unknown or incompatible fishing method")
         if self.last_start is None and not (self.event and self.event_name):
             raise ValueError("Only named event leads can lack a last start")
         if not self.event and (self.event_name or self.event_details):

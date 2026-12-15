@@ -147,7 +147,7 @@ Open `#explore/Homer` for a town view. Filter by indoor setting or Event
 and confirm hours, closures and reservations with the linked source.
 The authenticated Worker includes only dated directory fields. Alaska
 review dates retire details and indoor labels even between deployments.
-Local backup and bank checks remain unavailable on the hosted planner.
+Personalized backup and fishing checks remain unavailable on the hosted planner.
 
 Follow the [inventory setup](../docs/design/peninsula-website/10-itineraries.md#running-the-pilot)
 before local directory use or private deployment. The private research files
@@ -155,12 +155,14 @@ are excluded from Git. A fresh checkout runs the fixture suite without them.
 Rebuild and verify the catalog after editing, then rebuild the private package.
 The hourly fishing publication does not update directory content.
 
-**Plan a rainbow trout bank outing** checks a separate same-day itinerary.
-The local fishing endpoint receives dates, time limits, town, access needs,
-budget, fishing selection, total driving and equipment costs including licenses,
-and fresh rules and bank confirmations. A route exclusion blocks this check.
-No prediction, permission or ice travel is implied. The result is temporary
-and does not replace the backup in the saved brief.
+**Check a fishing outing** compares a same-day itinerary with trip times, origin,
+access needs and budget. Choose a reviewed method and confirm current rules,
+licenses and orders. Include gear and stamps. A route exclusion blocks this check.
+Bank trips require open water and dry access. Ice trips require a professional
+check of the exact route that day and a separate safety plan. Guided river and
+offshore trips require a booked round trip, party quote, return and offline plan.
+Offshore trips also require marine and federal checks. Only approved dates qualify.
+The result checks scheduling and costs only. It stays out of saved backups.
 
 **Find a backup activity** checks a single day against the local engine.
 Choosing **Check backup** or reopening a saved alternative posts dates, destination,

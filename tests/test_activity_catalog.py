@@ -890,7 +890,7 @@ def test_winter_hike_needs_fresh_trail_check_and_return_margin():
 @inventory_required
 def test_every_hub_loses_routes_when_evidence_expires():
     catalog = ac.load(ac.INVENTORY)
-    now = datetime(2026, 12, 15, 18, 30, tzinfo=UTC)
+    now = max(source.captured_at for source in catalog.sources)
     current = ac.hub_coverage(catalog, now)
     assert current.keys() == {p.hub for p in catalog.places}
     assert sum(h["activities"] for h in current.values()) == len(catalog.activities)
@@ -1166,3 +1166,91 @@ def test_tonsina_forest_approach_requires_trail_check_and_upper_lot(origin):
     next(s for s in raw["sources"] if s["id"] == "tonsina_winter")["status"] = "changed"
     changed = parse(raw).candidates(now.date(), now)
     assert decide_backup(confirmed, changed, issued_at=now).state == "no_match"
+
+
+@pytest.mark.parametrize("origin", ["Soldotna", "Kenai"])
+@inventory_required
+def test_method_specific_fishing_confirmations(origin):
+    from kenai_engine.peninsula.backup import FishingRequest
+
+    catalog = ac.load(ac.INVENTORY)
+    now = datetime(2026, 12, 15, 19, tzinfo=UTC)
+    trip = FishingRequest(
+        start=now.date(),
+        origin=origin,
+        departure="10:30",
+        deadline="18:00",
+        hours=8,
+        confirmed_activity="stormy_lake_fishing_visit",
+        round_trip_cents=4000,
+        fishery="stormy_rainbow_ice",
+        rules_confirmed=True,
+        ice_checked_on=now.date(),
+        ice_plan_confirmed=True,
+    )
+    options = catalog.candidates(trip.start, now)
+
+    def check(request, candidates, when, **changes):
+        return decide_backup(
+            request.model_copy(update=changes), candidates, issued_at=when, disruption="outing"
+        )
+
+    assert check(trip, options, now).state == "match"
+    assert decide_backup(trip, options, issued_at=now).state == "no_match"
+    for change in [
+        {"bank_confirmed": True, "ice_checked_on": None},
+        {"ice_checked_on": date(2026, 12, 14)},
+        {"ice_plan_confirmed": False},
+        {"rules_confirmed": False},
+    ]:
+        assert check(trip, options, now, **change).state == "no_match"
+
+    departure_day = datetime(2026, 12, 17, 13, tzinfo=UTC)
+    charter = FishingRequest(
+        start=departure_day.date(),
+        origin=origin,
+        departure="05:00",
+        deadline="22:00",
+        hours=17,
+        confirmed_activity="homer_spit_fishing_charter",
+        round_trip_cents=5000,
+        fishery="homer_halibut_offshore",
+        rules_confirmed=True,
+        guide_confirmed=True,
+        marine_confirmed=True,
+        party_quote_cents=55000,
+        booked_start="10:00",
+        booked_end="16:00",
+        check_in_lead=60,
+        booking_confirmed=True,
+        return_confirmed=True,
+        offline_plan_confirmed=True,
+    )
+    routes = catalog.candidates(charter.start, departure_day)
+    result = check(charter, routes, departure_day)
+    assert result.state == "match"
+    assert result.alternative.cost_max_cents == 60000
+    assert decide_backup(charter, routes, issued_at=departure_day).state == "no_match"
+    assert not any(
+        c.fishery == charter.fishery for c in catalog.candidates(date(2026, 12, 16), now)
+    )
+    for change in [
+        {"bank_confirmed": True, "guide_confirmed": False},
+        {"marine_confirmed": False},
+        {"rules_confirmed": False},
+        {"return_confirmed": False},
+        {"booking_confirmed": False},
+        {"party_quote_cents": 27499},
+        {"offline_plan_confirmed": False},
+        {"booked_end": "15:59"},
+        {"fishery": "upper_kenai_rainbow_guided"},
+        {"budget_cents": 59999},
+    ]:
+        assert check(charter, routes, departure_day, **change).state == "no_match"
+    # Exercise the river method without approving an unreviewed summer date.
+    boat = next(c for c in routes if c.fishery == charter.fishery and c.origin == origin)
+    drift = boat.model_copy(update={"fishery": "test_trout_guided"})
+    guided = charter.model_copy(update={"fishery": drift.fishery, "marine_confirmed": False})
+    assert check(guided, [drift], departure_day).state == "match"
+    assert check(guided, [drift], departure_day, guide_confirmed=False).state == "no_match"
+    assert not any(c.fishery for c in catalog.candidates(date(2027, 7, 15), now))

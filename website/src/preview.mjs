@@ -365,8 +365,15 @@ function resetFish() {
   fishRevision++
   fishBody.replaceChildren()
   find("#fishScope").textContent = find("#fishVisit").selectedOptions[0]?.dataset.scope || ""
-  find("#fishRules").checked = find("#fishBank").checked = false
-  find("#fishCost").value = ""
+  const method = find("#fishVisit").selectedOptions[0]?.dataset.fishery?.split("_").at(-1)
+  find("#fishBank").closest("label").hidden = method!=="bank"
+  find("#iceFields").hidden = method!=="ice"
+  find("#anglerBooking").hidden = !["guided","offshore"].includes(method)
+  find("#marineField").hidden = method!=="offshore"
+  for (const input of find("#fishTrip").querySelectorAll("input")) {
+    if (input.type==="checkbox") input.checked = false
+    else input.value = ""
+  }
   find("#checkFish").disabled = false
 }
 find("#fishVisit").onchange = resetFish
@@ -380,9 +387,17 @@ find("#checkFish").onclick = async () => {
   const select = find("#fishVisit")
   const cost = find("#fishCost")
   if (!record || !cost.reportValidity()) return
+  if (!find("#anglerBooking").hidden && ![...find("#anglerBooking").querySelectorAll("input")]
+    .every(input=>input.reportValidity())) return
   const drive = {
     confirmed:true,activity:select.value,fishery:select.selectedOptions[0]?.dataset.fishery,
-    cost:cost.value,rules:find("#fishRules").checked,bank:find("#fishBank").checked
+    cost:cost.value,rules:find("#fishRules").checked,bank:find("#fishBank").checked,
+    ice:find("#iceToday").checked,icePlan:find("#icePlan").checked,
+    quote:find("#anglerQuote").value,start:find("#anglerStart").value,
+    end:find("#anglerEnd").value,lead:find("#anglerLead").value,
+    booked:find("#anglerGuide").checked,guide:find("#anglerGuide").checked,
+    marine:find("#anglerMarine").checked,returnConfirmed:find("#anglerReturn").checked,
+    offlineReady:find("#anglerOffline").checked
   }
   resetFish()
   const token = fishRevision
@@ -392,7 +407,7 @@ find("#checkFish").onclick = async () => {
   find("#checkFish").disabled = false
   if (!result || result.blocked) {
     fishBody.textContent = result?.blocked ? "A route exclusion prevents a fishing recommendation." :
-      "Fishing check unavailable. Choose a bank, verify both requirements and retry."
+      "Fishing check unavailable. Choose an outing, enter all costs and verify the required conditions."
     return
   }
   const lines = backupLines(result)

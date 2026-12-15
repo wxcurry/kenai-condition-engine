@@ -179,7 +179,7 @@ only in its admission group. Fishing and overnight stays are excluded.
   Confirm a backup and keep operator instructions offline for all marine and
   overnight travel and flights. Include local rides in transfer time and cost. Clear the confirmations on each selection and recheck.
 
-#### Trail and bank outings
+#### Trails and fishing outings
 
 - Winter hikes cover a specified out-and-back segment. Allow less than half
   the visit for the outward leg. Show the turnaround limit before departure.
@@ -188,8 +188,14 @@ only in its admission group. Fishing and overnight stays are excluded.
 - Fishing is a separate same-day request at `/api/v1/fishing`. The selected
   location must match the reviewed water, species and method. Require both
   dated regulations and emergency-order sources plus current confirmation of
-  licenses, rules, open water and legal bank access. Include gear and license
-  costs. Never substitute fishing for a disrupted activity. A schedule match
+  licenses and rules. The reviewed fishery ID ends in the method. Require
+  dry legal access and open water for `_bank`. For `_ice` require a same-day
+  professional assessment of the exact route and a separate party safety plan.
+  No local assessment means no recommendation. For `_guided` and `_offshore`
+  require a licensed guide and a reserved boat with exact round-trip duration,
+  check-in, full quote, confirmed return and offline plan. Offshore also requires
+  marine, permit and federal checks. Include gear, stamps and license costs.
+  Never substitute fishing for a disrupted activity. A schedule match
   offers no assurance of legal permission, fish presence or safe conditions.
 - A named drop-in visit preserves its event ID and covers one date. Use a
   conservative latest arrival that leaves the full visit before closing.

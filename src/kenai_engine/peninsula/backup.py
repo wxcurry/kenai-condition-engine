@@ -43,6 +43,10 @@ class FishingRequest(BackupRequest):
     fishery: Name
     rules_confirmed: bool = False
     bank_confirmed: bool = False
+    ice_checked_on: date | None = None
+    ice_plan_confirmed: bool = False
+    guide_confirmed: bool = False
+    marine_confirmed: bool = False
 
 
 class PublicActivity(Contract):
@@ -127,10 +131,22 @@ def _checks(
             or c.fishery != request.fishery
         ):
             return ["Choose a reviewed water, species and method."]
-        if not request.rules_confirmed or not request.bank_confirmed:
-            return [
-                "Confirm licenses, current rules, emergency orders and safe open bank access today."
-            ]
+        if not request.rules_confirmed:
+            return ["Confirm licenses, current rules and emergency orders for this fishery."]
+        method = request.fishery.rsplit("_", 1)[-1]
+        if method == "bank":
+            if not request.bank_confirmed:
+                return ["Confirm legal access, stable dry bank and open water today."]
+        elif method == "ice":
+            if request.ice_checked_on != c.day or not request.ice_plan_confirmed:
+                return ["Confirm today’s professional ice check and your safety plan."]
+        elif method in {"guided", "offshore"}:
+            if c.journey != "boat" or c.admission != "reserved" or not request.guide_confirmed:
+                return ["Verify the licensed operator, launch and booked return."]
+            if method == "offshore" and not request.marine_confirmed:
+                return ["Confirm marine conditions, charter permits and federal rules."]
+        else:
+            return ["Choose a reviewed fishing method."]
     elif "fish" in c.category.casefold():
         return ["This activity depends on fishing."]
     checks = list(c.checks)
@@ -198,7 +214,7 @@ def _schedule(
     # A repeated local hour cannot be represented by the public clock alone.
     _instant(c.day, clock)
     reasons = {
-        "outing": "The bank outing fits your time and cost checks. Recheck rules before casting.",
+        "outing": "Time and cost fit. Recheck fishing rules and conditions.",
         "fishing": "This visit fits the return deadline and does not require fishing.",
         "place": "This visit avoids the closed place and fits the return deadline.",
         "entrance": "This route avoids the closed entrance and fits the return deadline.",

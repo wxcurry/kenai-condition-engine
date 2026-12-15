@@ -74,17 +74,34 @@ export async function checkBackup(record,trip,drive,savedId) {
   }
 }
 
-export async function checkFishing(record,drive) {
-  const {trip} = record
-  if (trip.exclude40 || trip.exclude41) return {blocked:true}
+export function fishingInputs(trip,drive) {
   const request = backupInputs(trip,drive)
   delete request.destination
   delete request.activity
-  if (!request.confirmed_activity || !drive.fishery || !drive.rules || !drive.bank) return null
+  if (!request.confirmed_activity || !drive.fishery || !drive.rules || drive.cost==="") return null
+  const method = drive.fishery.split("_").at(-1)
+  if (method==="bank" && drive.bank) request.bank_confirmed = true
+  else if (method==="ice" && drive.ice && drive.icePlan && trip.start) {
+    request.ice_checked_on = trip.start
+    request.ice_plan_confirmed = true
+  } else if (["guided","offshore"].includes(method) && drive.guide && request.booking_confirmed &&
+             request.return_confirmed && request.offline_plan_confirmed && request.party_quote_cents>0) {
+    request.guide_confirmed = true
+    if (method==="offshore") {
+      if (!drive.marine) return null
+      request.marine_confirmed = true
+    }
+  } else return null
+  return {...request,fishery:drive.fishery,rules_confirmed:true}
+}
+
+export async function checkFishing(record,drive) {
+  const {trip} = record
+  if (trip.exclude40 || trip.exclude41) return {blocked:true}
+  const request = fishingInputs(trip,drive)
+  if (!request) return null
   try {
-    const result = await projection(record,"fishing",{
-      ...request,fishery:drive.fishery,rules_confirmed:true,bank_confirmed:true
-    },AbortSignal.timeout(5000))
+    const result = await projection(record,"fishing",request,AbortSignal.timeout(5000))
     const checked = validateBackup(result,trip,Date.now())
     check(!checked.alternative || checked.alternative.activity_id===drive.activity)
     return checked

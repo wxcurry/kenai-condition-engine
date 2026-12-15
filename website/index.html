@@ -234,23 +234,44 @@
         <a href="#brief">Save with trip brief ↓</a>
       </details>
       <details id="fishTrip" hidden>
-        <summary>Plan a rainbow trout bank outing</summary>
+        <summary>Check a fishing outing</summary>
         <p>Separate from salmon predictions. Check today’s schedule and costs only. This sends your trip times, town, access needs, budget, selection and confirmations to the local engine for one check.</p>
         <label>Fishing location
           <select id="fishVisit">
-            <option value="">Choose a public bank</option>
+            <option value="">Choose a location and method</option>
             <option value="morgans_landing_fishing" data-fishery="morgans_landing_rainbow_bank" data-scope="Mainstem Kenai only. Verify reach markers, open bank and habitat limits. No tributaries. Rainbow trout only. Release all fish. One unbaited single-hook artificial lure. Dry stable bank only. No wading, salmon, boat or ice travel. Skip if frozen or uncertain. Includes $5 parking.">Sterling · Morgan’s Landing</option>
             <option value="johnson_lake_fishing" data-fishery="johnson_lake_rainbow_bank" data-scope="Johnson Lake State Recreation Area only. Verify open water from a legal shoreline. Stocking does not guarantee fish. Rainbow trout only. Release all fish. One unbaited single-hook artificial lure. Dry stable bank only. No wading, salmon, boat or ice travel. Skip if frozen or uncertain. Includes $5 parking.">Kasilof · Johnson Lake</option>
             <option value="crooked_creek_fishing" data-fishery="kasilof_mainstem_rainbow_bank" data-scope="Partial opening. Confirm day parking and legal dry bank with staff. Kasilof mainstem below Sterling Highway bridge only, outside the marked confluence. No tributaries, wading, ice or salmon. One unbaited single-hook artificial lure. Release trout immediately without removing them from the water. Includes $5 parking.">Kasilof · Crooked Creek recreation site</option>
+            <option value="stormy_lake_fishing_visit" data-fishery="stormy_rainbow_ice" data-scope="Stormy Lake day use, mile 36.9 Kenai Spur Highway. Rainbow trout only, release all. Include parking and safety equipment in cost. Confirm plowed access and an on-site professional assessment today. No vehicles on ice. Skip if uncertain.">Nikiski · Stormy Lake rainbow trout · Ice</option>
+            <option value="homer_spit_fishing_charter" data-fishery="homer_halibut_offshore" data-scope="Only a confirmed six-hour Good Time Charters halibut trip from Homer Small Boat Harbor in Area 3A. Verify slip, return, daylight, cancellation terms and all fees. Up to six people. Include required charter stamps in costs. No Wednesday outings.">Homer · Guided halibut charter · Offshore</option>
           </select>
         </label>
         <p id="fishScope" aria-live="polite"></p>
         <a href="https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf">Kenai River rules ↗</a>
         <a href="https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_peninsula.pdf">Peninsula lake and Kasilof rules ↗</a>
-        <a href="https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&amp;AreaID=5&amp;Year=2026">Emergency orders ↗</a>
-        <label>Round trip, gear and licenses for everyone ($), excluding parking<input id="fishCost" type="number" min="0" max="999999" step="0.01" required></label>
+        <a href="https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&amp;AreaID=5&amp;Year=2026">Northern Kenai orders ↗</a>
+        <a href="https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&amp;AreaID=8&amp;Year=2026">Southern Kenai orders ↗</a>
+        <a href="https://www.fisheries.noaa.gov/s3/2026-03/2026-charter-halibut-reg-faqs-akro.pdf">NOAA charter halibut rules ↗</a>
+        <label>Driving, gear, licenses and stamps for everyone ($), excluding costs listed separately<input id="fishCost" type="number" min="0" max="999999" step="0.01" required></label>
         <label><input id="fishRules" type="checkbox"> I checked licenses, regulations and emergency orders for this exact water, species, method and date.</label>
         <label><input id="fishBank" type="checkbox"> I verified both drives, weather, parking, legal access, stable dry bank and open water today. No closure or disruption applies.</label>
+        <fieldset id="iceFields" hidden>
+          <legend>Ice access today</legend>
+          <p>Kenai Scout has no live ice assessment. Skip this outing if any part of the route is uncertain.</p>
+          <label><input id="iceToday" type="checkbox"> A qualified local professional checked the exact access route and fishing area today and confirmed conditions for our party.</label>
+          <label><input id="icePlan" type="checkbox"> I verified weather, road access, parking, a companion, emergency equipment and an offline return plan.</label>
+        </fieldset>
+        <fieldset id="anglerBooking" hidden>
+          <legend>Confirmed fishing charter</legend>
+          <label>Full party quote with taxes, parking and fees ($)<input id="anglerQuote" type="number" min="0.01" step="0.01"></label>
+          <label>Boat departure (Alaska time)<input id="anglerStart" type="time"></label>
+          <label>Return to pickup point<input id="anglerEnd" type="time"></label>
+          <label>Check-in minutes before departure<input id="anglerLead" type="number" min="0" max="1440"></label>
+          <label><input id="anglerGuide" type="checkbox"> I confirmed the licensed guide, paid booking, exact departure point, weather, access, equipment and cancellation terms.</label>
+          <label id="marineField"><input id="anglerMarine" type="checkbox"> I checked marine conditions, charter permits, federal restrictions and stamp requirements with the captain.</label>
+          <label><input id="anglerReturn" type="checkbox"> I confirmed both drives, the boat return and any shuttle back to the starting point.</label>
+          <label><input id="anglerOffline" type="checkbox"> I saved an offline contingency plan.</label>
+        </fieldset>
         <button id="checkFish">Check fishing outing</button>
         <div role="status"></div>
       </details>
