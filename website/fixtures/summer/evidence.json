@@ -1,0 +1,223 @@
+{
+  "alaska_date": "2026-07-17",
+  "catch_prediction": null,
+  "decision": "information_only",
+  "expires_at": "2026-07-18T00:00:00Z",
+  "issued_at": "2026-07-17T18:00:00Z",
+  "mode": "synthetic",
+  "notice_count": 0,
+  "places": [
+    {
+      "current_access": "unknown",
+      "fishing_permission": "not_verified",
+      "id": "cooper_landing_upper_kenai",
+      "kind": "reach",
+      "name": "Cooper Landing / Upper Kenai",
+      "waters": {
+        "cooper_main": "Kenai mainstem below Kenai Lake outlet markers"
+      },
+      "weather": "unverified"
+    },
+    {
+      "current_access": "unknown",
+      "fishing_permission": "not_verified",
+      "id": "russian_river_confluence",
+      "kind": "reach",
+      "name": "Russian River Confluence",
+      "waters": {
+        "area_a": "Area A: Kenai mainstem between the powerline and lower ferry markers",
+        "area_b": "Area B: marked sanctuary, including the lowest Russian River",
+        "outside_ab": "Kenai mainstem outside marked Areas A and B (see map)",
+        "russian_above": "Russian River above the sanctuary marker to the marker below the falls"
+      },
+      "weather": "unverified"
+    },
+    {
+      "current_access": "unknown",
+      "fishing_permission": "not_verified",
+      "id": "middle_kenai_skilak_outlet",
+      "kind": "reach",
+      "name": "Skilak Lake Outlet / Middle Kenai",
+      "waters": {
+        "skilak_below": "Kenai mainstem below the Skilak outlet markers (not the lake)"
+      },
+      "weather": "unverified"
+    },
+    {
+      "current_access": "unknown",
+      "fishing_permission": "not_verified",
+      "id": "soldotna",
+      "kind": "reach",
+      "name": "Soldotna",
+      "waters": {
+        "soldotna_main": "Soldotna mainstem, not tributaries or special areas"
+      },
+      "weather": "unverified"
+    },
+    {
+      "current_access": "unknown",
+      "fishing_permission": "not_verified",
+      "id": "lower_kenai_tidewater",
+      "kind": "reach",
+      "name": "Lower Kenai / Tidewater",
+      "waters": {
+        "tidewater_main": "Tidewater mainstem below Moose River, outside special areas"
+      },
+      "weather": "unverified"
+    },
+    {
+      "current_access": "unknown",
+      "fishing_permission": "not_verified",
+      "id": "kenai_river_mouth",
+      "kind": "reach",
+      "name": "Kenai River Mouth",
+      "waters": {
+        "mouth_river": "River side of the mouth (not Cook Inlet or personal-use dipnetting)"
+      },
+      "weather": "unverified"
+    },
+    {
+      "current_access": "unknown",
+      "fishing_permission": "not_verified",
+      "id": "izaak_walton",
+      "kind": "navigation_only",
+      "name": "Izaak Walton State Recreation Site",
+      "waters": {
+        "izaak_walton_kenai": "Kenai River mainstem at the Moose River confluence (check marked boundaries)",
+        "izaak_walton_moose": "Moose River tributary at the confluence (check marked boundaries)"
+      },
+      "weather": "unverified"
+    },
+    {
+      "current_access": "unknown",
+      "fishing_permission": "not_verified",
+      "id": "morgans_landing",
+      "kind": "navigation_only",
+      "name": "Morgan's Landing State Recreation Area",
+      "waters": {
+        "morgans_landing_kenai": "Kenai River mainstem at Morgan's Landing"
+      },
+      "weather": "unverified"
+    },
+    {
+      "current_access": "unknown",
+      "fishing_permission": "not_verified",
+      "id": "funny_river_srs",
+      "kind": "navigation_only",
+      "name": "Funny River State Recreation Site",
+      "waters": {
+        "funny_river_srs_kenai": "Kenai River mainstem at the mouth of Funny River, not the tributary"
+      },
+      "weather": "unverified"
+    },
+    {
+      "current_access": "unknown",
+      "fishing_permission": "not_verified",
+      "id": "gilman_river_center",
+      "kind": "navigation_only",
+      "name": "Donald E. Gilman River Center",
+      "waters": {
+        "gilman_river_center_kenai": "Kenai River mainstem at the public bank access"
+      },
+      "weather": "unverified"
+    },
+    {
+      "current_access": "unknown",
+      "fishing_permission": "not_verified",
+      "id": "soldotna_creek_park",
+      "kind": "navigation_only",
+      "name": "Soldotna Creek Park",
+      "waters": {
+        "soldotna_creek_park_kenai": "Kenai River mainstem from the boardwalk, not Soldotna Creek"
+      },
+      "weather": "unverified"
+    },
+    {
+      "current_access": "unknown",
+      "fishing_permission": "not_verified",
+      "id": "visitor_center_boardwalk",
+      "kind": "navigation_only",
+      "name": "Soldotna Visitor Center boardwalk",
+      "waters": {
+        "visitor_center_boardwalk_kenai": "Kenai River mainstem by the Sterling Highway bridge"
+      },
+      "weather": "unverified"
+    },
+    {
+      "current_access": "unknown",
+      "fishing_permission": "not_verified",
+      "id": "centennial_park",
+      "kind": "navigation_only",
+      "name": "Centennial Park Campground",
+      "waters": {
+        "centennial_park_kenai": "Kenai River mainstem at the park; boats may travel elsewhere"
+      },
+      "weather": "unverified"
+    },
+    {
+      "current_access": "unknown",
+      "fishing_permission": "not_verified",
+      "id": "big_eddy",
+      "kind": "navigation_only",
+      "name": "Big Eddy Day Use Area",
+      "waters": {
+        "big_eddy_kenai": "Kenai River mainstem at Big Eddy"
+      },
+      "weather": "unverified"
+    },
+    {
+      "current_access": "unknown",
+      "fishing_permission": "not_verified",
+      "id": "pillars_launch",
+      "kind": "navigation_only",
+      "name": "The Pillars Boat Launch",
+      "waters": {
+        "pillars_launch_kenai": "Lower Kenai mainstem by boat; fishing destination not known from launch"
+      },
+      "weather": "unverified"
+    },
+    {
+      "current_access": "unknown",
+      "fishing_permission": "not_verified",
+      "id": "cunningham_park",
+      "kind": "navigation_only",
+      "name": "Cunningham Park",
+      "waters": {
+        "cunningham_park_kenai": "Lower Kenai River mainstem from the public bank, not Cook Inlet"
+      },
+      "weather": "unverified"
+    }
+  ],
+  "ranking": null,
+  "rule_check": "review_required",
+  "schema_version": "1.0.0",
+  "stations": [
+    {
+      "observation": {
+        "daily_count": 150,
+        "day": "2026-07-17"
+      },
+      "reach": "RM 19 sonar",
+      "river": "Kenai River",
+      "run_id": "420",
+      "source_url": "https://www.adfg.alaska.gov/sf/FishCounts/index.cfm?ADFG=main.displayResults&COUNTLOCATIONID=40&SPECIESID=420",
+      "state": "observed",
+      "station_id": "40",
+      "trend": "rising"
+    },
+    {
+      "observation": {
+        "daily_count": 0,
+        "day": "2026-07-16"
+      },
+      "reach": "RM 8 sonar",
+      "river": "Kasilof River",
+      "run_id": "420",
+      "source_url": "https://www.adfg.alaska.gov/sf/FishCounts/index.cfm?ADFG=main.displayResults&COUNTLOCATIONID=41&SPECIESID=420",
+      "state": "observed",
+      "station_id": "41",
+      "trend": "unavailable"
+    }
+  ],
+  "unresolved_orders": 0
+}

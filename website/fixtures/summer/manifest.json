@@ -1,0 +1,12 @@
+{
+  "bytes": 7035,
+  "engine_version": "0.1.0",
+  "expires_at": "2026-07-18T00:00:00+00:00",
+  "file": "evidence.json",
+  "issued_at": "2026-07-17T18:00:00+00:00",
+  "mode": "synthetic",
+  "policy": "peninsula-phase0-v1",
+  "release_id": "ea3897f4661b1bb9dca693c21fb6045bf33a55b635b5fed4b02600058ae4838d",
+  "schema_version": "1.0.0",
+  "sha256": "7ace04dfd32ed33ef2f64bf54ce128592623d2b61103ccab21d2ede726c754fd"
+}
