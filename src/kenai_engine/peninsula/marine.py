@@ -82,11 +82,18 @@ def segment_review(leg: Leg, start: datetime, end: datetime, review: Review) -> 
         (f for f in review.forecasts if f.zone == leg.zone and f.start < end and f.end > start),
         key=lambda f: f.start,
     )
-    fresh = [f for f in matches if f.issued <= review.as_of < f.expires]
+    current = [f for f in matches if f.issued <= review.as_of < f.expires]
+    fresh = [
+        f
+        for f in current
+        if any(v is not None for v in (f.wave_ft, f.period_seconds, f.wind_kt, f.gust_kt))
+    ]
     issues = []
     if not leg.zone:
         issues.append("unmatched_zone")
-    if len(matches) != len(fresh):
+    if len(current) != len(fresh):
+        issues.append("empty_period")
+    if len(matches) != len(current):
         issues.append("outside_issue_validity")
     cursor = start
     gaps = []
@@ -122,7 +129,7 @@ def segment_review(leg: Leg, start: datetime, end: datetime, review: Review) -> 
 def compare(review: Review) -> dict:
     results = []
     for route in review.routes:
-        row = route.model_dump(exclude={"legs", "earliest", "latest"})
+        row = route.model_dump(exclude={"legs"})
         segments = []
         if route.status == "reviewed":
             # Accumulate elapsed time in UTC even across a daylight saving boundary.

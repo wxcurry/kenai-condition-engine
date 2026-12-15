@@ -115,3 +115,13 @@ def test_private_cli_and_strict_inputs():
     ]:
         with pytest.raises(ValueError):
             review(data | invalid)
+
+
+def test_empty_period_does_not_close_an_offshore_gap():
+    data = request()
+    data["forecasts"][3]["wave_ft"] = None
+    route = review(data)["routes"][0]
+    assert route["earliest"].isoformat() == at(0)
+    outer = route["segments"][1]
+    assert {"forecast_gap", "empty_period"} <= set(outer["issues"])
+    assert outer["reported_ranges"]["wave_ft"] == [3, 3]
