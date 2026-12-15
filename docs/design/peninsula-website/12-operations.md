@@ -65,3 +65,14 @@ Monitor source lag and error rate by scope, observation age, approval backlog, p
 | Business dispute or bad price | Remove affected offer from comparisons | Verify rate basis and correct affected quotes. Keep unrelated listings available |
 
 Define recovery objectives by class before launch. Target immediate suppression of critical claims, restoration of basic public reading from the prior valid bundle within one hour and restoration of private records under an approved recovery agreement. Rehearse failures before peak season. Review operational burden, correction history and unmaintained pages after each season.
+
+### Read-only synthetic restore drill
+
+Retain the trusted directory name printed by the engine handoff command separately
+from the transfer. Copy the full bundle, including schemas, into a fresh staging
+directory. From the engine root run
+`python -m kenai_engine.peninsula.inspect_handoff STAGING TRUSTED_ID`.
+The ID is the original 64-character directory name. The command checks the tree
+and reports byte count and scenario release IDs without regenerating artifacts.
+Reject a mismatch, restore a verified copy, then test the browser pins separately.
+A digest from the recipient's copy alone does not verify the transfer.
