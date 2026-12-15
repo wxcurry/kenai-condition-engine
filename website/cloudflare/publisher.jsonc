@@ -1,0 +1,10 @@
+{
+  "name": "kenai-scout-publish",
+  "main": "publish.mjs",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {"enabled": false},
+  "vars": {"UPLOAD_URL": "https://kenai-scout-publish.wxcurry.workers.dev/current"},
+  "kv_namespaces": [{"binding": "RELEASES", "id": "local"}]
+}

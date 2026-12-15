@@ -156,3 +156,29 @@ Hide expired values even if the rest of the release is still current. Use the
 dated high and low predictions only at Kenai City Pier, relative to MLLW.
 A null pier block means no checked prediction is available. Do not transfer
 the timing to Kasilof or upriver, or use either layer to infer safe passage.
+
+## Hosted planner export 2.0.0
+
+The HTTPS planner accepts only the hosted `public` envelope. Loopback retains
+the 1.0.0 `local_research` envelope. Pages and Android v1 have no migration.
+These formats coexist. Do not convert archived responses between modes.
+
+`python -m kenai_engine.peninsula.public OUTPUT` uses the [approved source
+subset](phase-0.md#r04--hosted-planner-publication-scope) in a disposable
+workspace. It verifies the archive twice and builds a field-limited release.
+The single KV value contains browser readings, issue and deadline timestamps
+in epoch seconds, and server-only historical counts indexed by station and
+date. The browser receives the readings alone. A null order check means
+unavailable. A missing day stays missing. No private saved inputs enter
+the publication job. The first gauge, pier, report or Alaska midnight
+deadline withdraws the comparison.
+
+The hourly publisher runs on main with read-only repository permission
+and one dedicated upload credential. Set the repository variable
+`KENAI_PLANNER_ENABLED` to `false` to pause. The separate upload Worker
+validates the pair before writing one current value. KV propagation can
+temporarily expose an earlier valid pair. Every comparison must specify its
+own release ID. Reject mismatches and refresh. Keep the previous pair for
+operator review only until its original deadline. Never reinstate a stale
+pair or roll back a known restriction. To restore service after a failure,
+rerun the workflow with a new verified issue.

@@ -68,7 +68,7 @@ from kenai_engine.utils.time import utc_now
 LOGGER = logging.getLogger(__name__)
 
 
-def fetch(settings: Settings) -> None:
+def fetch(settings: Settings, *, only: frozenset[str] | None = None) -> None:
     """Fetch production source payloads and store raw snapshots."""
 
     settings.raw_dir.mkdir(parents=True, exist_ok=True)
@@ -91,6 +91,8 @@ def fetch(settings: Settings) -> None:
         if today.month in {6, 7, 8}:
             adapters.append(KasilofCountsAdapter(settings, today.year))
         for adapter in adapters:
+            if only is not None and adapter.source_name not in only:
+                continue
             checked_at = utc_now().isoformat()
             try:
                 snapshot = adapter.fetch()
