@@ -43,18 +43,28 @@ time as needed. Only sport bank fishing for sockeye has decision coverage.
   remain unknown. A measured zero stays zero. Check the last shared date before
   comparing counters. Pier predictions are specific to Kenai City Pier.
 - **History** shows prior passage on the trip start's month and day. Select a
-  river for the monitoring window, years, gaps and complete seasons. The
+  river for a seven-day chart of observed counts and historical medians.
+  Each chart has its own scale. Text labels give counts, sample years and gaps.
+  Only matching dates have observations, including measured zeros. The
   seven-day table shows only exact dated observations. Forecasts stay withheld.
 - **Explore fishing dates** compares 1–31 day trips within up to 62 days in one
-  calendar year, this year or next. Enter the minimum daily count, required
+  calendar year, this year or next. Protected dates survive temporary range
+  edits within the same itinerary. Changing the trip dates resets the search. Enter the minimum daily count, required
   days and fixed bookings. Inspect the matching and complete years for each
   station. Only the comparison dates, excluded days and thresholds go to the
   local engine. Changing the comparison leaves the original itinerary intact.
-- **Trip time and budget** uses your estimates. The shorter of available hours
+- **Worth the drive** uses your estimates. Open the time strip for a quick
+  estimate or choose **Estimate each river separately**. Enter each round trip,
+  optional total with delays, outbound minutes, party cost and optional upper
+  cost. Exclude a route for a known constraint. Only the selected rivers enter
+  the comparison. Blank estimates stay unknown. An estimated window needs
+  outbound time and enough minutes with delays. Blocked options show no window.
+  Route inputs stay in the browser and any private briefs you save. The shorter of available hours
   and the elapsed Alaska time to return limits the outing. Deduct round-trip
   travel and buffer. Overnight, skipped or repeated clock times need another choice.
 - **Bank access** maps facility references to named waters. Review notices,
   exact waters, current rules, entrances, weather and travel before departure.
+  The selected location’s weather notices also appear above the time budget.
   A gauge or source check cannot verify safety, permission or a step-free path.
   The Kasilof has no verified access point in this pilot.
 
@@ -71,6 +81,13 @@ consecutive releases while running. Other pairs prompt a manual review.
 Enable the offline reader to reopen dated local briefs after navigation fails.
 It never caches the live feed. A text download works without browser storage.
 Clearing site data removes the reader and saves.
+
+In **Trip brief**, choose **Set a recheck reminder** to download a calendar
+event for a future Alaska time. On the start date it must precede any
+departure or return time you entered. Import it and check your calendar’s alert
+settings. The calendar controls delivery and sync. The file omits the
+itinerary, saved inputs and source readings. Change imported events manually
+after trip edits. The planner never sends an outbound alert.
 
 ## Local snapshot preview
 

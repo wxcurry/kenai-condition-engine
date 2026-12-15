@@ -13,10 +13,11 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}button,summary{padd
 <main><h1>Saved trips · Offline</h1>
 <p>Dated fishing briefs only. No live weather, access or fishing checks. Reconnect and refresh before planning.</p>
 <a href="">Retry online</a>
-<p id="status">No saved copies available.</p><div id="list"></div></main>
+<p id="status" role="status">No saved copies available.</p><div id="list"></div></main>
 <script>
 try {
   const list = document.querySelector("#list")
+  const status = document.querySelector("#status")
   for (const key of Object.keys(localStorage).filter(k => k.startsWith("kenai.fishing.v1.")).sort().reverse()) {
     const row = document.createElement("details")
     const title = document.createElement("summary")
@@ -26,15 +27,21 @@ try {
       const copy = JSON.parse(localStorage.getItem(key))
       if (typeof copy.text !== "string") throw Error()
       title.textContent = "Fishing · " + copy.date + " · Saved " + copy.saved
-      if (Date.now() >= Date.parse(copy.expires)) title.textContent += " · Expired readings"
+      if (!(Date.now() < Date.parse(copy.expires))) title.textContent += " · Expired readings"
       body.textContent = copy.text
     } catch { title.textContent = "Unreadable copy" }
     remove.textContent = "Delete local copy"
-    remove.onclick = () => { localStorage.removeItem(key); row.remove() }
+    remove.onclick = () => {
+      try {
+        localStorage.removeItem(key)
+        row.remove()
+        status.textContent = list.childElementCount ? "Local copy deleted." : "No saved copies available."
+      } catch { status.textContent = "Unable to delete this copy." }
+    }
     row.append(title, body, remove)
     list.append(row)
   }
-  if (list.childElementCount) document.querySelector("#status").remove()
+  if (list.childElementCount) status.textContent = ""
 } catch { document.querySelector("#status").textContent = "Browser storage unavailable." }
 </script>`, {headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store"}})))
 })

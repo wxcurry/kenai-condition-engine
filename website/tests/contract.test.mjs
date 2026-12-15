@@ -1,9 +1,10 @@
+import {routeEstimates,passageWeek} from "../src/trip.mjs"
 import assert from "node:assert/strict"
 import {readFile} from "node:fs/promises"
 import test from "node:test"
 
 import {readEvidence,readPilot,scenarios} from "../scripts/fixtures.mjs"
-import {validate,validateLive,validUntil} from "../src/contract.mjs"
+import {validate,validateEvents,validateLive,validUntil} from "../src/contract.mjs"
 import {notices,vacationPeriods} from "../src/pilot.mjs"
 import {knownSelection,passageComparison,readings,savedDifference,savedTime} from "../src/brief.mjs"
 
@@ -186,4 +187,65 @@ test("fictional costs and times remain confined to the test handoff", async () =
   assert.deepEqual(record.planning.presets[1].options.map(o=>o.usable_minutes),[190,150])
   assert.equal(record.planning.presets[0].options[1].state,"blocked")
   assert.throws(()=>validateLive({...record,schema_version:"1.0.0"},Date.parse(record.data.issued_at)))
+})
+
+test("browser time limits and blockers agree with all engine outing presets",async()=>{
+  const {planning,data} = await readPilot("summer",read)
+  for (const {request,options} of planning.presets) {
+    const trip = {...request,routes:"separate",budget:String(request.budget_cents/100)}
+    for (const row of request.estimates) {
+      trip["travel"+row.station_id] = String(row.travel_minutes)
+      trip["cost"+row.station_id] = String(row.cost_cents/100)
+    }
+    const results = routeEstimates(trip,data)
+    assert.deepEqual(results.map(r=>r.low), options.map(o=>o.usable_minutes))
+    assert.deepEqual(results.map(r=>r.state==="Blocked"),options.map(o=>o.state==="blocked"))
+  }
+})
+
+test("station weeks keep measured zero, gaps and future history distinct",async()=>{
+  const {planning:{calendar},data} = await readPilot("summer",read)
+  const river = data.stations[1]
+  const rows = passageWeek(calendar,river,"2026-07-16")
+  assert.equal(rows.length,7)
+  assert.equal(rows[0].observed,0)
+  assert.equal(rows[1].observed,null)
+  const next = passageWeek(calendar,river,"2027-07-16")
+  assert.equal(next[0].observed,null)
+  assert.ok(rows[0].median>0)
+  assert.equal(next[0].median,rows[0].median)
+  assert.equal(passageWeek(calendar,river,"2028-07-16")[0].median,null)
+})
+
+test("reject invalid history samples and unverified forecast intervals",async()=>{
+  const {data,planning,context,release} = await readPilot("summer",read)
+  for (const corrupt of [
+    s=>s.forecast[0].day=s.forecast[1].day,
+    s=>s.forecast[0].state="observed",
+    s=>s.days.find(d=>d.history).history.median=-1,
+    s=>s.days.find(d=>d.history).history.years.fill(2023),
+    s=>s.days.find(d=>d.history).history.sample_size=0
+  ]) {
+    const edited = structuredClone(planning)
+    corrupt(edited.calendar.stations[0])
+    assert.throws(()=>validate(data,context,edited,{release_id:release}))
+  }
+})
+
+test("change notices identify the station, run and source and reject broken scopes",async()=>{
+  const current = await readPilot("advisory",read)
+  current.cautions = notices(current.context)
+  const events = current.delta.events
+  const event = {...events[0],event_id:"a".repeat(64),reason:"count_revised",action:"Check revision",
+    station_id:"41",run_id:"420"}
+  events.push(event,{...events[0],event_id:"b".repeat(64),reason:"stage_changed",
+    sources:["kasilof_usgs"],action:"Review gauge"})
+  validateEvents(events,current.data)
+  const diff = savedDifference({release:current.delta.previous_release_id,
+    readings:readings(current.data)},current)
+  assert.match(diff,/Kasilof River · Station 41 · Run 420 · Check revision/)
+  assert.match(diff,/KASILOF USGS · Review gauge/)
+  assert.throws(()=>validateEvents([...events,event],current.data))
+  assert.throws(()=>validateEvents([{...event,run_id:"419"}],current.data))
+  assert.throws(()=>validateEvents([{...event,station_id:null}],current.data))
 })

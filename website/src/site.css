@@ -48,7 +48,8 @@ body{background:white}
 #expiry{color:#84331e}
 #place,#water{display:block;max-width:100%}
 #estimate,#checks,#forecast,#tide:not(:empty){background:#f7f0ea;border-radius:10px;padding:16px;margin:18px 0}
-#alerts{border-color:#a63c1e;margin-top:12px;background:#fce0cf}
+#localWarnings{padding:16px;border-left:4px solid var(--red);overflow-wrap:anywhere}
+#localWarnings,#alerts{border-color:#a63c1e;margin-top:12px;background:#fce0cf}
 .map-scroll{overflow-x:auto}
 #map{position:relative;min-width:930px;height:465px;background-color:#e5f1ed;background-image:linear-gradient(#17685c20 1px,transparent 1px),linear-gradient(90deg,#17685c20 1px,transparent 1px);background-size:38px 38px}
 #map button{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;padding:0;margin:0;background:#762611}
@@ -56,7 +57,7 @@ body{background:white}
 #legend button{background:#f7f0ea;color:#191512;margin:0;text-align:left;height:auto;padding:12px}
 #legend button[aria-pressed=true],#map button[aria-pressed=true]{color:white;background:#a63c1e}
 #checks,#sources,#alerts,#estimate,#cards,#vacation,#forecast{overflow-wrap:anywhere}
-#cards details[open]{max-height:32rem;overflow:auto}
+#cards details details[open]{max-height:32rem;overflow:auto}
 #library details p{white-space:pre-line}
 #alerts a{display:inline-block;margin:6px}
 #alerts summary{color:#673314}
@@ -160,3 +161,17 @@ dialog::backdrop{background:#21120988}
 #bookings label{display:flex;align-items:center;gap:6px;padding:9px 0}
 #bookings input{width:20px;height:20px;margin:0}
 #windowStatus{font-weight:650}
+#drive .fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,136px),1fr));margin:12px 0}
+#drive fieldset{margin:12px 0 0;border:1px solid #c8afa3;border-radius:10px;min-width:0;background:#fffaf8}
+#drive legend{font:24px Georgia;padding:0 6px}
+#estimate h3{font-size:23px}
+#estimate article{padding:12px;margin:12px 0}
+#estimate article[data-blocked]{border-color:#822b15;background:#fff5f1}
+#estimate article b{color:#822b15}
+.passage{margin:16px 0;font-size:15px;font-variant-numeric:tabular-nums}
+.passage figcaption{font-weight:bold}
+.passage>div{padding:10px 0;border-top:1px solid #ddd3cd}
+.passage span{display:block;height:6px;border-radius:3px;background:#10615b;margin:3px 0 6px}
+.passage>div>div:nth-of-type(2) span{background:var(--red)}
+#routes label:last-child{grid-column:1/-1}
+#routes .fields{align-items:end}

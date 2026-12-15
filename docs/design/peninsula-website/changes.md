@@ -39,6 +39,12 @@ restores advisory text as current evidence. If no water was chosen, retain
 all water changes for that place. Earlier text-only copies keep the full
 change list. Saving edits creates another dated copy.
 
+Reopening a saved trip repeats the applicable change actions above the planner.
+Station actions name the river, station and run. Water actions name the selected
+location and affected waters. Source changes identify the feeds to inspect.
+A duplicate event ID or mismatched station and run invalidates the incoming
+live comparison. Unavailable or invalid expiry dates are treated as expired.
+
 The CLI and exported refresh example also supply the two validated planning
 companions via `plans=(before_plan, after_plan)`. This adds gauge readings
 and coverage by source, pier tide changes by source and historical range

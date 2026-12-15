@@ -31,6 +31,20 @@ export function decode(bytes) {
   return JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes))
 }
 
+function validateHistory(sample,years,minimumYears) {
+  if (sample===null) return
+  const covered = [...sample.years,...sample.missing_years]
+  check(sample.sample_size===sample.years.length && sample.sample_size>0 &&
+    covered.length===years.length && years.every(y=>covered.includes(y)))
+  const {minimum,median,maximum} = sample
+  if (sample.sample_size < minimumYears) {
+    check(minimum===null && median===null && maximum===null)
+  } else {
+    check(Number.isSafeInteger(minimum) && Number.isSafeInteger(maximum) &&
+      Number.isFinite(median) && minimum>=0 && minimum<=median && median<=maximum)
+  }
+}
+
 export function validate(data, context, planning, manifest) {
   for (const item of [context, planning, ...planning.presets]) {
     check(item.mode === data.mode && item.schema_version === "1.0.0" &&
@@ -67,15 +81,21 @@ export function validate(data, context, planning, manifest) {
   }
   check(!facilities.size && Object.keys(planning.conditions.navigation).length === 10)
   const calendar = planning.calendar
+  const year = Number(data.alaska_date.slice(0,4))
+  check(calendar.minimum_years===3 && calendar.prior_years.length===4 &&
+    calendar.prior_years.every((y,i)=>y===year-4+i))
   const observedDays = []
   for (const s of data.stations) {
     const rows = calendar.stations.filter(r => r.station_id === s.station_id && r.run_id === s.run_id)
     check(rows.length === 1 && rows[0].forecast.length === 7 &&
-      rows[0].forecast.every(d => d.predicted_count === null))
+      rows[0].forecast.every((d,i) => d.predicted_count === null &&
+        ["off_season","unapproved"].includes(d.state) &&
+        Date.parse(d.day)===Date.parse(data.alaska_date)+(i+1)*86400000))
     const days = rows[0].days
     check(days.every((d,i) => (!i || d.day > days[i-1].day) &&
       (d.state === "observed" ? Number.isSafeInteger(d.daily_count) && d.daily_count >= 0 &&
         d.day <= data.alaska_date : d.daily_count === null)))
+    for (const d of days) validateHistory(d.history,calendar.prior_years,calendar.minimum_years)
     const observed = days.filter(d => d.daily_count !== null)
     observedDays.push(observed.map(d=>d.day))
     const latest = observed.at(-1)
@@ -114,6 +134,22 @@ export function validUntil({data,planning}) {
     ...[pier?.next_high,pier?.next_low].filter(Boolean).map(t=>Date.parse(t.predicted_at)))
 }
 
+export function validateEvents(events, data) {
+  const identifier = id=>typeof id==="string" && /^[a-z][a-z0-9_]{0,99}$/.test(id)
+  const ids = new Set()
+  for (const event of events) {
+    check(/^[a-f0-9]{64}$/.test(event.event_id) && !ids.has(event.event_id) &&
+      identifier(event.reason) && typeof event.action==="string" && event.action.trim() &&
+      event.places.every(identifier) && event.sources.every(identifier) &&
+      event.waters.every(w=>identifier(w.place_id) && identifier(w.water_id)))
+    ids.add(event.event_id)
+    const stationEvent = ["count_revised","count_advanced","count_regressed",
+      "station_coverage_changed","trend_changed","history_changed"].includes(event.reason)
+    check(stationEvent ? data.stations.some(s=>s.station_id===event.station_id && s.run_id===event.run_id)
+      : event.station_id===null && event.run_id===null)
+  }
+}
+
 export function validateLive(record, now = Date.now()) {
   const {release,data,context,planning,delta} = record
   check(record.schema_version === "1.0.0" && /^[a-f0-9]{64}$/.test(release) &&
@@ -143,6 +179,7 @@ export function validateLive(record, now = Date.now()) {
       if (event) check(event.station_id===pier.station_id && event.tide_type===kind && Number.isFinite(event.height_ft))
   }
   if (delta !== null) {
+    validateEvents(delta.events,data)
     check(delta.schema_version==="1.0.0" && delta.mode===data.mode && delta.release_id===release &&
       /^[a-f0-9]{64}$/.test(delta.previous_release_id) && delta.previous_release_id!==release &&
       Date.parse(delta.previous_issued_at) < Date.parse(data.issued_at) &&

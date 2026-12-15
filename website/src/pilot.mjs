@@ -1,4 +1,4 @@
-import {passageHistory,week} from "./trip.mjs"
+import {passageHistory,passageWeek,week} from "./trip.mjs"
 import {savedTime} from "./brief.mjs"
 import {compareDates} from "./contract.mjs"
 
@@ -46,6 +46,37 @@ export function gauge(g) {
     ? g.feet + " ft at " + savedTime(g.observed_at) + " · Expires " + savedTime(g.expires_at) : label(g.state))
 }
 
+function passageChart(calendar,station,start) {
+  const rows = passageWeek(calendar,station,start)
+  const box = element("figure")
+  box.className = "passage"
+  box.append(element("figcaption",station.river+" · Seven days from "+start))
+  const scale = Math.max(1,...rows.flatMap(row=>[row.observed,row.median]))
+  if (rows.every(row=>row.observed===null && row.median===null)) {
+    box.append(paragraph("No observations or supported medians for this week. See monitoring dates above."))
+    return box
+  }
+  box.append(paragraph("Daily passage and prior-year medians for the same month and day. Missing values are unknown."))
+  for (const row of rows) {
+    const day = element("div")
+    day.append(element("b",row.date))
+    for (const [name,value] of [["Observed",row.observed],["Median",row.median]]) {
+      const line = element("div",name+" · "+(value===null ? "Unavailable" : value.toLocaleString("en-US")+" fish"))
+      if (value!==null) {
+        const bar = element("span")
+        bar.setAttribute("aria-hidden","true")
+        bar.style.width = value/scale*100+"%"
+        line.append(bar)
+      }
+      day.append(line)
+    }
+    if (row.years.length) day.append(element("div","Years · "+row.years.join(", ")+
+      (row.missing.length ? " · Missing "+row.missing.join(", ") : "")))
+    box.append(day)
+  }
+  return box
+}
+
 export function stationDetails(series, row, plan, start) {
   const calendar = plan.calendar.stations.find(s=>s.station_id === row.station_id)
   const trend = calendar.observed_trend
@@ -57,6 +88,7 @@ export function stationDetails(series, row, plan, start) {
     Object.entries(calendar.excluded_seasons).map(([y,r])=>y + " " + label(r)).join(", ")))
   series.append(paragraph("Monitoring window · " + calendar.days[0].day + " to " + calendar.days.at(-1).day),
     paragraph("Historical passage for " + start + " · " + passageHistory(plan.calendar,row,start)))
+  series.append(passageChart(plan.calendar,row,start))
   const history = element("details")
   history.append(element("summary","Daily history and gaps"))
   for (const d of calendar.days) {
@@ -89,8 +121,26 @@ export function renderPilot(record) {
   for (const order of c.unresolved_orders ?? []) {
     if (order.source_url) alerts.append(link("Review ADF&G notice ↗",order.source_url)," ")
   }
-  find("#estimate").replaceChildren(element("b","Trip time and budget"),
+  const estimate = find("#estimate")
+  estimate.replaceChildren(element("b","Worth the drive"),
     paragraph("Use your own time and cost estimates. Check each route and water before leaving."))
+  if (record.cautions.length) {
+    const warning = element("a","Review fishing notices before comparing")
+    warning.href = "#alerts"
+    estimate.append(warning,element("br"))
+  }
+  if (!record.routes.length) {
+    const edit = element("a","Compare time and costs by river")
+    edit.href = "#drive"
+    estimate.append(edit)
+  }
+  for (const route of record.routes) {
+    const card = element("article")
+    card.toggleAttribute("data-blocked",route.blocks.length>0)
+    card.append(element("h3",route.river),element("b",route.state),
+      ...[...route.blocks,...route.facts,...route.checks].map(paragraph))
+    estimate.append(card)
+  }
   const methods = find("#sources")
   methods.replaceChildren(paragraph(p.calendar.methods),paragraph(p.calendar.limitation))
   for (const o of c.reviewed_notices ?? []) methods.append(paragraph("Reviewed regional notice · " + o.title))
@@ -240,13 +290,25 @@ export function scope(record, place, water) {
   const point = c.point_checks[place.id]
   const w = c.waters.find(row=>row.place_id === place.id && row.water_id === water)
   const ref = c.access_references.find(row=>row.place_id === place.id && row.water_id === water)
+  const weather = (point?.notices ?? []).map(n=>[
+    n.title,label(n.status),n.area,n.effective && "From "+n.effective,
+    n.expires && "Until "+n.expires,n.reason
+  ].filter(Boolean).join(" · "))
+  const local = find("#localWarnings")
+  local.hidden = !weather.length
+  local.replaceChildren()
+  if (weather.length) {
+    const review = element("a","Check the selected location and water")
+    review.href = "#access"
+    local.append(element("b","Weather notices · "+place.name),...weather.map(paragraph),review)
+  }
   const lines = [
     pin ? "Navigation only · " + pin.lat + ", " + pin.lon : "Reach only · No facility pin",
     "Point weather · " + (point?.verified ? "Checked" : "Unverified") +
-      " · " + (point?.checked_at ?? "No check time"),
-    ...(point?.notices ?? []).map(n=>n.title + " · " + label(n.status)),
+      " · " + (point?.checked_at ? savedTime(point.checked_at) : "No check time"),
+    ...weather,
     ...(w ? ["Orders · " + label(w.orders_check_status) + " · Checked " +
-      (w.checked_at ?? "unknown") + " · Unmatched notices " + w.unmatched,
+      (savedTime(w.checked_at)) + " · Unmatched notices " + w.unmatched,
       ...w.orders.map(o=>o.title + " · " + o.summary)] :
       [water ? "Order check unavailable for this water." : "No exact water check selected."]),
     ...(ref ? [ref.guide_year + " guide · " + ref.documented.join(", ") +
@@ -262,6 +324,7 @@ export function scope(record, place, water) {
 }
 
 // Only the dates and historical passage criteria go to the same loopback engine.
+const reservedDates = new Set()
 function setupDates(record) {
   const form = find("#windows")
   const fields = form.elements
@@ -271,6 +334,7 @@ function setupDates(record) {
   const year = Number(record.data.alaska_date.slice(0,4))
   const tripDates = [year,record.trip.start,record.trip.end].join("/")
   const draft = form.dataset.trip === tripDates ? new FormData(form) : null
+  if (!draft) reservedDates.clear()
   form.dataset.trip = tripDates
   find("#windowLimit").textContent = "Choose up to 62 days within " + year + " or " + (year+1) +
     ". The engine checks each possible start. Only these dates and thresholds go to the local engine."
@@ -283,9 +347,8 @@ function setupDates(record) {
   fields.end.value = draft?.get("end") ?? (record.trip.end || record.trip.start)
   let revision = 0
   const span = () => 1 + (fields.end.valueAsNumber-fields.start.valueAsNumber)/86400000
-  function datesChanged(values) {
+  function datesChanged(preserveLength = false) {
     const days = span()
-    const reserved = new Set(values?.getAll("unavailable"))
     fields.end.min = fields.start.value || year+"-01-01"
     bookings.replaceChildren()
     if (!(days>=1 && days<=62) || fields.start.value.slice(0,4)!==fields.end.value.slice(0,4)) {
@@ -293,7 +356,7 @@ function setupDates(record) {
       return
     }
     fields.length_days.max = Math.min(days,31)
-    fields.length_days.value = Math.min(days,31)
+    if (!preserveLength) fields.length_days.value = Math.min(days,31)
     for (let i=0;i<days;i++) {
       const date = new Date(fields.start.valueAsNumber+i*86400000).toISOString().slice(0,10)
       const label = element("label")
@@ -301,14 +364,14 @@ function setupDates(record) {
       input.type = "checkbox"
       input.name = "unavailable"
       input.value = date
-      input.checked = reserved.has(date)
+      input.checked = reservedDates.has(date)
       label.append(input,date)
       bookings.append(label)
     }
   }
   status.textContent = draft && results.childElementCount ? "Readings updated. Compare dates again." : ""
   results.replaceChildren()
-  datesChanged(draft)
+  datesChanged()
   if (draft) {
     for (const name of ["minimum_count","minimum_days","length_days"])
       fields[name].value = draft.get(name)
@@ -317,7 +380,11 @@ function setupDates(record) {
     revision++
     results.replaceChildren()
     status.textContent = ""
-    if ([fields.start,fields.end].includes(event.target)) datesChanged(new FormData(form))
+    if (event.target.name==="unavailable") {
+      if (event.target.checked) reservedDates.add(event.target.value)
+      else reservedDates.delete(event.target.value)
+    }
+    if ([fields.start,fields.end].includes(event.target)) datesChanged(true)
   }
   form.onsubmit = async function submit(event) {
     event.preventDefault()

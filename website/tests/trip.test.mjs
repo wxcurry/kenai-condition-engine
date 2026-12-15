@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 import {changes, shareURL} from "../src/brief.mjs"
-import {budget, describeTrip, passageHistory, week} from "../src/trip.mjs"
+import {budget, reminder, routeEstimates, describeTrip, passageHistory, week} from "../src/trip.mjs"
 
 const data = {alaska_date:"2026-07-17"}
 const trip = {activity:"bank", start:data.alaska_date, origin:"Soldotna", hours:"4"}
@@ -81,4 +81,55 @@ test("public preview uses an allowlist and comparison shows only changed rows", 
   assert.doesNotMatch(url, /private|saved/)
   assert.doesNotMatch(url, /example=|winter/)
   assert.deepEqual(changes(["zero","missing"],["zero","failed"]), ["missing → failed"])
+})
+
+const rivers = {...data,stations:[{station_id:"40",river:"Kenai"},{station_id:"41",river:"Kasilof"}]}
+const separate = {...trip,routes:"separate",destination:"both",departure:"12:00",deadline:"16:00",
+  minimum:"90",travel40:"60",longest40:"180",outbound40:"25",cost40:"0",upper40:"25",budget:"20"}
+
+test("missing route assumptions never borrow another river or the quick estimate",()=>{
+  const [kenai,kasilof] = routeEstimates({...separate,travel:"10",cost:"45"},rivers)
+  assert.deepEqual([kenai.low,kenai.high],[60,180])
+  assert.match(kenai.checks.join(" "),/Upper cost.*Delays/)
+  assert.doesNotMatch(kenai.facts.join(" "),/window/)
+  assert.equal(kasilof.low,null)
+  assert.match(kasilof.checks.join(" "),/Cost unknown/)
+  assert.equal(kasilof.state,"Planning only")
+})
+
+test("delayed return caps the fishing window and exclusions suppress it",()=>{
+  const options = patch=>routeEstimates({...separate,longest40:"90",destination:"40",...patch},rivers)
+  assert.equal(options().length,1)
+  assert.match(options()[0].facts.join(" "),/12:25 PM AKDT to 2:55 PM AKDT/)
+  for (const patch of [{exclude40:"Road"},{minimum:"181"},{cost40:"21"},{deadline:"10:00"}]) {
+    const result = options(patch)[0]
+    assert.equal(result.state,"Blocked")
+    assert.doesNotMatch(result.facts.join(" "),/window/)
+  }
+  assert.equal(options({activity:"boat"})[0].state,"Unavailable")
+  assert.equal(options({end:"2026-07-19"})[0].low,null)
+})
+
+test("private calendar rechecks convert Alaska times without sharing itinerary details",()=>{
+  const now = Date.parse("2026-01-01T12:00Z")
+  const plan = {...separate,start:"2026-12-14",access:"Toilets"}
+  const file = reminder(plan,"2026-07-17T20:45",now)
+  assert.match(file,/DTSTART:20260718T044500Z\r\n/)
+  assert.match(file,/TRIGGER:PT0M/)
+  assert.doesNotMatch(file,/Soldotna|Toilets|20261214|travel40|budget|bank/)
+  assert.ok(file.split("\r\n").every(line=>line.length<=75))
+  assert.match(reminder(plan,"2026-12-14T09:30",now),/DTSTART:20261214T183000Z/)
+  for (const value of ["2025-12-31T12:00","2026-12-15T12:00","2026-12-14T12:00",
+    "2026-03-08T02:15","2026-11-01T01:15","bad"]) assert.throws(()=>reminder(plan,value,now))
+})
+
+test("a same-day reminder respects the return deadline even without a departure",()=>{
+  const now = Date.parse("2026-01-01T00:00Z")
+  const plan = {...trip,departure:"",deadline:"13:00"}
+  assert.match(reminder(plan,trip.start+"T12:59",now),/BEGIN:VEVENT/)
+  for (const time of ["13:00","14:00"]) {
+    assert.throws(()=>reminder(plan,trip.start+"T"+time,now),/return/)
+  }
+  assert.throws(()=>reminder({...plan,departure:"15:00"},trip.start+"T14:00",now),/return/)
+  assert.throws(()=>reminder(plan,"2026-02-30T10:00",now))
 })

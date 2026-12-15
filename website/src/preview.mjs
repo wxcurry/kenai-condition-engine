@@ -2,7 +2,7 @@ import {outlook,markNav} from "./scout.mjs"
 import {readLive,validUntil} from "./contract.mjs"
 import {clearBrief, updateBrief} from "./library.mjs"
 import {changes, knownSelection, passageComparison, readings, reviewChanges, savedTime, shareURL} from "./brief.mjs"
-import {describeTrip, states} from "./trip.mjs"
+import {describeTrip, routeEstimates, states} from "./trip.mjs"
 import {element, link, notices, drawPins, gauge, renderPilot, scope, stationDetails} from "./pilot.mjs"
 
 const find = selector => document.querySelector(selector)
@@ -48,6 +48,7 @@ function render(record) {
   find("#receipt").textContent = "Issued " + data.issued_at + " · Recheck by " + record.expires +
     " · Release " + release
   record.cautions = notices(record.context)
+  record.routes = routeEstimates(trip,{...data,expires_at:record.expires})
   renderPilot(record)
   const picker = find("#place")
   const selection = history.state?.selection
@@ -128,7 +129,7 @@ async function load(previous, force = false) {
   clear("Checking USGS, NOAA, NWS and ADF&G sources…")
   if (force) status.scrollIntoView()
   const request = revision
-  const trip = Object.fromEntries(new FormData(form))
+  const trip = inputs()
   try {
     const record = await readLive(force)
     if (request !== revision) return
@@ -153,6 +154,48 @@ async function load(previous, force = false) {
 }
 
 const privateFields = ["origin", "access", "deadline", "departure", "travel", "minimum", "cost", "budget"]
+const routeFields = ["routes"]
+for (const id of ["40","41"]) {
+  const group = find("#route").content.querySelector("fieldset").cloneNode(true)
+  group.dataset.station = id
+  group.querySelector("legend").textContent = form.elements.destination.querySelector('[value="'+id+'"]').text
+  for (const control of group.elements) {
+    control.name += id
+    routeFields.push(control.name)
+  }
+  find("#routes").append(group)
+}
+privateFields.push(...routeFields)
+
+function syncRoutes(planner) {
+  const fields = planner.elements
+  const separate = fields.routes.value==="separate"
+  planner.querySelector("#quick").hidden = separate
+  fields.travel.disabled = fields.cost.disabled = separate
+  planner.querySelector("#routes").hidden = !separate
+  for (const group of planner.querySelectorAll("[data-station]")) {
+    const id = group.dataset.station
+    group.disabled = group.hidden = !separate || !["both",id].includes(fields.destination.value)
+    const travel = fields["travel"+id].value
+    const cost = fields["cost"+id].value
+    for (const [key,base,invalid,message] of [
+      ["longest",travel,(a,b)=>a<b,"Delayed travel must be at least the round trip."],
+      ["outbound",travel,(a,b)=>a>b,"Outbound time must fit the round trip."],
+      ["upper",cost,(a,b)=>a<b,"Upper cost must be at least the party cost."]
+    ]) {
+      const field = fields[key+id]
+      field.setCustomValidity(field.value && (!base || invalid(+field.value,+base)) ? message : "")
+    }
+  }
+}
+
+// Disabled routes stay editable during the session but never enter a saved comparison.
+function inputs() {
+  const trip = Object.fromEntries(new FormData(form))
+  for (const key of privateFields) trip[key] ??= ""
+  return trip
+}
+
 let currentSearch
 let currentId
 
@@ -160,6 +203,7 @@ function restore() {
   currentSearch = location.search
   currentId = history.state?.id
   form.reset()
+  syncRoutes(form)
   form.elements.end.min = ""
   const params = new URLSearchParams(location.search)
   form.elements.start.value = alaskaDate()
@@ -172,6 +216,7 @@ function restore() {
     field.value = value
     if (field.value !== value || !field.validity.valid) field.value = original
   }
+  syncRoutes(form)
   find("#drive").open = privateFields.slice(2).some(name => form.elements[name].value)
   if (!validDates()) form.elements.end.value = ""
   validDates()
@@ -197,7 +242,7 @@ function remember(trip, selection) {
 function compare() {
   validDates()
   if (!form.reportValidity()) return
-  remember(Object.fromEntries(new FormData(form)),history.state?.selection)
+  remember(inputs(),history.state?.selection)
   return load()
 }
 
@@ -214,10 +259,15 @@ function validSavedTrip(trip) {
     if (field.value !== value || field.selectedIndex === -1) return false
   }
   draft.elements.end.min = trip.start
+  syncRoutes(draft)
   return draft.checkValidity()
 }
 
-async function reopen({trip,place,water}) {
+async function reopen(row) {
+  let {trip,place,water} = row.plan
+  if (trip && typeof trip==="object" && routeFields.every(key=>!Object.hasOwn(trip,key))) {
+    trip = {...trip,...Object.fromEntries(routeFields.map(key=>[key,""]))}
+  }
   if (!validSavedTrip(trip)) {
     const message = find("#message")
     message.textContent = "Saved inputs are incompatible. The original brief is still available."
@@ -233,6 +283,12 @@ async function reopen({trip,place,water}) {
   }
   const notice = find("#reopened")
   notice.textContent = "Reopened with the latest readings. Review notices below. Your original brief is unchanged."
+  const updates = reviewChanges(row,active)
+  if (updates.length) {
+    const list = element("ul")
+    list.append(...updates.map(action=>element("li",action)))
+    notice.append(list)
+  }
   notice.hidden = false
   markNav("#plan")
   notice.focus()
@@ -244,6 +300,7 @@ find("#preset").addEventListener("input", event => {
 })
 form.addEventListener("input", event => {
   if (event.target.id === "focus") return
+  syncRoutes(form)
   if (event.target.name === "hours") find("#preset").value = ""
   validDates()
   clear("Trip changed. Select Plan trip to recheck the readings.")
@@ -252,7 +309,8 @@ form.addEventListener("submit", async event => {
   event.preventDefault()
   if (!await compare()) return
   markNav("#fish")
-  const target = find("#focus").value
+  let target = find("#focus").value
+  if (target==="fish" && active.routes.length) target = "estimate"
   const section = find(target === "fish" ? "#heading" : "#" + target)
   if (target==="vacation") section.open=true
   section.tabIndex = -1
@@ -312,7 +370,8 @@ document.addEventListener("click", event => {
   history.replaceState(history.state, "", target)
   if (target.startsWith("#station-")) return openStation()
   const section = find(target)
-  if (target === "#vacation") section.open = true
+  if (section instanceof HTMLDetailsElement) section.open = true
+  if (target === "#drive") markNav("#plan")
   section.tabIndex = -1
   section.focus()
   section.scrollIntoView()

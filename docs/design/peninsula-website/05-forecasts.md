@@ -63,5 +63,12 @@ origin. Repeated copies count once. Distinct simultaneous issues are ambiguous.
 Each station/run/target year reports matched one-day mean absolute error and
 signed bias (prediction minus observation, fish/day), exclusions and individual
 cases. No matches yield null metrics. Days without an eligible forecast add no
-target. The last issue is label evidence only. This is a private diagnostic
-without uncertainty intervals or publication eligibility.
+target. The last issue is label evidence only.
+
+The private `paired` section compares persistence and the same-day seasonal
+median on the identical subset of matched targets with at least three historical
+years. Each case lists its issue time, available sample years and median.
+The comparison uses only the origin archive for historical counts. Later
+archives may change label eligibility but cannot supply a missing baseline.
+`insufficient_history` counts matched targets excluded from this pair.
+Neither point estimate has uncertainty intervals or publication eligibility.

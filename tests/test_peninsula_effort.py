@@ -110,3 +110,17 @@ def test_repeated_hour_in_alaska_counts_elapsed_minutes():
         practice_summary([submitted], area="kenai", method="sport_bank", as_of=start)["trips"] == 0
     )
     assert practice_summary([submitted], area="kenai", method="sport_bank", as_of=end)["trips"] == 1
+
+
+def test_restored_rehearsal_replays_exclusions_and_withdrawals_before_recounting():
+    original = revision(1, log(landed=4))
+    backup = [original, revision(2, log()), revision(3, log(landed=2))]
+    removed = revision(1, None, state="withdrawn", consent=False, offset=1)
+    excluded = revision(3, log(landed=2), state="excluded", offset=2)
+    restored = [removed, excluded, *backup, original, removed]
+    result = rate(restored, offset=2)
+    assert result["publication"] == "withheld"
+    assert result["exclusions"] == {"withdrawn": 1, "excluded": 1}
+    assert result["trips"] == result["zero_catch_trips"] == 1
+    assert result["landed_per_unit"] == 0
+    assert result == rate([*backup, removed, excluded], offset=2)

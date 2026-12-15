@@ -54,7 +54,19 @@ function changeActions(events, plan, data) {
     if (scoped && event.places.length && !event.places.includes(plan.place)) continue
     if (scoped && event.waters.length && !event.waters.some(w=>
       w.place_id === plan.place && (!plan.water || w.water_id === plan.water))) continue
-    actions.set(event.event_id,event.action)
+    const station = data.stations.find(s=>s.station_id===event.station_id && s.run_id===event.run_id)
+    const labels = []
+    if (station) labels.push(station.river+" · Station "+station.station_id+" · Run "+station.run_id)
+    for (const source of event.sources) labels.push(source.replaceAll("_"," ").toUpperCase())
+    if (scoped && (event.places.length || event.waters.length)) {
+      const place = data.places.find(p=>p.id===plan.place)
+      labels.push(place.name)
+      for (const w of event.waters) {
+        if (w.place_id===place.id && (!plan.water || plan.water===w.water_id))
+          labels.push(place.waters[w.water_id] || "Former water · Check current boundaries")
+      }
+    }
+    actions.set(event.event_id,[...labels,event.action].join(" · "))
   }
   return [...actions.values()]
 }
@@ -81,16 +93,17 @@ export function savedDifference(row, current) {
   ].join("\n")
 }
 
-export function brief({trip, data, planning, release, checked, expires, cautions, scope, stages, tides}, place, links) {
+export function brief({trip, routes = [], data, planning, release, checked, expires, cautions, scope, stages, tides}, place, links) {
   return [
     "KENAI SCOUT · DATED FISHING BRIEF",
     "Saved snapshot. Recheck conditions, access and fishing rules before leaving.",
     ...cautions,
-    "Report issued " + data.issued_at + " · Recheck by " + expires,
+    "Report issued " + savedTime(data.issued_at) + " · Recheck by " + savedTime(expires),
     "Loaded " + checked + " · Release " + release,
     "",
     "Destination · " + (data.stations.find(s => s.station_id === trip.destination)?.river ?? "Compare rivers"),
     "Activity · " + ({bank:"Sport bank fishing for sockeye",boat:"Boat fishing",personal:"Personal use"})[trip.activity],
+    ...routes.flatMap(r=>[r.river+" · "+r.state,...r.blocks,...r.facts,...r.checks]),
     ...describeTrip(trip, data),
     ...[["departure","Depart"],["travel","Round-trip minutes with buffer"],["minimum","Minimum fishing minutes"]]
       .filter(([key]) => trip[key]).map(([key,label]) => label + " · " + trip[key]),

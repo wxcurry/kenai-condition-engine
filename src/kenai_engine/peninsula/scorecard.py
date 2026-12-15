@@ -7,6 +7,16 @@ from pathlib import Path
 from statistics import mean
 
 from kenai_engine.peninsula.archive import _read, reconcile_verified
+from kenai_engine.peninsula.calendar import build_calendar
+from kenai_engine.peninsula.history import station_series
+
+
+def _metrics(cases: list[dict], prediction: str) -> dict:
+    errors = [row[prediction] - row["labels"][0]["count"] for row in cases]
+    return {
+        "mae": mean(map(abs, errors)) if errors else None,
+        "bias": mean(errors) if errors else None,
+    }
 
 
 def scorecard(paths: list[Path]) -> dict:
@@ -23,22 +33,35 @@ def scorecard(paths: list[Path]) -> dict:
         raise ValueError("Ambiguous simultaneous issues")
 
     groups = defaultdict(list)
-    for index, (forecast, _, origin) in enumerate(ordered[:-1]):
+    for index, (forecast, frozen, origin) in enumerate(ordered[:-1]):
         if ordered[index + 1][0].alaska_date == forecast.alaska_date:
             continue
         comparison = reconcile_verified(origin, forecast, ordered[index + 1 :])
+        if not comparison["results"]:
+            continue
+        # Historical samples must come from the issue, never the later label archive.
+        calendar = build_calendar(
+            forecast, station_series(forecast, frozen.receipts, frozen.history or [])
+        )
+        samples = {
+            (station.station_id, station.run_id, day.day.isoformat()): day.history
+            for station in calendar.stations
+            for day in station.days
+        }
         for row in comparison["results"]:
+            sample = samples.get((row["station"], row["run"], row["target_day"]))
+            row["seasonal_median"] = sample.median if sample else None
+            row["seasonal_years"] = sample.years if sample else []
+            row["issued_at"] = forecast.issued_at.isoformat()
             row["origin"] = origin
             key = (row["station"], row["run"], row["target_day"][:4])
             groups[key].append(row)
 
     series = []
     for (station, run, year), rows in sorted(groups.items()):
-        errors = [
-            row["fish_per_day"] - row["labels"][0]["count"]
-            for row in rows
-            if row["state"] == "matched"
-        ]
+        matched = [row for row in rows if row["state"] == "matched"]
+        paired = [row for row in matched if row["seasonal_median"] is not None]
+
         series.append(
             {
                 "station": station,
@@ -46,10 +69,15 @@ def scorecard(paths: list[Path]) -> dict:
                 "year": year,
                 "targets": len(rows),
                 "states": dict(Counter(row["state"] for row in rows)),
-                "scored": len(errors),
+                "scored": len(matched),
                 "cases": rows,
-                "mae": mean(map(abs, errors)) if errors else None,
-                "bias": mean(errors) if errors else None,
+                **_metrics(matched, "fish_per_day"),
+                "paired": {
+                    "scored": len(paired),
+                    "insufficient_history": len(matched) - len(paired),
+                    "persistence": _metrics(paired, "fish_per_day"),
+                    "seasonal_median": _metrics(paired, "seasonal_median"),
+                },
             }
         )
     return {

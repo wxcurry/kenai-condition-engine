@@ -1,3 +1,4 @@
+import {reminder} from "./trip.mjs"
 import {brief, knownSelection, readings, reviewChanges, savedDifference, savedTime, shareURL} from "./brief.mjs"
 
 const find = selector => document.querySelector(selector)
@@ -17,6 +18,11 @@ function offlineFile() {
 }
 
 export function updateBrief(record, reopen) {
+  if (current?.trip.start !== record.trip.start || current?.trip.departure !== record.trip.departure) {
+    find("#recheck").reset()
+    find("#recheck p").textContent = ""
+    find("#recheck input").max = record.trip.start+"T23:59"
+  }
   current = {...record,reopen}
   find("#link").hidden = true
   find("#reference").textContent = [record.release,
@@ -37,10 +43,13 @@ function button(text, action) {
 
 function library() {
   const root = find("#library")
+  const expanded = new Set([...root.querySelectorAll("details[open]")].map(node=>node.dataset.key))
   root.replaceChildren()
   try {
     for (const key of Object.keys(localStorage).filter(key => key.startsWith(prefix)).sort().reverse()) {
       const item = document.createElement("details")
+      item.dataset.key = key
+      item.open = expanded.has(key)
       const title = document.createElement("summary")
       item.append(title)
       try {
@@ -48,7 +57,7 @@ function library() {
         if (typeof row.text !== "string" || !Array.isArray(row.readings) ||
             !row.readings.every(value=>typeof value==="string")) throw Error()
         title.textContent = "Fishing · " + row.date + " · Saved " + savedTime(row.saved)
-        if (Date.now() >= Date.parse(row.expires)) title.textContent += " · Expired readings"
+        if (!(Date.now() < Date.parse(row.expires))) title.textContent += " · Expired readings"
         const copy = document.createElement("pre")
         copy.textContent = row.text
         const diff = document.createElement("p")
@@ -59,7 +68,7 @@ function library() {
         } else diff.textContent = "No verified comparison available."
         item.append(diff)
         if (current && row.plan?.version === 1 && knownSelection(row.plan,current.data)) {
-          item.append(button("Reopen in planner", () => current.reopen(row.plan)))
+          item.append(button("Reopen in planner", () => current.reopen(row)))
         } else if (current) {
           item.append(row.plan ? "Saved location or format unavailable. Recheck the original brief." :
             "Earlier text-only copy. Enter the trip again to edit it.")
@@ -107,12 +116,24 @@ find("#share").onclick = () => {
   input.value = shareURL(location.href, current.trip)
   input.select()
 }
-find("#download").onclick = () => {
+function download(file,name) {
   const anchor = document.createElement("a")
-  anchor.download = "kenai-fishing-" + current.trip.start + ".txt"
-  anchor.href = URL.createObjectURL(offlineFile())
+  anchor.download = name
+  anchor.href = URL.createObjectURL(file)
   anchor.click()
   setTimeout(() => URL.revokeObjectURL(anchor.href), 10000)
+}
+find("#download").onclick = () => download(offlineFile(),"kenai-fishing-" + current.trip.start + ".txt")
+find("#recheck").onsubmit = event => {
+  event.preventDefault()
+  const status = find("#recheck p")
+  try {
+    const contents = reminder(current.trip,find("#recheck input").value)
+    download(new Blob([contents],{type:"text/calendar;charset=utf-8"}),"trip-recheck.ics")
+    status.textContent = "Import the file in your calendar and verify the alert time."
+  } catch (error) {
+    status.textContent = error.message
+  }
 }
 find("#print").onclick = () => window.print()
 
