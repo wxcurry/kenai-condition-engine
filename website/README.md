@@ -35,6 +35,13 @@ Run the same muted browser suite with the exact HTTPS URL as its argument
 and supply the pilot password from a credential manager on standard input.
 Never include it in a URL, command argument, file in the repository or log.
 
+## P31 · Seward train connections
+
+Open `#seward` or choose Seward train connections. Use one Alaska travel day
+and a common transfer point. Enter separately confirmed travel and wait limits
+for each leg. The browser compares up to four outings without saving or
+transmitting the entries. See [scope and field checks](../docs/design/peninsula-website/10-itineraries.md#seward-without-a-rental-car).
+
 ## Run the planner
 
 From the repository root, activate the [engine environment](../README.md) and run
