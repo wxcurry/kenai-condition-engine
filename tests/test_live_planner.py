@@ -189,9 +189,8 @@ def test_trial_projects_only_paired_readings_and_read_only_code(tmp_path, captur
     assert files == set(planner["ASSETS"].values()) | {"_headers"}
     assert {p.name for p in (tmp_path / "src").rglob("*.py")} == {
         "entry.py",
-        "base.py",
         "monitoring.py",
-        "windows.py",
+        "window_math.py",
         "seasonal_sources.py",
     }
 
@@ -250,6 +249,16 @@ def test_trial_projects_only_paired_readings_and_read_only_code(tmp_path, captur
     assert call("vacation", body, Origin="https://example.org").status_code == 403
     assert call("vacation", b" " * 8193).status_code == 413
     assert call("vacation", b"{}").status_code == 400
+    for change in (
+        {"minimum_count": True},
+        {"length_days": 32},
+        {"minimum_days": 0},
+        {"start": "20260715"},
+        {"unavailable": [False]},
+        {"other": 1},
+        {"unavailable": [DATES["start"], DATES["start"]]},
+    ):
+        assert call("vacation", json.dumps({**DATES, **change}).encode()).status_code == 400
     assert call("refresh", b"{}").status_code == 400
     assert call("issue.json").status_code == 404
     for invalid in (None, raw + " "):

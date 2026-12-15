@@ -4,11 +4,12 @@ import hashlib
 import json
 from datetime import UTC, date, datetime
 from functools import lru_cache
+from types import SimpleNamespace
 from urllib.parse import urlsplit
 
 from workers import Response, WorkerEntrypoint
 
-from kenai_engine.peninsula.windows import VacationRequest, compare_windows
+from kenai_engine.peninsula.window_math import check_dates, compare
 
 READ = "/api/v1/readings"
 REFRESH = "/api/v1/refresh"
@@ -28,13 +29,54 @@ def reply(status, body=""):
     return Response(body, status=status, headers=headers)
 
 
+def parse_dates(body):
+    """Enforce VacationRequest JSON without loading Pydantic at the edge."""
+    data = json.loads(body)
+    if type(data) is not dict:
+        raise ValueError
+    data.setdefault("minimum_days", 1)
+    data.setdefault("unavailable", [])
+    if set(data) != {"start", "end", "length_days", "minimum_days", "minimum_count", "unavailable"}:
+        raise ValueError
+    for key in ("length_days", "minimum_days", "minimum_count"):
+        if type(data[key]) is not int or data[key] < 1:
+            raise ValueError
+    blocked = data["unavailable"]
+    if data["length_days"] > 31 or type(blocked) is not list or len(blocked) > 62:
+        raise ValueError
+
+    def day(value):
+        if (
+            type(value) is not str
+            or len(value) != 10
+            or date.fromisoformat(value).isoformat() != value
+        ):
+            raise ValueError
+        return date.fromisoformat(value)
+
+    data.update(start=day(data["start"]), end=day(data["end"]), unavailable=list(map(day, blocked)))
+    request = SimpleNamespace(**data)
+    check_dates(request)
+    return request
+
+
 @lru_cache(maxsize=1)
-def unpack(raw, expected):
+def unpack(raw, expected, mode):
     """Reuse only identical verified bytes. Recheck storage and time on every request."""
     if not raw or hashlib.sha256(raw.encode()).hexdigest() != expected:
         raise ValueError("Missing or changed release")
     pair = json.loads(raw)
-    readings = json.loads(pair["readings"])
+    if mode == "public":
+        readings = pair["readings"]
+        if readings["schema_version"] != "2.0.0" or "mode" in pair:
+            raise ValueError
+        pair.update(
+            mode=mode,
+            alaska_date=readings["data"]["alaska_date"],
+            readings=json.dumps(readings, separators=(",", ":")),
+        )
+    else:
+        readings = json.loads(pair["readings"])
     if (
         readings["release"] != pair["release"]
         or readings["data"]["mode"] != pair["mode"]
@@ -82,14 +124,17 @@ async def serve_api(request, env, origin, mode):
             if not size.isdecimal() or len(size) > 4 or not 0 < int(size) <= 8192:
                 return reply(413)
             try:
-                criteria = VacationRequest.model_validate_json(await request.bytes())
-            except ValueError:
+                criteria = parse_dates(await request.bytes())
+            except (ValueError, RecursionError):
                 return reply(400)
 
-    # Both launchers pin the entire pair, including its original deadlines.
+    # The private site follows signed-in publisher updates. Trials pin one issue.
     try:
-        raw = await env.RELEASES.get("current")
-        pair = unpack(raw, env.PAIR_SHA256)
+        if mode == "public":
+            current = await env.RELEASES.getWithMetadata("current")
+            pair = unpack(current.value, current.metadata.sha256, mode)
+        else:
+            pair = unpack(await env.RELEASES.get("current"), env.PAIR_SHA256, mode)
     except Exception:
         return reply(503)
     if pair["mode"] != mode:
@@ -103,9 +148,8 @@ async def serve_api(request, env, origin, mode):
     if headers.get("X-Kenai-Release") != release:
         return reply(409)
     try:
-        result = compare_windows(
-            criteria, mode, date.fromisoformat(pair["alaska_date"]), pair["series"]
-        )
+        result = compare(criteria, date.fromisoformat(pair["alaska_date"]), pair["series"])
     except ValueError:
         return reply(400)
-    return reply(200, json.dumps({"release": release, "vacation": result.model_dump(mode="json")}))
+    result.update(mode=mode, request=vars(criteria))
+    return reply(200, json.dumps({"release": release, "vacation": result}, default=date.isoformat))

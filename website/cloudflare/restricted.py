@@ -1,4 +1,4 @@
-"""Private, synthetic API check. No local research archives or planner UI are mounted."""
+"""Authenticate before accessing any assets or data on either private origin."""
 
 import base64
 import hmac
@@ -11,16 +11,29 @@ from workers import Response, WorkerEntrypoint
 
 class Default(WorkerEntrypoint):
     async def fetch(self, request):
-        origin = self.env.TEST_ORIGIN
+        site = getattr(self.env, "PLANNER_ORIGIN", None)
+        origin = site or self.env.TEST_ORIGIN
         url = urlsplit(request.url)
+        # A shared trip may open from another site. Only a top-level navigation
+        # can reach the login there. Subresources and API calls stay same-origin.
+        landing = (
+            site
+            and url.path == "/"
+            and request.method == "GET"
+            and request.headers.get("Sec-Fetch-Mode") == "navigate"
+            and request.headers.get("Sec-Fetch-Dest") == "document"
+        )
         if (
             f"{url.scheme}://{url.netloc}" != origin
-            or request.headers.get("Sec-Fetch-Site") not in (None, "none", "same-origin")
-            or url.query
+            or (
+                not landing
+                and request.headers.get("Sec-Fetch-Site") not in (None, "none", "same-origin")
+            )
+            or (url.query and not (site and url.path == "/"))
         ):
             return reply(403)
         token = getattr(self.env, "PREVIEW_PASSWORD", None)
-        if not token or len(token) < 32 or time() >= int(self.env.TEST_UNTIL):
+        if not token or len(token) < 32 or (not site and time() >= int(self.env.TEST_UNTIL)):
             return reply(503)
         expected = b"Basic " + base64.b64encode(("scout:" + token).encode())
         if not hmac.compare_digest(request.headers.get("Authorization", "").encode(), expected):
@@ -28,11 +41,15 @@ class Default(WorkerEntrypoint):
                 "",
                 status=401,
                 headers={
-                    "WWW-Authenticate": 'Basic realm="Kenai Scout testing"',
+                    "WWW-Authenticate": 'Basic realm="Kenai Scout"',
                     "Cache-Control": "no-store",
                     "Referrer-Policy": "no-referrer",
                 },
             )
+        if site:
+            if request.method == "GET" and not url.path.startswith("/api/"):
+                return await self.env.ASSETS.fetch(origin + url.path)
+            return await serve_api(request, self.env, origin, "public")
         if request.method == "GET" and url.path in (
             "/",
             "/check.mjs",

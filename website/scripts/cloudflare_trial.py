@@ -18,9 +18,8 @@ from kenai_engine.peninsula.history import station_series
 WRANGLER = ["npx", "--yes", "wrangler@4.173.1"]
 MODULES = (
     "seasonal_sources.py",
-    "peninsula/base.py",
     "peninsula/monitoring.py",
-    "peninsula/windows.py",
+    "peninsula/window_math.py",
 )
 
 
@@ -41,6 +40,13 @@ def stage(folder: Path, feed: Feed) -> None:
         }
     ).encode()
     (folder / "issue.json").write_bytes(pair)
+    copy_assets(folder)
+    config = runtime(folder, pair)
+    shutil.copyfile(SITE / "cloudflare/entry.py", folder / "src/entry.py")
+    (folder / "wrangler.jsonc").write_text(json.dumps(config))
+
+
+def copy_assets(folder: Path):
     for asset in set(ASSETS.values()):
         src = SITE / asset
         if not src.resolve().is_relative_to(SITE):
@@ -54,21 +60,14 @@ def stage(folder: Path, feed: Feed) -> None:
         "  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; "
         "object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'\n"
     )
-    config = runtime(folder, pair)
-    shutil.copyfile(SITE / "cloudflare/entry.py", folder / "src/entry.py")
-    (folder / "wrangler.jsonc").write_text(json.dumps(config))
 
 
-def runtime(folder: Path, pair: bytes) -> dict:
+def runtime(folder: Path, pair: bytes | None) -> dict:
     """Copy only the pure comparison dependencies into a new Worker package."""
     for module in MODULES:
         dest = folder / "src/kenai_engine" / module
         dest.parent.mkdir(exist_ok=True, parents=True)
         shutil.copyfile(SITE.parent / "src/kenai_engine" / module, dest)
-    (folder / "pyproject.toml").write_text(
-        '[project]\nname="kenai-scout-trial"\nversion="0.0.1"\n'
-        'requires-python=">=3.12"\ndependencies=["pydantic>=2.7"]\n'
-    )
     return {
         "name": "kenai-scout-local",
         "main": "src/entry.py",
@@ -78,7 +77,7 @@ def runtime(folder: Path, pair: bytes) -> dict:
         "preview_urls": False,
         "assets": {"directory": "./assets"},
         "kv_namespaces": [{"binding": "RELEASES", "id": "local"}],
-        "vars": {"PAIR_SHA256": digest(pair)},
+        "vars": {"PAIR_SHA256": digest(pair)} if pair else {},
     }
 
 
@@ -101,7 +100,6 @@ def main():
                 },
             )
 
-        run(["uvx", "--from", "workers-py==1.17.10", "pywrangler", "sync"])
         run(
             [
                 *WRANGLER,

@@ -1,23 +1,32 @@
-# Kenai Scout · Separate public deployment plan
+# Kenai Scout · Private deployment and public launch
 
-**Public launch remains a proposal.** Keep the current report and Android v1 URLs on GitHub Pages.
-Keep the full planner on loopback until the deployment design and launch are
-approved. No separate charter page, hosting account, domain or spending is
-part of this plan.
+[The hosted planner](https://kenai-scout.wxcurry.workers.dev/) is password protected.
+GitHub Pages serves the existing public report and Android v1 URLs independently.
+Keep public traffic disabled until the pilot and support checks below are met.
 
-## Recommended deployment
+## Deployment
 
-Use a dedicated HTTPS origin for the planner. Serve the existing mobile UI
-and a small Python API on the same origin. Run collection on a private
-schedule, independently of visitor traffic. A single managed application
-with a scheduled job and a restricted release store is the first option to
-cost. Choose a provider only after checking the requirements below.
-
-| Option | What it would take | Decision |
-|---|---|---|
-| Separate planner origin with Python API | One web runtime, scheduled publisher, restricted storage and operational coverage | Recommended. Preserves engine-owned date calculations and the full planner experience. |
-| Static files alone | Port historical comparisons to the browser or precompute combinations of dates, thresholds and protected days | Defer. Copying the site would leave its three API calls unanswered. |
-| Extend the current report deployment | Couple planner releases to the dashboard and its three-hour publication schedule | Keep separate so a planner outage or rollback leaves existing clients alone. |
+- GitHub Actions runs [Publish planner readings](../../../.github/workflows/publish-planner.yml)
+  hourly at minute 11 or by dispatch on main. Set repository variable
+  `KENAI_PLANNER_ENABLED` to `false` to stop new jobs. Cancel any running job
+  separately. Only this serialized writer may promote an issue.
+- The job sends the [approved projection](contract.md) to the separate
+  `kenai-scout-publish` Worker. The Actions secret `KENAI_PLANNER_PUBLISH_TOKEN`
+  matches its `PUBLISH_TOKEN`. It grants no Cloudflare administration rights.
+  Stage [publisher.jsonc](../../../website/cloudflare/publisher.jsonc) outside Git
+  with the planner KV ID substituted for the placeholder and the relative paths
+  to `publish.mjs` and `../src/contract.mjs` intact. Keep the test namespace separate.
+- Run `PYTHONPATH=src python website/scripts/cloudflare_site.py NEW_DIRECTORY --namespace-file ID_FILE`
+  from the repository root with a private file containing only the planner KV ID.
+  The new directory contains allowlisted assets and the Python comparison code.
+  Deploy from there with Wrangler 4.173.1 and the separate `PREVIEW_PASSWORD`
+  secret supplied securely. The login is `scout`. Missing credentials deny access.
+  Worker-first routing covers every asset. Preview URLs and Worker logs are disabled.
+  Never upload a local trial directory.
+- After rollout, verify anonymous denial, run the [browser suite](../../../website/README.md#private-hosted-planner)
+  and check the release ID on readings, refresh and date comparisons. A code
+  deployment does not refresh readings. Confirm a new issue after a publisher run.
+  Keep the free plan. Review quotas before wider use.
 
 ## Data flow and ownership
 
@@ -27,21 +36,21 @@ cost. Choose a provider only after checking the requirements below.
    the web runtime. No browser action may launch a collection.
 2. **Release builder.** Produce a versioned, explicitly allowlisted public
    projection and a matching server-only set of permitted historical counts
-   for `compare_dates`. Bind both to one release ID. Include observation dates,
+   for the engine comparison. Bind both to one release ID. Include observation dates,
    source checks, gaps, warnings, expiry and a change list only for a known
    preceding issue. Never relabel a `local_research` envelope as public.
-3. **Promotion.** An independent, read-only validator checks schemas, permitted
-   files and fields, digests, references, notice parity and freshness. Promote
-   the validated pair atomically by switching one current-release pointer.
-   Reject an older job that finishes late. Preserve a previous compatible
-   release privately for recovery.
-4. **Public app.** Serve only approved UI assets and the three operations
+3. **Promotion.** The publisher checks the envelope, field lists, references and
+   expiry, then writes readings and series together as `current` with a
+   SHA-256 digest. KV propagation is eventual. A browser can see an earlier
+   valid pair during propagation. Reject a stale ID on comparison. Keep
+   `previous` for operator review only, with its original deadline.
+4. **Private app.** Serve only approved UI assets and the three operations
    below. Reuse the engine's pure comparisons. Keep the local
    [preview server](../../../website/scripts/live.py) and its loopback
-   restrictions intact. Give the runtime read-only access to the promoted
-   pair. It needs no collection credentials or archive access.
+   restrictions intact. The handler only reads KV. The binding itself allows writes.
+   The app has no collection credentials or archive access.
 
-| Existing planner operation | Proposed public behavior |
+| Existing planner operation | Hosted behavior |
 |---|---|
 | GET `/api/v1/readings` | Return the current approved projection with issue ID, original timestamps and digest. Check publication provenance separately from byte integrity. |
 | POST `/api/v1/refresh` | Recheck the published pointer with an empty request. An unchanged issue keeps its original expiry. |
@@ -50,8 +59,8 @@ cost. Choose a provider only after checking the requirements below.
 Version the public envelope and update both browser response validators
 together. Keep the [local contract](contract.md#local-planner-transport)
 unchanged. Pin each request to one release. Enforce HTTPS, same-origin
-requests, bounded request rates and timeouts, no-store API responses and
-no referrer leakage. Cache only versioned public assets.
+API calls, no-store responses and no referrer leakage. Verify rate limits,
+timeouts and provider log handling before public use.
 
 ## What visitors can use
 
@@ -72,14 +81,12 @@ no referrer leakage. Cache only versioned public assets.
 
 ## First sizing check
 
-One local winter readings response including changes measured 133,714 bytes
-raw and 10,084 bytes with trial gzip compression. At 10,000 reads that is
-about 1.34 GB raw or 101 MB compressed, excluding UI assets, historical
-queries, headers and retries. This is a sizing example. The public projection
-does not exist yet. Repeat the measurement with peak-season data, test the
-15-minute browser recheck and measure historical query CPU time before
-requesting a hosting quote. Compare idle cost and a peak month against the
-approved cap, including monitoring and backup retention.
+A winter projection measured 52,579 bytes for readings (6,636 bytes gzip)
+and 61,105 bytes for the paired KV value. One valid API call uses one KV
+read. A visible hosted page rechecks every 15 minutes or at the earliest
+expiry. A gap between expiry and a successful update withdraws readings.
+Test peak season sizes, billed CPU and usage against [Workers limits](https://developers.cloudflare.com/workers/platform/limits/)
+and [KV limits](https://developers.cloudflare.com/kv/platform/limits/) before launch.
 
 ## Local Cloudflare trial
 
@@ -87,18 +94,7 @@ The [trial launcher](../../../website/README.md#local-cloudflare-trial)
 replays one local issue. It stages allowlisted assets, the shared Python
 comparison code and a single local KV value containing readings and history.
 The Worker verifies the pinned hash and original expiry on each request.
-Refresh never collects. There is no remote namespace, account binding,
-automatic promotion, Cloudflare deployment or scheduled planner workflow.
-
-A winter rehearsal used 154,650 bytes in KV and a 6.09 MiB uncompressed
-Worker bundle. For 60 warm requests per case on one development machine,
-median loopback latency was 5.0 ms for readings and 5.5 ms for a 62-day
-search with 31-day trips. Hosted startup, billed CPU, traffic and seasonal
-load remain unmeasured. Check the [Workers limits](https://developers.cloudflare.com/workers/platform/limits/)
-and [KV limits](https://developers.cloudflare.com/kv/platform/limits/)
-against real usage before committing to free hosting. One valid API call
-uses one KV read. A visible page can recheck every 30 seconds once a
-pinned issue is 15 minutes old. Set a suitable polling interval before hosting.
+Refresh never collects. The trial has no remote bindings.
 
 ## Restricted Cloudflare test
 
@@ -121,9 +117,8 @@ production planner, agency permissions or performance with real payloads.
    applies to every asset. A missing password or expired test denies access.
    Test credentials over HTTPS only on the exact test host. Measure edge CPU,
    test mismatched releases and confirm recovery after [KV propagation](https://developers.cloudflare.com/kv/concepts/how-kv-works/).
-4. Remove the test deployment and test data when finished. A scheduled GitHub
-   Actions publisher for the planner follows hosted verification, source
-   permissions and logging review. Never automate uploads of loopback releases.
+4. Retire this separate test and its expiring data after the rehearsal.
+   Never automate uploads of loopback releases.
 
 ## Delivery sequence and acceptance
 

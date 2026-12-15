@@ -395,7 +395,7 @@ function setupDates(record) {
   if (!draft) reservedDates.clear()
   form.dataset.trip = tripDates
   find("#windowLimit").textContent = "Choose up to 62 days within " + year + " or " + (year+1) +
-    ". The engine checks each possible start. Only these dates and thresholds go to the local engine."
+    ". The engine checks each possible start. Only the comparison dates, excluded days and thresholds go to the engine."
   form.reset()
   for (const field of [fields.start,fields.end]) {
     field.min = year+"-01-01"
