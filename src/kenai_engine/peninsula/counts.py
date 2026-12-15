@@ -17,7 +17,7 @@ class CountAudit(BaseModel):
     station: Literal["40", "41"]
     state: Literal["checked", "missing", "malformed", "conflicting"]
     rows: int = Field(ge=0)
-    # Current season only. Null is an explicit gap, never a zero or a proven withdrawal.
+    # Null is an explicit gap, never a zero or a proven withdrawal.
     days: dict[date, Annotated[int, Field(ge=0)] | None]
 
 
@@ -38,7 +38,9 @@ def _export(payload: str, station: str) -> dict | None:
     return json.loads(matches[0]) if matches else None
 
 
-def audit_counts(payload: str, station: str, day: date) -> CountAudit:
+def audit_counts(
+    payload: str, station: str, day: date, *, years: range | None = None
+) -> CountAudit:
     rows = 0
     days = {}
     try:
@@ -62,7 +64,9 @@ def audit_counts(payload: str, station: str, day: date) -> CountAudit:
             observed = date.fromisoformat(count_date(row["countdate"]))
             if str(observed.year) != str(row["year"]) or observed > day:
                 raise ValueError("Invalid observation date")
-            if observed.year != day.year:
+            if years is not None and observed.year not in years:
+                raise ValueError("Unexpected export year")
+            if years is None and observed.year != day.year:
                 continue
             value = row["fishcount"]
             if value in (None, "-", ""):

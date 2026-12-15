@@ -82,3 +82,21 @@ No error is awarded for revised, missing or disputed labels. Omission alone
 cannot prove a withdrawal. A total feed outage provides no new evidence.
 No eligible target produces an empty result. Synthetic errors cannot promote a
 model. Keep all benchmark outputs private.
+
+## Phase 1 reference data
+
+Historical station requests are separate from current-season audits. Each request
+selects run 420 at one counter and the four prior Alaska calendar years. Hold
+the entire affected sample on an unexpected year, conflicting duplicate, invalid
+row or wrong series. A failure at one counter leaves the other available. Store
+the fetch instant, payload digest and normalized days privately. A matching
+series ID alone cannot establish year-to-year method consistency.
+
+The navigation layer accepts only the ten registered facility pins. A pin has
+no meaning for entrance routing, current access, regulatory boundaries or the
+availability of parking. Soldotna and Kasilof stage readings carry a gauge ID,
+observation time and separate expiry capped at six hours after observation.
+Hide expired values even if the rest of the release is still current. Use the
+dated high and low predictions only at Kenai City Pier, relative to MLLW.
+A null pier block means no checked prediction is available. Do not transfer
+the timing to Kasilof or upriver, or use either layer to infer safe passage.
