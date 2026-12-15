@@ -1,0 +1,207 @@
+{
+  "$defs": {
+    "HistoricalWindow": {
+      "additionalProperties": false,
+      "properties": {
+        "available_days": {
+          "title": "Available Days",
+          "type": "integer"
+        },
+        "complete_years": {
+          "title": "Complete Years",
+          "type": "integer"
+        },
+        "end": {
+          "format": "date",
+          "title": "End",
+          "type": "string"
+        },
+        "historical_fraction": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Historical Fraction"
+        },
+        "matched_years": {
+          "title": "Matched Years",
+          "type": "integer"
+        },
+        "qualifying_days_by_year": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Qualifying Days By Year",
+          "type": "object"
+        },
+        "run_id": {
+          "const": "420",
+          "default": "420",
+          "title": "Run Id",
+          "type": "string"
+        },
+        "start": {
+          "format": "date",
+          "title": "Start",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "unavailable",
+            "off_season",
+            "insufficient_history",
+            "supported"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "station_id": {
+          "enum": [
+            "40",
+            "41"
+          ],
+          "title": "Station Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "station_id",
+        "start",
+        "end",
+        "available_days",
+        "state",
+        "qualifying_days_by_year",
+        "matched_years",
+        "complete_years",
+        "historical_fraction"
+      ],
+      "title": "HistoricalWindow",
+      "type": "object"
+    },
+    "VacationRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "format": "date",
+          "title": "End",
+          "type": "string"
+        },
+        "length_days": {
+          "maximum": 31,
+          "minimum": 1,
+          "title": "Length Days",
+          "type": "integer"
+        },
+        "minimum_count": {
+          "minimum": 1,
+          "title": "Minimum Count",
+          "type": "integer"
+        },
+        "minimum_days": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Minimum Days",
+          "type": "integer"
+        },
+        "start": {
+          "format": "date",
+          "title": "Start",
+          "type": "string"
+        },
+        "unavailable": {
+          "items": {
+            "format": "date",
+            "type": "string"
+          },
+          "maxItems": 62,
+          "title": "Unavailable",
+          "type": "array"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "length_days",
+        "minimum_count"
+      ],
+      "title": "VacationRequest",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "alaska_date": {
+      "format": "date",
+      "title": "Alaska Date",
+      "type": "string"
+    },
+    "limitation": {
+      "default": "Station passage only. Matching station and run IDs assume comparable methods across years. Independent review is pending. Catch, access and fishing rules need separate evidence.",
+      "title": "Limitation",
+      "type": "string"
+    },
+    "method": {
+      "default": "Count available days reaching the chosen station threshold within each historical window. Exclude a year if any required day is missing. Compare like years only.",
+      "title": "Method",
+      "type": "string"
+    },
+    "minimum_years": {
+      "default": 3,
+      "title": "Minimum Years",
+      "type": "integer"
+    },
+    "mode": {
+      "enum": [
+        "synthetic",
+        "local_research"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "prior_years": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Prior Years",
+      "type": "array"
+    },
+    "request": {
+      "$ref": "#/$defs/VacationRequest"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "windows": {
+      "items": {
+        "$ref": "#/$defs/HistoricalWindow"
+      },
+      "title": "Windows",
+      "type": "array"
+    }
+  },
+  "required": [
+    "mode",
+    "alaska_date",
+    "prior_years",
+    "request",
+    "windows"
+  ],
+  "title": "VacationComparison",
+  "type": "object"
+}

@@ -1,0 +1,2062 @@
+{
+  "alaska_date": "2026-07-17",
+  "calendar": {
+    "alaska_date": "2026-07-17",
+    "comparison": "independent_station_counts_only",
+    "latest_observations": "different_dates",
+    "latest_shared_day": "2026-07-16",
+    "limitation": "Station passage only. Matching station and run IDs assume comparable methods across years. Independent review is pending. Catch, access and fishing rules need separate evidence.",
+    "methods": "Daily gaps stop cumulative totals. Same-date ranges need three prior years. Percentiles give half credit for ties. Kenai trend compares consecutive three-day totals. Above 120% is rising and below 80% is fading when the base is positive. Season milestones need complete monitoring and positive passage.",
+    "minimum_years": 3,
+    "mode": "synthetic",
+    "prior_years": [
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "ranking": null,
+    "schema_version": "1.0.0",
+    "stations": [
+      {
+        "complete_seasons": [],
+        "days": [
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-01",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-02",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-03",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-04",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-05",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-06",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-07",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-08",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-09",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-10",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-11",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": 100,
+            "day": "2026-07-12",
+            "history": {
+              "maximum": 40,
+              "median": 28.0,
+              "minimum": 16,
+              "missing_years": [],
+              "percentile": 100.0,
+              "sample_size": 4,
+              "years": [
+                2022,
+                2023,
+                2024,
+                2025
+              ]
+            },
+            "state": "observed"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": 100,
+            "day": "2026-07-13",
+            "history": {
+              "maximum": 60,
+              "median": 42.0,
+              "minimum": 24,
+              "missing_years": [],
+              "percentile": 100.0,
+              "sample_size": 4,
+              "years": [
+                2022,
+                2023,
+                2024,
+                2025
+              ]
+            },
+            "state": "observed"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": 100,
+            "day": "2026-07-14",
+            "history": {
+              "maximum": 80,
+              "median": 56.0,
+              "minimum": 32,
+              "missing_years": [],
+              "percentile": 100.0,
+              "sample_size": 4,
+              "years": [
+                2022,
+                2023,
+                2024,
+                2025
+              ]
+            },
+            "state": "observed"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": 130,
+            "day": "2026-07-15",
+            "history": {
+              "maximum": 100,
+              "median": 70.0,
+              "minimum": 40,
+              "missing_years": [],
+              "percentile": 100.0,
+              "sample_size": 4,
+              "years": [
+                2022,
+                2023,
+                2024,
+                2025
+              ]
+            },
+            "state": "observed"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": 140,
+            "day": "2026-07-16",
+            "history": {
+              "maximum": 120,
+              "median": 72.0,
+              "minimum": 48,
+              "missing_years": [
+                2024
+              ],
+              "percentile": 100.0,
+              "sample_size": 3,
+              "years": [
+                2022,
+                2023,
+                2025
+              ]
+            },
+            "state": "observed"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": 150,
+            "day": "2026-07-17",
+            "history": {
+              "maximum": 140,
+              "median": 98.0,
+              "minimum": 56,
+              "missing_years": [],
+              "percentile": 100.0,
+              "sample_size": 4,
+              "years": [
+                2022,
+                2023,
+                2024,
+                2025
+              ]
+            },
+            "state": "observed"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-18",
+            "history": {
+              "maximum": 160,
+              "median": 112.0,
+              "minimum": 64,
+              "missing_years": [],
+              "percentile": null,
+              "sample_size": 4,
+              "years": [
+                2022,
+                2023,
+                2024,
+                2025
+              ]
+            },
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-19",
+            "history": {
+              "maximum": 180,
+              "median": 126.0,
+              "minimum": 72,
+              "missing_years": [],
+              "percentile": null,
+              "sample_size": 4,
+              "years": [
+                2022,
+                2023,
+                2024,
+                2025
+              ]
+            },
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-20",
+            "history": {
+              "maximum": 200,
+              "median": 140.0,
+              "minimum": 80,
+              "missing_years": [],
+              "percentile": null,
+              "sample_size": 4,
+              "years": [
+                2022,
+                2023,
+                2024,
+                2025
+              ]
+            },
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-21",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-22",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-23",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-24",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-25",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-26",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-27",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-28",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-29",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-30",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-31",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-01",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-02",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-03",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-04",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-05",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-06",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-07",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-08",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-09",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-10",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-11",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-12",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-13",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-14",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-15",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-16",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-17",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-18",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-19",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-20",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-21",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-22",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-23",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-24",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-25",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-26",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-27",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-28",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-29",
+            "history": null,
+            "state": "future"
+          }
+        ],
+        "excluded_seasons": {
+          "2022": "incomplete",
+          "2023": "incomplete",
+          "2024": "incomplete",
+          "2025": "incomplete"
+        },
+        "forecast": [
+          {
+            "day": "2026-07-18",
+            "predicted_count": null,
+            "state": "unapproved"
+          },
+          {
+            "day": "2026-07-19",
+            "predicted_count": null,
+            "state": "unapproved"
+          },
+          {
+            "day": "2026-07-20",
+            "predicted_count": null,
+            "state": "unapproved"
+          },
+          {
+            "day": "2026-07-21",
+            "predicted_count": null,
+            "state": "unapproved"
+          },
+          {
+            "day": "2026-07-22",
+            "predicted_count": null,
+            "state": "unapproved"
+          },
+          {
+            "day": "2026-07-23",
+            "predicted_count": null,
+            "state": "unapproved"
+          },
+          {
+            "day": "2026-07-24",
+            "predicted_count": null,
+            "state": "unapproved"
+          }
+        ],
+        "observed_trend": {
+          "direction": "rising",
+          "prior_three": 300,
+          "recent_three": 420,
+          "through": "2026-07-17"
+        },
+        "run_id": "420",
+        "station_id": "40"
+      },
+      {
+        "complete_seasons": [],
+        "days": [
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-06-01",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-06-02",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-06-03",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-06-04",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-06-05",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-06-06",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-06-07",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-06-08",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-06-09",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-06-10",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-06-11",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-06-12",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-06-13",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-06-14",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-06-15",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-06-16",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-06-17",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-06-18",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-06-19",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-06-20",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-06-21",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-06-22",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-06-23",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-06-24",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-06-25",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-06-26",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-06-27",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-06-28",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-06-29",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-06-30",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-01",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-02",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-03",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-04",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-05",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-06",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-07",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-08",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-09",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-10",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-11",
+            "history": null,
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-12",
+            "history": {
+              "maximum": 50,
+              "median": 35.0,
+              "minimum": 20,
+              "missing_years": [],
+              "percentile": null,
+              "sample_size": 4,
+              "years": [
+                2022,
+                2023,
+                2024,
+                2025
+              ]
+            },
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-13",
+            "history": {
+              "maximum": 75,
+              "median": 52.5,
+              "minimum": 30,
+              "missing_years": [],
+              "percentile": null,
+              "sample_size": 4,
+              "years": [
+                2022,
+                2023,
+                2024,
+                2025
+              ]
+            },
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-14",
+            "history": {
+              "maximum": 100,
+              "median": 70.0,
+              "minimum": 40,
+              "missing_years": [],
+              "percentile": null,
+              "sample_size": 4,
+              "years": [
+                2022,
+                2023,
+                2024,
+                2025
+              ]
+            },
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-15",
+            "history": {
+              "maximum": 125,
+              "median": 87.5,
+              "minimum": 50,
+              "missing_years": [],
+              "percentile": null,
+              "sample_size": 4,
+              "years": [
+                2022,
+                2023,
+                2024,
+                2025
+              ]
+            },
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": 0,
+            "day": "2026-07-16",
+            "history": {
+              "maximum": 150,
+              "median": 90.0,
+              "minimum": 60,
+              "missing_years": [
+                2024
+              ],
+              "percentile": 0.0,
+              "sample_size": 3,
+              "years": [
+                2022,
+                2023,
+                2025
+              ]
+            },
+            "state": "observed"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-17",
+            "history": {
+              "maximum": 175,
+              "median": 122.5,
+              "minimum": 70,
+              "missing_years": [],
+              "percentile": null,
+              "sample_size": 4,
+              "years": [
+                2022,
+                2023,
+                2024,
+                2025
+              ]
+            },
+            "state": "gap"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-18",
+            "history": {
+              "maximum": 200,
+              "median": 140.0,
+              "minimum": 80,
+              "missing_years": [],
+              "percentile": null,
+              "sample_size": 4,
+              "years": [
+                2022,
+                2023,
+                2024,
+                2025
+              ]
+            },
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-19",
+            "history": {
+              "maximum": 225,
+              "median": 157.5,
+              "minimum": 90,
+              "missing_years": [],
+              "percentile": null,
+              "sample_size": 4,
+              "years": [
+                2022,
+                2023,
+                2024,
+                2025
+              ]
+            },
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-20",
+            "history": {
+              "maximum": 250,
+              "median": 175.0,
+              "minimum": 100,
+              "missing_years": [],
+              "percentile": null,
+              "sample_size": 4,
+              "years": [
+                2022,
+                2023,
+                2024,
+                2025
+              ]
+            },
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-21",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-22",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-23",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-24",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-25",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-26",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-27",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-28",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-29",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-30",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-07-31",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-01",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-02",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-03",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-04",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-05",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-06",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-07",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-08",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-09",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-10",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-11",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-12",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-13",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-14",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-15",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-16",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-17",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-18",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-19",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-20",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-21",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-22",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-23",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-24",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-25",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-26",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-27",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-28",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-29",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-30",
+            "history": null,
+            "state": "future"
+          },
+          {
+            "cumulative_count": null,
+            "daily_count": null,
+            "day": "2026-08-31",
+            "history": null,
+            "state": "future"
+          }
+        ],
+        "excluded_seasons": {
+          "2022": "incomplete",
+          "2023": "incomplete",
+          "2024": "incomplete",
+          "2025": "incomplete"
+        },
+        "forecast": [
+          {
+            "day": "2026-07-18",
+            "predicted_count": null,
+            "state": "unapproved"
+          },
+          {
+            "day": "2026-07-19",
+            "predicted_count": null,
+            "state": "unapproved"
+          },
+          {
+            "day": "2026-07-20",
+            "predicted_count": null,
+            "state": "unapproved"
+          },
+          {
+            "day": "2026-07-21",
+            "predicted_count": null,
+            "state": "unapproved"
+          },
+          {
+            "day": "2026-07-22",
+            "predicted_count": null,
+            "state": "unapproved"
+          },
+          {
+            "day": "2026-07-23",
+            "predicted_count": null,
+            "state": "unapproved"
+          },
+          {
+            "day": "2026-07-24",
+            "predicted_count": null,
+            "state": "unapproved"
+          }
+        ],
+        "observed_trend": null,
+        "run_id": "420",
+        "station_id": "41"
+      }
+    ]
+  },
+  "conditions": {
+    "access_limit": "Facility locations only. Verify paths, entrances, accessibility and closures.",
+    "lower_kenai_pier": null,
+    "navigation": {
+      "big_eddy": {
+        "lat": 60.507,
+        "lon": -151.1207,
+        "purpose": "facility_navigation"
+      },
+      "centennial_park": {
+        "lat": 60.47887,
+        "lon": -151.09687,
+        "purpose": "facility_navigation"
+      },
+      "cunningham_park": {
+        "lat": 60.54139,
+        "lon": -151.1834,
+        "purpose": "facility_navigation"
+      },
+      "funny_river_srs": {
+        "lat": 60.49449,
+        "lon": -150.86182,
+        "purpose": "facility_navigation"
+      },
+      "gilman_river_center": {
+        "lat": 60.47972,
+        "lon": -151.0417,
+        "purpose": "facility_navigation"
+      },
+      "izaak_walton": {
+        "lat": 60.5358,
+        "lon": -150.7509,
+        "purpose": "facility_navigation"
+      },
+      "morgans_landing": {
+        "lat": 60.50034,
+        "lon": -150.86596,
+        "purpose": "facility_navigation"
+      },
+      "pillars_launch": {
+        "lat": 60.5343,
+        "lon": -151.0961,
+        "purpose": "facility_navigation"
+      },
+      "soldotna_creek_park": {
+        "lat": 60.4836,
+        "lon": -151.0586,
+        "purpose": "facility_navigation"
+      },
+      "visitor_center_boardwalk": {
+        "lat": 60.47624,
+        "lon": -151.08366,
+        "purpose": "facility_navigation"
+      }
+    },
+    "stage_limit": "Reference gauges only. Water levels at individual access sites may differ.",
+    "stages": [
+      {
+        "expires_at": null,
+        "feet": null,
+        "gauge_id": "15266300",
+        "observed_at": null,
+        "source": "usgs",
+        "state": "unverified",
+        "station_id": "40"
+      },
+      {
+        "expires_at": null,
+        "feet": null,
+        "gauge_id": "15242000",
+        "observed_at": null,
+        "source": "kasilof_usgs",
+        "state": "unverified",
+        "station_id": "41"
+      }
+    ],
+    "tide_limit": "Kenai City Pier predictions only. No Kasilof or upriver timing is implied."
+  },
+  "decision": "information_only",
+  "expires_at": "2026-07-17T21:00:00Z",
+  "history_checks": [
+    {
+      "checked_at": "2026-07-17T19:00:00Z",
+      "days": 36,
+      "run_id": "420",
+      "state": "checked",
+      "station_id": "40"
+    },
+    {
+      "checked_at": "2026-07-17T19:00:00Z",
+      "days": 36,
+      "run_id": "420",
+      "state": "checked",
+      "station_id": "41"
+    }
+  ],
+  "issued_at": "2026-07-17T19:00:00Z",
+  "methods": [
+    {
+      "accuracy": null,
+      "forecast": "withheld",
+      "id": "M01",
+      "limitation": "Only changes between observed periods are supported.",
+      "target": "Run acceleration"
+    },
+    {
+      "accuracy": null,
+      "forecast": "withheld",
+      "id": "M02",
+      "limitation": "Past passage milestones cannot establish this year's midpoint.",
+      "target": "Run timing"
+    },
+    {
+      "accuracy": null,
+      "forecast": "withheld",
+      "id": "M03",
+      "limitation": "No independently validated forecast or error bounds. The one-day benchmark repeats the last observed daily count.",
+      "target": "Daily passage"
+    },
+    {
+      "accuracy": null,
+      "forecast": "withheld",
+      "id": "M04",
+      "limitation": "The two counters measure different runs. Matched catch and effort are missing.",
+      "target": "River comparison"
+    },
+    {
+      "accuracy": null,
+      "forecast": "withheld",
+      "id": "M05",
+      "limitation": "Historical date windows show past overlap only.",
+      "target": "Similar seasons"
+    },
+    {
+      "accuracy": null,
+      "forecast": "withheld",
+      "id": "M06",
+      "limitation": "No independently checked occupancy feed.",
+      "target": "Crowds and parking"
+    },
+    {
+      "accuracy": null,
+      "forecast": "withheld",
+      "id": "M07",
+      "limitation": "Verified net-hours and catches are unavailable.",
+      "target": "Dipnet productivity"
+    },
+    {
+      "accuracy": null,
+      "forecast": "withheld",
+      "id": "M08",
+      "limitation": "No validated travel times or representative catches per angler-hour.",
+      "target": "Reach and catch"
+    }
+  ],
+  "mode": "synthetic",
+  "presets": [
+    {
+      "expires_at": "2026-07-17T21:00:00Z",
+      "fallback": "No verified alternative. Postpone fishing and check orders, access and travel again before selecting another time.",
+      "issued_at": "2026-07-17T19:00:00Z",
+      "mode": "synthetic",
+      "options": [
+        {
+          "blockers": [],
+          "checks": [
+            "Read the priority notices and check their location and timing.",
+            "Review unresolved orders before choosing a water.",
+            "The emergency order check for this water is incomplete.",
+            "Read the weather notices for the access point.",
+            "Verify sockeye rules and emergency orders for the exact water.",
+            "Confirm entrance, hours, weather, road conditions and return route.",
+            "The evidence interval misses part of this outing. Recheck before travel."
+          ],
+          "cost_status": "within_estimate",
+          "permission": "not_verified",
+          "place_id": "soldotna_creek_park",
+          "possible_minutes": 70,
+          "state": "needs_verification",
+          "station_id": "40",
+          "usable_minutes": 70,
+          "water_id": "soldotna_creek_park_kenai",
+          "window_end": "2026-07-17T13:35:00-08:00",
+          "window_start": "2026-07-17T12:25:00-08:00"
+        },
+        {
+          "blockers": [
+            "No continuous window meets the minimum fishing time."
+          ],
+          "checks": [
+            "Read the priority notices and check their location and timing.",
+            "Review unresolved orders before choosing a water.",
+            "No reviewed access reference for this river.",
+            "Verify sockeye rules and emergency orders for the exact water.",
+            "Confirm entrance, hours, weather, road conditions and return route.",
+            "The evidence interval misses part of this outing. Recheck before travel.",
+            "Confirm the full party cost before relying on the budget."
+          ],
+          "cost_status": "verify",
+          "permission": "not_verified",
+          "place_id": null,
+          "possible_minutes": 30,
+          "state": "blocked",
+          "station_id": "41",
+          "usable_minutes": 30,
+          "water_id": null,
+          "window_end": "2026-07-17T13:15:00-08:00",
+          "window_start": "2026-07-17T12:45:00-08:00"
+        }
+      ],
+      "ranking": null,
+      "release_id": "29eee3fc2688b9a73b6e2ae1a992ac7f8114a13396565a90c81e490e120a5f86",
+      "request": {
+        "access": null,
+        "activity": "bank",
+        "budget_cents": 3000,
+        "deadline": "20:00",
+        "departure": "12:00",
+        "destination": "both",
+        "end": null,
+        "estimates": [
+          {
+            "before_fishing_minutes": 25,
+            "blocked_by": null,
+            "cost_cents": 1500,
+            "cost_incomplete": false,
+            "cost_max_cents": 2500,
+            "station_id": "40",
+            "travel_max_minutes": null,
+            "travel_minutes": 50,
+            "unavailable_at_water": []
+          },
+          {
+            "before_fishing_minutes": 45,
+            "blocked_by": null,
+            "cost_cents": 2500,
+            "cost_incomplete": true,
+            "cost_max_cents": null,
+            "station_id": "41",
+            "travel_max_minutes": null,
+            "travel_minutes": 90,
+            "unavailable_at_water": []
+          }
+        ],
+        "hours": 2,
+        "minimum": 60,
+        "origin": "Soldotna",
+        "start": "2026-07-17"
+      },
+      "schema_version": "1.0.0"
+    },
+    {
+      "expires_at": "2026-07-17T21:00:00Z",
+      "fallback": "No verified alternative. Postpone fishing and check orders, access and travel again before selecting another time.",
+      "issued_at": "2026-07-17T19:00:00Z",
+      "mode": "synthetic",
+      "options": [
+        {
+          "blockers": [],
+          "checks": [
+            "Read the priority notices and check their location and timing.",
+            "Review unresolved orders before choosing a water.",
+            "The emergency order check for this water is incomplete.",
+            "Read the weather notices for the access point.",
+            "Verify sockeye rules and emergency orders for the exact water.",
+            "Confirm entrance, hours, weather, road conditions and return route.",
+            "The evidence interval misses part of this outing. Recheck before travel."
+          ],
+          "cost_status": "within_estimate",
+          "permission": "not_verified",
+          "place_id": "soldotna_creek_park",
+          "possible_minutes": 190,
+          "state": "needs_verification",
+          "station_id": "40",
+          "usable_minutes": 190,
+          "water_id": "soldotna_creek_park_kenai",
+          "window_end": "2026-07-17T15:35:00-08:00",
+          "window_start": "2026-07-17T12:25:00-08:00"
+        },
+        {
+          "blockers": [],
+          "checks": [
+            "Read the priority notices and check their location and timing.",
+            "Review unresolved orders before choosing a water.",
+            "No reviewed access reference for this river.",
+            "Verify sockeye rules and emergency orders for the exact water.",
+            "Confirm entrance, hours, weather, road conditions and return route.",
+            "The evidence interval misses part of this outing. Recheck before travel.",
+            "Confirm the full party cost before relying on the budget."
+          ],
+          "cost_status": "verify",
+          "permission": "not_verified",
+          "place_id": null,
+          "possible_minutes": 150,
+          "state": "needs_verification",
+          "station_id": "41",
+          "usable_minutes": 150,
+          "water_id": null,
+          "window_end": "2026-07-17T15:15:00-08:00",
+          "window_start": "2026-07-17T12:45:00-08:00"
+        }
+      ],
+      "ranking": null,
+      "release_id": "29eee3fc2688b9a73b6e2ae1a992ac7f8114a13396565a90c81e490e120a5f86",
+      "request": {
+        "access": null,
+        "activity": "bank",
+        "budget_cents": 3000,
+        "deadline": "20:00",
+        "departure": "12:00",
+        "destination": "both",
+        "end": null,
+        "estimates": [
+          {
+            "before_fishing_minutes": 25,
+            "blocked_by": null,
+            "cost_cents": 1500,
+            "cost_incomplete": false,
+            "cost_max_cents": 2500,
+            "station_id": "40",
+            "travel_max_minutes": null,
+            "travel_minutes": 50,
+            "unavailable_at_water": []
+          },
+          {
+            "before_fishing_minutes": 45,
+            "blocked_by": null,
+            "cost_cents": 2500,
+            "cost_incomplete": true,
+            "cost_max_cents": null,
+            "station_id": "41",
+            "travel_max_minutes": null,
+            "travel_minutes": 90,
+            "unavailable_at_water": []
+          }
+        ],
+        "hours": 4,
+        "minimum": 60,
+        "origin": "Soldotna",
+        "start": "2026-07-17"
+      },
+      "schema_version": "1.0.0"
+    },
+    {
+      "expires_at": "2026-07-17T21:00:00Z",
+      "fallback": "No verified alternative. Postpone fishing and check orders, access and travel again before selecting another time.",
+      "issued_at": "2026-07-17T19:00:00Z",
+      "mode": "synthetic",
+      "options": [
+        {
+          "blockers": [],
+          "checks": [
+            "Read the priority notices and check their location and timing.",
+            "Review unresolved orders before choosing a water.",
+            "The emergency order check for this water is incomplete.",
+            "Read the weather notices for the access point.",
+            "Verify sockeye rules and emergency orders for the exact water.",
+            "Confirm entrance, hours, weather, road conditions and return route.",
+            "The evidence interval misses part of this outing. Recheck before travel."
+          ],
+          "cost_status": "within_estimate",
+          "permission": "not_verified",
+          "place_id": "soldotna_creek_park",
+          "possible_minutes": 430,
+          "state": "needs_verification",
+          "station_id": "40",
+          "usable_minutes": 430,
+          "water_id": "soldotna_creek_park_kenai",
+          "window_end": "2026-07-17T19:35:00-08:00",
+          "window_start": "2026-07-17T12:25:00-08:00"
+        },
+        {
+          "blockers": [],
+          "checks": [
+            "Read the priority notices and check their location and timing.",
+            "Review unresolved orders before choosing a water.",
+            "No reviewed access reference for this river.",
+            "Verify sockeye rules and emergency orders for the exact water.",
+            "Confirm entrance, hours, weather, road conditions and return route.",
+            "The evidence interval misses part of this outing. Recheck before travel.",
+            "Confirm the full party cost before relying on the budget."
+          ],
+          "cost_status": "verify",
+          "permission": "not_verified",
+          "place_id": null,
+          "possible_minutes": 390,
+          "state": "needs_verification",
+          "station_id": "41",
+          "usable_minutes": 390,
+          "water_id": null,
+          "window_end": "2026-07-17T19:15:00-08:00",
+          "window_start": "2026-07-17T12:45:00-08:00"
+        }
+      ],
+      "ranking": null,
+      "release_id": "29eee3fc2688b9a73b6e2ae1a992ac7f8114a13396565a90c81e490e120a5f86",
+      "request": {
+        "access": null,
+        "activity": "bank",
+        "budget_cents": 3000,
+        "deadline": "20:00",
+        "departure": "12:00",
+        "destination": "both",
+        "end": null,
+        "estimates": [
+          {
+            "before_fishing_minutes": 25,
+            "blocked_by": null,
+            "cost_cents": 1500,
+            "cost_incomplete": false,
+            "cost_max_cents": 2500,
+            "station_id": "40",
+            "travel_max_minutes": null,
+            "travel_minutes": 50,
+            "unavailable_at_water": []
+          },
+          {
+            "before_fishing_minutes": 45,
+            "blocked_by": null,
+            "cost_cents": 2500,
+            "cost_incomplete": true,
+            "cost_max_cents": null,
+            "station_id": "41",
+            "travel_max_minutes": null,
+            "travel_minutes": 90,
+            "unavailable_at_water": []
+          }
+        ],
+        "hours": 8,
+        "minimum": 60,
+        "origin": "Soldotna",
+        "start": "2026-07-17"
+      },
+      "schema_version": "1.0.0"
+    }
+  ],
+  "release_id": "29eee3fc2688b9a73b6e2ae1a992ac7f8114a13396565a90c81e490e120a5f86",
+  "schema_version": "1.0.0",
+  "vacation_example": {
+    "alaska_date": "2026-07-17",
+    "limitation": "Station passage only. Matching station and run IDs assume comparable methods across years. Independent review is pending. Catch, access and fishing rules need separate evidence.",
+    "method": "Count available days reaching the chosen station threshold within each historical window. Exclude a year if any required day is missing. Compare like years only.",
+    "minimum_years": 3,
+    "mode": "synthetic",
+    "prior_years": [
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "request": {
+      "end": "2027-07-19",
+      "length_days": 3,
+      "minimum_count": 100,
+      "minimum_days": 2,
+      "start": "2027-07-13",
+      "unavailable": []
+    },
+    "schema_version": "1.0.0",
+    "windows": [
+      {
+        "available_days": 3,
+        "complete_years": 4,
+        "end": "2027-07-15",
+        "historical_fraction": 0.0,
+        "matched_years": 0,
+        "qualifying_days_by_year": {
+          "2022": 0,
+          "2023": 0,
+          "2024": 0,
+          "2025": 1
+        },
+        "run_id": "420",
+        "start": "2027-07-13",
+        "state": "supported",
+        "station_id": "40"
+      },
+      {
+        "available_days": 3,
+        "complete_years": 4,
+        "end": "2027-07-15",
+        "historical_fraction": 0.25,
+        "matched_years": 1,
+        "qualifying_days_by_year": {
+          "2022": 0,
+          "2023": 0,
+          "2024": 1,
+          "2025": 2
+        },
+        "run_id": "420",
+        "start": "2027-07-13",
+        "state": "supported",
+        "station_id": "41"
+      },
+      {
+        "available_days": 3,
+        "complete_years": 3,
+        "end": "2027-07-16",
+        "historical_fraction": 0.3333333333333333,
+        "matched_years": 1,
+        "qualifying_days_by_year": {
+          "2022": 0,
+          "2023": 0,
+          "2024": null,
+          "2025": 2
+        },
+        "run_id": "420",
+        "start": "2027-07-14",
+        "state": "supported",
+        "station_id": "40"
+      },
+      {
+        "available_days": 3,
+        "complete_years": 3,
+        "end": "2027-07-16",
+        "historical_fraction": 0.3333333333333333,
+        "matched_years": 1,
+        "qualifying_days_by_year": {
+          "2022": 0,
+          "2023": 0,
+          "2024": null,
+          "2025": 3
+        },
+        "run_id": "420",
+        "start": "2027-07-14",
+        "state": "supported",
+        "station_id": "41"
+      },
+      {
+        "available_days": 3,
+        "complete_years": 3,
+        "end": "2027-07-17",
+        "historical_fraction": 0.3333333333333333,
+        "matched_years": 1,
+        "qualifying_days_by_year": {
+          "2022": 0,
+          "2023": 0,
+          "2024": null,
+          "2025": 3
+        },
+        "run_id": "420",
+        "start": "2027-07-15",
+        "state": "supported",
+        "station_id": "40"
+      },
+      {
+        "available_days": 3,
+        "complete_years": 3,
+        "end": "2027-07-17",
+        "historical_fraction": 0.3333333333333333,
+        "matched_years": 1,
+        "qualifying_days_by_year": {
+          "2022": 0,
+          "2023": 1,
+          "2024": null,
+          "2025": 3
+        },
+        "run_id": "420",
+        "start": "2027-07-15",
+        "state": "supported",
+        "station_id": "41"
+      },
+      {
+        "available_days": 3,
+        "complete_years": 3,
+        "end": "2027-07-18",
+        "historical_fraction": 0.3333333333333333,
+        "matched_years": 1,
+        "qualifying_days_by_year": {
+          "2022": 0,
+          "2023": 0,
+          "2024": null,
+          "2025": 3
+        },
+        "run_id": "420",
+        "start": "2027-07-16",
+        "state": "supported",
+        "station_id": "40"
+      },
+      {
+        "available_days": 3,
+        "complete_years": 3,
+        "end": "2027-07-18",
+        "historical_fraction": 0.6666666666666666,
+        "matched_years": 2,
+        "qualifying_days_by_year": {
+          "2022": 0,
+          "2023": 2,
+          "2024": null,
+          "2025": 3
+        },
+        "run_id": "420",
+        "start": "2027-07-16",
+        "state": "supported",
+        "station_id": "41"
+      },
+      {
+        "available_days": 3,
+        "complete_years": 4,
+        "end": "2027-07-19",
+        "historical_fraction": 0.5,
+        "matched_years": 2,
+        "qualifying_days_by_year": {
+          "2022": 0,
+          "2023": 1,
+          "2024": 3,
+          "2025": 3
+        },
+        "run_id": "420",
+        "start": "2027-07-17",
+        "state": "supported",
+        "station_id": "40"
+      },
+      {
+        "available_days": 3,
+        "complete_years": 4,
+        "end": "2027-07-19",
+        "historical_fraction": 0.75,
+        "matched_years": 3,
+        "qualifying_days_by_year": {
+          "2022": 0,
+          "2023": 3,
+          "2024": 3,
+          "2025": 3
+        },
+        "run_id": "420",
+        "start": "2027-07-17",
+        "state": "supported",
+        "station_id": "41"
+      }
+    ]
+  }
+}

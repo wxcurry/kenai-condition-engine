@@ -13,9 +13,12 @@ workflow, or automation that changes engine behavior.
   structured environmental intelligence reports; it must not duplicate or invent
   scoring rules, confidence logic, parser behavior, or environmental
   interpretations.
-- Android UI, overlays, map presentation, user interaction design, mobile
-  navigation UX, tourism presentation UI, and frontend rendering behavior belong
-  exclusively to the Kenai Pulse app repository.
+- Android presentation and navigation belong to the Kenai Pulse app repository.
+  The Peninsula browser UI belongs in `website/` in this repository.
+  The Python package in `src/kenai_engine/` owns environmental interpretation.
+  Keep the versioned contract between them. Only approved synthetic examples
+  belong in `website/fixtures/`. Preserve the existing Pages reader, dashboard
+  and publication directory at `data/public/`.
 - Engine reports must be app-consumable without requiring the app to infer hidden
   rules. If the app needs a label, warning, confidence explanation, source status,
   or deterministic action cue, the engine should emit it explicitly.

@@ -50,6 +50,11 @@ def test_condition_report_has_app_contract_shape() -> None:
         "regulations",
         "fish_counts",
         "run_comparisons",
+        "moon_phase",
+        "lower_kenai_tides",
+        "fishery_coverage",
+        "run_passage",
+        "kasilof_context",
         "alerts",
         "warnings",
         "source_health",
@@ -1272,7 +1277,9 @@ def test_report_notes_explain_weather_tide_and_flow_percentile_changes() -> None
     )
 
     joined_notes = " ".join(report.locations[0].notes)
-    assert "USGS flow percentile" in joined_notes
+    assert "USGS flow percentile:" not in joined_notes
+    soldotna = next(location for location in report.locations if location.id == "soldotna")
+    assert any(note.startswith("USGS flow percentile:") for note in soldotna.notes)
     assert "NWS forecast rain" in joined_notes
     assert "NWS wind" in joined_notes
     assert "NOAA tide stage" in joined_notes

@@ -1,0 +1,66 @@
+{
+  "events": [
+    {
+      "action": "Recheck official orders and unresolved boundaries for your date.",
+      "event_id": "477ad01d610988f36c8db0a9897ecd44b78f1ccf6dc6c4077e8aa2bdf6e44c8a",
+      "places": [],
+      "reason": "orders_changed",
+      "run_id": null,
+      "sources": [],
+      "station_id": null,
+      "waters": []
+    },
+    {
+      "action": "Review the latest official notices and source warnings before travel.",
+      "event_id": "f3e78cfab77b8cd1ef33f5c262817b1e1dcfeecb53689ad32b21ab82fc5f4da3",
+      "places": [],
+      "reason": "notices_changed",
+      "run_id": null,
+      "sources": [],
+      "station_id": null,
+      "waters": []
+    },
+    {
+      "action": "Recheck point weather coverage and notices at the selected place.",
+      "event_id": "f24697f427cdab91302fb55dcf7ff53259ed3bb4e2de3d25c91a7d902247e7f8",
+      "places": [
+        "soldotna_creek_park"
+      ],
+      "reason": "weather_changed",
+      "run_id": null,
+      "sources": [],
+      "station_id": null,
+      "waters": []
+    },
+    {
+      "action": "The new report expires sooner. Recheck before departure.",
+      "event_id": "218a6d6cf556bf833f4066d301c2d9824b843dfabdd64a444dfa7acb4f19e086",
+      "places": [],
+      "reason": "earlier_expiry",
+      "run_id": null,
+      "sources": [],
+      "station_id": null,
+      "waters": []
+    },
+    {
+      "action": "Inspect affected sources for gaps, failures and freshness.",
+      "event_id": "1dfe2d9009d61857c74edbb27ba3ea806e07a8a64f4d25456fe2d7b89c3f4790",
+      "places": [],
+      "reason": "source_checks_changed",
+      "run_id": null,
+      "sources": [
+        "kasilof_adfg_fish_counts"
+      ],
+      "station_id": null,
+      "waters": []
+    }
+  ],
+  "expires_at": "2026-07-17T21:00:00Z",
+  "issued_at": "2026-07-17T19:00:00Z",
+  "mode": "synthetic",
+  "previous_expires_at": "2026-07-18T00:00:00Z",
+  "previous_issued_at": "2026-07-17T18:00:00Z",
+  "previous_release_id": "d9b5d4c2947be0df3a099e838de6802078ade84201aee3bad3b18d2c04e60560",
+  "release_id": "29eee3fc2688b9a73b6e2ae1a992ac7f8114a13396565a90c81e490e120a5f86",
+  "schema_version": "1.0.0"
+}

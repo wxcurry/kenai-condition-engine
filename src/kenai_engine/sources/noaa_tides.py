@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from datetime import UTC, datetime, timedelta
+from math import isfinite
 
 import httpx
 
@@ -29,6 +30,7 @@ class NoaaTidesAdapter:
         client = self._client or build_http_client(self._settings)
         should_close = self._client is None
         today = utc_now().date()
+        yesterday = today - timedelta(days=1)
         tomorrow = today + timedelta(days=1)
         try:
             response = client.get(
@@ -42,12 +44,16 @@ class NoaaTidesAdapter:
                     "units": "english",
                     "interval": "hilo",
                     "format": "json",
-                    "begin_date": today.strftime("%Y%m%d"),
+                    "begin_date": yesterday.strftime("%Y%m%d"),
                     "end_date": tomorrow.strftime("%Y%m%d"),
                 },
             )
             response.raise_for_status()
-            payload = response.text
+            document = response.json()
+            if not isinstance(document, dict) or not isinstance(document.get("predictions"), list):
+                raise ValueError("NOAA response does not contain tide predictions")
+            document["station_id"] = self._settings.noaa_tide_station_id
+            payload = json.dumps(document)
         finally:
             if should_close:
                 client.close()
@@ -72,6 +78,7 @@ def parse_tide_predictions(
     if not isinstance(predictions, list):
         return []
 
+    station_id = str(document.get("station_id") or station_id)
     parsed: list[TidePrediction] = []
     for prediction in predictions:
         if not isinstance(prediction, dict):
@@ -84,6 +91,8 @@ def parse_tide_predictions(
         try:
             height_ft = float(str(height))
         except (TypeError, ValueError):
+            continue
+        if not isfinite(height_ft):
             continue
         parsed.append(
             TidePrediction(

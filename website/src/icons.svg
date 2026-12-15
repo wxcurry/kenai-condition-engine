@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<symbol id="mountain" viewBox="0 0 32 20"><path d="M1 18 13 3l6 7m-6 2 7-6 11 12M8 15l5-3 3 2 5-4 5 5"/></symbol>
+<symbol id="date" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 10h18"/></symbol>
+<symbol id="fish" viewBox="0 0 32 20"><path d="M1 3 9 10 1 17 2 10ZM9 10Q20 -4 31 10Q20 24 9 10ZM20 4q-3 6 0 12"/><circle cx="25" cy="9" r=".8" fill="currentColor"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l5 3"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 22C-13-4 37-4 12 22Z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M4 12h7m-3-4v8m4-11h6m-3-3v6m-4 11h6m-3-3v6m3-10h5m-2-2v5"/></symbol>
+<symbol id="car" viewBox="0 0 24 24"><path d="m3 11 3-7h12l3 7v7H3Zm0 0h18M1 9h3m16 0h3M5 18v3m14-3v3M6 14h2m8 0h2"/></symbol>
+<symbol id="access" viewBox="0 0 24 24"><circle cx="10" cy="4" r="2"/><path d="m10 6 1 8h6l3 6 2-1M11 10h5M7 10a6 6 0 1 0 8 7"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M5 22V5Q5 3 7 3h10q2 0 2 2v17l-7-6Z"/></symbol>
+<symbol id="walk" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m5 13 3-5 5-1 3 5 4 1m-7-6-3 8 5 3 2 4M9 18l-5 4"/></symbol>
+<symbol id="tent" viewBox="0 0 24 24"><path d="m2 20 12-17M22 20 10 3M1 20h22M8 20l4-7 4 7"/></symbol>
+<symbol id="boat" viewBox="0 0 24 24"><path d="m3 12 9-3 9 3-3 7H6Zm3-1V5h12v6M12 5V2m0 7v10M2 22h20"/></symbol>
+<symbol id="snow" viewBox="0 0 24 24"><path d="M12 2v20M2 6l20 12M2 18 22 6M9 3l3 3 3-3M9 21l3-3 3 3M2 10l4-2-1-4M2 14l4 2-1 4m17-6-4 2 1 4m3-10-4-2 1-4"/></symbol>
+<symbol id="wild" viewBox="0 0 24 24"><path d="M9 14Q1 12 2 4m5 8L6 3m2 9 2-6m5 8q8-2 7-10m-5 8 1-9m-2 9-2-6M8 14h8l-2 7h-4Z"/></symbol>
+<rect width="32" height="32" rx="7" fill="#a83210"/>
+<use href="#mountain" x="2" y="6" width="28" height="20" fill="none" stroke="white" stroke-width="2.6"/>
+</svg>

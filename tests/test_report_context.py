@@ -60,4 +60,4 @@ def test_observed_context_does_not_change_ratings(tmp_path):
         [2023, 2024, 2025],
     )
     html = prepare_public_report(report, tmp_path).with_name("report.html").read_text()
-    assert "Fell 6 inches" in html and "difference: -20 fish" in html
+    assert "Falling 6 in" in html and "-20 fish vs. typical" in html

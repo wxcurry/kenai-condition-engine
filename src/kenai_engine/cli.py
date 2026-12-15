@@ -20,13 +20,14 @@ from kenai_engine.models import (
     FishCount,
     RegionalOrderCheck,
     Regulation,
+    Report,
     SourceHealth,
     SpotWeatherCheck,
     TidePrediction,
-    UsgsFlowStatistic,
     UsgsObservation,
     WeatherObservation,
 )
+from kenai_engine.peninsula_context import ALASKA
 from kenai_engine.report_builder import (
     DEFAULT_LOCATIONS,
     build_condition_report,
@@ -42,6 +43,7 @@ from kenai_engine.sources.adfg_fishing_reports import (
     AdfgFishingReportsAdapter,
     parse_fishing_reports,
 )
+from kenai_engine.sources.kasilof import KasilofCountsAdapter, KasilofGaugeAdapter, kasilof_context
 from kenai_engine.sources.noaa_tides import NoaaTidesAdapter, parse_tide_predictions
 from kenai_engine.sources.nws import NwsAdapter, parse_nws_alerts, parse_nws_weather
 from kenai_engine.sources.regional_orders import RegionalOrdersAdapter
@@ -72,18 +74,22 @@ def fetch(settings: Settings) -> None:
     settings.raw_dir.mkdir(parents=True, exist_ok=True)
     with connect(settings.db_path) as connection:
         initialize_database(connection)
+        today = utc_now().astimezone(ALASKA).date()
         adapters = [
             UsgsModernAdapter(settings),
             StageHistoryAdapter(settings),
             UsgsStatisticsAdapter(settings),
             AdfgEmergencyOrdersAdapter(settings),
             RegionalOrdersAdapter(settings),
-            AdfgFishCountsAdapter(settings),
+            AdfgFishCountsAdapter(settings, active_on=today),
             AdfgFishingReportsAdapter(settings),
             NwsAdapter(settings),
             SpotWeatherAdapter(settings, DEFAULT_LOCATIONS),
             NoaaTidesAdapter(settings),
+            KasilofGaugeAdapter(settings),
         ]
+        if today.month in {6, 7, 8}:
+            adapters.append(KasilofCountsAdapter(settings, today.year))
         for adapter in adapters:
             checked_at = utc_now().isoformat()
             try:
@@ -141,7 +147,7 @@ def normalize(settings: Settings) -> None:
         _normalize_noaa_tides(connection)
 
 
-def build_report(settings: Settings) -> None:
+def build_report(settings: Settings) -> Report:
     """Build and write the latest app-facing report."""
 
     with connect(settings.db_path) as connection:
@@ -154,11 +160,15 @@ def build_report(settings: Settings) -> None:
                     StageHistoryAdapter.source_name,
                     RegionalOrdersAdapter.source_name,
                     SpotWeatherAdapter.source_name,
+                    KasilofGaugeAdapter.source_name,
+                    KasilofCountsAdapter.source_name,
                 }
             ]
         )
         stage_snapshot = get_latest_raw_snapshot(connection, StageHistoryAdapter.source_name)
         regional_check = _regional_order_check(connection)
+        kasilof_gauge = get_latest_raw_snapshot(connection, KasilofGaugeAdapter.source_name)
+        kasilof_counts = get_latest_raw_snapshot(connection, KasilofCountsAdapter.source_name)
         weather_snapshot = get_latest_raw_snapshot(connection, SpotWeatherAdapter.source_name)
         # Scheduled jobs start with an empty database but check out yesterday's report.
         previous = settings.public_dir / "v1/latest.json"
@@ -251,16 +261,15 @@ def build_report(settings: Settings) -> None:
                 limit=20,
             )
         ]
-        flow_statistics = [
-            UsgsFlowStatistic.model_validate_json(row["payload"])
-            for row in _source_records(
-                connection,
-                "usgs_flow_statistic",
-                "usgs_statistics",
-                source_health,
-                limit=400,
-            )
-        ]
+        # Never revive a gauge/day absent from the latest successful snapshot.
+        flow_statistics = []
+        stats_snapshot = get_latest_raw_snapshot(connection, "usgs_statistics")
+        if stats_snapshot and not _source_has_failed(source_health, "usgs_statistics"):
+            try:
+                flow_statistics = parse_usgs_statistics_payload(stats_snapshot["payload"])
+            except (ValueError, TypeError, AttributeError, KeyError) as exc:
+                LOGGER.warning("USGS flow percentiles unavailable: %s", exc)
+
     baseline_regulations = load_baseline_regulations()
     report = build_condition_report(
         usgs_observations=observations,
@@ -276,6 +285,11 @@ def build_report(settings: Settings) -> None:
         source_health=source_health or None,
         baseline_regulations=baseline_regulations,
     )
+    report.kasilof_context = kasilof_context(
+        report.generated_at,
+        kasilof_gauge["payload"] if kasilof_gauge else None,
+        kasilof_counts["payload"] if kasilof_counts else None,
+    )
     checks = json.loads(weather_snapshot["payload"]) if weather_snapshot else {}
     for location in report.locations:
         if location.id in checks:
@@ -284,6 +298,7 @@ def build_report(settings: Settings) -> None:
     public_path = prepare_public_report(report, settings.public_dir)
     LOGGER.info("wrote report to %s", path)
     LOGGER.info("wrote public report to %s", public_path)
+    return report
 
 
 def validate(settings: Settings) -> None:

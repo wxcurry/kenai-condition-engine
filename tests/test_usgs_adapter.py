@@ -268,12 +268,13 @@ def test_usgs_statistics_adapter_fetches_daily_discharge_statistics(tmp_path) ->
 
     assert snapshot.source == "usgs_statistics"
     params = dict(seen_urls[0].params.multi_items())
-    assert seen_urls[0].host == "waterservices.usgs.gov"
-    assert params["statReportType"] == "daily"
-    assert params["parameterCd"] == "00060"
-    assert params["sites"] == "15266300"
-    assert params["format"] == "rdb"
-    assert params["statType"] == "P25,P50,P75,P90,P95"
+    assert seen_urls[0].host == "api.waterdata.usgs.gov"
+    assert seen_urls[0].path == "/statistics/v0/observationNormals"
+    assert params["normal_type"] == "DOY"
+    assert params["parameter_code"] == "00060"
+    assert params["monitoring_location_id"] == "USGS-15266300"
+    assert params["computation_type"] == "percentile"
+
 
 
 def test_parse_usgs_statistics_payload_extracts_percentile_classes() -> None:

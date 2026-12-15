@@ -32,7 +32,7 @@ jobs:
       - name: Run ruff
         run: ruff check .
 
-      - name: Test dashboard interactions
+      - name: Test dashboard and website interactions
         run: node --test
 
       - name: Run tests

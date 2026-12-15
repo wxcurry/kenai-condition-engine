@@ -7,6 +7,7 @@ import re
 from collections.abc import Iterable
 from datetime import date, datetime
 from typing import Any
+from zoneinfo import ZoneInfo
 
 import httpx
 from bs4 import BeautifulSoup
@@ -48,7 +49,8 @@ class AdfgFishCountsAdapter:
     ) -> None:
         self._settings = settings
         if source_url is None:
-            self._source_urls = default_fish_count_urls(active_on=active_on or utc_now().date())
+            day = active_on or utc_now().astimezone(ZoneInfo("America/Anchorage")).date()
+            self._source_urls = default_fish_count_urls(active_on=day, year=day.year)
         elif isinstance(source_url, str):
             self._source_urls = (source_url,)
         else:
@@ -271,7 +273,7 @@ def _normalize_record(row: dict[str, Any]) -> dict[str, object]:
     species = _string_value(normalized_row, "species")
     location = _string_value(normalized_row, "location")
     count = _count_value(normalized_row.get("count"))
-    observation_date = _date_value(normalized_row.get("observation_date"))
+    observation_date = count_date(normalized_row.get("observation_date"))
     if not species or not location or count is None or count < 0 or observation_date is None:
         return {}
 
@@ -364,7 +366,7 @@ def _count_value(value: object) -> int | None:
     return int(float(normalized))
 
 
-def _date_value(value: object) -> str | None:
+def count_date(value: object) -> str | None:
     if not isinstance(value, str):
         return None
     text = value.strip()

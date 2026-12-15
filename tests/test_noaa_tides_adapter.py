@@ -36,7 +36,7 @@ def test_noaa_tides_adapter_fetches_predictions_for_configured_station(tmp_path)
     snapshot = NoaaTidesAdapter(_settings(tmp_path), client=client).fetch()
 
     assert snapshot.source == "noaa_tides"
-    assert json.loads(snapshot.payload) == {"predictions": []}
+    assert json.loads(snapshot.payload) == {"predictions": [], "station_id": "9455742"}
     params = dict(seen_requests[0].url.params.multi_items())
     assert params["station"] == "9455742"
     assert params["product"] == "predictions"

@@ -1,0 +1,74 @@
+:root {
+  color-scheme: light;
+  --paper: #f9f6ee;
+  --white: #fffefa;
+  --ink: #172c27;
+  --muted: #435c53;
+  --teal: #16483c;
+  --line: #a8b8ac;
+  --focus: #0656a3;
+  --warning-bg: #fff1ca;
+  --warning-ink: #563500;
+  --critical-bg: #ffede8;
+  --critical-ink: #691e0e;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { font: 100%/1.55 system-ui, sans-serif; }
+body { margin: 0; background: var(--paper); color: var(--ink); overflow-wrap: anywhere; }
+.shell { width: min(100% - 2rem, 70rem); margin-inline: auto; }
+main { padding-block: clamp(1rem, 4vw, 2.5rem) 3rem; }
+.site-header { padding-block: clamp(1rem, 4vw, 2.25rem); background: var(--teal); color: var(--white); }
+.site-header a, .site-header .muted, .site-header .eyebrow { color: inherit; }
+h1, h2, h3 { margin: 0 0 0.5rem; line-height: 1.16; text-wrap: balance; }
+h1 { font-size: clamp(1.85rem, 4.5vw, 3rem); letter-spacing: -0.025em; }
+h2 { font-size: clamp(1.35rem, 2.5vw, 1.8rem); }
+h3 { font-size: 1.13rem; }
+p { margin: 0.5rem 0; }
+p:last-child { margin-bottom: 0; }
+ul { padding-inline-start: 1.4em; }
+li + li { margin-block-start: 0.25rem; }
+a { color: #155247; text-decoration-thickness: 0.1em; text-underline-offset: 0.15em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.site-header :focus-visible { outline-color: #ffdd84; }
+.eyebrow { color: var(--teal); font-size: 0.875rem; font-weight: 750; }
+.muted { color: var(--muted); }
+.section-head { margin-block: 1.5rem 0.75rem; }
+.spot-panel, .card, .notice { min-width: 0; border: 1px solid var(--line); border-radius: 0.75rem; padding: clamp(0.85rem, 2.4vw, 1.35rem); }
+.spot-panel, .card { background: var(--white); }
+.spot-panel { margin-block: 1rem; }
+.spot-panel > * + *, .card > details { margin-block-start: 0.7rem; }
+.notice { background: #e6f0e9; }
+.notice--warning { color: var(--warning-ink); background: var(--warning-bg); border-color: #ac7d2b; }
+.notice--critical, .is-stale .freshness-status { color: var(--critical-ink); background: var(--critical-bg); border-color: #ac543b; }
+.notice a { color: inherit; }
+.freshness-status { margin-block-start: 0.5rem; }
+.is-stale .freshness-status { padding: 0.6rem 0.75rem; border: 1px solid #ac543b; border-radius: 0.45rem; font-weight: 700; }
+label { font-weight: 700; }
+select[data-spot-picker] { display: block; width: 100%; max-width: 32rem; min-height: 44px; padding: 0.55rem 2.2rem 0.55rem 0.75rem; border: 1px solid #59746a; border-radius: 0.5rem; background: var(--white); color: var(--ink); font: inherit; }
+.metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 0.65rem; margin-block: 0.75rem; }
+.metric { margin: 0; min-width: 0; border: 1px solid var(--line); border-radius: 0.55rem; padding: 0.75rem; background: #f1f5ef; }
+.metric dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+details { border-block-start: 1px solid var(--line); }
+summary { min-height: 44px; padding-block: 0.65rem; cursor: pointer; font-weight: 650; }
+details[open] { padding-block-end: 0.5rem; }
+.link-row { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; align-items: center; }
+.link-row a, a.link-row { display: inline-flex; align-items: center; min-height: 44px; }
+.skip-link { position: absolute; z-index: 2; inset: 0.5rem auto auto 0.5rem; padding: 0.6rem; background: var(--white); color: var(--ink); }
+.skip-link:not(:focus) { clip-path: inset(50%); }
+@media (max-width: 32rem) {
+  .shell { width: calc(100% - 1.5rem); }
+  .link-row { align-items: flex-start; }
+}
+@media print {
+  body, .site-header { background: white; color: black; }
+  .shell { width: 100%; }
+  .spot-panel, .card, .notice { padding: 0.5rem; box-shadow: none; }
+}
+/* Keep the decision card in view on small screens. */
+@media (max-width: 32rem) {
+  .site-header { padding-block: 0.65rem 0.8rem; }
+  .site-header .eyebrow { margin-block: 0.2rem; }
+  .site-header h1 { margin-bottom: 0; }
+  .spot-panel .notice { line-height: 1.42; }
+}

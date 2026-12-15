@@ -477,7 +477,9 @@ def test_normalize_and_build_report_use_weather_tide_and_flow_statistics(
     report = json.loads((settings.output_dir / "latest.json").read_text(encoding="utf-8"))
     notes = " ".join(report["locations"][0]["notes"])
 
-    assert "USGS flow percentile" in notes
+    assert "USGS flow percentile:" not in notes
+    soldotna = next(location for location in report["locations"] if location["id"] == "soldotna")
+    assert soldotna["water"]["flow_percentile_status"] == "available"
     assert "NWS forecast rain" in notes
     assert "NWS wind" in notes
     assert "NOAA tide stage" in notes
