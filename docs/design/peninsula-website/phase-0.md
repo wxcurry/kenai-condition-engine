@@ -114,3 +114,19 @@ Review supersession, geography, all applicable activities and effective times.
 Do not use this historical document as current authority. Recheck
 [regional orders](https://www.adfg.alaska.gov/sf/EONR/index.cfm?adfg=region.r2)
 and each relevant current fishery before drawing a conclusion.
+
+## Engineering handoff
+
+- The projection requires a matching latest Kenai station/run daily record without
+  parser or review flags. Kasilof still depends on its separate context summary.
+  Test coverage includes the next July monitoring boundary in Alaska, all place and
+  water IDs against v1, and unknown permission across the season change.
+- Use the [private reconciliation command](contract.md#private-benchmark-review)
+  for P04. In-season validation still needs repeated independent observations.
+- Website fixtures pin the generating release. Producer changes can change the ID
+  even when evidence is identical. Refresh complete synthetic pairs together.
+- The website can proceed locally with the [pilot](16-pilot.md) using examples.
+  Add source links, explicit failure states, request restoration and browser tests.
+  Before live use, the engine still owes notice details, source-specific evidence,
+  withdrawal handling and reviewed access and rule coverage. Never infer an all-clear
+  from notice totals or use station counts as trip rankings.

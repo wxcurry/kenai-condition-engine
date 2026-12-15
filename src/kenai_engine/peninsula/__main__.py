@@ -1,6 +1,7 @@
 """Build isolated research captures and reproducible synthetic contract fixtures."""
 
 import argparse
+import json
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -10,7 +11,7 @@ from kenai_engine import cli
 from kenai_engine.config import Settings
 from kenai_engine.db import connect
 from kenai_engine.models import FishCount, KasilofContext
-from kenai_engine.peninsula.archive import archive, digest, verify
+from kenai_engine.peninsula.archive import archive, digest, reconcile, verify
 from kenai_engine.peninsula.evidence import KASILOF, KENAI, Receipt, receipts
 from kenai_engine.report_builder import build_condition_report
 
@@ -94,9 +95,19 @@ def main() -> None:
     commands.add_parser("collect", help="Use current adapters in an isolated local build")
     commands.add_parser("fixture").add_argument("scenario", choices=["winter", "summer", "outage"])
     commands.add_parser("verify").add_argument("release", type=Path)
+    compare = commands.add_parser("reconcile", help="Check private day-ahead targets")
+    compare.add_argument("origin", type=Path)
+    compare.add_argument("followups", type=Path, nargs="+")
     args = parser.parse_args()
     if args.command == "verify":
         print(verify(args.release).model_dump_json(indent=2))
+    elif args.command == "reconcile":
+        print(
+            json.dumps(
+                reconcile(args.origin, args.followups),
+                indent=2,
+            )
+        )
     elif args.command == "fixture":
         print(fixture(ROOT, args.scenario))
     else:

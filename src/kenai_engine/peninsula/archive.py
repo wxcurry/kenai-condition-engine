@@ -5,9 +5,9 @@ import json
 from datetime import timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import AwareDatetime
+from pydantic import AwareDatetime, Field
 
 from kenai_engine.models import Report
 from kenai_engine.peninsula.evidence import Contract, Evidence, Receipt, in_window, project
@@ -34,8 +34,11 @@ def producer_digests() -> dict[str, str]:
     return {"python": digest(encode(sources)), "config": digest(encode(settings))}
 
 
+Hash = Annotated[str, Field(pattern="^[a-f0-9]{64}$")]
+
+
 class FrozenInput(Contract):
-    producer: dict[str, str]
+    producer: dict[Literal["python", "config"], Hash] = Field(min_length=2)
     issued_at: AwareDatetime
     synthetic: bool
     engine_version: str
@@ -100,6 +103,8 @@ def artifacts(frozen: FrozenInput) -> dict[str, bytes]:
 
 
 def verify(path: Path) -> Evidence:
+    if path.is_symlink() or any(item.is_symlink() for item in path.rglob("*")):
+        raise ValueError("Linked release files are not allowed")
     raw = (path / "input.json").read_bytes()
     if path.name != digest(raw):
         raise ValueError("Input digest differs from release ID")
@@ -109,7 +114,7 @@ def verify(path: Path) -> Evidence:
         raise ValueError("Missing or unexpected release files")
     for name, content in expected.items():
         item = path / name
-        if item.is_symlink() or item.read_bytes() != content:
+        if item.read_bytes() != content:
             raise ValueError(f"Release mismatch in {name}")
     return Evidence.model_validate_json(expected["web/v1/evidence.json"])
 
@@ -137,3 +142,32 @@ def archive(root: Path, report: Report, attempts: list[Receipt], *, synthetic: b
             stage.rename(release)
     verify(release)
     return release
+
+
+def reconcile(origin: Path, followups: list[Path]) -> dict:
+    """Compare one frozen issue with subsequent dated observations, never pooled."""
+    forecast = verify(origin)
+    history = sorted(
+        ((verify(path), path.name) for path in set(followups)),
+        key=lambda pair: (pair[0].issued_at, pair[1]),
+    )
+    for evidence, _ in history:
+        if evidence.mode != forecast.mode or evidence.issued_at <= forecast.issued_at:
+            raise ValueError("Expected later releases in the same mode")
+    results = []
+    for target in shadow(forecast)["targets"]:
+        labels = []
+        for evidence, release in history:
+            for station in evidence.stations:
+                observation = station.observation
+                if (
+                    (station.station_id, station.run_id) == (target["station"], target["run"])
+                    and observation
+                    and observation.day.isoformat() == target["target_day"]
+                ):
+                    labels.append({"release": release, "count": observation.daily_count})
+        values = {label["count"] for label in labels}
+        state = "unmatched" if not values else "matched" if len(values) == 1 else "revised"
+        error = abs(values.pop() - target["fish_per_day"]) if state == "matched" else None
+        results.append({**target, "labels": labels, "state": state, "absolute_error": error})
+    return {"origin": origin.name, "mode": forecast.mode, "results": results}

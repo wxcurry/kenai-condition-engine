@@ -36,3 +36,18 @@ the temporary database. This enables projection replay, not original parser repl
 - Existing Android consumption of v1/latest.json and the engine Pages reader stay
   unchanged. The CLI returns its in-memory report to preserve the precise timestamp.
   The new archive must stay outside the public artifact.
+
+## Private benchmark review
+
+Run `python -m kenai_engine.peninsula reconcile ORIGIN LATER [LATER ...]`
+with complete release directories. Use one issue at a time and include all relevant
+later captures. The verifier rejects links and requires producer hashes for Python
+and configuration. Keep pre-hash experiments separate. Never retrofit provenance.
+
+Each target uses the last eligible observation for the next Alaska calendar day.
+Match only the exact station, run and target date in later releases of the same mode.
+The result lists contributing release IDs. Equal counts yield one absolute error,
+including zero. Different values mark a revision and missing labels remain unmatched.
+Neither receives an error. An empty list means no eligible targets at issue time.
+This checks projected observations only. A later omission cannot establish withdrawal.
+Keep output private and never use synthetic errors for model selection.

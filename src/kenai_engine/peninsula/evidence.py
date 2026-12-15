@@ -147,6 +147,22 @@ def station_evidence(report: Report, station: str, checks: dict[str, Receipt]) -
         if not rows:
             return base.model_copy(update={"state": "missing"})
         day, count = rows[0].observed_on, rows[0].daily_count
+        scoped = [
+            row
+            for row in report.fish_counts
+            if (row.count_location_id, row.species_id) == ("40", "420")
+        ]
+        if day is not None and count is not None:
+            if not scoped or max(row.observation_date for row in scoped) < day:
+                return base.model_copy(update={"state": "unverified"})
+            latest = [row for row in scoped if row.observation_date >= day]
+            if any(
+                row.parser_degraded or row.manual_review_required or row.daily_count is None
+                for row in latest
+            ):
+                return base.model_copy(update={"state": "unverified"})
+            if any(row.observation_date != day or row.daily_count != count for row in latest):
+                return base.model_copy(update={"state": "conflicting"})
         if report.run_passage and report.run_passage.observed_on == day:
             trend = report.run_passage.trend
     else:

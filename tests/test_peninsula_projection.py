@@ -7,7 +7,7 @@ import pytest
 from kenai_engine.db import connect, initialize_database
 from kenai_engine.models import Report, SpotWeatherCheck
 from kenai_engine.peninsula.__main__ import fixture
-from kenai_engine.peninsula.archive import FrozenInput, verify
+from kenai_engine.peninsula.archive import FrozenInput, archive, reconcile, verify
 from kenai_engine.peninsula.evidence import project, receipts
 from kenai_engine.report_builder import build_condition_report
 from kenai_engine.storage.raw_snapshots import save_raw_snapshot
@@ -116,3 +116,58 @@ def test_receipts_bind_health_to_the_latest_capture(tmp_path):
         assert receipts(connection)[0].status == "unverified"
         save_source_health(connection, "test", at, "error", "failed")
         assert receipts(connection)[0].status == "error"
+
+
+@pytest.mark.parametrize("flag", ["manual_review_required", "parser_degraded", "daily_count"])
+def test_flagged_or_conflicting_input_does_not_seed_shadow(summer, tmp_path, flag):
+    report, checks = summer
+    setattr(report.fish_counts[0], flag, 151 if flag == "daily_count" else True)
+    release = archive(tmp_path, report, checks, synthetic=True)
+    kenai, kasilof = verify(release).stations
+    assert kenai.state == ("conflicting" if flag == "daily_count" else "unverified")
+    assert kenai.observation is None and kasilof.observation.daily_count == 0
+    assert [
+        t["station"] for t in json.loads((release / "shadow.json").read_bytes())["targets"]
+    ] == ["41"]
+
+
+def test_shadow_matches_exact_day_and_excludes_revisions(summer, tmp_path):
+    report, checks = summer
+    origin = fixture(tmp_path, "summer")
+    report.generated_at += timedelta(days=1)
+    report.expires_at += timedelta(days=1)
+    checks = [r.model_copy(update={"fetched_at": report.generated_at}) for r in checks]
+    report.kasilof_context.sockeye_observed_on = report.generated_at.date()
+    first = archive(tmp_path, report, checks, synthetic=True)
+    kenai, kasilof = reconcile(origin, [first, first])["results"]
+    assert kenai["state"] == "unmatched" and kenai["absolute_error"] is None
+    assert kasilof["absolute_error"] == 0 and len(kasilof["labels"]) == 1
+    report.kasilof_context.sockeye_daily_count = 9
+    second = archive(tmp_path, report, checks, synthetic=True)
+    assert reconcile(origin, [second])["results"][1]["absolute_error"] == 9
+    revised = reconcile(origin, [first, second])["results"][1]
+    assert revised["state"] == "revised" and revised["absolute_error"] is None
+    private = archive(tmp_path, report, checks, synthetic=False)
+    for invalid in (origin, private):
+        with pytest.raises(ValueError, match="later releases"):
+            reconcile(origin, [invalid])
+
+
+def test_next_season_crosswalk_and_monitoring_boundary():
+    for hour, expected in [(7, "off_season"), (8, "unverified")]:
+        now = datetime(2027, 7, 1, hour, tzinfo=UTC)
+        report = build_condition_report(now, fish_counts=[], regulations=[], alerts=[])
+        data = project(report, [], synthetic=True)
+        assert data.stations[0].state == expected
+        assert all(p.fishing_permission == "not_verified" for p in data.places)
+        assert {p.id: set(p.waters) for p in data.places} == {
+            spot.location_id: {water.water_id for water in spot.waters}
+            for spot in report.spot_rules.spots
+        }
+
+
+def test_linked_archive_is_rejected(tmp_path):
+    path = fixture(tmp_path, "winter")
+    (path / "extra").symlink_to(tmp_path / "missing")
+    with pytest.raises(ValueError, match="Linked"):
+        verify(path)
