@@ -74,8 +74,9 @@ The seven-day table starts at the requested date and never fills gaps. Open
 `#station-40` or `#station-41` for station details. The directory maps locations
 to named waters, without claiming a route or an entrance. Worth the drive uses
 entered estimates only. It caps a same-day outing at the shorter of available
-hours and the departure-to-return interval, then subtracts travel and buffer.
-These are wall-clock estimates. Avoid overnight and clock-change trips.
+hours and the elapsed departure-to-return interval, then subtracts travel and buffer.
+The browser uses Alaska time regardless of the device timezone. Skipped or
+repeated local times require another choice. Overnight estimates are unsupported.
 
 The URL and link preview carry the example, destination, dates, hours and activity.
 Other form values stay in browser history for Back and reload. Local saves and

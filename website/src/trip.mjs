@@ -28,9 +28,26 @@ export const states = {
   unverified: "Source unverified"
 }
 
-function minutes(time) {
-  const [hour, minute] = time.split(":").map(Number)
-  return hour * 60 + minute
+const alaskaClock = new Intl.DateTimeFormat("en-US", {
+  timeZone:"America/Anchorage", hourCycle:"h23", year:"numeric", month:"2-digit",
+  day:"2-digit", hour:"2-digit", minute:"2-digit", second:"2-digit"
+})
+
+function alaskaOffset(instant) {
+  const f = Object.fromEntries(alaskaClock.formatToParts(instant).map(p=>[p.type,p.value]))
+  const local = f.year.padStart(4,"0") + "-" + f.month + "-" + f.day + "T" +
+    f.hour + ":" + f.minute + ":" + f.second + "Z"
+  return Date.parse(local) - instant
+}
+
+function alaskaInstant(day, time) {
+  const wall = Date.parse(day + "T" + time + "Z")
+  if (!Number.isFinite(wall)) return null
+  // Try both sides of a possible transition. A skipped time has no match, a repeated time two.
+  const dayMs = 86400000
+  const offsets = new Set([alaskaOffset(wall - dayMs),alaskaOffset(wall + dayMs)])
+  const matches = [...offsets].filter(offset=>alaskaOffset(wall - offset) === offset)
+  return matches.length === 1 ? wall - matches[0] : null
 }
 
 export function budget(trip) {
@@ -45,13 +62,19 @@ export function budget(trip) {
   } else if (trip.end && trip.end !== trip.start) {
     lines.push("Choose one date for a same-day calculation.")
   } else {
-    const window = minutes(trip.deadline) - minutes(trip.departure)
-    const remaining = Math.min(window, Number(trip.hours)*60) - Number(trip.travel)
-    if (window <= 0) lines.push("Return must be after departure on the same day.")
+    const start = alaskaInstant(trip.start,trip.departure)
+    const end = alaskaInstant(trip.start,trip.deadline)
+    if (start === null || end === null) {
+      const field = start === null ? "departure" : "return"
+      lines.push("Choose a different " + field + " time. The Alaska clock change skips or repeats this time.")
+    } else if (end <= start) lines.push("Return must be after departure on the same day.")
     else if (!trip.travel) lines.push("Add round-trip minutes including a delay buffer.")
-    else if (remaining <= 0 || remaining < Number(trip.minimum)) {
-      lines.push("Not enough time. Shorten travel or change your outing.")
-    } else lines.push(remaining + " minutes left after travel and buffer, using your estimates.")
+    else {
+      const remaining = Math.min((end-start)/60000, Number(trip.hours)*60) - Number(trip.travel)
+      if (remaining <= 0 || remaining < Number(trip.minimum)) {
+        lines.push("Not enough time. Shorten travel or change your outing.")
+      } else lines.push(remaining + " minutes left after travel and buffer, using your estimates.")
+    }
   }
   lines.push("Routes and delays are unverified. Arithmetic alone cannot confirm a trip.")
   return lines

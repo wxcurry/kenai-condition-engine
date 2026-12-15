@@ -28,7 +28,7 @@
         <details id="drive"><summary><svg aria-hidden="true"><use href="./src/icons.svg#clock"/></svg><span id="duration">4 hours available</span><span id="return">Set return time</span></summary>
           <div class="fields"><label>Hours available<input name="hours" type="number" min="1" max="24" required value="4"></label><label>Return by (Alaska time)<input name="deadline" type="time"></label></div>
           <label>Outing length preset<select id="preset"><option value="">Use hours above</option><option value="2">Short outing · 2 hours</option><option value="4">Half day · 4 hours</option><option value="8">Full day · 8 hours</option></select></label>
-          <p>The Soldotna demonstration assumes a noon departure and an 8 pm return deadline. Editing these fields switches to custom estimates. Use your own same-day estimates in Alaska local time. Include both directions, parking, walking and a delay buffer.</p>
+          <p>The Soldotna example runs from noon to 8 PM at the latest. For a custom trip, enter same-day Alaska times. The planner accounts for clock changes. Include both drives, parking, walking and a delay buffer.</p>
           <div class="fields">
             <label>Departure<input type="time" name="departure"></label>
             <label>Travel + buffer (min)<input type="number" name="travel" min="0" max="1440"></label>

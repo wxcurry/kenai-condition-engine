@@ -35,6 +35,22 @@ test("return deadline and available hours both cap time, including zero costs", 
   assert.match(result({end:"2026-07-19"}), /Choose one date/)
 })
 
+test("custom trips match the engine's Alaska clock-change cases", () => {
+  const plan = {...trip,hours:"6",departure:"00:00",deadline:"04:00",travel:"60"}
+  for (const [start,expected,invalid] of [["2026-03-08",120,"02:30"],["2026-11-01",240,"01:30"]]) {
+    const result = patch => budget({...plan,start,...patch}).join(" ")
+    assert.match(result({}),new RegExp(expected + " minutes left"))
+    assert.match(result({minimum:String(expected+1)}),/Not enough time/)
+    assert.match(result({hours:"2"}),/60 minutes left/)
+    for (const key of ["departure","deadline"]) {
+      const unclear = result({[key]:invalid})
+      assert.match(unclear,/Alaska clock change/)
+      assert.doesNotMatch(unclear,/minutes left/)
+    }
+  }
+  assert.match(budget({...plan,start:"2026-03-09",departure:"02:30"}).join(" "),/30 minutes left/)
+})
+
 test("calendar keeps missing and zero distinct across year boundary", () => {
   const days = week("2026-12-31", [{days:[]},{days:[{day:"2027-01-01",daily_count:0}]}])
   assert.equal(days.length, 7)

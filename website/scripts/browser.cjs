@@ -35,6 +35,27 @@ async function checkReopen(page) {
   assert.equal(await page.locator("#water").inputValue(),"area_b")
 }
 
+async function checkAlaskaTime(page) {
+  await page.goto(process.argv[2] || "http://127.0.0.1:8766")
+  await page.locator("#drive summary").click()
+  await page.locator("[name=hours]").fill("6")
+  await page.locator("[name=departure]").fill("00:00")
+  await page.locator("[name=deadline]").fill("04:00")
+  await page.locator("[name=travel]").fill("60")
+  for (const [day,minutes] of [["2026-03-08",120],["2026-11-01",240]]) {
+    await page.locator("#dates summary").click()
+    await page.locator("[name=start]").fill(day)
+    await page.locator("#applyDates").click()
+    await page.locator("form [type=submit]").click()
+    await page.locator("#summary").getByText(minutes+" minutes left",{exact:false}).waitFor()
+    assert.ok((await page.locator("#printout").textContent()).includes(minutes+" minutes left"))
+  }
+  await page.locator("[name=deadline]").fill("01:30")
+  await page.locator("form [type=submit]").click()
+  await page.locator("#summary").getByText(/different return time/).waitFor()
+  assert.doesNotMatch(await page.locator("#printout").textContent(), /minutes left/)
+}
+
 async function checkRecovery(page) {
   await page.clock.setFixedTime(new Date("2026-12-18T00:00:00Z"))
   await page.goto(process.argv[2] || "http://127.0.0.1:8766")
@@ -253,8 +274,10 @@ async function main() {
       await page.close()
       console.log("Passed at", width)
     }
-    const recovery = await browser.newPage({viewport:{width:390,height:850}})
+    const recovery = await browser.newPage({viewport:{width:390,height:850},timezoneId:"Asia/Tokyo"})
     recovery.setDefaultTimeout(4000)
+    await checkAlaskaTime(recovery)
+    console.log("Alaska time from another timezone passed")
     await checkRecovery(recovery)
     await recovery.close()
     console.log("Saved trip recovery passed")
