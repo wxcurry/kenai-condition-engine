@@ -82,7 +82,7 @@
           <h2>Trip planner</h2>
           <div class="fields">
             <label>Destination<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#pin"/></svg><select name="destination"><option value="both">Kenai Peninsula</option><option value="40">Kenai River</option><option value="41">Kasilof River</option></select></span></label>
-            <label>Help me choose<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#spark"/></svg><select id="focus"><option value="fish">Help me choose</option><option value="estimate">Worth the drive</option><option value="comparison">Compare rivers</option><option value="access">Find access</option><option value="vacation">Explore dates</option></select></span></label>
+            <label>Help me choose<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#spark"/></svg><select id="focus"><option value="fish">Help me choose</option><option value="estimate">Worth the drive</option><option value="comparison">Compare rivers</option><option value="access">Find access</option><option value="vacation">Explore dates</option><option value="charters">Charters &amp; packing</option></select></span></label>
             <details id="dates"><summary>Dates<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#date"/></svg><span id="dateLabel">Select dates</span></span></summary>
               <div><label>Trip date<input name="start" type="date" max="9998-12-31" required></label><label>End date (optional)<input name="end" type="date"></label><button type="button" id="applyDates">Done</button></div>
             </details>
@@ -139,6 +139,43 @@
         <p>For these city sites only. Check the date and camera view before relying on an update. An open facility can still have a full lot.</p>
         <a href="https://www.kenai.city/dipnet/page/dipnet-app">City of Kenai facility status app ↗</a>
         <a href="https://www.kenai.city/dipnet/page/dipnet-cameras">Beach, parking and launch cameras ↗</a>
+      </details>
+      <details id="charters">
+        <summary>Homer charters and fish packing</summary>
+        <small>Homer · Saltwater</small>
+        <h3>Halibut charters</h3>
+        <p>Operator pages reviewed December 14, 2026. Confirm dates, seats, credentials, access and prices directly. Neither trip has verified availability.</p>
+        <div class="operators">
+          <article>
+            <b>Homer Ocean Charters</b>
+            <strong>4–6 hours</strong>
+            <p>Three-quarter day · 20-passenger boat. Ask about check-in and what to bring.</p>
+            <a href="https://homerocean.com/alaska-fishing/halibut-fishing/">Trip details ↗</a>
+          </article>
+          <article>
+            <b>Inlet Charters</b>
+            <strong>5–7 hours</strong>
+            <p>Three-quarter day · Up to 15 anglers on a shared trip. Confirm private group limits.</p>
+            <a href="https://halibutcharters.com/tours/halibut/">Trip options ↗</a>
+          </article>
+        </div>
+        <p>Ask both operators for the full party total, deposit credit, gear, filleting, weather cancellation terms and latest return time.</p>
+        <h3>Catch to home</h3>
+        <p>Ask <a href="https://www.homerfishprocessing.com/pages/pricing">Homer Fish Processing</a> which weight they bill and when your order will be ready. Check <a href="https://www.homerfishprocessing.com/pages/f-a-q">turnaround and pickup</a> against your travel deadline.</p>
+        <form id="packing" hidden autocomplete="off">
+          <label>Weight unit for all fields<select name="unit"><option value="lb">Pounds (lb)</option><option value="kg">Kilograms (kg)</option></select></label>
+          <p>Use finished fish weight. Enter your box and carrier limits. Changing units clears the weights.</p>
+          <div class="fields">
+            <label>Finished fish<input name="finished" type="number" inputmode="decimal" min="0.001" step="0.001" max="999999.999" required></label>
+            <label>Fish capacity per box<input name="payload" type="number" inputmode="decimal" min="0.001" step="0.001" max="999999.999" required></label>
+            <label>Gross limit per box<input name="gross" type="number" inputmode="decimal" min="0.001" step="0.001" max="999999.999" required></label>
+            <label>Empty box<input name="tare" type="number" inputmode="decimal" min="0" step="0.001" max="999999.999" required></label>
+            <label>Coolant per box<input name="coolant" type="number" inputmode="decimal" min="0" step="0.001" max="999999.999" required></label>
+          </div>
+          <button type="submit">Estimate boxes</button>
+          <output role="status"></output>
+          <p>Weight estimate only. Confirm dimensions, bag limits and acceptance with your carrier. These inputs stay in this tab.</p>
+        </form>
       </details>
       <div id="content" hidden>
         <div id="localWarnings" hidden></div>

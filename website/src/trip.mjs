@@ -281,3 +281,14 @@ export function reminder(trip, local, now = Date.now()) {
     "END:VALARM","END:VEVENT","END:VCALENDAR",""
   ].join("\r\n")
 }
+
+// Work in thousandths of the selected unit so an exact fit never adds a box.
+export function packingEstimate({finished,payload,gross,tare,coolant}) {
+  const values = [finished,payload,gross,tare,coolant]
+  if (values.some(v=>v==null || v==="" || !Number.isFinite(+v) || +v<0 || +v>999999.999)) return null
+  const weights = values.map(value=>Math.round(Number(value)*1000))
+  const [fish,capacity,limit,empty,ice] = weights
+  const usable = Math.min(capacity,limit-empty-ice)
+  if (fish<=0 || usable<=0) return null
+  return {boxes:Math.ceil(fish/usable),payload:usable/1000}
+}

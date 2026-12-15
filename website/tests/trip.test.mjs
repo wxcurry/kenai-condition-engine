@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 import {changes, shareURL} from "../src/brief.mjs"
-import {budget, reminder, routeEstimates, compareRoutes, describeTrip, passageHistory, week} from "../src/trip.mjs"
+import {budget, packingEstimate, reminder, routeEstimates, compareRoutes, describeTrip, passageHistory, week} from "../src/trip.mjs"
 
 const data = {alaska_date:"2026-07-17"}
 const trip = {activity:"bank", start:data.alaska_date, origin:"Soldotna", hours:"4"}
@@ -190,4 +190,13 @@ test("an ambiguous Alaska clock cannot erase a known hours violation",()=>{
     assert.equal(kasilof.state,"Planning only")
     assert.match(compare("cost",limits),/withheld/)
   }
+})
+
+test("packing uses net payload and respects exact weight boundaries",()=>{
+  const boxes = patch=>packingEstimate({finished:"40",payload:"25",gross:"23",tare:"2",coolant:"1",...patch})
+  assert.deepEqual(boxes(),{boxes:2,payload:20})
+  assert.equal(boxes({finished:"40.001"}).boxes,3)
+  assert.equal(boxes({payload:"10"}).boxes,4)
+  assert.equal(boxes({finished:"0.3",gross:"0.3",tare:"0.1",coolant:"0.1"}).boxes,3)
+  for (const patch of [{coolant:""},{finished:"0"},{gross:"3"},{tare:"-1"}]) assert.equal(boxes(patch),null)
 })

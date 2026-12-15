@@ -1,5 +1,5 @@
 import {element} from "./pilot.mjs"
-import {passageHistory,states} from "./trip.mjs"
+import {packingEstimate,passageHistory,states} from "./trip.mjs"
 import {passageComparison,savedTime} from "./brief.mjs"
 
 const find = s => document.querySelector(s)
@@ -102,3 +102,21 @@ export function markNav(hash) {
     else link.removeAttribute("aria-current")
   }
 }
+
+if (location.hash==="#charters") find("#charters").open = true
+const packing = find("#packing")
+const packed = packing.querySelector("output")
+packing.addEventListener("input",event=>{
+  packed.value = ""
+  if (event.target.name==="unit")
+    for (const field of packing.querySelectorAll("input")) field.value = ""
+})
+packing.addEventListener("submit",event=>{
+  event.preventDefault()
+  const weights = Object.fromEntries(new FormData(packing))
+  const result = packingEstimate(weights)
+  packed.value = result ? result.boxes + (result.boxes===1 ? " box" : " boxes") +
+    " · Up to " + result.payload + " " + weights.unit + " of fish per box" :
+    "No room for fish. Check the gross limit, box weight and coolant."
+})
+packing.hidden = false
