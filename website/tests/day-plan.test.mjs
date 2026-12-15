@@ -63,3 +63,10 @@ test("another activity at the canceled venue is ineligible even with a different
   assert.equal(check({},{place:"Elsewhere"},closed).length,1)
   assert.throws(()=>lockDay({...input,excluded:"lost"},now))
 })
+
+test("a later opening preserves a valid departure and never extends its deadline",()=>{
+  const later = {...checks,opens:day+"12:30",closes:day+"14:00"}
+  const locked = lockDay({...input,end:day+"15:00"},now)
+  const result = compareDay(locked,[{item,checks:later}],now)
+  assert.equal(result.expires,Date.parse(day+"12:10:00-09:00")+1)
+})

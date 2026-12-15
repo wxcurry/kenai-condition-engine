@@ -95,7 +95,9 @@ export function compareDay(plan,choices,now) {
     seen.add(item.place)
     return true
   }).slice(0,3)
-  return {options,problems}
+  // A plan starting later stays current until its first departure. For an
+  // immediate trip the rounded departure is the last valid instant.
+  return {options,problems,expires:Math.min(plan.end,...options.map(o=>o.depart+1))}
 }
 
 export function revisionText(plan,option,now) {

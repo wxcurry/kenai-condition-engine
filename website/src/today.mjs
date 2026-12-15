@@ -59,6 +59,19 @@ function settings() {
     "Allow for parking and a return drive. Check access before leaving. Live space and crowd estimates are unavailable." :
     "Include check-in, luggage and all transfers. For a split party, check each group separately."
   updateTide()
+  indoorIdea()
+}
+function indoorIdea() {
+  const area = find(".indoorIdea")
+  if (!plan && mode.value==="My trip was canceled") { area.replaceChildren(); return }
+  const idea = local().find(item=>item.indoor && (!plan || independent(plan,item)))
+  area.replaceChildren()
+  if (!idea) return
+  const source = element("a","Indoor idea · "+idea.name+" at "+idea.place+" ↗")
+  source.href = idea.source
+  source.target = "_blank"
+  source.rel = "noopener noreferrer"
+  area.append(source,element("p","Confirm opening and an independent approach before changing plans."))
 }
 function clearResult() {
   result.replaceChildren()
@@ -68,6 +81,7 @@ function undo() {
   plan = null
   drafts.clear()
   original.disabled = false
+  indoorIdea()
   find(".before").textContent = ""
   find(".revision").hidden = true
   find(".lock").hidden = false
@@ -124,6 +138,7 @@ function lock() {
   try { plan = lockDay(read(original),Date.now(),catalog) }
   catch (error) { result.textContent = error.message; return }
   original.disabled = true
+  indoorIdea()
   find(".before").textContent = plan.before
   find(".lock").hidden = true
   find(".revision").hidden = false
@@ -142,7 +157,7 @@ function lock() {
 function evaluate() {
   clearResult()
   const now = Date.now()
-  const {options,problems} = compareDay(plan,[...drafts.values()].map(({item,group})=>({item,checks:read(group)})),now)
+  const {options,problems,expires} = compareDay(plan,[...drafts.values()].map(({item,group})=>({item,checks:read(group)})),now)
   if (!options.length) result.append(element("p","No verified fit. Check another visit or ask the operator. Use the source links above."))
   for (const issue of problems) result.append(element("p",issue))
   for (const option of options) {
@@ -160,7 +175,7 @@ function evaluate() {
     box.append(element("pre",text),print)
     result.append(box)
   }
-  validThrough = (Math.floor(now/60000)+1)*60000
+  validThrough = options.length ? expires : null
   result.focus()
 }
 function expire() {
