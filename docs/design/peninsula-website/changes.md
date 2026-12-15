@@ -4,7 +4,8 @@
 complete [evidence and context pairs](contract.md) and returns a `ChangeSet`
 version 1.0.0. Verify each release first. The evidence file has no release ID,
 so timestamps alone cannot establish that the two files belong together.
-Use only synthetic pairs in the website pilot.
+The loopback planner compares consecutive verified research releases in memory.
+After a restart or for older saves, show current notices and request manual review.
 
 The output carries both release IDs, issue times and exclusive expiry times.
 The previous pair may have expired. A later issue must be in the same mode.
@@ -31,9 +32,9 @@ dated copy on failure and reload a complete release before comparing again.
   Deduplicate by event ID within the saved comparison, then start fresh when
   the reader accepts a new baseline. Never silently replace a reservation.
 
-The local reader restores a versioned trip request and place/water pair under
-the open example. It checks the saved fields against the form and the IDs
-against the verified directory, then reloads the pinned release. It never
+The local reader restores a versioned trip request and place/water pair.
+It checks the saved fields against the form and the IDs against the verified
+directory, then requests the latest readings. It never
 restores advisory text as current evidence. If no water was chosen, retain
 all water changes for that place. Earlier text-only copies keep the full
 change list. Saving edits creates another dated copy.

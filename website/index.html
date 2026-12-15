@@ -9,9 +9,7 @@
 <header id="explore">
   <div class="hero">
     <div class="top"><svg aria-hidden="true"><use href="./src/icons.svg#mountain"/></svg>
-      <label class="sample"><span id="sampleLabel">Sample data</span>
-        <select id="scenario" aria-label="Example"><option value="summer">Summer</option><option value="winter">Winter</option><option value="outage">Source failure</option><option value="advisory">Advisory</option></select>
-      </label>
+      <a class="feed" href="#today" id="feed">Checking sources</a>
     </div>
     <h1>Kenai Scout</h1><div class="motto">Explore with confidence</div>
     <div class="intro"><h2>Plan a Trip to the<br>Kenai Peninsula</h2>
@@ -24,12 +22,12 @@
   <section id="plan">
     <div class="wrap">
       <p hidden id="reopened" tabindex="-1"></p>
-      <a hidden id="urgent" href="#alerts">Example notices need review ↓</a>
+      <a hidden id="urgent" href="#alerts">Fishing notices need review ↓</a>
       <form>
         <details id="drive"><summary><svg aria-hidden="true"><use href="./src/icons.svg#clock"/></svg><span id="duration">4 hours available</span><span id="return">Set return time</span></summary>
           <div class="fields"><label>Hours available<input name="hours" type="number" min="1" max="24" required value="4"></label><label>Return by (Alaska time)<input name="deadline" type="time"></label></div>
           <label>Outing length preset<select id="preset"><option value="">Use hours above</option><option value="2">Short outing · 2 hours</option><option value="4">Half day · 4 hours</option><option value="8">Full day · 8 hours</option></select></label>
-          <p>The Soldotna example runs from noon to 8 PM at the latest. For a custom trip, enter same-day Alaska times. The planner accounts for clock changes. Include both drives, parking, walking and a delay buffer.</p>
+          <p>Enter same-day Alaska times and your own travel and cost estimates. The planner accounts for clock changes. Include both drives, parking, walking and a delay buffer.</p>
           <div class="fields">
             <label>Departure<input type="time" name="departure"></label>
             <label>Travel + buffer (min)<input type="number" name="travel" min="0" max="1440"></label>
@@ -44,10 +42,10 @@
             <label>Destination<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#pin"/></svg><select name="destination"><option value="both">Kenai Peninsula</option><option value="40">Kenai River</option><option value="41">Kasilof River</option></select></span></label>
             <label>Help me choose<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#spark"/></svg><select id="focus"><option value="fish">Help me choose</option><option value="comparison">Compare rivers</option><option value="access">Find access</option><option value="vacation">Explore dates</option></select></span></label>
             <details id="dates"><summary>Dates<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#date"/></svg><span id="dateLabel">Select dates</span></span></summary>
-              <div><label>Trip date<input name="start" type="date" max="9998-12-31" required value="2026-07-17"></label><label>End date (optional)<input name="end" type="date"></label><button type="button" id="applyDates">Done</button></div>
+              <div><label>Trip date<input name="start" type="date" max="9998-12-31" required></label><label>End date (optional)<input name="end" type="date"></label><button type="button" id="applyDates">Done</button></div>
             </details>
-            <label>Activity<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#fish"/></svg><select name="activity"><option value="bank">Fishing</option><option value="boat">Boat fishing</option><option value="personal">Personal use</option></select></span></label>
-            <label>From<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#car"/></svg><select name="origin"><option value="">Undecided</option><option selected>Soldotna</option><option>Kenai</option><option>Anchorage</option><option>Other</option></select></span></label>
+            <label>Activity<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#fish"/></svg><select name="activity"><option value="bank">Sockeye from shore</option><option value="boat">Boat fishing</option><option value="personal">Personal use</option></select></span></label>
+            <label>From<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#car"/></svg><select name="origin"><option value="">Undecided</option><option>Soldotna</option><option>Kenai</option><option>Anchorage</option><option>Other</option></select></span></label>
             <label>Access needs<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#access"/></svg><select name="access"><option value="">None</option><option>Step-free route</option><option>Short walk</option><option>Toilets</option></select></span></label>
           </div>
           <button type="submit" disabled>Plan trip <span>→</span></button>
@@ -60,7 +58,7 @@
       <div class="outlook">
         <h2 id="heading" tabindex="-1">Fishing Outlook</h2>
         <div id="tabs" role="group" aria-label="Outlook view">
-          <button aria-pressed="false">Observed</button><button aria-pressed="false">History</button><button aria-pressed="true">Forecast</button>
+          <button aria-pressed="true">Observed</button><button aria-pressed="false">History</button><button aria-pressed="false">Forecast</button>
         </div>
       </div>
       <aside hidden id="alerts"></aside>
@@ -86,8 +84,9 @@
       <div class="links"><a href="#access">Access</a><a href="#brief">Trip brief</a><a href="#saved">Saved trips</a></div>
       <h2 id="comparison" tabindex="-1">River comparison</h2>
       <p id="today" tabindex="-1"></p>
+      <button id="update" disabled>Refresh readings</button>
       <div id="releaseStatus"><p id="status" role="status"></p>
-      <button hidden id="retry">Retry example</button><noscript>Enable JavaScript to compare examples. Official checks remain available below.</noscript></div>
+      <button hidden id="retry">Retry readings</button><noscript>Enable JavaScript to check the latest readings. Official checks remain available below.</noscript></div>
         <aside id="rules" tabindex="-1"><b>Check before you go</b> · Fishing permission, weather and access are unverified.
           Check the exact water, date and method against the
           <a href="https://www.adfg.alaska.gov/index.cfm?adfg=fishregulations.sport">sport regulations</a>
@@ -104,13 +103,30 @@
         </details>
         <details><summary>Seven-day calendar</summary>
           <p>From the requested start date. Only supplied observations appear. A dash means no observation.</p>
-          <table><caption>Example daily counts by station</caption><thead><tr><th scope="col">Alaska date</th><th scope="col">Kenai 40</th><th scope="col">Kasilof 41</th></tr></thead><tbody id="week"></tbody></table>
+          <table><caption>Daily sockeye passage by station</caption><thead><tr><th scope="col">Alaska date</th><th scope="col">Kenai 40</th><th scope="col">Kasilof 41</th></tr></thead><tbody id="week"></tbody></table>
         </details>
-          <div id="forecast"></div><details id="vacation"></details><div id="tide"></div>
+          <div id="forecast"></div><details id="vacation">
+            <summary>Explore fishing dates</summary>
+            <p>Compare historical sockeye passage for your trip dates. A match counts years when the daily threshold was reached on enough days. It cannot predict catches, openings or weather.</p>
+            <form id="windows">
+              <div class="fields">
+                <label>Earliest date<input name="start" type="date" required></label>
+                <label>Latest date<input name="end" type="date" required></label>
+                <label>Trip days<input name="length_days" type="number" min="1" max="31" required></label>
+                <label>Fishing days needed<input name="minimum_days" type="number" min="1" max="31" required value="1"></label>
+                <label>Daily fish threshold<input name="minimum_count" type="number" min="1" max="9999999" placeholder="Enter a count" required></label>
+              </div>
+              <p id="windowLimit"></p>
+              <details><summary>Protect existing bookings and rest days</summary><div id="bookings"></div></details>
+              <button type="submit">Compare dates</button>
+            </form>
+            <p id="windowStatus" role="status"></p>
+            <div id="windowResults"></div>
+          </details><div id="tide"></div>
         <section id="access">
           <h2>Bank access</h2>
           <p id="candidate"></p>
-          <p>Kasilof access is missing from this example. No entrance, route or amenity is confirmed.</p>
+          <p>Kasilof access has yet to be verified. No entrance, route or amenity is confirmed.</p>
           <details id="facilities"><summary>Facility map and numbered list</summary>
             <p>Schematic · North up. Markers show facility locations only. No entrance, path or fishing boundary is mapped.</p>
             <div class="map-scroll"><div id="map"></div></div><div id="legend"></div>
@@ -124,24 +140,20 @@
         </section>
         <section id="brief">
           <h2>Trip brief</h2>
-          <p>Use examples only. Saves and downloads include your inputs. Anyone using this browser may see saved trips. Delete downloaded files separately.</p>
+          <p>Saves and downloads include your inputs and dated readings. Recheck before leaving. Anyone using this browser may see saved trips. Delete downloaded files separately.</p>
           <div class="actions">
             <button id="save">Save on device</button><button id="download">Download offline</button>
             <button id="print">Print brief</button><button id="share">Preview link</button>
             <button id="refresh">Check for changes</button>
           </div>
-          <div id="link" hidden><label>Link includes destination, dates, hours, activity and example only<input readonly></label></div>
+          <div id="link" hidden><label>Link includes destination, dates, hours, and activity only<input readonly></label></div>
           <details><summary>Report a correction</summary><p>Copy this reference for the pilot reviewer. No submission is sent. Recheck official sources before using any disputed information.</p><output id="reference"></output><button id="copy">Copy public reference</button><span id="copied" role="status"></span></details>
-          <details id="practice"><summary>Practice log · Fictional example</summary>
-            <p>Zero landed is a completed outing. A canceled outing has no active time or catch totals. This exercise is separate from saved trips.</p>
-            <pre id="sample"></pre><button disabled id="printSample">Print practice log</button>
-          </details>
         </section>
       </div>
     </section>
     <section id="saved">
       <h2>Saved trips</h2>
-      <p>Reopen a trip with the selected example to review changes. Saving again creates a separate copy.</p>
+      <p>Reopen a trip with the latest readings to review changes. Saving again creates a separate copy.</p>
       <p>The offline reader shows dated briefs without a connection. Clearing site data removes the reader and local copies.</p>
       <button id="offline">Enable offline reader</button>
       <p role="status" id="message"></p><div id="library"></div>

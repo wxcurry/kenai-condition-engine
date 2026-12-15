@@ -8,7 +8,9 @@ The website will bring official observations, dated local knowledge, verified pu
 
 **Master plan · December 2026**
 
-Start with the [Phase 1 website handoff](website-handoff.md) and [engine commands](contract.md).
+Start the [local fishing planner](../../../website/README.md#run-the-planner) for current
+gauge readings, seasonal counter status, notices and historical comparisons.
+See the [Phase 1 website handoff](website-handoff.md) and [engine commands](contract.md).
 The [trip calculator](trips.md), [historical calendar](calendar.md) and [saved-trip comparisons](changes.md)
 are available locally. [Phase 0 research](phase-0.md) explains the outstanding evidence gates.
 The [website](../../../website/README.md) and Python engine share a repository.

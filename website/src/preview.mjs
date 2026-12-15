@@ -1,24 +1,25 @@
 import {outlook,markNav} from "./scout.mjs"
-import {readPilot} from "./contract.mjs"
+import {readLive,validUntil} from "./contract.mjs"
 import {clearBrief, updateBrief} from "./library.mjs"
-import {changes, knownSelection, passageComparison, readings, shareURL} from "./brief.mjs"
+import {changes, knownSelection, passageComparison, readings, reviewChanges, savedTime, shareURL} from "./brief.mjs"
 import {describeTrip, states} from "./trip.mjs"
-import {element, link, notices, drawPins, renderPilot, scope, stationDetails} from "./pilot.mjs"
+import {element, link, notices, drawPins, gauge, renderPilot, scope, stationDetails} from "./pilot.mjs"
 
 const find = selector => document.querySelector(selector)
-const menu = find("#scenario")
 const form = find("form")
 const cards = find("#cards")
 const status = find("#status")
 const content = find("#content")
 let revision = 0
 
-function card(row, destination, planning) {
+function card(row, trip, planning) {
+  const {destination} = trip
   const article = document.createElement("article")
   const role = destination === "both" ? "" :
     row.station_id === destination ? "Selected · " : "Alternative · "
   const source = link("ADF&G · " + row.river + " counts ↗", row.source_url)
   const observation = row.observation
+  const stage = planning.conditions.stages.find(g=>g.station_id===row.station_id)
   const series = element("details", "")
   series.id = "station-" + row.station_id
   const permalink = element("a", "Open station link")
@@ -26,14 +27,16 @@ function card(row, destination, planning) {
   series.append(element("summary", "Station details"), element("p",
     "Sockeye · Run " + row.run_id + " · Station " + row.station_id +
     " · Independent station observations."))
-  stationDetails(series, row, planning)
+  stationDetails(series, row, planning, trip.start)
   article.append(
     element("small", role + row.reach + " · Station " + row.station_id),
     element("h3", row.river),
     element("strong", observation ? observation.daily_count + " fish" : states[row.state]),
     element("p", observation ? "Observed " + observation.day : "No count available"),
     element("p", "Six-day trend · " + row.trend),
-    source, series, permalink
+    source, element("p",gauge(stage)),
+    link("USGS · Reference gauge ↗","https://waterdata.usgs.gov/monitoring-location/USGS-" + stage.gauge_id + "/"),
+    series, permalink
   )
   return article
 }
@@ -42,8 +45,8 @@ let active
 function render(record) {
   const {data, trip, release} = record
   active = record
-  find("#receipt").textContent = "Issued " + data.issued_at + " · Expires " + data.expires_at +
-    " · Synthetic release " + release
+  find("#receipt").textContent = "Issued " + data.issued_at + " · Recheck by " + record.expires +
+    " · Release " + release
   record.cautions = notices(record.context)
   renderPilot(record)
   const picker = find("#place")
@@ -78,16 +81,17 @@ function render(record) {
   }
 
   find("#today").after(find("#releaseStatus"))
-  status.textContent = "Synthetic example · Alaska date " + data.alaska_date + " · No live conditions"
-  find("#summary").replaceChildren(...describeTrip(trip, data, record.example).map(line => element("p", line)))
+  status.textContent = "Engine checked " + savedTime(data.issued_at) + " · Alaska date " + data.alaska_date
+  find("#update").disabled = false
+  find("#summary").replaceChildren(...describeTrip(trip, data).map(line => element("p", line)))
   const [alignment, paired] = passageComparison(data,record.planning.calendar)
   find("#paired").replaceChildren(element("b",alignment),element("div",paired))
-  cards.replaceChildren(...data.stations.map(row => card(row, trip.destination, record.planning)))
+  cards.replaceChildren(...data.stations.map(row => card(row, trip, record.planning)))
   const facilities = data.places.filter(place => place.kind === "navigation_only")
   const park = facilities.find(place => place.id === "soldotna_creek_park")
   find("#candidate").textContent = park
     ? "Kenai location to research · " + park.name + " — " + park.waters.soldotna_creek_park_kenai
-    : "No reviewed Kenai candidate in this example."
+    : "No reviewed Kenai candidate in this report."
   find("#access ul").replaceChildren(...data.places.map(place => {
     const item = element("li", place.name + (place.kind === "reach" ? " · Reach" : " · Navigation only"))
     item.append(element("div", Object.values(place.waters).join(" / ")))
@@ -101,6 +105,9 @@ function render(record) {
 }
 
 function clear(message) {
+  clearTimeout(timer)
+  find("#windows").onsubmit = null
+  find("#update").disabled = true
   find("#reopened").hidden = true
   find("#retry").hidden = true
   active = null
@@ -116,31 +123,30 @@ function clear(message) {
   status.textContent = message
 }
 
-async function load(previous) {
-  clear("Checking example…")
+let timer
+async function load(previous, force = false) {
+  clear("Checking USGS, NOAA, NWS and ADF&G sources…")
+  if (force) status.scrollIntoView()
   const request = revision
-  const scenario = menu.value
   const trip = Object.fromEntries(new FormData(form))
   try {
-    const record = await readPilot(scenario, async path => {
-      const response = await fetch("./fixtures/" + path, {cache:"no-store"})
-      if (!response.ok) throw Error("Unavailable")
-      return response.arrayBuffer()
-    })
+    const record = await readLive(force)
     if (request !== revision) return
     const {data,release} = record
-    render({...record, trip, checked:new Date().toISOString()})
+    render({...record, trip, checked:new Date().toISOString(),
+      expires:new Date(validUntil(record)).toISOString()})
     if (previous) {
-      const diff = changes(readings(previous.data), readings(data))
+      const prior = {release:previous.release,plan:{version:1,...history.state?.selection}}
+      const diff = [...reviewChanges(prior,record),...changes(readings(previous.data), readings(data))]
       status.textContent += previous.release === release
-        ? " · Rechecked, same example release."
-        : " · Release changed. " + diff.join(" / ")
-      find("#status").scrollIntoView()
+        ? " · Rechecked. Latest verified release unchanged."
+        : " · New source check. " + (diff.join(" / ") || "No change recorded for this selection.")
+      if (force) status.scrollIntoView()
     }
     return true
   } catch {
     if (request === revision) {
-      clear("Example unavailable. Check the files and local server.")
+      clear("Verified readings unavailable. Check the local engine, connection and clock, then retry.")
       find("#retry").hidden = false
     }
   }
@@ -156,9 +162,7 @@ function restore() {
   form.reset()
   form.elements.end.min = ""
   const params = new URLSearchParams(location.search)
-  menu.value = params.get("example") || "summer"
-  if (!menu.value) menu.value = "summer"
-  if (params.has("example")) form.elements.origin.value = ""
+  form.elements.start.value = alaskaDate()
   for (const field of form.elements) {
     if (!field.name) continue
     const value = privateFields.includes(field.name)
@@ -186,7 +190,7 @@ function remember(trip, selection) {
   for (const name of privateFields) {
     local[name] = trip[name]
   }
-  currentSearch = new URL(shareURL(location.href, trip, menu.value)).search
+  currentSearch = new URL(shareURL(location.href, trip)).search
   history.pushState(local, "", currentSearch)
 }
 
@@ -221,15 +225,14 @@ async function reopen({trip,place,water}) {
     message.focus()
     return
   }
-  // Keep the open scenario and verify its files again. Saved text is never a data source.
+  // Only recover inputs. Saved text is never a data source.
   remember(trip,{place,water})
   if (!await restore()) {
     if (!find("#retry").hidden) find("#retry").focus()
     return
   }
   const notice = find("#reopened")
-  notice.textContent = "Reopened with the " + active.scenario +
-    " example. Review the checks below. Your original brief is unchanged."
+  notice.textContent = "Reopened with the latest readings. Review notices below. Your original brief is unchanged."
   notice.hidden = false
   markNav("#plan")
   notice.focus()
@@ -243,7 +246,7 @@ form.addEventListener("input", event => {
   if (event.target.id === "focus") return
   if (event.target.name === "hours") find("#preset").value = ""
   validDates()
-  clear("Trip changed. Select Plan trip to update the example.")
+  clear("Trip changed. Select Plan trip to recheck the readings.")
 })
 form.addEventListener("submit", async event => {
   event.preventDefault()
@@ -256,12 +259,8 @@ form.addEventListener("submit", async event => {
   section.focus()
   section.scrollIntoView()
 })
-menu.addEventListener("change", () => {
-  clear("Check trip dates and compare again.")
-  compare()
-})
 find("#retry").onclick = () => load()
-find("#refresh").onclick = () => load(active)
+find("#update").onclick = find("#refresh").onclick = () => load(active,true)
 function openStation() {
   if (!active || !/^#station-4[01]$/.test(location.hash)) return
   const panel = find(location.hash)
@@ -271,22 +270,37 @@ function openStation() {
   panel.scrollIntoView()
 }
 window.addEventListener("hashchange", openStation)
+const alaska = new Intl.DateTimeFormat("en-CA", {
+  timeZone:"America/Anchorage", year:"numeric", month:"2-digit", day:"2-digit"
+})
+function alaskaDate() {
+  const parts = Object.fromEntries(alaska.formatToParts(new Date()).map(p=>[p.type,p.value]))
+  return parts.year+"-"+parts.month+"-"+parts.day
+}
+
 function today() {
-  if (active) {
-    const now = Date.now()
-    find("#expiry").textContent = now >= Date.parse(active.data.expires_at)
-      ? "Expired example · Historical reference only."
-      : now < Date.parse(active.data.issued_at)
-        ? "Example issued after device time. Check your clock and the example date."
-        : "Simulation only · No current verification."
+  clearTimeout(timer)
+  find("#today").textContent = "Today in Alaska · " + alaskaDate() +
+    (navigator.onLine ? "" : " · Offline")
+  if (!active) return
+  const expires = validUntil(active)
+  const issued = Date.parse(active.data.issued_at)
+  const now = Date.now()
+  // A device clock slightly ahead of the server must not cause a fetch loop.
+  const recheck = Math.max(issued + 900000, Date.parse(active.checked) + 30000)
+  if (now < issued || now >= expires || (now >= recheck && !document.hidden)) {
+    if (!currentId && !location.search && form.elements.start.value===active.data.alaska_date)
+      form.elements.start.value = alaskaDate()
+    load(active)
+    return
   }
-  const date = new Intl.DateTimeFormat("en-US", {timeZone:"America/Anchorage", dateStyle:"long"})
-  find("#today").textContent = "Today in Alaska · " + date.format(new Date()) +
-    (navigator.onLine ? " · No live feed" : " · Offline")
+  find("#expiry").textContent = "Recheck by " + savedTime(active.expires) + ". Conditions can change earlier."
+  const next = document.hidden ? expires : Math.min(expires,recheck)
+  timer = setTimeout(today,Math.max(250,next-now))
 }
 today()
-setInterval(today, 60000)
-for (const event of ["pageshow","online","offline","focus"]) window.addEventListener(event, today)
+document.addEventListener("visibilitychange",today)
+for (const event of ["pageshow","online","offline","focus"]) window.addEventListener(event,today)
 find("form [type=submit]").disabled = false
 document.addEventListener("click", event => {
   const anchor = event.target.closest("a")
@@ -298,6 +312,7 @@ document.addEventListener("click", event => {
   history.replaceState(history.state, "", target)
   if (target.startsWith("#station-")) return openStation()
   const section = find(target)
+  if (target === "#vacation") section.open = true
   section.tabIndex = -1
   section.focus()
   section.scrollIntoView()

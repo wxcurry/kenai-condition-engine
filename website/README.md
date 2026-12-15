@@ -1,135 +1,95 @@
 # Kenai Scout · Kenai Peninsula Decision Engine
 
-The browser planner shares this repository with the Python engine. The Phase 1
-fishing pilot uses only the pinned engine-generated synthetic releases. This is a local
-developer preview. No source data is fetched from external services.
+The mobile-first fishing planner uses the engine's current, replay-verified
+research releases. The Python engine owns collection, station identity, coverage,
+notices, trend classification and historical comparisons. The planner runs on
+this computer. Public hosting, ranking and catch forecasts remain out of scope.
 
-The mobile layout follows the Pocket mockup. Tap Sample data to switch examples
-or the time strip to edit the trip. The summer example uses the engine’s July 17
-date and 8 PM return. Observed and History describe station passage. Forecast
-stays unavailable. The backup and activity tiles offer ideas only.
+## Run the planner
 
-## Local checks
+From the repository root, activate the [engine environment](../README.md) and run
 
-Run `node --test` then `python3 -m http.server 8766 --bind 127.0.0.1` from
-this folder. Open [the local preview](http://127.0.0.1:8766/). No account, install,
-SDK or external feed is required. The fixture includes an intentional zero and two
-observation dates. Use the scenario selector to check winter, failed-source and advisory states.
-The notice link jumps directly to the example warnings. If verification fails,
-the outlook clears its previous notices and readings and offers a retry above the activities.
+```sh
+PYTHONPATH=src python website/scripts/live.py
+```
 
-## Engine and website
+Open [Kenai Scout](http://127.0.0.1:8766/). The first visit runs an isolated
+collection. Allow time for the official services to respond. For a USB-connected
+test phone use reverse forwarding of port 8766. Stop the server to end access.
+The old static server cannot supply readings. Keep the listener on loopback.
 
-- [Master plan](../docs/design/peninsula-website/README.md)
-- [Phase 0 evidence and remaining gates](../docs/design/peninsula-website/phase-0.md)
-- [First build specification](../docs/design/peninsula-website/16-pilot.md)
-- [Phase 1 integration and rollback](../docs/design/peninsula-website/website-handoff.md)
-
-Run engine commands from the [repository root](../README.md). Run the browser
-scripts below from `website/`. The reader pins the
-engine's pilot index and four manifests. Each release requires evidence, context
-and planning together. Only the verified synthetic handoff belongs in fixtures.
-Never serve the repository root or copy the private archive into this directory.
-The Python integration test compares the browser examples against a fresh build
-without rewriting pins. Browser checks validate hashes over the original bytes.
-
-## Local snapshot preview
-
-From the repository root with the engine environment active, run
-`python website/scripts/snapshot.py data/reports/peninsula/RELEASE_ID` with
-a trusted research release from the [engine workflow](../docs/design/peninsula-website/contract.md).
-Open [the snapshot](http://127.0.0.1:8767/) on the same computer. For a connected
-test phone use USB reverse forwarding of port 8767. Stop the command to end access.
-
-This separate page serves one in-memory rendering after full replay verification.
-It shows conditions as recorded at issue time, including the release expiry.
-Restart with a newer release to update. It has no shared saves, scripts, offline
-cache or trip recommendations. Never expose the preview outside loopback.
+- To start with a trusted, unexpired capture, add
+  `--release data/reports/peninsula/RELEASE_ID`. The server replays all files
+  before serving the projection and rejects examples, damaged or expired issues.
+- Visible pages recheck after 15 minutes. **Refresh readings** and **Check for
+  changes** request a new collection after two minutes. Concurrent checks share
+  one collection. An earlier gauge, tide or report deadline takes precedence.
+- A failed collection clears the comparison. Retry after 30 seconds. Check the
+  device clock, connectivity and local process. A verified partial release can
+  still show an independent gauge alongside missing counts or unavailable orders.
+- The engine stores captures under ignored `data/reports/peninsula/`. Monitor disk
+  usage during prolonged sessions. Keep archives outside the website. The server
+  serves only listed assets and versioned projections. It leaves Pages and Android
+  output untouched. See the [local contract](../docs/design/peninsula-website/contract.md).
 
 ## Fishing pilot
 
-Start with the four-hour Soldotna example. Plan trip keeps the requested
-dates fixed when switching scenarios. Multi-day trips, other dates and activities
-outside sport bank fishing show reference information only. The engine owns all
-station states and trends. Travel time, accessibility, permission and current
-conditions remain unverified. There is no reservation service.
+Start with the destination, dates and activity selector. The default date is
+today in Alaska. Choose the origin, available hours, departure and hard return
+time as needed. Only sport bank fishing for sockeye has decision coverage.
 
-The default Soldotna example uses the engine's four-hour preset. Select two
-or eight hours for other estimates. Changing the origin, activity, destination,
-date or private assumptions removes the match. Custom arithmetic runs locally.
-Explore dates compares five three-day windows using a fixed historical
-threshold. Choose a window to see which years are complete and how many
-days met the threshold at each counter. An exact date match opens first.
-Exploring other windows leaves trip dates and saves untouched. The website does not
-send private plan or vacation requests to an HTTP service.
+- **Observed** shows Kenai and Kasilof reference gauges with observation times
+  and station-specific ADF&G counts when available. Winter monitoring gaps
+  remain unknown. A measured zero stays zero. Check the last shared date before
+  comparing counters. Pier predictions are specific to Kenai City Pier.
+- **History** shows prior passage on the trip start's month and day. Select a
+  river for the monitoring window, years, gaps and complete seasons. The
+  seven-day table shows only exact dated observations. Forecasts stay withheld.
+- **Explore fishing dates** compares 1–31 day trips within up to 62 days in one
+  calendar year, this year or next. Enter the minimum daily count, required
+  days and fixed bookings. Inspect the matching and complete years for each
+  station. Only the comparison dates, excluded days and thresholds go to the
+  local engine. Changing the comparison leaves the original itinerary intact.
+- **Trip time and budget** uses your estimates. The shorter of available hours
+  and the elapsed Alaska time to return limits the outing. Deduct round-trip
+  travel and buffer. Overnight, skipped or repeated clock times need another choice.
+- **Bank access** maps facility references to named waters. Review notices,
+  exact waters, current rules, entrances, weather and travel before departure.
+  A gauge or source check cannot verify safety, permission or a step-free path.
+  The Kasilof has no verified access point in this pilot.
 
-The Observed tab flags mismatched dates. The comparison and saved brief
-show the last day both counters measured passage, even when one recorded
-zero. If the series have no shared day, the independent readings remain
-visible. The reader checks these dates against the engine calendar.
+## Saved trips and recovery
 
-Station details show daily history, gaps, reference gauges and monitoring
-coverage. Winter includes pier predictions. Map markers are facility references
-only. The station forecast week remains withheld. The printable zero-catch
-practice log is fictional and independent of local saves.
+The link preview carries destination, dates, hours and activity only. Other
+planner fields stay in browser history for Back and reload. Saved briefs and
+downloads contain personal inputs in plain text. Delete copies on shared devices
+and remove downloads separately. Earlier example saves remain isolated.
 
-The seven-day table starts at the requested date and never fills gaps. Open
-`#station-40` or `#station-41` for station details. The directory maps locations
-to named waters, without claiming a route or an entrance. Worth the drive uses
-entered estimates only. It caps a same-day outing at the shorter of available
-hours and the elapsed departure-to-return interval, then subtracts travel and buffer.
-The browser uses Alaska time regardless of the device timezone. Skipped or
-repeated local times require another choice. Overnight estimates are unsupported.
+Reopen a saved plan to restore inputs against the latest verified issue.
+The original remains available even if a check fails. The server compares
+consecutive releases while running. Other pairs prompt a manual review.
+Enable the offline reader to reopen dated local briefs after navigation fails.
+It never caches the live feed. A text download works without browser storage.
+Clearing site data removes the reader and saves.
 
-The URL and link preview carry the example, destination, dates, hours and activity.
-Other form values stay in browser history for Back and reload. Local saves and
-downloads include private inputs in plain text. Use synthetic inputs only.
-Delete saved trips on shared devices and remove downloaded files separately.
+## Local snapshot preview
 
-## Offline and recovery
+For an issue-time inspection, run
+`PYTHONPATH=src python website/scripts/snapshot.py data/reports/peninsula/RELEASE_ID`.
+The separate [snapshot](http://127.0.0.1:8767/) shows one verified capture.
+It has no shared saves, refresh, scripts or offline cache.
 
-Save on device writes one dated snapshot per action. Reopen in planner
-restores the trip inputs, location and exact water against a fresh check of
-the selected example. Opening a summer trip under Advisory keeps the advisory
-visible. The original brief stays unchanged, even if verification fails.
-Browser history retains private settings and water choices for Back and reload.
-Earlier text-only copies and unknown locations remain available for reading.
+## Verification and pilot review
 
-Enable offline reader on localhost to install the optional worker under
-the site path. It handles only
-failed navigations to the planner root and index.html, serving a self-contained
-reader for local copies. It never caches feeds or serves a fallback comparison.
-A downloaded text brief works independently of browser storage. Clearing site
-data removes the reader and saved trips. Neither method verifies current rules.
+Run `ruff check .`, `python -m pytest -q` and `node --test` from the repository
+root. The [fixture procedure](../docs/design/peninsula-website/website-handoff.md)
+retains four deterministic scenarios for tests only. Run
+`node website/scripts/browser.cjs` against the running planner with Playwright
+available to Node and Chrome installed. The muted suite uses isolated profiles.
 
-Check for changes revalidates the full selected release. Save summer and switch
-to advisory to see changed orders and weather with unchanged counts. Other
-release combinations prompt a manual review alongside the reading differences. Different scenarios are examples, not an
-incident history. On corrupt input, keep the old brief and withhold the comparison.
-Restore the last verified bundle and matching pins together, rerun checks
-and reload. Record the release reference for corrections without trip inputs.
-
-## Moderated pilot checklist
-
-- Ask a visitor to compare a fixed four-hour Soldotna outing. Have them explain
-  why neither counter establishes catch odds or permission and identify the dates.
-- Try a short deadline, a step-free requirement and two waters at one entrance.
-  Confirm the visitor can identify missing checks and find the official sources.
-- Switch to winter and outage. Distinguish unavailable counts from the summer zero.
-- Save, enable offline reading, disconnect and reopen. Reconnect, switch to
-  Advisory and reopen the saved trip. Check that the selected water and private
-  inputs return, the warning remains visible and the old copy can be deleted.
-- Repeat with keyboard, screen reader, zoom and constrained mobile connectivity.
-  Stop release review on any mistaken permission, false access assurance or
-  confusion between synthetic and current conditions. Retest after correction.
-  No visitor data collection or connected feedback is enabled.
-
-## Fixture verification
-
-After staging and verifying the complete handoff using the integration guide,
-copy its contents into fixtures, run `node scripts/pin.mjs` and review the
-generated manifest fingerprints in src/pins.mjs. The reader rejects swapped
-scenarios even if all files are internally consistent. Run `node --test`.
-With the local server running and Playwright available to Node (optionally via
-NODE_PATH), run `node scripts/browser.cjs` using installed Chrome. This optional
-muted browser check requires no runtime dependency in the site.
+Before public use, follow the [pilot specification](../docs/design/peninsula-website/16-pilot.md).
+Observe a four-hour Soldotna comparison, short deadline, step-free request,
+multi-water entrance, offline reopen and changed notice. Check comprehension
+of dates, uncertainty and alternatives with keyboard, screen reader, zoom and
+constrained connectivity. Resolve the [remaining gates](../docs/design/peninsula-website/phase-0.md)
+before relying on access, model results or external distribution.

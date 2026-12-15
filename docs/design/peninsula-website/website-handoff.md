@@ -5,11 +5,14 @@
 Keep the destination, dates, activity and starting town selector at the center
 of the page. Follow with time, return deadline, travel estimates, cost and
 access needs. Preserve the existing trip comparison, local saves, redacted
-links and offline brief. Use the new synthetic contract to add evidence to
-those flows. This is a local pilot for Kenai and Kasilof sport bank fishing
-for sockeye. Show the example label even when a real agency link is available.
+links and offline brief. The pilot covers Kenai and Kasilof sport bank fishing
+for sockeye. Run [the loopback planner](../../../website/README.md#run-the-planner).
+Only a verified, current `local_research` issue may supply the planner. The
+[transport contract](contract.md#local-planner-transport) describes the three
+local endpoints, replay and failure handling. Preserve the agency timestamps
+and the earliest recheck deadline. Never serve a directory containing archives.
 
-## 1 · Import a verified package
+## 1 · Maintain the test fixtures
 
 From the repository root, using the configured Python environment, create
 and check a staging copy outside the checkout.
@@ -22,28 +25,28 @@ python -m kenai_engine.peninsula.inspect_handoff "$stage" "$(basename "$bundle")
 ```
 
 Run `pytest tests/test_website_integration.py` after import. It independently
-builds a reference bundle and compares the browser payloads after accounting
-for producer-only release ID changes. It also validates the printable practice
+builds a reference bundle and compares the test payloads after accounting
+for producer-only release ID changes. It also validates the test-only practice
 sample against the engine effort model. Node tests verify the committed pins.
 
 Only the generated handoff goes into `website/fixtures/`. Preserve the entire
 staged tree including root files. Review the diff before updating pins. Never
 serve `data/reports`, the engine checkout, raw inputs, private releases or
-benchmarks. Do not substitute a live URL. The [contract](contract.md) explains
+benchmarks. Keep examples out of the runtime. The [contract](contract.md) explains
 how to replay the engine and how to check a transferred copy independently.
 
-## 2 · Reader and pinning requirements
+## 2 · Test reader and shared checks
 
 The remaining website paths and Node commands are relative to `website/`.
 
-- Keep `advisory` in the scenario allowlist, selector, routing, browser history
-  and tests alongside `summer`, `winter` and `outage`.
+- Keep `advisory`, `summer`, `winter` and `outage` in `scripts/fixtures.mjs`
+  for offline tests. Never select a scenario through the browser or a URL.
 - In `scripts/pin.mjs`, keep each manifest pin over UTF-8
   `JSON.stringify(manifest)`. Also pin SHA-256 of the raw `pilot.json` bytes.
   The index lists exact byte counts and hashes for all other files, including
   `summer-to-advisory.json`. Only accept known filenames. Check all four
   scenarios and schemas before writing new pins.
-- In `src/contract.mjs`, verify the index and manifest before accepting the
+- In `scripts/fixtures.mjs`, verify the index and manifest before accepting the
   three same-directory files below. Check hashes over raw bytes before decoding.
   Require version 1.0.0, mode `synthetic`, identical issue and expiry instants
   and matching companion release IDs. Compare instants allowing Z and +00:00.
@@ -63,7 +66,7 @@ The remaining website paths and Node commands are relative to `website/`.
 |---|---|
 | `evidence.json` | Named sockeye stations, actual observation dates and gaps, monitoring states, place-to-water directory and source links |
 | `context.json` | Priority notices, warning summaries, point checks, orders, unresolved scope, freshness and dated access references. Show urgent notices before results |
-| `planning.json` | Facility navigation pins, reference gauges, lower Kenai pier events, historical coverage, calendar, trip presets, vacation example and withheld model status |
+| `planning.json` | Facility navigation pins, reference gauges, lower Kenai pier events, historical coverage, calendar, trip presets and withheld model status |
 
 ## 3 · Fishing journey acceptance checks
 
@@ -76,38 +79,35 @@ The remaining website paths and Node commands are relative to `website/`.
    Keep the ten pins separate from the six reach entries. Show the dated
    Soldotna Creek Park reference beside the mainstem water. Kasilof has
    no confirmed facility in this pilot. Preserve unknown step-free access.
-3. **Worth the Drive.** Show the assumptions beside the [two-, four- and
-   eight-hour presets](trips.md). The four-hour demo has 190 and 150 minutes
-   after estimated travel. Neither alternative is cleared for departure.
-   The two-hour Kasilof option misses the minimum. A change to any preset
-   assumption cancels that match. For custom inputs retain the website's
-   clearly labeled arithmetic and checklist. No private HTTP service exists.
-4. **Calendar.** Show the [per-river daily ranges](calendar.md), complete
-   years, gaps, sample sizes and historical overlap. Keep the week after
-   issue empty with the engine's reasons. Show the example's date threshold.
-   Avoid relabeling it for other dates or converting station passage into odds.
-5. **Save and reopen.** Keep private edits local. Save the selected release
-   ID and dated evidence with the brief. On summer → advisory, validate both
-   IDs in the [change list](changes.md). The same counts now have a new
-   warning, unresolved order and incomplete point check. Show those first.
-   For pairs without a precomputed list, show the new notices and prompt
-   review. Never claim that nothing changed or replace a plan automatically.
+3. **Worth the Drive.** Expose [two-, four- and eight-hour presets](trips.md).
+   Keep travel, cost and return assumptions empty until entered. Compute
+   custom time and budget arithmetic in the browser. Verify fictional preset
+   outcomes in tests only. No option establishes permission for departure.
+4. **Calendar.** Show [per-river ranges](calendar.md), years, gaps, sample sizes
+   and historical overlap. Keep future observations empty. Match the selected
+   date by month and day only for prior-year statistics. Submit the visitor's
+   criteria to the local calendar, require the same release and request back,
+   and preserve the original itinerary and fixed bookings.
+5. **Save and reopen.** Save the checked issue, earliest expiry and selected water
+   with the brief. Revalidate before restoring the plan. Show new notices first.
+   Check both IDs in the [change list](changes.md). Use the test handoff to
+   exercise changed warnings with unchanged counts. For unmatched pairs show
+   the new notices and prompt review. Preserve the original copy.
 6. **Methods and corrections.** Explain the withheld methods, missing inputs
-   and source dates. Provide a way to copy the public scenario, release ID
-   and affected place or station for a correction. Omit private trip details.
-7. **Optional practice log.** Use the [synthetic example schema](08-community.md#phase-1-local-rehearsal)
-   for a printable exercise only. Keep it separate from saved trips and share
-   links. Leave off submission, public rates and notification controls.
+   and source dates. Allow copying a release ID and affected place or station
+   for a correction. Omit private trip details.
+7. **Voluntary reports.** Keep the [practice schema](08-community.md#phase-1-local-rehearsal)
+   in tests only. Leave off submission, public rates and outbound alerts.
 
 ## 4 · Acceptance and rollback
 
-Run `node scripts/pin.mjs`, `node --test` and the muted browser suite against
-localhost. Test narrow and desktop widths, keyboard use, Back, print and
-offline reopen. Check measured zero versus missing, winter stage timestamps,
-the single-counter outage and the advisory with unchanged fish counts.
-Swap a companion, remove a notice, corrupt the index and race two selections.
-The prior verified dated copy must survive every failure. Commit the fixtures,
-pins, reader, UI and tests together. Roll back that set together on failure.
+Run `node --test` and the muted browser suite against the loopback server.
+Test narrow and desktop widths, keyboard use, Back, print, offline reopen,
+calendar queries and saved inputs. Race two selections. Reject mixed releases,
+expired issues, synthetic responses and changed bytes. Keep dated copies on
+failure. If changing test fixtures, regenerate pins with `node scripts/pin.mjs`,
+verify the complete set and keep them together on rollback. Restore the
+previous compatible engine and reader together if live verification fails.
 
 Before launch, run the [moderated journey](16-pilot.md) with consent and
 record comprehension of uncertainty and backup actions. Separate decisions

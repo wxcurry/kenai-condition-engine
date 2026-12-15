@@ -1,4 +1,4 @@
-"""Cross-check the static planner against the current engine without rewriting pins."""
+"""Cross-check the planner's offline test cases against the engine without rewriting pins."""
 
 import json
 from pathlib import Path

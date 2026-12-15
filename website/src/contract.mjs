@@ -1,24 +1,13 @@
-import {pins} from "./pins.mjs"
-async function digest(bytes) {
+export async function digest(bytes) {
   const hash = await crypto.subtle.digest("SHA-256", bytes)
   return Array.from(new Uint8Array(hash), n => n.toString(16).padStart(2,"0")).join("")
 }
 
-// Phase 1 is a closed set of synthetic examples. Live data requires a new review.
-export async function readEvidence(manifest, bytes, scenario, trusted = pins) {
-  const fail = () => { throw new Error("Unverified example. Load a complete Phase 1 fixture.") }
-  if (manifest?.schema_version !== "1.0.0" || manifest.mode !== "synthetic" ||
-      manifest.policy !== "peninsula-phase0-v1" || manifest.file !== "evidence.json" ||
-      !/^[a-f0-9]{64}$/.test(manifest.release_id) || manifest.bytes !== bytes.byteLength) fail()
-  const metadata = new TextEncoder().encode(JSON.stringify(manifest))
-  if (!Object.hasOwn(trusted, scenario) || trusted[scenario] !== await digest(metadata) ||
-      manifest.sha256 !== await digest(bytes)) fail()
-  const body = JSON.parse(new TextDecoder("utf-8", {fatal:true}).decode(bytes))
-  if (body.mode !== manifest.mode || body.schema_version !== manifest.schema_version ||
+export function checkEvidence(body) {
+  const fail = () => { throw Error("Invalid station evidence") }
+  if (body.schema_version !== "1.0.0" ||
       body.decision !== "information_only" || body.ranking !== null || body.catch_prediction !== null ||
-      Date.parse(body.issued_at) !== Date.parse(manifest.issued_at) ||
-      Date.parse(body.expires_at) !== Date.parse(manifest.expires_at) ||
-      Date.parse(body.issued_at) >= Date.parse(body.expires_at) ||
+      !(Date.parse(body.issued_at) < Date.parse(body.expires_at)) ||
       !Array.isArray(body.stations) || body.stations.length !== 2) fail()
   for (const [index, s] of body.stations.entries()) {
     if (s.station_id !== ["40","41"][index] || s.run_id !== "420" ||
@@ -34,25 +23,17 @@ export async function readEvidence(manifest, bytes, scenario, trusted = pins) {
   return body
 }
 
-export const scenarios = ["summer","winter","outage","advisory"]
-const shards = ["evidence","context","planning"]
-const schemas = [...shards,"changes","trip-request","trip-decision","vacation-request",
-  "vacation-comparison","practice-log"].map(key => key + ".schema.json")
-const deltaFile = "summer-to-advisory.json"
-const expected = [...schemas,deltaFile,...scenarios.flatMap(key =>
-  ["manifest",...shards].map(name => key + "/" + name + ".json"))]
-
-function check(value) {
+export function check(value) {
   if (!value) throw Error("Invalid Phase 1 release")
 }
 
-function decode(bytes) {
+export function decode(bytes) {
   return JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes))
 }
 
 export function validate(data, context, planning, manifest) {
   for (const item of [context, planning, ...planning.presets]) {
-    check(item.mode === "synthetic" && item.schema_version === "1.0.0" &&
+    check(item.mode === data.mode && item.schema_version === "1.0.0" &&
       item.release_id === manifest.release_id &&
       Date.parse(item.issued_at) === Date.parse(data.issued_at) &&
       Date.parse(item.expires_at) === Date.parse(data.expires_at))
@@ -64,7 +45,8 @@ export function validate(data, context, planning, manifest) {
     (context.unresolved_orders?.length ?? null) === data.unresolved_orders)
   check(planning.conditions.stages.length === 2 && planning.calendar.stations.length === 2 &&
     planning.methods.every(m=>m.forecast==="withheld" && m.accuracy===null) &&
-    planning.vacation_example.mode===data.mode && planning.vacation_example.alaska_date===data.alaska_date &&
+    (data.mode === "local_research" ? planning.vacation_example === null :
+      planning.vacation_example.mode===data.mode && planning.vacation_example.alaska_date===data.alaska_date) &&
     new Set(data.places.map(p=>p.id)).size === data.places.length)
   const waters = new Set()
   const facilities = new Set()
@@ -77,7 +59,8 @@ export function validate(data, context, planning, manifest) {
   for (const row of context.waters) {
     check(row.permission === "not_verified" && waters.delete(row.place_id + "/" + row.water_id))
   }
-  check(!waters.size && Object.keys(context.point_checks).length === data.places.length)
+  check((!waters.size || (data.unresolved_orders === null && !context.waters.length)) &&
+    Object.keys(context.point_checks).length === data.places.length)
   for (const [key,pin] of Object.entries(planning.conditions.navigation)) {
     check(facilities.delete(key) && pin.purpose === "facility_navigation" &&
       Math.abs(pin.lat)<=90 && Math.abs(pin.lon)<=180)
@@ -101,11 +84,12 @@ export function validate(data, context, planning, manifest) {
     check(stages.length === 1)
     const g = stages[0]
     check(g.gauge_id === (s.station_id==="40" ? "15266300" : "15242000"))
+    check(g.source === (s.station_id==="40" ? "usgs" : "kasilof_usgs"))
     if (g.state === "observed") check(Number.isFinite(g.feet) &&
       Date.parse(g.observed_at) <= Date.parse(data.issued_at) &&
       Date.parse(g.expires_at) > Date.parse(data.issued_at) &&
       Date.parse(g.expires_at) <= Date.parse(data.expires_at))
-    else check(g.feet === null)
+    else check(["unverified","missing","stale"].includes(g.state) && g.feet === null)
   }
   // Check the producer's alignment against the supplied station days before displaying it.
   const [first,second] = observedDays
@@ -122,45 +106,75 @@ export function validate(data, context, planning, manifest) {
     preset.options.every(o=>o.permission === "not_verified"))
 }
 
-export async function readPilot(scenario, fetchBytes, trusted = pins, all = false) {
-  check(scenarios.includes(scenario))
-  const raw = await fetchBytes("pilot.json")
-  check(await digest(raw) === trusted.index)
-  const index = decode(raw)
-  check(index.mode === "synthetic" && index.schema_version === "1.0.0" &&
-    Object.keys(index.files).length === expected.length && expected.every(f => Object.hasOwn(index.files,f)))
-  async function file(path) {
-    const bytes = await fetchBytes(path)
-    const entry = index.files[path]
-    check(entry.bytes === bytes.byteLength && entry.sha256 === await digest(bytes))
-    return bytes
+export function validUntil({data,planning}) {
+  const conditions = planning.conditions
+  const pier = conditions.lower_kenai_pier
+  return Math.min(Date.parse(data.expires_at),
+    ...conditions.stages.filter(g=>g.state==="observed").map(g=>Date.parse(g.expires_at)),
+    ...[pier?.next_high,pier?.next_low].filter(Boolean).map(t=>Date.parse(t.predicted_at)))
+}
+
+export function validateLive(record, now = Date.now()) {
+  const {release,data,context,planning,delta} = record
+  check(record.schema_version === "1.0.0" && /^[a-f0-9]{64}$/.test(release) &&
+    data.mode === "local_research" && Date.parse(data.issued_at) <= now && now < validUntil(record))
+  checkEvidence(data)
+  validate(data,context,planning,{release_id:release})
+  check(planning.presets.every(p=>p.request.estimates.length===0 &&
+    p.request.departure===null && p.request.deadline===null && p.request.budget_cents===null))
+  const calendar = planning.calendar
+  check(calendar.schema_version==="1.0.0" && context.sources.length > 0)
+  for (const station of data.stations) {
+    if (!station.observation) continue
+    const source = station.station_id==="40" ? "adfg_fish_counts" : "kasilof_adfg_fish_counts"
+    const receipt = context.sources.find(s=>s.source===source)
+    check(receipt?.status==="ok" && receipt.count_audit==="checked")
   }
-  if (all) await Promise.all(schemas.map(async path => {
-    const schema = decode(await file(path))
-    check(schema.type === "object" && schema.properties && schema.title)
-  }))
-  const folder = scenario + "/"
-  const manifest = decode(await file(folder + "manifest.json"))
-  check(trusted[scenario] === await digest(new TextEncoder().encode(JSON.stringify(manifest))))
-  const [bytes,context,planning] = await Promise.all(shards.map(async key => {
-    const descriptor = key === "evidence" ? manifest : manifest[key]
-    check(descriptor.file === key + ".json" && descriptor.schema_version === "1.0.0")
-    const raw = await file(folder + descriptor.file)
-    check(descriptor.bytes === raw.byteLength && descriptor.sha256 === index.files[folder+descriptor.file].sha256)
-    return key === "evidence" ? raw : decode(raw)
-  }))
-  const data = await readEvidence(manifest,bytes,scenario,trusted)
-  validate(data,context,planning,manifest)
-  let delta = null
-  if (scenario === "advisory") {
-    delta = decode(await file(deltaFile))
-    const prior = decode(await file("summer/manifest.json"))
-    check(delta.mode === "synthetic" && delta.schema_version === "1.0.0" &&
-      delta.previous_release_id === prior.release_id && delta.release_id === manifest.release_id &&
-      Date.parse(delta.expires_at) === Date.parse(data.expires_at) &&
-      Date.parse(delta.previous_expires_at) === Date.parse(prior.expires_at) &&
-      Date.parse(delta.issued_at) === Date.parse(data.issued_at) &&
-      Date.parse(delta.previous_issued_at) === Date.parse(prior.issued_at))
+  for (const stage of planning.conditions.stages) {
+    if (stage.state!=="observed") continue
+    const receipt = context.sources.find(s=>s.source===stage.source)
+    check(receipt?.status==="ok" && Date.parse(stage.observed_at)<=Date.parse(receipt.fetched_at))
   }
-  return {data, context, planning, delta, release:manifest.release_id, scenario}
+  const pier = planning.conditions.lower_kenai_pier
+  if (pier) {
+    check(pier.station_id==="9455742" && pier.datum==="MLLW" && pier.affects_score===false &&
+      context.sources.some(s=>s.source==="noaa_tides" && s.status==="ok"))
+    for (const [event,kind] of [[pier.next_high,"H"],[pier.next_low,"L"]])
+      if (event) check(event.station_id===pier.station_id && event.tide_type===kind && Number.isFinite(event.height_ft))
+  }
+  if (delta !== null) {
+    check(delta.schema_version==="1.0.0" && delta.mode===data.mode && delta.release_id===release &&
+      /^[a-f0-9]{64}$/.test(delta.previous_release_id) && delta.previous_release_id!==release &&
+      Date.parse(delta.previous_issued_at) < Date.parse(data.issued_at) &&
+      Date.parse(delta.issued_at)===Date.parse(data.issued_at) &&
+      Date.parse(delta.expires_at)===Date.parse(data.expires_at) && Array.isArray(delta.events))
+  }
+  return record
+}
+
+async function request(path, options) {
+  const response = await fetch("./api/v1/" + path, {cache:"no-store",...options})
+  check(response.ok && response.headers.get("Content-Type")?.startsWith("application/json"))
+  const bytes = await response.arrayBuffer()
+  check(await digest(bytes) === response.headers.get("X-Kenai-SHA256"))
+  return decode(bytes)
+}
+
+export async function readLive(refresh = false) {
+  return validateLive(await request(refresh ? "refresh" : "readings", refresh ? {method:"POST"} : {}))
+}
+
+export async function compareDates(record, dates) {
+  const result = await request("vacation",{
+    method:"POST",headers:{"Content-Type":"application/json","X-Kenai-Release":record.release},
+    body:JSON.stringify(dates)
+  })
+  const v = result.vacation
+  const windows = 2 + (Date.parse(dates.end)-Date.parse(dates.start))/86400000 - dates.length_days
+  check(result.release===record.release && Date.now()<validUntil(record) &&
+    v.mode==="local_research" && v.schema_version==="1.0.0" &&
+    v.alaska_date===record.data.alaska_date && windows>0 && v.windows.length===2*windows &&
+    JSON.stringify(v.prior_years)===JSON.stringify(record.planning.calendar.prior_years) &&
+    Object.entries(dates).every(([key,value])=>JSON.stringify(value)===JSON.stringify(v.request[key])))
+  return v
 }

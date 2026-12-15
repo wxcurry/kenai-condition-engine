@@ -3,16 +3,16 @@
 This repository contains the Python [condition engine](src/kenai_engine/), the
 [Kenai Peninsula trip planner](website/README.md) and the existing river dashboard.
 The engine fetches official data, stores snapshots, normalizes observations,
-scores conditions and writes versioned reports. The planner reads pinned synthetic
-examples. The Android app and public dashboard continue to use `data/public/`.
+scores conditions and writes versioned reports. The local planner reads verified
+research releases. The Android app and public dashboard continue to use `data/public/`.
 
-Preview the planner from the repository root with
-`python3 -m http.server 8766 --bind 127.0.0.1 --directory website`.
-Open [the planner](http://127.0.0.1:8766/). Only serve the website directory.
-The repository root can contain private archives and local configuration.
+With the engine environment active, preview the planner from the repository root
+with `PYTHONPATH=src python website/scripts/live.py`. Open
+[Kenai Scout](http://127.0.0.1:8766/) to collect current readings. Keep the
+listener on loopback and the private archives outside the website.
 
 See the [Kenai Peninsula Decision Engine website plan](docs/design/peninsula-website/README.md) for the web product, research and migration sequence.
-Use the [synthetic handoff](docs/design/peninsula-website/website-handoff.md) for website integration and [local operations](docs/design/peninsula-website/contract.md) for the private archive.
+Use the [website handoff](docs/design/peninsula-website/website-handoff.md) for integration and [local operations](docs/design/peninsula-website/contract.md) for the private archive.
 
 ## What It Does
 

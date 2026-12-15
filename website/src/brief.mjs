@@ -1,4 +1,4 @@
-import {describeTrip, states} from "./trip.mjs"
+import {describeTrip, passageHistory, states} from "./trip.mjs"
 
 export function passageComparison(data, calendar) {
   const day = calendar.latest_shared_day
@@ -59,40 +59,49 @@ function changeActions(events, plan, data) {
   return [...actions.values()]
 }
 
+export function reviewChanges(previous, current) {
+  const {release,delta,data} = current
+  if (previous.release === release) return []
+  if (!delta || previous.release !== delta.previous_release_id || release !== delta.release_id)
+    return ["No verified change list for this pair. Review notices, access and dates again."]
+  return changeActions(delta.events,previous.plan,data)
+}
+
 export function savedDifference(row, current) {
-  const {release,delta,cautions,scenario,data} = current
+  const {release,delta,cautions,data} = current
   const different = row.release !== release
   const matched = delta && row.release === delta.previous_release_id && release === delta.release_id
   return [
-    "Compared with open " + scenario + " example · " + (different ? "Different release" : "Same release"),
+    "Compared with the latest readings · " + (different ? "Different release" : "Same release"),
     ...cautions,
-    ...(different ? ["Saved example issued " + savedTime(matched ? delta.previous_issued_at : row.issued)] : []),
-    "Open example issued " + savedTime(data.issued_at),
-    ...(matched ? changeActions(delta.events,row.plan,data) :
-      different ? ["No verified change list for this pair. Review notices, access and dates again."] : []),
+    ...(different ? ["Saved report issued " + savedTime(matched ? delta.previous_issued_at : row.issued)] : []),
+    "Latest report issued " + savedTime(data.issued_at),
+    ...reviewChanges(row,current),
     ...changes(row.readings,readings(data))
   ].join("\n")
 }
 
-export function brief({trip, data, planning, scenario, release, checked, cautions, example, scope, stages}, place, links) {
+export function brief({trip, data, planning, release, checked, expires, cautions, scope, stages, tides}, place, links) {
   return [
-    "KENAI PENINSULA · SYNTHETIC " + scenario.toUpperCase() + " · REFERENCE ONLY",
-    "No live checks. Never use this example as permission to fish or travel.",
+    "KENAI SCOUT · DATED FISHING BRIEF",
+    "Saved snapshot. Recheck conditions, access and fishing rules before leaving.",
     ...cautions,
-    "Example issued " + data.issued_at + " · Expires " + data.expires_at,
+    "Report issued " + data.issued_at + " · Recheck by " + expires,
     "Loaded " + checked + " · Release " + release,
     "",
     "Destination · " + (data.stations.find(s => s.station_id === trip.destination)?.river ?? "Compare rivers"),
     "Activity · " + ({bank:"Sport bank fishing for sockeye",boat:"Boat fishing",personal:"Personal use"})[trip.activity],
-    ...describeTrip(trip, data, example),
-    ...example,
+    ...describeTrip(trip, data),
     ...[["departure","Depart"],["travel","Round-trip minutes with buffer"],["minimum","Minimum fishing minutes"]]
       .filter(([key]) => trip[key]).map(([key,label]) => label + " · " + trip[key]),
     "",
     "Station counts cannot predict catches or rank rivers.",
     ...passageComparison(data,planning.calendar),
     ...readings(data),
+    "Historical passage for " + trip.start + " · Same month and day in prior years",
+    ...data.stations.map(s=>s.river + " · " + passageHistory(planning.calendar,s,trip.start)),
     ...stages,
+    ...tides,
     "",
     "Kenai directory reference only · " + place.name,
     ...scope,
@@ -102,13 +111,12 @@ export function brief({trip, data, planning, scenario, release, checked, caution
   ].join("\n")
 }
 
-export function shareURL(base, trip, example) {
+export function shareURL(base, trip) {
   const url = new URL(base)
   url.search = ""
   url.hash = ""
   for (const key of ["destination","start","end","hours","activity"]) {
     if (trip[key]) url.searchParams.set(key, trip[key])
   }
-  url.searchParams.set("example", example)
   return url.href
 }

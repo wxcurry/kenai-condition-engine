@@ -1,6 +1,6 @@
-import {element,matchPreset} from "./pilot.mjs"
-import {states} from "./trip.mjs"
-import {passageComparison} from "./brief.mjs"
+import {element} from "./pilot.mjs"
+import {passageHistory,states} from "./trip.mjs"
+import {passageComparison,savedTime} from "./brief.mjs"
 
 const find = s => document.querySelector(s)
 const form = find("form")
@@ -14,14 +14,14 @@ function clock(value) {
 
 export function syncControls(record) {
   const {start,end,hours,deadline} = form.elements
-  const sample = record && matchPreset(record.trip,record.planning)
-  const time = deadline.value || sample?.request.deadline
+  const time = deadline.value
   find("#return").textContent = time ? "Return by " + clock(time) : "Set return time"
   find("#duration").textContent = hours.value + (hours.value==="1"?" hour":" hours") + " available"
   const fmt = date => new Date(date+"T12:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"})
   find("#dateLabel").textContent = start.value ? fmt(start.value)+(end.value?" – "+fmt(end.value):"") : "Select dates"
-  const menu = find("#scenario")
-  find("#sampleLabel").textContent = menu.value==="summer"?"Sample data":"Sample · "+menu.selectedOptions[0].text
+  const feed = find("#feed")
+  feed.toggleAttribute("data-ready",!!record)
+  feed.textContent = record ? "Source checks" : "Check readings"
 }
 
 export function outlook(record) {
@@ -31,27 +31,33 @@ export function outlook(record) {
   find("#outlookBody").hidden = !record
   for (const link of document.querySelectorAll(".links a:not([href='#saved'])")) link.hidden = !record
   if (!record) return
-  const {data,planning} = record
+  const {data,planning,trip} = record
   const active = tabs.find(t=>t.getAttribute("aria-pressed")==="true").textContent
   const observed = active === "Observed"
   const history = active === "History"
   const riverCards = [...document.querySelectorAll("#rivers a")]
   data.stations.forEach((station,i)=>{
     const card = riverCards[i]
-    const day = station.observation?.day || data.alaska_date
-    const series = planning.calendar.stations.find(s=>s.station_id===station.station_id)
-    const sample = series.days.find(d=>d.day===day)?.history
-    const text = observed ? (station.observation ? station.observation.daily_count+" fish · "+day : states[station.state])
-      : history ? (sample?.median != null ? "Median "+sample.median+" fish · "+sample.sample_size+" years · "+day : "See historical gaps and ranges")
+    const gauge = planning.conditions.stages.find(g=>g.station_id===station.station_id)
+    const stage = gauge.state==="observed" ? gauge.feet+" ft · "+savedTime(gauge.observed_at) : gauge.state
+    const count = station.observation ? station.observation.daily_count+" fish · "+station.observation.day : states[station.state]
+    const text = observed ? count + "\nUSGS gauge · " + stage
+      : history ? passageHistory(planning.calendar,station,trip.start)
       : "Sockeye passage at the "+station.reach+" station."
     card.querySelector("span").textContent = text
   })
   const box = find("#tabText")
   const icon = find("#dates svg").cloneNode(true)
-  const heading = observed?"Sample observations":history?"Historical passage":"Forecast unavailable"
+  const heading = observed?"Station observations":history?"Historical passage":"Forecast unavailable"
   box.replaceChildren(icon,element("b",heading),observed?passageComparison(data,planning.calendar)[0] +
-    ". Station counts cannot predict catches.":
-    history?"Open either river for dates, gaps and sample sizes.":"A fishing forecast isn’t available for your selected dates.")
+    ". Water levels are reference gauge readings. Station counts cannot predict catches.":
+    history?"Same month and day as "+trip.start+". Historical counts cannot predict catches.":
+      "A fishing forecast isn’t available for your selected dates.")
+  if (!observed) {
+    const explore = element("a","Explore fishing dates →")
+    explore.href = "#vacation"
+    box.append(" ",explore)
+  }
 }
 
 tabs.forEach(tab=>tab.onclick=()=>{

@@ -122,10 +122,9 @@ and each relevant current fishery before drawing a conclusion.
   entries are navigation facilities. The new companion file carries warning details,
   point checks, water matches, source status and dated Soldotna access references.
   It gives no verified access or fishing permission.
-- The website has a synthetic trip planner with a budget, dated comparison and
-  offline reader. The [website handoff](website-handoff.md) covers the current
-  companion files and the fourth synthetic example. All four scenarios require pinned
-  evidence, context and planning files from the same release.
+- The local planner uses replay-verified research readings, historical date
+  queries, trip budgets and dated offline briefs. The [website handoff](website-handoff.md)
+  keeps four pinned scenarios for automated regression tests only.
 - External gates remain open for direct interviews, municipal or field review,
   seasonal rules, permissions, retention, hosting and in-season labels. No
   publication, permanent storage provider or model promotion is authorized.

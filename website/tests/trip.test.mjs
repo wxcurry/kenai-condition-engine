@@ -1,12 +1,12 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 import {changes, shareURL} from "../src/brief.mjs"
-import {budget, describeTrip, week} from "../src/trip.mjs"
+import {budget, describeTrip, passageHistory, week} from "../src/trip.mjs"
 
 const data = {alaska_date:"2026-07-17"}
 const trip = {activity:"bank", start:data.alaska_date, origin:"Soldotna", hours:"4"}
 
-test("fixed pilot date needs a return time and gives an alternative", () => {
+test("report date needs a return time and gives an alternative", () => {
   const text = describeTrip(trip, data).join(" ")
   assert.match(text, /Soldotna · 4 h/)
   assert.match(text, /Add a return time/)
@@ -58,10 +58,27 @@ test("calendar keeps missing and zero distinct across year boundary", () => {
   assert.deepEqual(days[6], ["2027-01-06","—","—"])
 })
 
+test("trip history follows the chosen month and day without carrying observations into next year", () => {
+  const series = {station_id:"40",run_id:"420",days:[
+    {day:"2026-07-14",daily_count:25,history:null},
+    {day:"2026-07-15",daily_count:100,history:{
+      minimum:0,median:10,maximum:2200,years:[2022,2023,2025]
+    }},
+    {day:"2026-07-16",history:{median:null,years:[2024]}}
+  ]}
+  const sample = date => passageHistory({...data,stations:[series]},series,date)
+  assert.equal(sample("2027-07-15"),"Median 10 fish · Range 0–2,200 · 2022, 2023, 2025")
+  assert.equal(sample("2027-07-14"),"No historical sample")
+  assert.match(sample("2026-07-16"),/Insufficient history/)
+  assert.equal(sample("2026-12-14"),"Outside monitoring season")
+  assert.equal(sample("2028-07-15"),"Outside date coverage")
+  assert.deepEqual(week("2027-07-15",[series])[0],["2027-07-15","—"])
+})
+
 test("public preview uses an allowlist and comparison shows only changed rows", () => {
   const url = shareURL("https://example.org/?access=private#saved",
     {...trip, origin:"private", deadline:"private", travel:"private", cost:"private"}, "winter")
   assert.doesNotMatch(url, /private|saved/)
-  assert.match(url, /example=winter/)
+  assert.doesNotMatch(url, /example=|winter/)
   assert.deepEqual(changes(["zero","missing"],["zero","failed"]), ["missing → failed"])
 })

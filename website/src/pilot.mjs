@@ -1,4 +1,6 @@
-import {week} from "./trip.mjs"
+import {passageHistory,week} from "./trip.mjs"
+import {savedTime} from "./brief.mjs"
+import {compareDates} from "./contract.mjs"
 
 const find = selector => document.querySelector(selector)
 export function element(tag, text = "") {
@@ -8,80 +10,53 @@ export function element(tag, text = "") {
 }
 
 export function link(label, href) {
+  if (typeof href !== "string" || !URL.canParse(href)) return element("span",label)
   const url = new URL(href)
   if (url.username || url.password || url.protocol !== "https:" || !["www.adfg.alaska.gov","alerts.weather.gov",
-    "visitsoldotna.com","tidesandcurrents.noaa.gov"].includes(url.host)) throw Error("Unknown source")
+    "visitsoldotna.com","tidesandcurrents.noaa.gov","waterdata.usgs.gov",
+    "api.weather.gov","www.weather.gov"].includes(url.host)) return element("span",label+" · Check the agency website")
   const a = element("a",label)
   a.href = url.href
   return a
 }
 
 const label = value => value?.replaceAll("_"," ") || "unknown"
-const money = cents => "$" + (cents/100).toFixed(2)
 const paragraph = text => element("p",text)
 
 export function notices(c) {
   return [...new Set([
     ...c.priority_notices.map(n => [n.label,n.title,n.details,n.starts,n.ends].filter(Boolean).join(" · ")),
+    ...(c.unresolved_orders ?? []).map(o => "Unresolved notice · " + o.title),
+    ...(c.unresolved_orders===null ? ["Water-specific order checks unavailable. Review current ADF&G notices."] : []),
     ...c.alerts.filter(a => !c.priority_notices.some(n => n.title === a.title))
       .map(a => [a.title,a.summary,a.effective,a.expires].filter(Boolean).join(" · ")),
     ...c.warnings.map(w => w.user_message),
     ...c.emergency_orders.filter(o=>!c.priority_notices.some(n=>n.title===o.title))
       .map(o=>[o.title,o.summary,o.effective_date,o.expires_date].filter(Boolean).join(" · ")),
-    ...(c.unresolved_orders ?? []).map(o => "Unresolved order · " + o.title),
+    ...c.sources.filter(s=>s.status !== "ok" || (s.freshness && s.freshness !== "current") ||
+      (s.report_status && s.report_status !== "ok")).map(s=>
+        [label(s.source),s.status,s.report_status,s.freshness].filter(Boolean).join(" · ")),
     ...Object.entries(c.point_checks).filter(([,p]) => p && !p.verified)
       .map(([key,p]) => label(key) + " · " + (p.reason || "Incomplete point check"))
   ].filter(Boolean))]
 }
 
-export function matchPreset(trip, planning) {
-  return planning.presets.find(({request:r}) =>
-    trip.start === r.start && !trip.end && trip.activity === r.activity &&
-    trip.origin === r.origin && trip.destination === r.destination && +trip.hours === r.hours &&
-    !["access","departure","deadline","minimum","budget","travel","cost"].some(key=>trip[key]))
-}
-
-export function presetLines(preset, stations) {
-  if (!preset) return []
-  const {request:r,options} = preset
-  return [
-    "Soldotna example · Depart " + r.departure + " · Return by " + r.deadline +
-      " Alaska time · " + r.minimum + " min minimum · " + money(r.budget_cents) + " budget",
-    ...options.map(o => {
-      const e = r.estimates.find(e=>e.station_id === o.station_id)
-      const river = stations.find(s=>s.station_id === o.station_id).river
-      const cost = money(e.cost_cents) + (e.cost_incomplete ? " partial cost" : "–" + money(e.cost_max_cents))
-      const window = o.window_start && o.window_end
-        ? " · " + o.window_start.slice(11,16) + "–" + o.window_end.slice(11,16) + " AK" : ""
-      return river + " · " + label(o.state) + " · " + o.usable_minutes + " min available" + window + " after " +
-        e.travel_minutes + " min travel and setup · " + cost + " · " + label(o.cost_status) +
-        (o.blockers.length ? " · " + o.blockers.join(" ") : "")
-    }), preset.fallback
-  ]
-}
-
 export function gauge(g) {
   return "Gauge " + g.gauge_id + " · " + (g.state === "observed"
-    ? g.feet + " ft at " + g.observed_at + " · Expires " + g.expires_at : label(g.state))
+    ? g.feet + " ft at " + savedTime(g.observed_at) + " · Expires " + savedTime(g.expires_at) : label(g.state))
 }
 
-export function stationDetails(series, row, plan) {
+export function stationDetails(series, row, plan, start) {
   const calendar = plan.calendar.stations.find(s=>s.station_id === row.station_id)
-  const stage = plan.conditions.stages.find(s=>s.station_id === row.station_id)
   const trend = calendar.observed_trend
-  series.append(paragraph(gauge(stage)),paragraph(plan.conditions.stage_limit))
+  series.append(paragraph(plan.conditions.stage_limit))
   if (trend) series.append(paragraph("Three-day totals through " + trend.through + " · " +
     trend.prior_three + " → " + trend.recent_three))
   series.append(paragraph("Complete monitoring seasons · " +
     (calendar.complete_seasons.map(s=>s.year).join(", ") || "None") + ". Excluded · " +
     Object.entries(calendar.excluded_seasons).map(([y,r])=>y + " " + label(r)).join(", ")))
-  const supported = calendar.days.filter(d=>d.history?.sample_size)
-  if (supported.length) {
-    const d = supported.find(d=>d.day===row.observation?.day) ?? supported[0]
-    const h = d.history
-    series.append(paragraph(d.day + " · " + h.sample_size + " historical years · " +
-      (h.median == null ? "Insufficient history" : "Range " + h.minimum + "–" + h.maximum + " · Median " + h.median)))
-  }
+  series.append(paragraph("Monitoring window · " + calendar.days[0].day + " to " + calendar.days.at(-1).day),
+    paragraph("Historical passage for " + start + " · " + passageHistory(plan.calendar,row,start)))
   const history = element("details")
   history.append(element("summary","Daily history and gaps"))
   for (const d of calendar.days) {
@@ -101,28 +76,21 @@ export function renderPilot(record) {
   const alerts = find("#alerts")
   alerts.hidden = !record.cautions.length
   find("#urgent").hidden = alerts.hidden
-  alerts.replaceChildren(element("b","Review before comparing · Synthetic notices"),
-    ...record.cautions.slice(0,c.priority_notices.length).map(paragraph))
-  if (record.cautions.length > c.priority_notices.length) {
+  const important = c.priority_notices.length + (c.unresolved_orders?.length ?? 1)
+  alerts.replaceChildren(element("b","Review before fishing"),
+    ...record.cautions.slice(0,important).map(paragraph))
+  if (record.cautions.length > important) {
     const details = element("details")
     details.append(element("summary","Source warnings and unresolved checks"),
-      ...record.cautions.slice(c.priority_notices.length).map(paragraph))
+      ...record.cautions.slice(important).map(paragraph))
     alerts.append(details)
   }
   for (const n of c.priority_notices) if (n.official_url) alerts.append(link(n.label,n.official_url)," ")
-  const preset = matchPreset(trip,p)
-  record.example = presetLines(preset,data.stations)
-  const drive = find("#estimate")
-  drive.replaceChildren(element("b",preset ? "Engine preset · Fictional estimates" :
-    "Custom trip · Your estimates only. No matching engine preset."))
-  drive.append(...record.example.map(paragraph))
-  if (preset) {
-    const details = element("details")
-    details.append(element("summary","Remaining checks by river"))
-    for (const o of preset.options) details.append(paragraph(
-      data.stations.find(s=>s.station_id===o.station_id).river + " · " + o.checks.join(" ")))
-    drive.append(details)
+  for (const order of c.unresolved_orders ?? []) {
+    if (order.source_url) alerts.append(link("Review ADF&G notice ↗",order.source_url)," ")
   }
+  find("#estimate").replaceChildren(element("b","Trip time and budget"),
+    paragraph("Use your own time and cost estimates. Check each route and water before leaving."))
   const methods = find("#sources")
   methods.replaceChildren(paragraph(p.calendar.methods),paragraph(p.calendar.limitation))
   for (const o of c.reviewed_notices ?? []) methods.append(paragraph("Reviewed regional notice · " + o.title))
@@ -135,12 +103,17 @@ export function renderPilot(record) {
   const pier = p.conditions.lower_kenai_pier
   const tide = find("#tide")
   tide.replaceChildren()
-  if (pier) {
-    tide.append(link(pier.station_name + " · " + pier.datum,pier.official_url))
-    for (const event of [pier.next_high,pier.next_low]) if (event) tide.append(paragraph(
-      (event.tide_type==="H"?"High":"Low") + " · " + event.height_ft + " ft · " + event.predicted_at))
+  record.tides = []
+  if (pier && (pier.next_high || pier.next_low)) {
+    tide.append(link(pier.station_name + " · NOAA tide predictions · " + pier.datum,pier.official_url))
+    for (const event of [pier.next_high,pier.next_low].filter(Boolean)
+      .sort((a,b)=>Date.parse(a.predicted_at)-Date.parse(b.predicted_at))) {
+      const line = (event.tide_type==="H"?"High":"Low") + " · " + event.height_ft + " ft · " + savedTime(event.predicted_at)
+      tide.append(paragraph(line))
+      record.tides.push(pier.station_name + " · " + pier.datum + " · " + line)
+    }
     tide.append(paragraph(p.conditions.tide_limit))
-  }
+  } else tide.append(paragraph("Kenai City Pier predictions unavailable."))
   const stations = data.stations.map(s=>p.calendar.stations.find(r=>r.station_id===s.station_id))
   find("#week").replaceChildren(...week(trip.start,stations).map(([day,...counts])=>{
     const tr = element("tr")
@@ -155,7 +128,7 @@ export function renderPilot(record) {
   for (const s of stations) forecast.append(paragraph("Station " + s.station_id + " · " +
     s.forecast[0].day + " to " + s.forecast.at(-1).day + " · " +
     [...new Set(s.forecast.map(f=>label(f.state)))].join(", ")))
-  renderVacation(p.vacation_example,data.stations,trip)
+  setupDates(record)
 }
 
 export function vacationPeriods(vacation, stations) {
@@ -184,7 +157,7 @@ function comparisonTable(caption, labels) {
 
 function renderVacation(vacation, stations, trip) {
   const {request:r,prior_years:years} = vacation
-  const panel = find("#vacation")
+  const panel = find("#windowResults")
   const periods = vacationPeriods(vacation,stations)
   const names = stations.map(s=>s.river)
   const dates = new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",timeZone:"UTC"})
@@ -221,13 +194,11 @@ function renderVacation(vacation, stations, trip) {
     return button
   })
   const exact = periods.findIndex(p=>p.start===trip.start && p.end===trip.end)
-  panel.replaceChildren(element("summary","Vacation dates · Historical example"),
-    paragraph("A year matches when at least " + r.minimum_count + " sockeye passed that counter on " +
-      r.minimum_days + " or more of the " + r.length_days + " days. This cannot predict catches or opening dates."),
-    paragraph((exact < 0 ? "These sample dates are separate from your trip. " :
-      "Your trip covers " + range(periods[exact]) + ", " + r.start.slice(0,4) + ". ") +
-      "Choose a range to inspect its history. Your trip dates stay fixed."),
-    table,detail,paragraph("Missing means a day was unrecorded, so the year is excluded. Zero means every day was recorded and none reached the threshold. Compare the same years across stations."))
+  panel.replaceChildren(
+    paragraph("At least " + r.minimum_count.toLocaleString("en-US") + " sockeye on " + r.minimum_days +
+      " or more available days per " + r.length_days + "-day trip. Choose a range to inspect its history. Your planner dates stay fixed."),
+    ...(r.unavailable.length ? [paragraph("Excluded days · " + r.unavailable.join(", "))] : []),
+    table,detail,paragraph("Missing means a day was unrecorded, so the year is excluded. Zero means every required day was recorded and none reached the threshold. Compare the same years across stations."))
   buttons[exact < 0 ? 0 : exact].click()
 }
 
@@ -276,13 +247,100 @@ export function scope(record, place, water) {
     ...(point?.notices ?? []).map(n=>n.title + " · " + label(n.status)),
     ...(w ? ["Orders · " + label(w.orders_check_status) + " · Checked " +
       (w.checked_at ?? "unknown") + " · Unmatched notices " + w.unmatched,
-      ...w.orders.map(o=>o.title + " · " + o.summary)] : ["No exact water check selected."]),
+      ...w.orders.map(o=>o.title + " · " + o.summary)] :
+      [water ? "Order check unavailable for this water." : "No exact water check selected."]),
     ...(ref ? [ref.guide_year + " guide · " + ref.documented.join(", ") +
       ". Recheck " + ref.needs_field_check.join(", ")] : [])
   ]
   const panel = find("#checks")
   panel.replaceChildren(...lines.map(paragraph))
   if (w?.source) panel.append(link("Rulebook reference",w.source))
+  for (const order of w?.orders ?? []) if (order.source_url)
+    panel.append(" · ",link("Check order ↗",order.source_url))
   if (ref) panel.append(" · ",link("Official map",ref.official_map)," · ",link("Visitor guide",ref.visitor_guide))
   record.scope = lines
+}
+
+// Only the dates and historical passage criteria go to the same loopback engine.
+function setupDates(record) {
+  const form = find("#windows")
+  const fields = form.elements
+  const status = find("#windowStatus")
+  const results = find("#windowResults")
+  const bookings = find("#bookings")
+  const year = Number(record.data.alaska_date.slice(0,4))
+  const tripDates = [year,record.trip.start,record.trip.end].join("/")
+  const draft = form.dataset.trip === tripDates ? new FormData(form) : null
+  form.dataset.trip = tripDates
+  find("#windowLimit").textContent = "Choose up to 62 days within " + year + " or " + (year+1) +
+    ". The engine checks each possible start. Only these dates and thresholds go to the local engine."
+  form.reset()
+  for (const field of [fields.start,fields.end]) {
+    field.min = year+"-01-01"
+    field.max = (year+1)+"-12-31"
+  }
+  fields.start.value = draft?.get("start") ?? record.trip.start
+  fields.end.value = draft?.get("end") ?? (record.trip.end || record.trip.start)
+  let revision = 0
+  const span = () => 1 + (fields.end.valueAsNumber-fields.start.valueAsNumber)/86400000
+  function datesChanged(values) {
+    const days = span()
+    const reserved = new Set(values?.getAll("unavailable"))
+    fields.end.min = fields.start.value || year+"-01-01"
+    bookings.replaceChildren()
+    if (!(days>=1 && days<=62) || fields.start.value.slice(0,4)!==fields.end.value.slice(0,4)) {
+      status.textContent = "Choose 1–62 days in a single calendar year."
+      return
+    }
+    fields.length_days.max = Math.min(days,31)
+    fields.length_days.value = Math.min(days,31)
+    for (let i=0;i<days;i++) {
+      const date = new Date(fields.start.valueAsNumber+i*86400000).toISOString().slice(0,10)
+      const label = element("label")
+      const input = element("input")
+      input.type = "checkbox"
+      input.name = "unavailable"
+      input.value = date
+      input.checked = reserved.has(date)
+      label.append(input,date)
+      bookings.append(label)
+    }
+  }
+  status.textContent = draft && results.childElementCount ? "Readings updated. Compare dates again." : ""
+  results.replaceChildren()
+  datesChanged(draft)
+  if (draft) {
+    for (const name of ["minimum_count","minimum_days","length_days"])
+      fields[name].value = draft.get(name)
+  }
+  form.oninput = event => {
+    revision++
+    results.replaceChildren()
+    status.textContent = ""
+    if ([fields.start,fields.end].includes(event.target)) datesChanged(new FormData(form))
+  }
+  form.onsubmit = async function submit(event) {
+    event.preventDefault()
+    const id = ++revision
+    results.replaceChildren()
+    if (!bookings.childElementCount || +fields.minimum_days.value > +fields.length_days.value) {
+      status.textContent = "Check the date range and the number of fishing days needed."
+      return
+    }
+    const request = {
+      start:fields.start.value,end:fields.end.value,length_days:+fields.length_days.value,
+      minimum_days:+fields.minimum_days.value, minimum_count:+fields.minimum_count.value,
+      unavailable:new FormData(form).getAll("unavailable")
+    }
+    status.textContent = "Checking historical records…"
+    try {
+      const vacation = await compareDates(record,request)
+      if (id !== revision || form.onsubmit !== submit) return
+      renderVacation(vacation,record.data.stations,record.trip)
+      status.textContent = "Historical station passage · " + vacation.prior_years.join(", ")
+    } catch {
+      if (id === revision && form.onsubmit === submit)
+        status.textContent = "No verified comparison. Refresh the readings and check your dates."
+    }
+  }
 }

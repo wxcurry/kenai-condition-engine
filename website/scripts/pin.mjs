@@ -1,7 +1,7 @@
 // Only run after the engine's independent inspect_handoff check.
 import {createHash} from "node:crypto"
 import {readFile,writeFile} from "node:fs/promises"
-import {readPilot,scenarios} from "../src/contract.mjs"
+import {readPilot,scenarios} from "./fixtures.mjs"
 
 const read = file => readFile(new URL("../fixtures/" + file,import.meta.url))
 const hash = bytes => createHash("sha256").update(bytes).digest("hex")

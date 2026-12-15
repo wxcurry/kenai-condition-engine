@@ -1,4 +1,4 @@
-export function describeTrip(trip, data, example = []) {
+export function describeTrip(trip, data) {
   const dates = trip.end ? trip.start + " to " + trip.end : trip.start
   const lines = [
     [dates, trip.origin || "Origin undecided", trip.hours + " h available",
@@ -6,13 +6,12 @@ export function describeTrip(trip, data, example = []) {
       .filter(Boolean).join(" · ")
   ]
   if (trip.activity !== "bank") {
-    lines.push("Only sport bank fishing for sockeye is covered. The counters below are reference examples only.")
+    lines.push("Only sport bank fishing for sockeye is covered. The counters below are for reference only.")
   }
   if (trip.start !== data.alaska_date || (trip.end && trip.end !== trip.start)) {
-    lines.push("No trip-specific coverage for these dates. The example below is fixed to " + data.alaska_date + ".")
+    lines.push("No trip-specific coverage for these dates. The current report covers " + data.alaska_date + ".")
   }
   if (trip.access) lines.push("No confirmed match for your access requirement.")
-  if (example.length) return lines
   lines.push(...budget(trip))
   lines.push("Backup plan · If access or rules remain unclear, postpone fishing and recheck another day.")
   return lines
@@ -88,4 +87,20 @@ export function week(start, stations) {
     return [date, ...stations.map(({days}) =>
       days.find(d=>d.day===date)?.daily_count ?? "—")]
   })
+}
+
+// Only the engine's historical sample crosses years. An observation stays on its exact date.
+export function passageHistory(calendar, station, day) {
+  const year = Number(calendar.alaska_date.slice(0,4))
+  if (![year,year+1].includes(Number(day.slice(0,4)))) return "Outside date coverage"
+  const series = calendar.stations.find(s=>s.station_id===station.station_id && s.run_id===station.run_id)
+  const row = series.days.find(d=>d.day===year+day.slice(4))
+  if (!row) return "Outside monitoring season"
+  const h = row.history
+  if (!h) return "No historical sample"
+  const years = h.years.join(", ")
+  if (h.median == null) return "Insufficient history · " + years
+  const format = n => n.toLocaleString("en-US")
+  return "Median " + format(h.median) + " fish · Range " + format(h.minimum) + "–" +
+    format(h.maximum) + " · " + years
 }

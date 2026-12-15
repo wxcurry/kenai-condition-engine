@@ -2,8 +2,9 @@ import assert from "node:assert/strict"
 import {readFile} from "node:fs/promises"
 import test from "node:test"
 
-import {readEvidence,readPilot,scenarios,validate} from "../src/contract.mjs"
-import {matchPreset,notices,presetLines,vacationPeriods} from "../src/pilot.mjs"
+import {readEvidence,readPilot,scenarios} from "../scripts/fixtures.mjs"
+import {validate,validateLive,validUntil} from "../src/contract.mjs"
+import {notices,vacationPeriods} from "../src/pilot.mjs"
 import {knownSelection,passageComparison,readings,savedDifference,savedTime} from "../src/brief.mjs"
 
 async function fixture(name) {
@@ -24,6 +25,16 @@ test("separate dated counters, including zero, and navigation-only facilities", 
 test("winter never becomes a zero", async () => {
   const data = await readEvidence(...await fixture("winter"))
   assert.ok(data.stations.every(s => s.state === "off_season" && s.observation === null))
+})
+
+test("the first gauge or pier deadline ends the current view and saved brief", async () => {
+  const record = await readPilot("winter",read)
+  const issue = Date.parse(record.data.issued_at)
+  const {lower_kenai_pier:pier,stages} = record.planning.conditions
+  stages[0].expires_at = new Date(issue + 60000).toISOString()
+  assert.equal(validUntil(record),issue + 60000)
+  pier.next_high.predicted_at = new Date(issue + 30000).toISOString()
+  assert.equal(validUntil(record),issue + 30000)
 })
 
 test("failed Kasilof source does not blank Kenai", async () => {
@@ -170,13 +181,9 @@ test("saved changes follow the exact place and water, while regional warnings re
   assert.match(savedDifference(row,record),/Recheck point weather coverage/)
 })
 
-test("preset results stay bound to assumptions and include blocked alternatives", async () => {
-  const {planning,data} = await readPilot("summer",read)
-  const trip = {start:data.alaska_date,origin:"Soldotna",hours:"4",activity:"bank",destination:"both"}
-  const lines = presetLines(matchPreset(trip,planning),data.stations)
-  assert.match(lines[1],/190 min/)
-  assert.match(lines[2],/150 min/)
-  assert.equal(matchPreset({...trip,hours:"2"},planning).options[1].state,"blocked")
-  for (const key of ["start","origin","access","activity","budget","departure","travel","cost","minimum","deadline","end","destination"])
-    assert.equal(matchPreset({...trip,[key]:"changed"},planning),undefined)
+test("fictional costs and times remain confined to the test handoff", async () => {
+  const record = await readPilot("summer",read)
+  assert.deepEqual(record.planning.presets[1].options.map(o=>o.usable_minutes),[190,150])
+  assert.equal(record.planning.presets[0].options[1].state,"blocked")
+  assert.throws(()=>validateLive({...record,schema_version:"1.0.0"},Date.parse(record.data.issued_at)))
 })
