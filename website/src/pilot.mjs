@@ -347,7 +347,7 @@ function setupDates(record) {
   fields.end.value = draft?.get("end") ?? (record.trip.end || record.trip.start)
   let revision = 0
   const span = () => 1 + (fields.end.valueAsNumber-fields.start.valueAsNumber)/86400000
-  function datesChanged() {
+  function datesChanged(preserveLength = false) {
     const days = span()
     fields.end.min = fields.start.value || year+"-01-01"
     bookings.replaceChildren()
@@ -356,7 +356,7 @@ function setupDates(record) {
       return
     }
     fields.length_days.max = Math.min(days,31)
-    fields.length_days.value = Math.min(days,31)
+    if (!preserveLength) fields.length_days.value = Math.min(days,31)
     for (let i=0;i<days;i++) {
       const date = new Date(fields.start.valueAsNumber+i*86400000).toISOString().slice(0,10)
       const label = element("label")
@@ -384,7 +384,7 @@ function setupDates(record) {
       if (event.target.checked) reservedDates.add(event.target.value)
       else reservedDates.delete(event.target.value)
     }
-    if ([fields.start,fields.end].includes(event.target)) datesChanged()
+    if ([fields.start,fields.end].includes(event.target)) datesChanged(true)
   }
   form.onsubmit = async function submit(event) {
     event.preventDefault()

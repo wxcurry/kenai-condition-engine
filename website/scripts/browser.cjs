@@ -22,7 +22,7 @@ async function checkWindows(page,record) {
   await form.locator("[name=end]").fill(year+"-07-14")
   await form.locator("[name=end]").fill(year+"-07-19")
   assert.ok(await form.locator("input[type=checkbox]").nth(2).isChecked())
-  await form.locator("[name=length_days]").fill("3")
+  assert.equal(await form.locator("[name=length_days]").inputValue(),"3")
   const done = page.waitForResponse(r=>r.url().endsWith("/api/v1/vacation"))
   await form.locator("button").click()
   const response = await done
