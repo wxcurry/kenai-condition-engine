@@ -7,7 +7,7 @@ The packages below are proposed work, not approved implementation tasks. Keep th
 | Decision | Recommended direction | Approval point |
 |---|---|---|
 | Product geography and identity | Peninsula destinations with external origins and logistics only. Test working name with locals | Before branding, domains or commitments |
-| Website ownership | Dedicated website owner consuming engine contracts, preserving current clients and URLs | Resolve the existing architecture standard before UI development |
+| Website ownership | Dedicated website owner consuming engine contracts, preserving current clients and URLs | Selected and recorded in the architecture standard |
 | First delivery method | Existing Python generation and static web files or a separately owned static consumer | Before framework, hosting or deployment changes |
 | Durable storage | Keep SQLite for local replay. Choose explicitly managed durable persistence for shared history and private data after sizing | Before adding storage or a new service |
 | Maps and offline | Licensed public diagrams first, evaluate route and tile providers by terms, cost and coverage | Before new provider, SDK or offline distribution |
@@ -62,7 +62,7 @@ The packages below are proposed work, not approved implementation tasks. Keep th
 
 ## First build sequence
 
-After ownership approval, the first implementation change should be the smallest contract fixture set and a read-only validator. Follow with one complete vertical slice, from Kenai RM19 and Kasilof 41/420 evidence to an explained side-by-side browser page. Show an unknown comparison during winter. Then add one verified Soldotna facility and a saved alternative. Test real visitors before expanding the catalog. See the [pilot specification](16-pilot.md) for the engineering handoff.
+The first implementation change should be the smallest contract fixture set and a read-only validator. Follow with one complete vertical slice, from Kenai RM19 and Kasilof 41/420 evidence to an explained side-by-side browser page. Show an unknown comparison during winter. Then add one verified Soldotna facility and a saved alternative. Test real visitors before expanding the catalog. See the [pilot specification](16-pilot.md) for the engineering handoff.
 
 **Initial effort envelope** — For planning only, assume one experienced engineer with part-time design, local editorial and fisheries review. Budget 1–2 engineer-weeks for discovery and fixtures, 2–4 for the first evidence bundle and comparison, 3–6 for the initial website and preset planner, and 2–4 for offline behavior and pilot hardening. That is 8–16 engineer-weeks for a limited read-only pilot. Exclude procurement, external reviews, live integrations, custom accounts and model qualification. Re-estimate from measured work after P03. Do not convert multi-season validation into a software deadline.
 

@@ -6,9 +6,13 @@ The website will bring official observations, dated local knowledge, verified pu
 
 ## Kenai Peninsula Decision Engine
 
-**Product and engineering plan · Proposed scope · December 2026**
+**Master plan · December 2026**
 
-The working name describes the project. Brand, domain, architecture, staffing, commercial terms and launch are open decisions. This is a design proposal for a website. Existing app consumers remain supported. The examples below are design fixtures, never current conditions or fishing instructions.
+Start with [Phase 0 findings and gates](phase-0.md) and the [local contract](contract.md).
+The new website lives in the separate kenai-peninsula-website repository.
+Its trip selector will center destination, dates and activity with an optional starting town.
+
+The working name describes the project. Brand, domain, hosting, staffing, commercial terms and launch are open decisions. This is a design proposal for a website. Existing app consumers remain supported. The examples below are design fixtures, never current conditions or fishing instructions.
 
 ### What a good answer feels like
 
