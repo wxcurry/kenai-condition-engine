@@ -22,7 +22,7 @@
 <main>
   <section id="plan">
     <div class="wrap">
-      <a hidden id="urgent" href="#fish">Example notices need review ↓</a>
+      <a hidden id="urgent" href="#alerts">Example notices need review ↓</a>
       <form>
         <details id="drive"><summary><svg aria-hidden="true"><use href="./src/icons.svg#clock"/></svg><span id="duration">4 hours available</span><span id="return">Set return time</span></summary>
           <div class="fields"><label>Hours available<input name="hours" type="number" min="1" max="24" required value="4"></label><label>Return by (Alaska time)<input name="deadline" type="time"></label></div>
@@ -84,8 +84,8 @@
       <div class="links"><a href="#access">Access</a><a href="#brief">Trip brief</a><a href="#saved">Saved trips</a></div>
       <h2 id="comparison" tabindex="-1">River comparison</h2>
       <p id="today" tabindex="-1"></p>
-      <p id="status" role="status"></p>
-      <button hidden id="retry">Retry example</button><noscript>Enable JavaScript to compare examples. Official checks remain available below.</noscript>
+      <div id="releaseStatus"><p id="status" role="status"></p>
+      <button hidden id="retry">Retry example</button><noscript>Enable JavaScript to compare examples. Official checks remain available below.</noscript></div>
         <aside id="rules" tabindex="-1"><b>Check before you go</b> · Fishing permission, weather and access are unverified.
           Check the exact water, date and method against the
           <a href="https://www.adfg.alaska.gov/index.cfm?adfg=fishregulations.sport">sport regulations</a>

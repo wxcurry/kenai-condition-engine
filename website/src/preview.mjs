@@ -74,6 +74,7 @@ function render(record) {
     water.onchange()
   }
 
+  find("#today").after(find("#releaseStatus"))
   status.textContent = "Synthetic example · Alaska date " + data.alaska_date + " · No live conditions"
   find("#summary").replaceChildren(...describeTrip(trip, data, record.example).map(line => element("p", line)))
   cards.replaceChildren(...data.stations.map(row => card(row, trip.destination, record.planning)))
@@ -98,6 +99,9 @@ function clear(message) {
   find("#retry").hidden = true
   active = null
   find("#urgent").hidden = true
+  find("#alerts").hidden = true
+  find("#alerts").replaceChildren()
+  find("#alerts").before(find("#releaseStatus"))
   outlook(null)
   clearBrief()
   revision++
@@ -187,6 +191,7 @@ find("#preset").addEventListener("input", event => {
   if (event.target.value) form.elements.hours.value = event.target.value
 })
 form.addEventListener("input", event => {
+  if (event.target.id === "focus") return
   if (event.target.name === "hours") find("#preset").value = ""
   validDates()
   clear("Trip changed. Select Plan trip to update the example.")

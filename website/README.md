@@ -15,6 +15,8 @@ Run `node --test` then `python3 -m http.server 8766 --bind 127.0.0.1` from
 this folder. Open [the local preview](http://127.0.0.1:8766/). No account, install,
 SDK or external feed is required. The fixture includes an intentional zero and two
 observation dates. Use the scenario selector to check winter, failed-source and advisory states.
+The notice link jumps directly to the example warnings. If verification fails,
+the outlook clears its previous notices and readings and offers a retry above the activities.
 
 ## Engine and website
 

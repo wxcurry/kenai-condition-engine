@@ -26,6 +26,7 @@ export function syncControls(record) {
 export function outlook(record) {
   current = record
   syncControls(record)
+  for (const tab of tabs) tab.disabled = !record
   find("#outlookBody").hidden = !record
   for (const link of document.querySelectorAll(".links a:not([href='#saved'])")) link.hidden = !record
   if (!record) return
@@ -40,7 +41,7 @@ export function outlook(record) {
     const series = planning.calendar.stations.find(s=>s.station_id===station.station_id)
     const sample = series.days.find(d=>d.day===day)?.history
     const text = observed ? (station.observation ? station.observation.daily_count+" fish · "+day : states[station.state])
-      : history ? (sample?.median != null ? "Median "+sample.median+" fish · "+sample.sample_size+" years" : "See historical gaps and ranges")
+      : history ? (sample?.median != null ? "Median "+sample.median+" fish · "+sample.sample_size+" years · "+day : "See historical gaps and ranges")
       : "Sockeye passage at the "+station.reach+" station."
     card.querySelector("span").textContent = text
   })
