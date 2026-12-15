@@ -328,6 +328,22 @@ Use a time-dependent graph. Nodes represent places, departures, pickups, luggage
 
 Import or curate reviewed city shuttle stops, operator-specific Exit Glacier service, cruise disembarkation estimates, harbor check-in, walking routes, luggage locations, rail schedules and taxi contact options. Validate current seasons with the [city visitor directory](https://www.cityofseward.us/community/visitors), [railroad](https://www.alaskarailroad.com/ride-a-train/schedules), actual operators and [Kenai Fjords conditions](https://www.nps.gov/kefj/planyourvisit/conditions.htm).
 
+The private P31 worksheet compares all nonempty subsets of up to four entered
+round trips in the chosen order. Each starts and finishes at one transfer point.
+It keeps required stops, uses the latest finish, subtracts both travel and wait
+allowances, and checks bag collection against storage closing and rail check-in.
+Spare time is the smallest gap including the initial departure. Under 15 minutes
+is a display warning only. Use Move earlier or Move later to change the order.
+Editing clears the result and relevant confirmations. All entries stay in the tab.
+
+R15 remains open. Verify [port baggage handling](https://www.seward.com/cruise-guest-info/),
+[depot rules](https://alaskarailroad.com/travel-planning/when-traveling),
+[city service](https://sewardcitytours.com/free-shuttle/) and
+[glacier transfers](https://www.exitglaciershuttle.com/) for the trip date.
+Walk the routes with different access needs and record boarding locations,
+exceptions, carrier cutoffs, observed delays and fallback contacts before
+automating service selection. No route, seat or accessibility is certified.
+
 Example fixture. A train leaves at 18:00 with an assumed 45-minute check-in. Allow 20 minutes for luggage and 25 for the final transfer. The preceding outing must end by 16:30 before any additional contingency. A return window of 16:10–16:45 fails. Offer town activities or an earlier verified return. Never display these illustrative times as a timetable.
 
 ### Homer water taxis and Kachemak Bay

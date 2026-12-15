@@ -317,6 +317,42 @@ async function checkRecovery(page) {
   assert.match(await live.locator("pre").textContent(),/DATED FISHING BRIEF/)
 }
 
+async function checkSeward(browser) {
+  const page = await testPage(browser,{viewport:{width:320,height:760},timezoneId:"Asia/Tokyo"})
+  page.setDefaultTimeout(9000)
+  await page.goto(base.href+"#seward")
+  const panel = page.locator("#seward")
+  const output = panel.locator("output")
+  const field = key => panel.locator("[data-key="+key+"]").first()
+  const requests = []
+  page.on("request",request=>{ if (request.method()==="POST") requests.push(request.method()) })
+  for (const [key,value] of Object.entries({final:"Taxi",bags:"Store",out:"Walk",back:"Walk"}))
+    await field(key).selectOption(value)
+  for (const [key,value] of Object.entries({date:"2027-06-12",hub:"Harbor",ready:"08:00",train:"18:00",
+    lead:"45",buffer:"0",finalRide:"25",finalWait:"0",fixed:"35",source:"Ticket",collect:"20",
+    close:"18:00",name:"Bay",report:"10:00",early:"16:10",late:"16:45",outRide:"10",
+    outWait:"0",backRide:"5",backWait:"0",cost:"10"})) await field(key).fill(value)
+  await panel.locator("[data-key=source]").last().fill("Operator")
+  await field("bagOK").check()
+  for (const box of await panel.locator("[data-key=confirm]").all()) await box.check()
+  await panel.locator("[type=submit]").click()
+  assert.match(await output.innerText(),/No plan fits[\s\S]*16:30[\s\S]*short by 20/)
+  await field("late").fill("16:25")
+  assert.ok(await output.isHidden())
+  assert.ok(!await panel.locator("[data-key=confirm]").last().isChecked())
+  await panel.locator("[data-key=confirm]").last().check()
+  await panel.locator("[type=submit]").click()
+  assert.match(await output.innerText(),/Tight connection/)
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  await panel.locator(".add").click()
+  await panel.locator(".undo").click()
+  assert.equal(await field("name").inputValue(),"Bay")
+  assert.deepEqual(requests,[])
+  await panel.locator("a[href='#explore/Seward']").click()
+  await page.getByRole("heading",{name:"Explore Seward"}).waitFor()
+  await page.close()
+}
+
 async function checkJourney(browser) {
   const page = await testPage(browser,{viewport:{width:320,height:760},timezoneId:"Asia/Tokyo"})
   page.setDefaultTimeout(8000)
@@ -869,6 +905,8 @@ async function checkDirectory(browser) {
 async function main() {
   const browser = await chromium.launch({channel:"chrome", args:["--mute-audio"]})
   try {
+    await checkSeward(browser)
+    console.log("Seward train, luggage, edits and town fallback passed")
     await checkDirectory(browser)
     console.log("Directory search, filters and pagination passed")
     if (!hosted) {

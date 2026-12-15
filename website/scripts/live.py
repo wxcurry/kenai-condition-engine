@@ -38,6 +38,7 @@ ASSETS = {
             "contract.mjs",
             "library.mjs",
             "itinerary.mjs",
+            "seward.mjs",
             "economics.mjs",
             "trip.mjs",
             "backup.mjs",

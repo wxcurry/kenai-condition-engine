@@ -473,7 +473,7 @@ form.addEventListener("input", event => {
 form.addEventListener("submit", async event => {
   event.preventDefault()
   let target = find("#focus").value
-  if (target!=="itinerary" && !await compare()) return
+  if (target!=="itinerary" && target!=="seward" && !await compare()) return
   markNav("#fish")
   if (target==="fish" && active.routes.length) target = "estimate"
   const section = find(target === "fish" ? "#heading" : "#" + target)
@@ -529,6 +529,7 @@ find("form [type=submit]").disabled = false
 document.addEventListener("click", event => {
   const anchor = event.target.closest("a")
   if (!anchor?.getAttribute("href")?.startsWith("#") || event.metaKey || event.ctrlKey || event.shiftKey) return
+  if (anchor.hash.startsWith("#explore/")) return
   event.preventDefault()
   const target = anchor.hash
   const nav = ["#today","#fish","#explore","#plan","#saved"]

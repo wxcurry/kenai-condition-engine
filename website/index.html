@@ -84,7 +84,7 @@
           <h2>Trip planner</h2>
           <div class="fields">
             <label>Destination<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#pin"/></svg><select name="destination"><option value="both">Kenai Peninsula</option><option value="40">Kenai River</option><option value="41">Kasilof River</option></select></span></label>
-            <label>Help me choose<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#spark"/></svg><select id="focus"><option value="fish">Help me choose</option><option value="estimate">Worth the drive</option><option value="comparison">Compare rivers</option><option value="access">Find access</option><option value="vacation">Explore dates</option><option value="charters">Charters &amp; packing</option><option value="itinerary">Charter itinerary</option></select></span></label>
+            <label>Help me choose<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#spark"/></svg><select id="focus"><option value="fish">Help me choose</option><option value="estimate">Worth the drive</option><option value="comparison">Compare rivers</option><option value="access">Find access</option><option value="vacation">Explore dates</option><option value="charters">Charters &amp; packing</option><option value="seward">Seward train connections</option><option value="itinerary">Charter itinerary</option></select></span></label>
             <details id="dates"><summary>Dates<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#date"/></svg><span id="dateLabel">Select dates</span></span></summary>
               <div><label>Trip date<input name="start" type="date" max="9998-12-31" required></label><label>End date (optional)<input name="end" type="date"></label><button type="button" id="applyDates">Done</button></div>
             </details>
@@ -367,6 +367,22 @@
           <p>Weight estimate only. Confirm dimensions, bag limits and acceptance with your carrier. Weights stay in this tab unless you attach them to a charter itinerary.</p>
         </form>
       </details>
+      <details id="seward" hidden>
+        <summary>Seward · Will I make the train?</summary>
+        <p>Plan one day in Alaska time. Start after disembarking, checking out and dropping bags. Each outing returns to the same point. Include walking, meals and gear stops in your time allowances.</p>
+        <p>Use confirmed times and whole-party costs. City shuttle stops are untimed. Include a conservative wait each way or leave the trip unconfirmed. Confirm storage separately. The depot has no lockers and the cruise terminal has no storage.</p>
+        <p><a href="https://www.seward.com/cruise-guest-info/">Port and luggage ↗</a> · <a href="https://www.alaskarailroad.com/ride-a-train/schedules">Train schedules ↗</a> · <a href="https://alaskarailroad.com/travel-planning/when-traveling">Bags and boarding ↗</a> · <a href="https://sewardcitytours.com/free-shuttle/">City stops ↗</a> · <a href="https://www.exitglaciershuttle.com/">Exit Glacier shuttle ↗</a> · <a href="https://www.nps.gov/kefj/planyourvisit/shuttle-bus-and-taxi-service.htm">Taxi and shuttle contacts ↗</a></p>
+        <p>Compare up to four outings in the order entered. Mark fixed bookings required. Tight connections have under 15 minutes between commitments or before the return deadline. Timing estimates stay in this tab. No tickets, availability or connections are guaranteed. Omit personal and booking details.</p>
+        <form autocomplete="off">
+          <fieldset><legend>Train and luggage</legend></fieldset>
+          <div class="excursions"></div>
+          <button type="button" class="add">Add outing</button>
+          <button type="button" class="undo">Undo list change</button>
+          <button type="submit">Check connections</button>
+          <output hidden tabindex="-1" aria-live="polite"></output>
+        </form>
+        <a href="#explore/Seward">Find a shorter Seward visit →</a>
+      </details>
       <details id="itinerary" hidden>
         <summary>Charter to freezer · Plan and save</summary>
         <p>Use Alaska dates and times, including the next day for overnight processing. Enter your latest expected return and include transfer buffers. Leave unknowns blank.</p>
@@ -497,6 +513,7 @@
   </div>
 </main>
 <script type="module" src="./src/preview.mjs"></script>
+<script type="module" src="./src/seward.mjs"></script>
 <script type="module" src="./src/directory.mjs"></script>
 <pre id="printout"></pre>
 </html>
