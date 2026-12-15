@@ -40,6 +40,10 @@ class Forecast(Contract):
     period_seconds: Annotated[float, Field(gt=0)] | None = None
     wind_kt: Reading | None = None
     gust_kt: Reading | None = None
+    wind_from_degrees: Annotated[float, Field(ge=0, le=360)] | None = None
+    visibility_nm: Reading | None = None
+    swell_ft: Reading | None = None
+    swell_seconds: Annotated[float, Field(gt=0)] | None = None
 
     @model_validator(mode="after")
     def interval(self) -> Self:
@@ -83,11 +87,16 @@ def segment_review(leg: Leg, start: datetime, end: datetime, review: Review) -> 
         key=lambda f: f.start,
     )
     current = [f for f in matches if f.issued <= review.as_of < f.expires]
-    fresh = [
-        f
-        for f in current
-        if any(v is not None for v in (f.wave_ft, f.period_seconds, f.wind_kt, f.gust_kt))
-    ]
+    fields = (
+        "wave_ft",
+        "period_seconds",
+        "wind_kt",
+        "gust_kt",
+        "visibility_nm",
+        "swell_ft",
+        "swell_seconds",
+    )
+    fresh = [f for f in current if any(getattr(f, field) is not None for field in fields)]
     issues = []
     if not leg.zone:
         issues.append("unmatched_zone")
@@ -107,7 +116,6 @@ def segment_review(leg: Leg, start: datetime, end: datetime, review: Review) -> 
         gaps.append([cursor, end])
     if gaps:
         issues.append("forecast_gap")
-    fields = ("wave_ft", "period_seconds", "wind_kt", "gust_kt")
     ranges = {}
     for field in fields:
         values = [v for f in fresh if (v := getattr(f, field)) is not None]
@@ -132,6 +140,14 @@ def compare(review: Review) -> dict:
         row = route.model_dump(exclude={"legs"})
         segments = []
         if route.status == "reviewed":
+            row["duration_minutes"] = [
+                sum(getattr(leg, attr) for leg in route.legs)
+                for attr in ("minimum_minutes", "maximum_minutes")
+            ]
+            row["exposed_minutes"] = [
+                sum(leg.minimum_minutes for leg in route.legs if leg.exposure == "exposed"),
+                sum(leg.maximum_minutes for leg in route.legs if leg.exposure != "sheltered"),
+            ]
             # Accumulate elapsed time in UTC even across a daylight saving boundary.
             start = route.earliest.astimezone(UTC)
             end = route.latest.astimezone(UTC)

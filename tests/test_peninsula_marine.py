@@ -125,3 +125,17 @@ def test_empty_period_does_not_close_an_offshore_gap():
     outer = route["segments"][1]
     assert {"forecast_gap", "empty_period"} <= set(outer["issues"])
     assert outer["reported_ranges"]["wave_ft"] == [3, 3]
+
+
+def test_unknown_exposure_is_included_in_upper_bound_and_wind_is_not_averaged():
+    data = request()
+    data["routes"][0]["legs"][0]["exposure"] = "unknown"
+    data["forecasts"][2].update(wind_from_degrees=355, visibility_nm=2, swell_ft=4)
+    data["forecasts"][3].update(wind_from_degrees=5, visibility_nm=1, swell_ft=6)
+    route = review(data)["routes"][0]
+    assert route["duration_minutes"] == [30, 60]
+    assert route["exposed_minutes"] == [20, 60]
+    outer = route["segments"][1]
+    assert outer["reported_ranges"]["visibility_nm"] == [1, 2]
+    assert outer["reported_ranges"]["swell_ft"] == [4, 6]
+    assert [p["wind_from_degrees"] for p in outer["periods"]] == [355, 5]

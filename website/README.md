@@ -13,6 +13,10 @@ that release again without initiating a collection. Weather, rules and
 access need independent checks. Local saves stay with the original browser
 and origin. Keep using the local server for earlier local briefs.
 
+Open [Compare ports](https://kenai-scout.wxcurry.workers.dev/#coastal) for official
+Seward, Homer and Kenai marine and tide links. The [private source review](../docs/design/peninsula-website/09-coast.md#official-port-references)
+runs separately from the website and hourly publisher.
+
 Hosted API requests time out after 15 seconds. When the publisher has no
 current release, the planner hides comparisons and retries in five minutes.
 Official links and previously saved briefs remain available. A trip edit
