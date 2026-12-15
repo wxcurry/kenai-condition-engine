@@ -75,6 +75,12 @@ async function checkRoutes(page) {
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   assert.match(await page.locator("#printout").textContent(),/Kasilof River · Blocked/)
   await page.locator("#save").click()
+  await page.evaluate(()=>{
+    const key = Object.keys(localStorage).find(k=>k.startsWith("kenai.fishing.v1."))
+    const copy = JSON.parse(localStorage.getItem(key))
+    copy.release = "0".repeat(64)
+    localStorage.setItem(key,JSON.stringify(copy))
+  })
   await page.locator("[name=destination]").selectOption("40")
   await page.locator(submit).click()
   await cards.first().waitFor()
@@ -83,6 +89,7 @@ async function checkRoutes(page) {
   await page.locator("#library summary").click()
   await page.getByText("Reopen in planner").click()
   await page.locator("#reopened").waitFor()
+  assert.match(await page.locator("#reopened").innerText(),/No verified change list/)
   assert.equal(await field("exclude41").inputValue(),"Road")
   assert.equal(await cards.count(),2)
   await page.reload()
@@ -100,7 +107,7 @@ async function checkReopen(page) {
   await page.locator(submit).click()
   await page.locator("#summary").getByText(/Return by 18:00/).waitFor()
   await page.locator("#place").selectOption("soldotna_creek_park")
-  await entry.locator("summary").click()
+  assert.equal(await entry.evaluate(node=>node.open),true)
   await entry.getByRole("button",{name:"Reopen in planner"}).press("Enter")
   await page.locator("#reopened").waitFor()
   assert.match(await page.locator("#reopened").innerText(), /latest readings/)
@@ -386,6 +393,7 @@ async function check(page) {
   assert.match(await page.locator("pre").textContent(), /DATED FISHING BRIEF/)
   await page.locator("button").click()
   assert.equal(await page.locator("details").count(), 0)
+  assert.equal(await page.locator("#status").innerText(),"No saved copies available.")
   await page.context().setOffline(false)
 }
 

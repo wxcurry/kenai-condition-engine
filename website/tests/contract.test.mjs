@@ -4,7 +4,7 @@ import {readFile} from "node:fs/promises"
 import test from "node:test"
 
 import {readEvidence,readPilot,scenarios} from "../scripts/fixtures.mjs"
-import {validate,validateLive,validUntil} from "../src/contract.mjs"
+import {validate,validateEvents,validateLive,validUntil} from "../src/contract.mjs"
 import {notices,vacationPeriods} from "../src/pilot.mjs"
 import {knownSelection,passageComparison,readings,savedDifference,savedTime} from "../src/brief.mjs"
 
@@ -230,4 +230,22 @@ test("reject invalid history samples and unverified forecast intervals",async()=
     corrupt(edited.calendar.stations[0])
     assert.throws(()=>validate(data,context,edited,{release_id:release}))
   }
+})
+
+test("change notices identify the station, run and source and reject broken scopes",async()=>{
+  const current = await readPilot("advisory",read)
+  current.cautions = notices(current.context)
+  const events = current.delta.events
+  const event = {...events[0],event_id:"a".repeat(64),reason:"count_revised",action:"Check revision",
+    station_id:"41",run_id:"420"}
+  events.push(event,{...events[0],event_id:"b".repeat(64),reason:"stage_changed",
+    sources:["kasilof_usgs"],action:"Review gauge"})
+  validateEvents(events,current.data)
+  const diff = savedDifference({release:current.delta.previous_release_id,
+    readings:readings(current.data)},current)
+  assert.match(diff,/Kasilof River · Station 41 · Run 420 · Check revision/)
+  assert.match(diff,/KASILOF USGS · Review gauge/)
+  assert.throws(()=>validateEvents([...events,event],current.data))
+  assert.throws(()=>validateEvents([{...event,run_id:"419"}],current.data))
+  assert.throws(()=>validateEvents([{...event,station_id:null}],current.data))
 })

@@ -37,10 +37,13 @@ function button(text, action) {
 
 function library() {
   const root = find("#library")
+  const expanded = new Set([...root.querySelectorAll("details[open]")].map(node=>node.dataset.key))
   root.replaceChildren()
   try {
     for (const key of Object.keys(localStorage).filter(key => key.startsWith(prefix)).sort().reverse()) {
       const item = document.createElement("details")
+      item.dataset.key = key
+      item.open = expanded.has(key)
       const title = document.createElement("summary")
       item.append(title)
       try {
@@ -48,7 +51,7 @@ function library() {
         if (typeof row.text !== "string" || !Array.isArray(row.readings) ||
             !row.readings.every(value=>typeof value==="string")) throw Error()
         title.textContent = "Fishing · " + row.date + " · Saved " + savedTime(row.saved)
-        if (Date.now() >= Date.parse(row.expires)) title.textContent += " · Expired readings"
+        if (!(Date.now() < Date.parse(row.expires))) title.textContent += " · Expired readings"
         const copy = document.createElement("pre")
         copy.textContent = row.text
         const diff = document.createElement("p")
@@ -59,7 +62,7 @@ function library() {
         } else diff.textContent = "No verified comparison available."
         item.append(diff)
         if (current && row.plan?.version === 1 && knownSelection(row.plan,current.data)) {
-          item.append(button("Reopen in planner", () => current.reopen(row.plan)))
+          item.append(button("Reopen in planner", () => current.reopen(row)))
         } else if (current) {
           item.append(row.plan ? "Saved location or format unavailable. Recheck the original brief." :
             "Earlier text-only copy. Enter the trip again to edit it.")

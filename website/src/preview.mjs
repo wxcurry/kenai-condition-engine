@@ -263,7 +263,8 @@ function validSavedTrip(trip) {
   return draft.checkValidity()
 }
 
-async function reopen({trip,place,water}) {
+async function reopen(row) {
+  let {trip,place,water} = row.plan
   if (trip && typeof trip==="object" && routeFields.every(key=>!Object.hasOwn(trip,key))) {
     trip = {...trip,...Object.fromEntries(routeFields.map(key=>[key,""]))}
   }
@@ -282,6 +283,12 @@ async function reopen({trip,place,water}) {
   }
   const notice = find("#reopened")
   notice.textContent = "Reopened with the latest readings. Review notices below. Your original brief is unchanged."
+  const updates = reviewChanges(row,active)
+  if (updates.length) {
+    const list = element("ul")
+    list.append(...updates.map(action=>element("li",action)))
+    notice.append(list)
+  }
   notice.hidden = false
   markNav("#plan")
   notice.focus()
