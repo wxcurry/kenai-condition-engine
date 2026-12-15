@@ -6,7 +6,7 @@ import {readEvidence} from "../src/contract.mjs"
 async function fixture(name) {
   const path = new URL("../fixtures/" + name + "/", import.meta.url)
   return [JSON.parse(await readFile(new URL("manifest.json", path))),
-          await readFile(new URL("evidence.json", path))]
+          await readFile(new URL("evidence.json", path)), name]
 }
 
 test("separate dated counters, including zero, and navigation-only facilities", async () => {
@@ -32,9 +32,15 @@ test("reject incompatible, mixed, private or damaged examples", async () => {
   const [m, bytes] = await fixture("summer")
   for (const patch of [{mode:"local_research"},{schema_version:"2.0.0"},{file:"../input.json"},
                        {issued_at:"invalid"},{sha256:"0".repeat(64)}]) {
-    await assert.rejects(readEvidence({...m,...patch},bytes))
+    await assert.rejects(readEvidence({...m,...patch},bytes,"summer"))
   }
-  await assert.rejects(readEvidence(m,(await fixture("winter"))[1]))
+  await assert.rejects(readEvidence(m,(await fixture("winter"))[1],"summer"))
   bytes[0] ^= 1
-  await assert.rejects(readEvidence(m,bytes))
+  await assert.rejects(readEvidence(m,bytes,"summer"))
+})
+
+test("reject swapped complete pairs and changed release identities", async () => {
+  const [m, bytes] = await fixture("summer")
+  await assert.rejects(readEvidence(m, bytes, "winter"))
+  await assert.rejects(readEvidence({...m, release_id:"0".repeat(64)}, bytes, "summer"))
 })

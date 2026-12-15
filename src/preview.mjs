@@ -14,7 +14,7 @@ async function load() {
     const [manifest, evidence] = await Promise.all(
       ["manifest.json","evidence.json"].map(file => fetch(path + file, {cache:"no-store"})))
     if (!manifest.ok || !evidence.ok) throw new Error()
-    const data = await readEvidence(await manifest.json(), await evidence.arrayBuffer())
+    const data = await readEvidence(await manifest.json(), await evidence.arrayBuffer(), menu.value)
     if (request !== revision) return
     for (const row of data.stations) {
       const card = document.createElement("article")

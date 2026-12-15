@@ -1,12 +1,18 @@
+import {pins} from "./pins.mjs"
+async function digest(bytes) {
+  const hash = await crypto.subtle.digest("SHA-256", bytes)
+  return Array.from(new Uint8Array(hash), n => n.toString(16).padStart(2,"0")).join("")
+}
+
 // Phase 0 is a closed set of synthetic examples. Live data requires a new review.
-export async function readEvidence(manifest, bytes) {
+export async function readEvidence(manifest, bytes, scenario) {
   const fail = () => { throw new Error("Unverified example. Load a complete Phase 0 fixture.") }
   if (manifest?.schema_version !== "1.0.0" || manifest.mode !== "synthetic" ||
       manifest.policy !== "peninsula-phase0-v1" || manifest.file !== "evidence.json" ||
       !/^[a-f0-9]{64}$/.test(manifest.release_id) || manifest.bytes !== bytes.byteLength) fail()
-  const hash = await crypto.subtle.digest("SHA-256", bytes)
-  const hex = Array.from(new Uint8Array(hash), n => n.toString(16).padStart(2,"0")).join("")
-  if (manifest.sha256 !== hex) fail()
+  const metadata = new TextEncoder().encode(JSON.stringify(manifest))
+  if (!Object.hasOwn(pins, scenario) || pins[scenario] !== await digest(metadata) ||
+      manifest.sha256 !== await digest(bytes)) fail()
   const body = JSON.parse(new TextDecoder("utf-8", {fatal:true}).decode(bytes))
   if (body.mode !== manifest.mode || body.schema_version !== manifest.schema_version ||
       body.decision !== "information_only" || body.ranking !== null || body.catch_prediction !== null ||

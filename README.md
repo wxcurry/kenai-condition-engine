@@ -31,3 +31,10 @@ Phase 1 will center the planner on destination or “Help me choose,” one date
 range, activity and optional departure town. Offer check-in or return deadlines and
 mobility constraints when relevant. A trip search returns choices and limitations.
 There is no inventory or reservation service.
+
+After copying all verified pairs, run `node scripts/pin.mjs` and review the
+generated manifest fingerprints in src/pins.mjs. The reader rejects swapped
+scenarios even if both files are internally consistent. Run `node --test`.
+With the local server running and Playwright available to Node (optionally via
+NODE_PATH), run `node scripts/browser.cjs` using installed Chrome. This optional
+muted browser check requires no runtime dependency in the site.
