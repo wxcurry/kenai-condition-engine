@@ -98,6 +98,8 @@ def test_authentication_precedes_assets_and_kv(preview, monkeypatch):
         return asyncio.run(worker.fetch(req))
 
     assert request("/").status_code == 503
+    env.PREVIEW_PASSWORD = secrets.token_hex(4)
+    assert request("/").status_code == 503
     env.PREVIEW_PASSWORD = secrets.token_urlsafe(32)
     auth = "Basic " + base64.b64encode(("scout:" + env.PREVIEW_PASSWORD).encode()).decode()
     for path in (
@@ -166,7 +168,7 @@ def test_private_site_requires_auth_and_valid_current_pair(tmp_path, monkeypatch
     fetch = AsyncMock(return_value=httpx.Response(200))
     current = SimpleNamespace(value=None, metadata=None)
     get = AsyncMock(return_value=current)
-    token = secrets.token_urlsafe(32)
+    token = secrets.token_hex(4)
     worker.env = SimpleNamespace(
         **config["vars"],
         PREVIEW_PASSWORD=token,
@@ -180,6 +182,14 @@ def test_private_site_requires_auth_and_valid_current_pair(tmp_path, monkeypatch
             worker.fetch(SimpleNamespace(url=origin + path, headers=headers, method="GET"))
         )
 
+    worker.env.PREVIEW_PASSWORD = token[:-1]
+    assert request("/").status_code == 503
+    worker.env.PREVIEW_PASSWORD = token
+    headers["Authorization"] = (
+        "Basic " + base64.b64encode(("scout:" + token + "x").encode()).decode()
+    )
+    assert request("/").status_code == 401
+    headers.clear()
     for path in ("/", "/offline.js", "/src/images/sockeye.webp", "/api/v1/readings"):
         assert request(path).status_code == 401
     fetch.assert_not_awaited()

@@ -9,7 +9,7 @@ const base = new URL(process.argv[2] || "http://127.0.0.1:8766/")
 const hosted = base.href === "https://kenai-scout.wxcurry.workers.dev/"
 assert.ok(hosted || ["127.0.0.1","localhost"].includes(base.hostname))
 const password = hosted ? require("node:fs").readFileSync(0,"utf8").trim() : ""
-if (hosted) assert.ok(password.length>=32)
+if (hosted) assert.ok(password.length>=8)
 function testPage(browser,options) {
   if (hosted) options.httpCredentials = {origin:base.origin,username:"scout",password}
   return browser.newPage(options)

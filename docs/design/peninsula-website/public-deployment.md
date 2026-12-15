@@ -20,7 +20,9 @@ Keep public traffic disabled until the pilot and support checks below are met.
   from the repository root with a private file containing only the planner KV ID.
   The new directory contains allowlisted assets and the Python comparison code.
   Deploy from there with Wrangler 4.173.1 and the separate `PREVIEW_PASSWORD`
-  secret supplied securely. The login is `scout`. Missing credentials deny access.
+  secret supplied securely. The login is `scout`. The hosted planner accepts
+  at least eight characters. Prefer a long random secret. The separate synthetic
+  test requires at least 32 characters. Missing credentials deny access.
   Worker-first routing covers every asset. Preview URLs and Worker logs are disabled.
   Never upload a local trial directory.
 - After rollout, verify anonymous denial, run the [browser suite](../../../website/README.md#private-hosted-planner)
