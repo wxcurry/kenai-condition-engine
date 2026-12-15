@@ -269,3 +269,46 @@ def test_optional_references_cannot_interrupt_the_next_refresh():
     midnight = now + timedelta(minutes=31)
     intact, deadline = publication_conditions(original, now, midnight)
     assert intact == original and deadline == midnight
+
+
+def test_monitor_checks_the_site_and_scheduler_independently(monkeypatch):
+    import hashlib
+    from pathlib import Path
+    from runpy import run_path
+
+    monitor = run_path(
+        str(Path(__file__).resolve().parents[1] / ".github/scripts/monitor-planner.py")
+    )
+    now = datetime(2026, 12, 15, 16, tzinfo=UTC)
+    run = dict(
+        id=1,
+        event="workflow_dispatch",
+        display_title="Kenai Scout hourly",
+        conclusion="success",
+        run_started_at=now.isoformat(),
+    )
+    runs = [run]
+    data = dict(issued_at=now.isoformat(), expires_at=(now + timedelta(hours=1)).isoformat())
+    anonymous = 401
+
+    def read(host, path, auth=None):
+        if host == "api.github.com":
+            return 200, None, json.dumps({"workflow_runs": runs}).encode()
+        if not auth:
+            return anonymous, None, b""
+        body = json.dumps({"data": data}).encode()
+        return 200, hashlib.sha256(body).hexdigest(), body
+
+    problems = monitor["problems"]
+    monkeypatch.setitem(problems.__globals__, "read", read)
+    monkeypatch.setitem(problems.__globals__, "login", lambda: True)
+    assert problems(now) == []
+    runs.clear()
+    assert problems(now) == ["Check hourly publication on GitHub"]
+    data["issued_at"] = (now - timedelta(minutes=76)).isoformat()
+    assert len(problems(now)) == 2
+    runs.append(run)
+    assert problems(now) == ["Check private access and reading freshness"]
+    data["issued_at"] = now.isoformat()
+    anonymous = 200
+    assert problems(now) == ["Check private access and reading freshness"]

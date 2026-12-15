@@ -191,6 +191,15 @@ refreshes and drills do not count. In Cloudflare mode the GitHub timer also
 fails if no successful hourly publication started in the last 75 minutes.
 That check can itself be delayed. Monitor both providers independently.
 
+For a separate Mac check, run [monitor-planner.py](../../../.github/scripts/monitor-planner.py)
+with Python 3.11 or later and `PLANNER_KEYCHAIN_SERVICE` set to the local
+planner Keychain item name. It checks anonymous denial, authenticated
+readings, digest, age and successful hourly runs. For a ten-minute user
+LaunchAgent, install the monitor and publish-planner.py together in a private
+Application Support directory and set `PLANNER_MAC_ALERTS=1`. Only changes
+in failure state and recovery trigger notifications. The Mac must be awake,
+logged in and able to read the Keychain. Disable the agent before public launch.
+
 To test GitHub Actions failure delivery, dispatch the workflow on main with
 `test_notification=true`. Only the intentional failure job should run. Match
 its run ID to the received notification and confirm publication was skipped.
