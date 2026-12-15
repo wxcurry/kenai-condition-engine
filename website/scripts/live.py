@@ -10,7 +10,9 @@ from threading import Lock
 from urllib.parse import urlsplit
 
 from kenai_engine.peninsula.__main__ import ROOT, collect
+from kenai_engine.peninsula.activity_catalog import backup_for_trip, live_directory
 from kenai_engine.peninsula.archive import digest, encode, planning_inputs
+from kenai_engine.peninsula.backup import BackupRequest, FishingRequest
 from kenai_engine.peninsula.calendar import VacationRequest, compare_dates
 from kenai_engine.peninsula.changes import compare_releases
 from kenai_engine.peninsula.history import station_series
@@ -38,6 +40,8 @@ ASSETS = {
             "itinerary.mjs",
             "economics.mjs",
             "trip.mjs",
+            "backup.mjs",
+            "directory.mjs",
         )
     },
 }
@@ -117,14 +121,29 @@ class Feed:
                 raise
             return self.payload
 
+    def verified_issue(self, release, now):
+        if not self.issue or self.retry_at:
+            raise ValueError("No verified collection")
+        if release != self.issue[1].release_id or not self.current(self.issue, now):
+            raise ValueError("Refresh the collection")
+        return self.issue
+
+    def fishing(self, release: str, raw: bytes) -> bytes:
+        return self.outing(release, FishingRequest.model_validate_json(raw), "fishing")
+
+    def backup(self, release: str, raw: bytes) -> bytes:
+        return self.outing(release, BackupRequest.model_validate_json(raw), "backup")
+
+    def outing(self, release: str, request: BackupRequest, key: str) -> bytes:
+        with self.lock:
+            now = self.clock()
+            self.verified_issue(release, now)
+            return encode({"release": release, key: backup_for_trip(request, now)})
+
     def vacation(self, release: str, raw: bytes) -> bytes:
         request = VacationRequest.model_validate_json(raw)
         with self.lock:
-            if not self.issue or self.retry_at:
-                raise ValueError("No verified collection")
-            data, context, _, frozen = self.issue
-            if release != context.release_id or not self.current(self.issue, self.clock()):
-                raise ValueError("Refresh the collection")
+            data, _, _, frozen = self.verified_issue(release, self.clock())
             series = station_series(data, frozen.receipts, frozen.history or [])
             result = compare_dates(request, data, series)
             return encode({"release": release, "vacation": result.model_dump(mode="json")})
@@ -190,6 +209,13 @@ def handler(feed: Feed):
         def do_GET(self):
             if not self.allowed():
                 return self.send_error(403)
+            if self.path == "/api/v1/activities":
+                try:
+                    body = encode(live_directory(feed.clock()))
+                except Exception as error:
+                    logging.warning("Directory unavailable (%s)", type(error).__name__)
+                    return self.send_error(503, "Directory unavailable")
+                return self.send(body)
             if self.path == "/api/v1/readings":
                 return self.readings()
             asset = ASSETS.get(urlsplit(self.path).path)
@@ -213,7 +239,7 @@ def handler(feed: Feed):
                 if self.headers.get("Content-Length", "0") != "0":
                     return self.send_error(400)
                 return self.readings(refresh=True)
-            if self.path != "/api/v1/vacation":
+            if self.path not in ("/api/v1/vacation", "/api/v1/backup", "/api/v1/fishing"):
                 return self.send_error(404)
             if self.headers.get_content_type() != "application/json":
                 return self.send_error(415)
@@ -221,7 +247,12 @@ def handler(feed: Feed):
                 size = int(self.headers.get("Content-Length", "0"))
                 if not 0 < size <= 8192:
                     return self.send_error(413)
-                body = feed.vacation(self.headers.get("X-Kenai-Release", ""), self.rfile.read(size))
+                project = {
+                    "/api/v1/backup": feed.backup,
+                    "/api/v1/fishing": feed.fishing,
+                    "/api/v1/vacation": feed.vacation,
+                }[self.path]
+                body = project(self.headers.get("X-Kenai-Release", ""), self.rfile.read(size))
             except ValueError:
                 return self.send_error(400, "Check dates and refresh the collection")
             self.send(body)

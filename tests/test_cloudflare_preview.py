@@ -143,7 +143,55 @@ def test_authentication_precedes_assets_and_kv(preview, monkeypatch):
 def test_private_site_requires_auth_and_valid_current_pair(tmp_path, monkeypatch):
     scripts = Path(__file__).resolve().parents[1] / "website/scripts"
     monkeypatch.syspath_prepend(str(scripts))
-    build = run_path(str(scripts / "cloudflare_site.py"))["build"]
+    from kenai_engine.peninsula import activity_catalog as ac
+
+    inventory = tmp_path / "example.json"
+    inventory.write_text(
+        json.dumps(
+            {
+                "mode": "research",
+                "sources": [
+                    dict(
+                        id="agency",
+                        url="https://example.org",
+                        owner="Test",
+                        reviewer="Internal reviewer",
+                        captured_at="2025-01-01T00:00:00Z",
+                        next_review="2025-01-02",
+                        rights="Test",
+                        refresh="Manual",
+                    )
+                ],
+                "places": [
+                    dict(id="park", source_id="agency", name="Park", hub="Town", manager="Test")
+                ],
+                "activities": [
+                    dict(
+                        id="walk",
+                        source_id="agency",
+                        place_id="park",
+                        name="Walk",
+                        category="walk",
+                        listed=True,
+                        checks=["Private check"],
+                        indoor=True,
+                        verified_detail="Walk indoors",
+                        fact_sources={"verified_detail": "agency"},
+                    )
+                ],
+            }
+        )
+    )
+    monkeypatch.setattr(ac, "INVENTORY", inventory)
+    package = run_path(str(scripts / "cloudflare_site.py"))
+    build = package["build"]
+    versions = package["directory_versions"](
+        ac.load(inventory), ac.datetime.fromisoformat("2025-01-01T18:00:00+00:00")
+    )
+    before, after = [json.loads(body)["items"][0] for body in versions.values()]
+    assert before["indoor"] and before["detail"]
+    assert after["level"] == "Listed" and not after["indoor"] and after["detail"] is None
+    assert max(versions) == ac.datetime.fromisoformat("2025-01-02T09:00:00+00:00").timestamp()
     folder = tmp_path / "site"
     with pytest.raises(ValueError):
         build(folder, "local")
@@ -190,11 +238,23 @@ def test_private_site_requires_auth_and_valid_current_pair(tmp_path, monkeypatch
     )
     assert request("/").status_code == 401
     headers.clear()
-    for path in ("/", "/offline.js", "/src/images/sockeye.webp", "/api/v1/readings"):
+    for path in (
+        "/",
+        "/offline.js",
+        "/src/images/sockeye.webp",
+        "/api/v1/readings",
+        "/api/v1/activities",
+    ):
         assert request(path).status_code == 401
     fetch.assert_not_awaited()
     get.assert_not_awaited()
     headers["Authorization"] = "Basic " + base64.b64encode(("scout:" + token).encode()).decode()
+    activities = request("/api/v1/activities")
+    assert activities.status_code == 200
+    assert activities.json()["items"] == [after]
+    assert "Private check" not in activities.text
+    assert "review_owner" not in activities.text
+    get.assert_not_awaited()
     assert request("/?destination=both").status_code == 200
     fetch.assert_awaited_once_with(origin + "/")
     headers.update(

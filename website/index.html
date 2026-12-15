@@ -9,9 +9,9 @@
 <link rel="icon" type="image/svg+xml" href="./src/icons.svg">
 <link rel="stylesheet" href="./src/site.css">
 <noscript><style>
-#feed,nav,#plan,.outlook,.backup,#activities,#fish>h2,.links,#update,#saved{display:none}
+#feed,nav,#plan,.outlook,.backup,#activities,#fish>h2,.links,#update,#saved,#explore,.browse{display:none}
 </style></noscript>
-<header id="explore">
+<header>
   <div class="hero">
     <div class="top"><svg aria-hidden="true"><use href="./src/icons.svg#mountain"/></svg>
       <a class="feed" href="#today" id="feed">Checking sources</a>
@@ -32,7 +32,7 @@
         <details id="drive"><summary><svg aria-hidden="true"><use href="./src/icons.svg#clock"/></svg><span id="duration">4 hours available</span><span id="return">Set return time</span></summary>
           <div class="fields"><label>Hours available<input name="hours" type="number" min="1" max="24" required value="4"></label><label>Return by (Alaska time)<input name="deadline" type="time"></label></div>
           <label>Outing length preset<select id="preset"><option value="">Use hours above</option><option value="2">Short outing · 2 hours</option><option value="4">Half day · 4 hours</option><option value="8">Full day · 8 hours</option></select></label>
-          <p>Enter same-day Alaska times and your own travel and cost estimates. The planner accounts for clock changes. Include both drives, parking, walking and a delay buffer.</p>
+          <p>Use Alaska times and your own travel and cost estimates. For a camping backup, set the end date to the next day and include the night in your hours. The planner accounts for clock changes. Include both drives, parking, walking and a delay buffer.</p>
           <div class="fields">
             <label>Departure<input type="time" name="departure"></label>
             <label>Minimum fishing (min)<input type="number" name="minimum" min="1" max="1440"></label>
@@ -116,7 +116,144 @@
           <div class="pair"><a href="#rules">Check rules ↗</a><a href="#comparison">Compare rivers ↔</a></div>
         </div>
       </div>
-      <button class="backup" data-idea="River walk"><svg aria-hidden="true"><use href="./src/icons.svg#walk"/></svg><span><b>Backup idea</b>River walk</span><span>Enjoy a scenic stroll along the river, spot wildlife, and take in the Alaska landscape.</span>→</button>
+      <details class="backup" hidden>
+        <summary>Find a backup activity</summary>
+        <p>Check or reopen a backup using this computer’s engine. It receives your dates, destination, activity, origin, hours, departure, return time, access needs and budget. Reopening sends the saved activity ID to check for closures. A confirmed drive also sends the selected activity, costs and any booking time and check-in requirements for this check only.</p>
+        <label>Drive from central Kenai or Soldotna
+          <select id="backupVisit">
+            <option value="">No private drive selected</option>
+            <option value="library_program" data-scope="Homeschool Open Space in the Community Room only. Bring materials and a caregiver for children under 10. Confirm space, cancellation status and fees with the library. Enter zero only if confirmed free. Arrive by noon for a full hour." data-admission="quote">Soldotna · Homeschool Open Space</option>
+            <option value="headquarters_lake_walk" data-scope="Ask refuge staff to confirm the marked snowshoe route and platform access. Turn back by 30 minutes even if short of the platform. Stay off lake ice and ski tracks. Include equipment and parking in cost." data-trail="true">Soldotna · Keen-Eye winter hike</option>
+            <option value="carter_lake_hiking" data-scope="Experienced winter hikers only. Verify signed mile 34 trailhead, plowed parking and current avalanche assessment. Stay in lower forest outside avalanche paths and runout. Turn within 30 minutes. No lake, ice or alpine travel. Include fees and gear in cost." data-trail="true">Moose Pass · Lower Carter Trail</option>
+            <option value="anchor_beach_wildlife" data-scope="Viewing deck only. Confirm open approach and weather. No beach, tide flats or launch access. Includes $5 parking. Observe from a distance. Do not approach, feed or disturb animals. Sightings vary.">Anchor Point · Coastal birds</option>
+            <option value="anchor_beach_scenic" data-scope="Confirm open deck, working telescopes and safe upland approach. Stay off beach and launch. Includes $5 parking for one car.">Anchor Point · Viewing deck</option>
+            <option value="captain_cook_scenic" data-scope="Day use only. Includes $5 parking for one car. No campsite, reserved shelter, beach descent or water access.">Captain Cook · Coastal view</option>
+            <option value="captain_cook_walking" data-scope="Day use only. Includes $5 parking for one car. No campsite, reserved shelter, beach descent or water access.">Captain Cook · Forest walk</option>
+            <option value="clam_gulch_sra_scenic" data-scope="Day use only. Includes $5 parking for one car. No campsite, reserved shelter, beach descent or water access.">Clam Gulch · Panorama</option>
+            <option value="clam_gulch_sra_picnic" data-scope="Only with a valid winter morning shelter reservation through 2 p.m., clear access and an open shelter. Use planned arrival within the booked block. Include reservation fees. $5 parking added separately. No beach or ice travel." data-admission="reserved">Clam Gulch · Reserved shelter · Reservation</option>
+            <option value="cooper_museum_history" data-scope="By appointment only. Confirm schoolhouse and log building access with the historical society. Enter zero only for confirmed free admission." data-admission="reserved">Cooper Landing · Museum · Reservation</option>
+            <option value="exit_winter_cycling" data-scope="Confirm snow, road closed to cars, legal parking and no hazard alerts. Bring skis or a fat bike. Short road outing only, turn back within 35 minutes. No glacier or trail travel.">Exit Glacier Road · Fat bike</option>
+            <option value="exit_winter_skiing" data-scope="Confirm snow, road closed to cars, legal parking and no hazard alerts. Bring skis or a fat bike. Short road outing only, turn back within 35 minutes. No glacier or trail travel.">Exit Glacier Road · Ski</option>
+            <option value="funny_river_site_picnic" data-scope="Day use only. Includes $5 parking for one car. No campsite, reserved shelter, beach descent or water access.">Funny River · Picnic</option>
+            <option value="islands_ocean_learning" data-scope="Call 907-302-4810 for today’s hours and free admission before driving. Confirm the exhibits are open or that a full film showing fits your visit. Include parking in travel cost. No outdoor trails.">Homer · Island ecology exhibits</option>
+            <option value="islands_ocean_film" data-scope="Call 907-302-4810 for today’s hours and free admission before driving. Confirm the exhibits are open or that a full film showing fits your visit. Include parking in travel cost. No outdoor trails.">Homer · Refuge film</option>
+            <option value="homer_pioneer_art" data-scope="Browse only at the Art Shop Gallery. Confirm holiday opening and free entry. Include any parking in your cost. Purchases excluded.">Homer · Art Shop Gallery</option>
+            <option value="pratt_museum_learning" data-scope="Confirm the selected exhibit is open. Standard admission before tax is $15 for ages 13+, $9 for ages 6–12 and free through age 5. Use the actual party total." data-admission="quote">Homer · Marine Gallery · Paid</option>
+            <option value="pratt_museum_art" data-scope="Confirm the selected exhibit is open. Standard admission before tax is $15 for ages 13+, $9 for ages 6–12 and free through age 5. Use the actual party total." data-admission="quote">Homer · Special exhibition · Paid</option>
+            <option value="homer_pioneer_food" data-scope="Confirm counter service, food availability and party order total. Include parking in driving cost." data-admission="quote">Homer · ZenDen café · Paid</option>
+            <option value="johnson_lake_picnic" data-scope="Only with a valid winter morning shelter reservation through 2 p.m., clear access and an open shelter. Use planned arrival within the booked block. Include reservation fees. $5 parking added separately. No beach or ice travel." data-admission="reserved">Johnson Lake · Reserved shelter · Reservation</option>
+            <option value="kasilof_river_site_picnic" data-scope="Confirm open day-use paths or picnic space directly with park staff. Turn back within 20 minutes on foot. Includes $5 parking. No launch, campsite, shelter, bank descent or water access.">Kasilof River · Picnic</option>
+            <option value="crooked_creek_camping" data-scope="Partial opening only. Confirm your specific section is open. Only for a secured site. Verify manager access both days, winter equipment and backup lodging. Arrive 13:00–15:00, leave 08:00–11:00 next day within posted rules." data-admission="reserved" data-journey="camp">Kasilof · Crooked Creek · Overnight</option>
+            <option value="kasilof_estuary_wildlife" data-scope="Confirm open public upland parking and tide-safe access. Include parking in driving cost. Stay off dunes, marsh and tidal flats. Observe from a distance. Do not approach, feed or disturb animals. Sightings vary.">Kasilof · Estuary birdwatching</option>
+            <option value="johnson_lake_camping" data-scope="Confirm a designated campsite and any booking fee. Only for a secured site. Verify manager access both days, winter equipment and backup lodging. Arrive 13:00–15:00, leave 08:00–11:00 next day within posted rules." data-admission="reserved" data-journey="camp">Kasilof · Johnson Lake · Overnight</option>
+            <option value="old_town_kenai_history_outside" data-scope="Public streets only. Respect private property and services. Include parking in your driving cost.">Kenai · Church exterior</option>
+            <option value="kenai_cultural_history" data-scope="Confirm free general gallery access and no special closure. Exclude ticketed events. Include any parking in driving cost.">Kenai · Cultural center</option>
+            <option value="old_town_kenai_history_replica" data-scope="Public streets only. Respect private property and services. Include parking in your driving cost.">Kenai · Fort Kenay exterior</option>
+            <option value="old_town_kenai_history" data-scope="Public streets only. Respect private property and services. Include parking in your driving cost.">Kenai · Old Town walk</option>
+            <option value="nikiski_pool_swimming" data-scope="Confirm open swim and party rate. Children under 10 need someone 16 or older in the water. Bring swim gear. No slide promised." data-admission="quote">Nikiski · Indoor swim · Paid</option>
+            <option value="ninilchik_village_scenic" data-scope="Confirm clear public roads and include legal parking in your cost. No private property, church grounds, cemetery, beach or harbor.">Ninilchik · Church view</option>
+            <option value="ninilchik_village_history" data-scope="Confirm clear public roads and include legal parking in your cost. No private property, church grounds, cemetery, beach or harbor.">Ninilchik · Village history</option>
+            <option value="seward_downtown_food" data-scope="Confirm walk-in lunch service, seating and total for the party. Include parking in driving cost." data-admission="quote">Seward · Downtown lunch · Paid</option>
+            <option value="seward_harbor_food" data-scope="Confirm winter service today and the total for your order. Include harbor parking in driving cost." data-admission="quote">Seward · Harbor lunch · Paid</option>
+            <option value="sealife_mammal" data-scope="Confirmed advance ticket including admission. Ages 10+, paying adult for ages 10–16. Maximum five. No photography." data-admission="reserved">Seward · Marine mammal encounter · Reservation</option>
+            <option value="seward_downtown_art" data-scope="Public streets only. Respect private property and services. Include parking in your driving cost.">Seward · Mural walk</option>
+            <option value="seward_museum_history" data-scope="Friday or Saturday only. Confirm free winter museum entry and both exhibits on display. Library hours differ. Include parking in your cost.">Seward · Museum</option>
+            <option value="seward_waterfront_picnic" data-scope="Confirm ice-free access and include legal parking in driving cost. Bring food. Use unreserved public tables only.">Seward · Obihiro picnic</option>
+            <option value="seward_waterfront_family" data-scope="Confirm ice-free access and include legal parking in driving cost. Use only open paths and dry playground equipment.">Seward · Playground</option>
+            <option value="sealife_puffin" data-scope="Confirmed advance ticket including admission. Ages 10+, paying adult for ages 10–16. Maximum four. Requires walking and kneeling on uneven ground." data-admission="reserved">Seward · Puffin encounter · Reservation</option>
+            <option value="seward_waterfront_history" data-scope="Confirm ice-free access and include legal parking in driving cost. Public exterior views only. No depot entry.">Seward · Rail depot history</option>
+            <option value="alaska_sealife_aquarium" data-scope="Use a confirmed timed general admission ticket. Exclude special encounters and allow at least 15 minutes before entry. Include parking in driving cost." data-admission="reserved">Seward · SeaLife Center · Reservation</option>
+            <option value="seward_waterfront_sports" data-scope="Confirm ice-free access and include legal parking in driving cost. Bring a board and helmet. Confirm completely dry skating surfaces.">Seward · Skate park</option>
+            <option value="seward_waterfront_walking" data-scope="Confirm ice-free access and include legal parking in driving cost. Use only open paths and dry playground equipment.">Seward · Waterfront walk</option>
+            <option value="resurrection_bay_wildlife" data-scope="Confirm the 11:00–14:30 round trip by phone with Seward Ocean Excursions. Two paid spots minimum, six maximum. Stay aboard. Confirm weather, dock and return to the same harbor. Observe from a distance. Do not approach, feed or disturb animals. Sightings vary." data-admission="reserved" data-journey="boat">Seward · Winter wildlife cruise · Boat</option>
+            <option value="hidden_lake_camp_camping" data-scope="Confirm Skilak Lake Road and winter site registration. No summer reservation assumption. Only for a secured site. Verify manager access both days, winter equipment and backup lodging. Arrive 13:00–15:00, leave 08:00–11:00 next day within posted rules." data-admission="reserved" data-journey="camp">Skilak · Hidden Lake · Overnight</option>
+            <option value="classic_loop" data-scope="Confirm ice-free visitor center steps, boardwalk and Centennial Loop. Walking only. Include any parking in driving cost.">Soldotna · Classic Fishwalk</option>
+            <option value="tsalteshi_skiing" data-scope="Confirm grooming, snow and no race closures. Bring skis, follow posted direction, avoid soft tracks and leave dogs at home.">Soldotna · Cross-country skiing</option>
+            <option value="museum_damon_hall" data-scope="Group appointment only. Confirm Damon Hall access, guide and total. Enter zero only for confirmed free entry." data-admission="reserved">Soldotna · Damon Hall · Reservation</option>
+            <option value="museum_homestead" data-scope="Special group opening only. Confirm the specific building, guide and visit length with the historical society at 907-262-3832. Enter zero only for confirmed free entry." data-admission="reserved">Soldotna · Homestead collection · Reservation</option>
+            <option value="visitor_salmon" data-scope="Confirm winter desk hours and indoor display access. Include parking in driving cost.">Soldotna · Record salmon display</option>
+            <option value="refuge_exhibits" data-scope="Confirm winter opening and exhibits. Indoor visit only. No access to wildlife habitat implied.">Soldotna · Refuge exhibits</option>
+            <option value="refuge_film" data-scope="Confirm a free screening, seating and finish within this visit with refuge staff.">Soldotna · Refuge film</option>
+            <option value="classic_birding" data-scope="Use only open public walkways and ice-free stairs. Confirm parking. Bring binoculars. Observe from a distance. Do not approach, feed or disturb animals. Sightings vary.">Soldotna · River birdwatching</option>
+            <option value="museum_schoolhouse" data-scope="Special group opening only. Confirm the specific building, guide and visit length with the historical society at 907-262-3832. Enter zero only for confirmed free entry." data-admission="reserved">Soldotna · Schoolhouse · Reservation</option>
+            <option value="tsalteshi_snowshoe" data-scope="Confirm snow and no race closures. Bring snowshoes. Stay on permitted Wolverine, Porcupine or Vole sections, outside classic tracks. No Goat or Bear hills or dogs.">Soldotna · Wolverine snowshoeing</option>
+            <option value="stariski_srs_picnic" data-scope="Day use only. Includes $5 parking for one car. No campsite, reserved shelter, beach descent or water access.">Stariski · Picnic</option>
+            <option value="stariski_srs_scenic" data-scope="Day use only. Includes $5 parking for one car. No campsite, reserved shelter, beach descent or water access.">Stariski · Skyline</option>
+            <option value="izaak_walton_picnic" data-scope="Day use only. Includes $5 parking for one car. No campsite, reserved shelter, beach descent or water access.">Sterling · Izaak Walton picnic</option>
+            <option value="morgans_landing_camping" data-scope="First come only. A vacancy report is insufficient. Only for a secured site. Verify manager access both days, winter equipment and backup lodging. Arrive 13:00–15:00, leave 08:00–11:00 next day within posted rules." data-admission="reserved" data-journey="camp">Sterling · Morgan’s Landing · Overnight</option>
+            <option value="morgans_landing_walking" data-scope="Day use only. Includes $5 parking for one car. No campsite, reserved shelter, beach descent or water access.">Sterling · Morgan’s Landing walk</option>
+            <option value="creek_skating" data-scope="Call Parks and Recreation at 907-262-3151 today. Proceed only if staff confirm the maintained path is open, free and suitable for your group. Bring skates. No river or natural ice. Include parking in cost.">Soldotna · Outdoor skating path</option>
+            <option value="captain_cook_wildlife" data-scope="Confirm plowed day-use parking and public access directly with park staff. Observe from the upland parking area only. No ice, beach, boat launch or Discovery campground. Includes $5 parking. Observe from a distance. Do not approach, feed or disturb animals. Sightings vary.">Nikiski · Stormy Lake birdwatching</option>
+            <option value="kasilof_river_site_walking" data-scope="Confirm open day-use paths or picnic space directly with park staff. Turn back within 20 minutes on foot. Includes $5 parking. No launch, campsite, shelter, bank descent or water access.">Kasilof · Day-use walk</option>
+            <option value="seward_harbor_shopping" data-scope="Call 907-224-3674 to confirm retail opening and free entry. Browsing only. Include parking in travel cost. No purchases or charter.">Seward · Harbor gear shop</option>
+            <option value="homer_spit_walking" data-scope="Confirm open parking, ice-free pavement, daylight and calm conditions. Turn within 20 minutes. No beachcombing, tidal flats or road crossings. Include parking and any fees in cost.">Homer · Paved Spit walk</option>
+            <option value="homer_spit_shopping" data-scope="Confirm the Corner Store is open for public browsing and entry is free. Include parking in travel cost. Purchases excluded.">Homer · Corner Store art and gifts</option>
+            <option value="homer_spit_food" data-scope="Confirm retail hours, stock, pickup time, cold storage for the return and full party price including tax. Include parking in driving cost. No restaurant service or samples assumed." data-admission="quote">Homer · Coal Point seafood pickup</option>
+            <option value="islands_ocean_ranger" data-scope="December 17 only, 5:30–7 pm. Call 907-302-4810 to confirm the free class, space and evening building access. Verify road conditions for a late return after dark. Include parking in cost.">Homer · Winter bird class, Dec 17</option>
+            <option value="kenai_bluff_scenic" data-scope="Photograph the inlet from your parked vehicle. Mountain views depend on visibility. Confirm plowed access and free parking with the city at 907-283-8262. Stay off the bluff edge. Restrooms are seasonal.">Kenai · Cook Inlet photography</option>
+            <option value="kenai_bluff_wildlife" data-scope="Scan the inlet from your parked vehicle. Winter beluga sightings are uncertain. Confirm plowed access and free parking with the city at 907-283-8262. Stay off the bluff edge. Restrooms are seasonal. Observe from a distance. Do not approach, feed or disturb animals. Sightings vary.">Kenai · Beluga lookout</option>
+            <option value="homer_pioneer_event" data-scope="Confirm the free in-person reading, parking and space with Pier One before travel. Attend 1–4 pm at the church. Allow for a winter drive home after dark.">Homer · Twelfth Night reading · Jan 10</option>
+            <option value="kachemak_bay_sp_boating" data-scope="Only with a confirmed two-hour winter tour along the state park water trail. Confirm four paid places minimum, total including port fees, parking, dock, gear, weather, cancellation terms and same-harbor return with Mako’s. Stay aboard. No landings or independent paddling." data-admission="reserved" data-journey="boat">Homer · Kachemak Bay scenic tour · Boat</option>
+            <option value="kasilof_museum_history" data-scope="Outdoor signs only. Confirm permission, cleared paths, parking and all charges with the historical association before departure. Enter zero only if confirmed free. No building access included." data-admission="quote">Kasilof · Outdoor history signs</option>
+            <option value="outside_beach_picnic" data-scope="Use cleared picnic tables only. Bring food and pack out waste. Confirm winter access and footing locally. Reserve both Smokey Bay Air flights and both Halo Cab rides (907-399-4229). Allow 30 minutes each way by cab and one hour on site. Include all fares, surcharges, parking and site fees. Check weather and arrange fallback lodging." data-admission="reserved" data-journey="transfer">Seldovia · Outside Beach picnic · Flight</option>
+            <option value="outside_beach_walking" data-scope="Stay on the dry upper beach. Verify tides and a clear exit. No intertidal access. Confirm winter access and footing locally. Reserve both Smokey Bay Air flights and both Halo Cab rides (907-399-4229). Allow 30 minutes each way by cab and one hour on site. Include all fares, surcharges, parking and site fees. Check weather and arrange fallback lodging." data-admission="reserved" data-journey="transfer">Seldovia · Outside Beach walk · Flight</option>
+            <option value="seldovia_town_art" data-scope="View outdoor carvings from cleared public paths near the harbor. Confirm winter access and footing locally. Reserve both Smokey Bay Air flights and both Halo Cab rides (907-399-4229). Allow 30 minutes each way by cab and one hour on site. Include all fares, surcharges, parking and site fees. Check weather and arrange fallback lodging." data-admission="reserved" data-journey="transfer">Seldovia · Town carvings · Flight</option>
+            <option value="seldovia_town_history" data-scope="Use only the open, ice-free public section of the original boardwalk. Confirm winter access and footing locally. Reserve both Smokey Bay Air flights and both Halo Cab rides (907-399-4229). Allow 30 minutes each way by cab and one hour on site. Include all fares, surcharges, parking and site fees. Check weather and arrange fallback lodging." data-admission="reserved" data-journey="transfer">Seldovia · Historic boardwalk · Flight</option>
+            <option value="lowell_point_srs_hiking" data-scope="Upper lot only. Confirm Lowell Point Road, plowed parking, daylight, traction and avalanche conditions. Stay on the marked forest trail through private land. Turn within 30 minutes or before the first bridge, whichever comes first. No beach, tidal crossing or North Beach. No trailers or motorhomes. Includes $5 parking." data-trail="true">Seward · Tonsina forest approach</option>
+          </select>
+        </label>
+        <p>Allow one car and a small party with your own supplies. State park day visits add $5 parking. For camping include vehicle charges in the site total. For town walks include parking in your cost.</p>
+        <p id="driveScope" aria-live="polite"></p>
+        <label>Backup round trip including fuel ($)<input id="backupCost" type="number" min="0" max="999999" step="0.01"></label>
+        <label id="trailField" hidden><input type="checkbox" id="trailConfirmed"> I checked daylight, trail restrictions, footing and avalanche conditions. Everyone has suitable equipment and can return within the turnaround limit.</label>
+        <label id="quoteField" hidden>Confirmed activity total for everyone ($), including tax and fees
+          <input id="partyQuote" type="number" min="0" max="999999" step="0.01">
+        </label>
+        <fieldset id="bookingFields" hidden>
+          <legend>Confirmed booking or secured campsite</legend>
+          <label>Start or campsite arrival (Alaska time)<input id="bookedStart" type="time"></label>
+          <label>Finish, return arrival or next-day checkout (Alaska time)<input id="bookedEnd" type="time"></label>
+          <label>Minutes required before start<input id="checkInLead" type="number" min="0" max="1440" step="1"></label>
+          <label><input id="bookingConfirmed" type="checkbox"> I have a confirmed booking or secured campsite for my dates and party. I checked the meeting point, return time, restrictions and cancellation terms.</label>
+          <fieldset id="transferFields" hidden>
+            <legend>Confirmed transfer</legend>
+            <label>Arrival at destination<input id="shoreArrival" type="time"></label>
+            <label>Return departure<input id="pickupTime" type="time"></label>
+            <label>Minutes required before return departure<input id="pickupLead" type="number" min="0" max="1440"></label>
+          </fieldset>
+          <section id="returnChecks" hidden>
+            <p id="returnInstructions"></p>
+            <label><input type="checkbox" id="returnConfirmed"> I confirmed the return time, both travel legs and an alternative if travel is disrupted.</label>
+            <label><input type="checkbox" id="offlineReady"> I have the operator or manager instructions and contingency plan saved offline.</label>
+          </section>
+          <p>Kenai Scout does not make reservations. Keep booking references private.</p>
+        </fieldset>
+        <label><input id="backupConfirmed" type="checkbox"> I confirmed the selected visit requirements, both drives, weather, legal parking and public access for this visit today. No closure or unmet entry requirement applies.</label>
+        <button id="checkBackup">Check backup</button>
+        <div role="status"></div>
+        <a href="#brief">Save with trip brief ↓</a>
+      </details>
+      <details id="fishTrip" hidden>
+        <summary>Plan a rainbow trout bank outing</summary>
+        <p>Separate from salmon predictions. Check today’s schedule and costs only. This sends your trip times, town, access needs, budget, selection and confirmations to the local engine for one check.</p>
+        <label>Fishing location
+          <select id="fishVisit">
+            <option value="">Choose a public bank</option>
+            <option value="morgans_landing_fishing" data-fishery="morgans_landing_rainbow_bank" data-scope="Mainstem Kenai only. Verify reach markers, open bank and habitat limits. No tributaries. Rainbow trout only. Release all fish. One unbaited single-hook artificial lure. Dry stable bank only. No wading, salmon, boat or ice travel. Skip if frozen or uncertain. Includes $5 parking.">Sterling · Morgan’s Landing</option>
+            <option value="johnson_lake_fishing" data-fishery="johnson_lake_rainbow_bank" data-scope="Johnson Lake State Recreation Area only. Verify open water from a legal shoreline. Stocking does not guarantee fish. Rainbow trout only. Release all fish. One unbaited single-hook artificial lure. Dry stable bank only. No wading, salmon, boat or ice travel. Skip if frozen or uncertain. Includes $5 parking.">Kasilof · Johnson Lake</option>
+            <option value="crooked_creek_fishing" data-fishery="kasilof_mainstem_rainbow_bank" data-scope="Partial opening. Confirm day parking and legal dry bank with staff. Kasilof mainstem below Sterling Highway bridge only, outside the marked confluence. No tributaries, wading, ice or salmon. One unbaited single-hook artificial lure. Release trout immediately without removing them from the water. Includes $5 parking.">Kasilof · Crooked Creek recreation site</option>
+          </select>
+        </label>
+        <p id="fishScope" aria-live="polite"></p>
+        <a href="https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf">Kenai River rules ↗</a>
+        <a href="https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_peninsula.pdf">Peninsula lake and Kasilof rules ↗</a>
+        <a href="https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=area.list&amp;AreaID=5&amp;Year=2026">Emergency orders ↗</a>
+        <label>Round trip, gear and licenses for everyone ($), excluding parking<input id="fishCost" type="number" min="0" max="999999" step="0.01" required></label>
+        <label><input id="fishRules" type="checkbox"> I checked licenses, regulations and emergency orders for this exact water, species, method and date.</label>
+        <label><input id="fishBank" type="checkbox"> I verified both drives, weather, parking, legal access, stable dry bank and open water today. No closure or disruption applies.</label>
+        <button id="checkFish">Check fishing outing</button>
+        <div role="status"></div>
+      </details>
       <h2>More Activities</h2>
       <div id="activities">
         <button data-idea="Hiking" style="--tile:0%"><svg aria-hidden="true"><use href="./src/icons.svg#walk"/></svg>Hiking →</button>
@@ -124,6 +261,7 @@
         <button data-idea="Camping" style="--tile:50%"><svg aria-hidden="true"><use href="./src/icons.svg#tent"/></svg>Camping →</button>
         <button data-idea="Boating" style="--tile:75%"><svg aria-hidden="true"><use href="./src/icons.svg#boat"/></svg>Boating →</button>
         <button data-idea="Winter" style="--tile:100%"><svg aria-hidden="true"><use href="./src/icons.svg#snow"/></svg>Winter →</button></div>
+      <a class="browse" href="#explore">Browse all Peninsula activities →</a>
       <dialog id="idea" aria-labelledby="ideaTitle"><h2 id="ideaTitle"></h2><p></p><p>Planning idea only. Check local access, weather and opening times before leaving.</p><button>Close</button></dialog>
       <div class="links"><a href="#access">Access</a><a href="#facilities">Map</a><a href="#brief">Trip brief</a><a href="#saved">Saved trips</a></div>
       <h2 id="comparison" tabindex="-1">River comparison</h2>
@@ -311,6 +449,23 @@
       <p>Saved trips stay in this browser. Date comparisons send dates, excluded days and thresholds to the engine. Anyone who opens a shared link sends its destination, dates, hours and activity to the host. Keep private details out of links.</p>
       <p>This planner uses no advertising or analytics scripts. Cloudflare handles hosted requests. The browser may retain trip choices in history. Delete local copies under Saved, clear site data to remove the offline reader and delete any downloads separately.</p>
     </details>
+    <section id="explore" aria-labelledby="directory-title">
+      <small>Kenai Scout · Field guide</small>
+      <h2 id="directory-title">Explore the Peninsula</h2>
+      <p>Listed activities are ideas to explore. Verified means the linked source confirms the detail shown. Check hours and access before leaving. Indoor ideas can help on rainy days. Confirm the route, holiday hours, prices and reservations directly. Personalized backup checks are available on the local engine only.</p>
+      <div class="fields" hidden>
+        <label>Search<input type="search" placeholder="Trail, museum, town…" id="activity-search"></label>
+        <label>Destination<select id="activity-hub"><option value="">All areas</option></select></label>
+        <label>Activity type<select id="activity-type"><option value="">All types</option></select></label>
+        <label>Setting<select id="activity-setting"><option value="">All settings</option><option value="indoor">Indoor ideas</option></select></label>
+        <label>Evidence<select id="activity-level"><option value="">All listings</option><option>Verified</option><option value="Listed">Listed only</option></select></label>
+      </div>
+      <p id="activity-count" role="status">Checking the activity catalog…</p>
+      <button type="button" hidden id="activity-reset">Clear filters</button>
+      <div id="activity-results"></div>
+      <button type="button" hidden id="activity-more">Show more activities</button>
+      <button type="button" hidden id="activity-retry">Retry activities</button>
+    </section>
     <section id="saved">
       <h2>Saved trips</h2>
       <p>Reopen a trip with the latest readings to review changes. Saving again creates a separate copy.</p>
@@ -321,5 +476,6 @@
   </div>
 </main>
 <script type="module" src="./src/preview.mjs"></script>
+<script type="module" src="./src/directory.mjs"></script>
 <pre id="printout"></pre>
 </html>

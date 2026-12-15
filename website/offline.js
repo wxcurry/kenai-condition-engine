@@ -28,6 +28,12 @@ try {
       if (typeof copy.text !== "string") throw Error()
       title.textContent = (copy.kind==="charter-v1" ? "Charter · " : "Fishing · ") + copy.date + " · Saved " + copy.saved
       if (copy.kind!=="charter-v1" && !(Date.now() < Date.parse(copy.expires))) title.textContent += " · Expired readings"
+      if (copy.backupId) {
+        if (!(Date.now()<copy.backupExpires)) title.textContent += " · Expired backup"
+        const age = Math.floor((Date.now()-Date.parse(copy.saved))/60000)
+        title.textContent += " · Backup saved " + (age >= 0 ? age + " min ago" : "at unknown time") +
+          " · Reconnect to check closures"
+      }
       body.textContent = copy.text
     } catch { title.textContent = "Unreadable copy" }
     remove.textContent = "Delete local copy"

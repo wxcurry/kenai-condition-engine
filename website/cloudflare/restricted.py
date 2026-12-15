@@ -5,6 +5,7 @@ import hmac
 from time import time
 from urllib.parse import urlsplit
 
+import api
 from api import reply, serve_api
 from workers import Response, WorkerEntrypoint
 
@@ -53,6 +54,10 @@ class Default(WorkerEntrypoint):
                 },
             )
         if site:
+            if request.method == "GET" and url.path == "/api/v1/activities":
+                now = time()
+                current = max((t for t in api.DIRECTORY if t <= now), default=None)
+                return reply(503) if current is None else reply(200, api.DIRECTORY[current])
             if request.method == "GET" and not url.path.startswith("/api/"):
                 return await self.env.ASSETS.fetch(origin + url.path)
             return await serve_api(request, self.env, origin, "public")

@@ -14,3 +14,6 @@ data/reports/*
 .wrangler/
 .dev.vars
 .dev.vars.*
+
+# Private, locally reviewed P30 research inputs
+/data/config/activities/

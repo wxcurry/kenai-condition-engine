@@ -80,7 +80,6 @@ form.addEventListener("invalid", event=>{
 },true)
 
 const ideas = {
-  "River walk":"Look up the Soldotna Creek Park boardwalk. Confirm entrances, steps and path conditions with the park before visiting.",
   Hiking:"Choose a trail for your group’s walking distance and return time. Check the route and trailhead before leaving.",
   Wildlife:"Plan a quiet stop to look for birds or moose from a designated viewing area. Sightings are unpredictable.",
   Camping:"Compare campground opening dates, reservation requirements and amenities before planning an overnight stay.",

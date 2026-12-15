@@ -1,0 +1,45 @@
+{
+  "available": {
+    "alternative": {
+      "activity": "Walk",
+      "activity_id": "walk",
+      "contingency_minutes": 15,
+      "cost_cents": 0,
+      "cost_max_cents": 0,
+      "entrance": "Gate",
+      "entrance_id": "gate",
+      "latest_departure": "13:40",
+      "next_check": "2027-07-20",
+      "outbound_minutes": 25,
+      "parking_minutes": 10,
+      "place": "Park",
+      "place_id": "park",
+      "reason": "This visit fits the return deadline and does not require fishing.",
+      "return_minutes": 30,
+      "sources": [
+        "https://example.org/park"
+      ],
+      "unknowns": [
+        "Shelter unverified"
+      ],
+      "visit_minutes": 60
+    },
+    "checks": [],
+    "day": "2027-07-17",
+    "deadline": "16:00",
+    "issued_at": "2027-07-17T18:00:00Z",
+    "schema_version": "1.0.0",
+    "state": "match"
+  },
+  "closed_entrance": {
+    "alternative": null,
+    "checks": [
+      "The venue or activity is closed."
+    ],
+    "day": "2027-07-17",
+    "deadline": "16:00",
+    "issued_at": "2027-07-17T18:00:00Z",
+    "schema_version": "1.0.0",
+    "state": "no_match"
+  }
+}

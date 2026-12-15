@@ -230,15 +230,20 @@ export async function readLive(refresh = false) {
   return validateResponse(await request(refresh ? "refresh" : "readings", refresh ? {method:"POST"} : {}))
 }
 
-export async function compareDates(record, dates) {
-  const result = await request("vacation",{
+export async function projection(record, path, inputs, signal) {
+  check(path === "vacation" || record.data.mode === "local_research")
+  const result = await request(path,{
     method:"POST",headers:{"Content-Type":"application/json","X-Kenai-Release":record.release},
-    body:JSON.stringify(dates)
+    body:JSON.stringify(inputs),signal
   })
-  const v = result.vacation
+  check(result.release===record.release && Date.now()<validUntil(record))
+  return result[path]
+}
+
+export async function compareDates(record, dates) {
+  const v = await projection(record,"vacation",dates)
   const windows = 2 + (Date.parse(dates.end)-Date.parse(dates.start))/86400000 - dates.length_days
-  check(result.release===record.release && Date.now()<validUntil(record) &&
-    v.mode===record.data.mode && v.schema_version==="1.0.0" &&
+  check(v.mode===record.data.mode && v.schema_version==="1.0.0" &&
     v.alaska_date===record.data.alaska_date && windows>0 && v.windows.length===2*windows &&
     JSON.stringify(v.prior_years)===JSON.stringify(record.planning.calendar.prior_years) &&
     Object.entries(dates).every(([key,value])=>JSON.stringify(value)===JSON.stringify(v.request[key])))
@@ -277,4 +282,17 @@ export function validateWindows(v, stations) {
       (skipped || row.state===(supported ? "supported" : "insufficient_history")) &&
       row.historical_fraction===(supported ? row.matched_years/row.complete_years : null))
   }
+}
+
+export async function readDirectory() {
+  const result = await request("activities")
+  check(result.schema_version === "1.0.0" && Array.isArray(result.items))
+  for (const item of result.items) {
+    check(["name","place","hub","category","publisher"].every(key => typeof item[key] === "string" && item[key]))
+    check(new URL(item.source).protocol === "https:")
+    if (item.indoor) check(item.level === "Verified" && new URL(item.indoor_source).protocol === "https:")
+    check(item.level === "Listed" && item.detail === null ||
+      item.level === "Verified" && typeof item.detail === "string" && item.checked && item.review_by)
+  }
+  return result.items
 }
