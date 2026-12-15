@@ -225,9 +225,13 @@ async function request(path, options) {
   }
 }
 
+export async function readPublished(refresh = false) {
+  return validatePublished(await request(refresh ? "refresh" : "readings", refresh ? {method:"POST"} : {}))
+}
+
 export async function readLive(refresh = false) {
-  const validateResponse = globalThis.location?.protocol === "https:" ? validatePublished : validateLive
-  return validateResponse(await request(refresh ? "refresh" : "readings", refresh ? {method:"POST"} : {}))
+  if (globalThis.location?.protocol === "https:") return readPublished(refresh)
+  return validateLive(await request(refresh ? "refresh" : "readings", refresh ? {method:"POST"} : {}))
 }
 
 export async function projection(record, path, inputs, signal) {

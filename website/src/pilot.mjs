@@ -1,4 +1,4 @@
-import {passageHistory,passageWeek,week} from "./trip.mjs"
+import {passageHistory,passageWeek,week,states} from "./trip.mjs"
 import {savedTime} from "./brief.mjs"
 import {compareDates} from "./contract.mjs"
 
@@ -100,6 +100,35 @@ export function stationDetails(series, row, plan, start) {
       " · Cumulative " + (d.cumulative_count ?? "unknown") + " · " + stats))
   }
   series.append(history)
+}
+
+export function card(row, trip, planning) {
+  const {destination} = trip
+  const article = document.createElement("article")
+  const role = destination === "both" ? "" :
+    row.station_id === destination ? "Selected · " : "Alternative · "
+  const source = link("ADF&G · " + row.river + " counts ↗", row.source_url)
+  const observation = row.observation
+  const stage = planning.conditions.stages.find(g=>g.station_id===row.station_id)
+  const series = element("details", "")
+  series.id = "station-" + row.station_id
+  const permalink = element("a", "Open " + row.river + " station")
+  permalink.href = "#" + series.id
+  series.append(element("summary", row.river + " station details"), element("p",
+    "Sockeye · Run " + row.run_id + " · Station " + row.station_id +
+    " · Independent station observations."))
+  stationDetails(series, row, planning, trip.start)
+  article.append(
+    element("small", role + row.reach + " · Station " + row.station_id),
+    element("h3", row.river),
+    element("strong", observation ? observation.daily_count + " fish" : states[row.state]),
+    element("p", observation ? "Observed " + observation.day : "No count available"),
+    element("p", "Six-day trend · " + row.trend),
+    source, element("p",gauge(stage)),
+    link("USGS · Reference gauge ↗","https://waterdata.usgs.gov/monitoring-location/USGS-" + stage.gauge_id + "/"),
+    series, permalink
+  )
+  return article
 }
 
 export function renderPilot(record) {

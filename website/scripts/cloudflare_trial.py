@@ -46,12 +46,16 @@ def stage(folder: Path, feed: Feed) -> None:
     (folder / "wrangler.jsonc").write_text(json.dumps(config))
 
 
-def copy_assets(folder: Path):
-    for asset in set(ASSETS.values()):
-        src = SITE / asset
+def copy_assets(folder: Path, files=None):
+    if files is None:
+        files = {asset: asset for asset in ASSETS.values()}
+    for asset, source in files.items():
+        src = SITE / source
         if not src.resolve().is_relative_to(SITE):
             raise ValueError("Asset outside the website")
         dest = folder / "assets" / asset
+        if not dest.resolve().is_relative_to((folder / "assets").resolve()):
+            raise ValueError("Output outside staged assets")
         dest.parent.mkdir(exist_ok=True, parents=True)
         shutil.copyfile(src, dest)
     (folder / "assets/_headers").write_text(

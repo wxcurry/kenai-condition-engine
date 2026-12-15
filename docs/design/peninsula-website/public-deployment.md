@@ -4,6 +4,29 @@
 GitHub Pages serves the existing public report and Android v1 URLs independently.
 Keep public traffic disabled until the pilot and support checks below are met.
 
+## PL03 · Build scope
+
+The profile is fixed at packaging. The Worker authenticates before route
+selection and denies unlisted pages, modules and APIs. URL parameters, hash
+navigation and saved data cannot enable a feature. Every build writes
+`scope.json` outside the asset tree with origin, routes, APIs and file hashes.
+Keep this receipt with the build under review.
+
+| Profile | Audience and content | Boundaries |
+|---|---|---|
+| `private` (default) | Existing signed-in pilot, full directory, trip tools and personal saves | Retain production login and the dedicated KV binding. The optional `--without-economics` removes the worksheet, its aliases and module. |
+| `fishing` | Isolated rehearsal for residents and visitors leaving Soldotna today, Kenai and Kasilof sockeye from shore | Only the published readings envelope and refresh. Show seasonal gaps, prior counts and user-entered time and cost checks. No catalog, saved-trip reader, vacation search, charter, operator or booking tools. |
+
+The fishing profile rejects a production namespace. Its loopback origin is
+separate from the full planner and local saves. It cannot publish or clear
+existing downloads. Withdrawn offline copies still need user deletion.
+For a [rehearsal](../../../website/README.md#fishing-only-rehearsal), review
+the receipt, issue expiry, exact station identity, warnings and invalid routes.
+Do not distribute this build. Require explicit scope approval, applicable
+source and hub decisions, field and moderated checks and separate release
+authorization before introducing any public origin. No destination is
+implicitly approved by the private directory.
+
 ## Deployment
 
 - GitHub Actions runs [Publish planner readings](../../../.github/workflows/publish-planner.yml)

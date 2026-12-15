@@ -4,8 +4,8 @@ import {outlook,markNav} from "./scout.mjs"
 import {readLive,validUntil} from "./contract.mjs"
 import {clearBrief, updateBrief} from "./library.mjs"
 import {changes, knownSelection, passageComparison, readings, reviewChanges, savedTime, shareURL} from "./brief.mjs"
-import {describeTrip, routeEstimates, compareRoutes, states} from "./trip.mjs"
-import {element, link, notices, drawPins, gauge, renderPilot, scope, stationDetails} from "./pilot.mjs"
+import {describeTrip, routeEstimates, compareRoutes} from "./trip.mjs"
+import {element, notices, drawPins, card, renderPilot, scope} from "./pilot.mjs"
 
 const find = selector => document.querySelector(selector)
 const form = find("form")
@@ -13,35 +13,6 @@ const cards = find("#cards")
 const status = find("#status")
 const content = find("#content")
 let revision = 0
-
-function card(row, trip, planning) {
-  const {destination} = trip
-  const article = document.createElement("article")
-  const role = destination === "both" ? "" :
-    row.station_id === destination ? "Selected · " : "Alternative · "
-  const source = link("ADF&G · " + row.river + " counts ↗", row.source_url)
-  const observation = row.observation
-  const stage = planning.conditions.stages.find(g=>g.station_id===row.station_id)
-  const series = element("details", "")
-  series.id = "station-" + row.station_id
-  const permalink = element("a", "Open " + row.river + " station")
-  permalink.href = "#" + series.id
-  series.append(element("summary", row.river + " station details"), element("p",
-    "Sockeye · Run " + row.run_id + " · Station " + row.station_id +
-    " · Independent station observations."))
-  stationDetails(series, row, planning, trip.start)
-  article.append(
-    element("small", role + row.reach + " · Station " + row.station_id),
-    element("h3", row.river),
-    element("strong", observation ? observation.daily_count + " fish" : states[row.state]),
-    element("p", observation ? "Observed " + observation.day : "No count available"),
-    element("p", "Six-day trend · " + row.trend),
-    source, element("p",gauge(stage)),
-    link("USGS · Reference gauge ↗","https://waterdata.usgs.gov/monitoring-location/USGS-" + stage.gauge_id + "/"),
-    series, permalink
-  )
-  return article
-}
 
 let active
 function render(record) {
