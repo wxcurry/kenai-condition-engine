@@ -81,7 +81,12 @@ export function compareDay(plan,choices,now) {
     const arrival = Math.max(start+out*minute,opens)
     const finish = arrival+visit*minute
     const returned = finish+back*minute
-    const last = Math.min(closes,plan.end-back*minute)
+    const eventEnd = item.event_end ? Date.parse(item.event_end) : Infinity
+    if (item.event_end && (!Number.isFinite(eventEnd) || localDay(arrival)!==localDay(eventEnd))) {
+      reject("Choose a visit on the listed event date.")
+      continue
+    }
+    const last = Math.min(closes,plan.end-back*minute,eventEnd)
     if (cost>plan.budget) reject("Above the available budget. Try a free option.")
     else if (finish>last) reject("Too late for the visit or return. Try a closer stop.")
     else if (localDay(returned)>=item.review_by) reject("Review expires before return.")

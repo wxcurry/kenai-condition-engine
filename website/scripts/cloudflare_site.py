@@ -25,6 +25,7 @@ def directory_versions(catalog, now):
     if any(a.category == "wildlife" for a in catalog.activities):
         dates.update((CHECKED, REVIEW_BY))
     moments = {datetime.combine(day, time.min, ALASKA) for day in dates}
+    moments.update(w.close_at for w in catalog.windows if w.event and not w.canceled)
     versions = {}
     previous = None
     for moment in [now, *sorted(d for d in moments if d > now)]:

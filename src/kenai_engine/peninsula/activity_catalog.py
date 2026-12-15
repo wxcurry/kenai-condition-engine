@@ -148,6 +148,10 @@ class Window(Record):
     canceled: bool = False
     event: bool = False
 
+    @property
+    def close_at(self) -> datetime:
+        return datetime.combine(self.day, time.fromisoformat(self.closes), ALASKA)
+
     @model_validator(mode="after")
     def intervals(self) -> Self:
         if self.fishery:
@@ -364,7 +368,7 @@ class Catalog(Contract):
             w = by["windows"][review.window_id]
             if not review.approved or day != w.day or w.last_start is None:
                 continue
-            if w.event and datetime.combine(w.day, time.fromisoformat(w.closes), ALASKA) <= now:
+            if w.event and w.close_at <= now:
                 continue
             a = by["activities"][w.activity_id]
             p = by["places"][a.place_id]
@@ -650,6 +654,28 @@ def directory(catalog: Catalog, now: datetime) -> dict:
         ):
             continue
         primary_due = min(source.next_review, place_source.next_review)
+        event_end = None
+        if activity.category == "event":
+            dates = [w for w in catalog.windows if w.activity_id == activity.id and w.event]
+            # A recurring venue description is distinct from a specific dated event.
+            if len(dates) > 1:
+                # One listing cannot identify which occurrence its copy describes.
+                primary_due = today
+            elif dates:
+                window = dates[0]
+                refs = [
+                    tables["sources"][ref]
+                    for ref in {window.source_id, *window.fact_sources.values()}
+                ]
+                primary_due = min(primary_due, *(s.next_review for s in refs))
+                if (
+                    window.canceled
+                    or window.close_at <= now
+                    or any(s.status != "ok" or not s.reviewer or s.captured_at > now for s in refs)
+                ):
+                    primary_due = today
+                else:
+                    event_end = window.close_at.isoformat()
         note = activity.listing_note if today < primary_due else None
         if note:
             reference = tables["sources"][
@@ -688,6 +714,7 @@ def directory(catalog: Catalog, now: datetime) -> dict:
         items.append(
             {
                 "id": activity.id,
+                **({"event_end": event_end} if detail and event_end else {}),
                 "indoor": indoor,
                 "indoor_source": setting.url if indoor else None,
                 "name": activity.name,
@@ -821,11 +848,7 @@ def hub_coverage(catalog: Catalog, now: datetime) -> dict:
     approved = {r.window_id for r in catalog.reviews if r.approved}
     dated = {}
     for w in catalog.windows:
-        if (
-            w.canceled
-            or w.day < today
-            or (w.event and datetime.combine(w.day, time.fromisoformat(w.closes), ALASKA) <= now)
-        ):
+        if w.canceled or w.day < today or (w.event and w.close_at <= now):
             continue
         dated.setdefault(w.day, []).append(w)
 
@@ -913,9 +936,7 @@ def review_queue(catalog: Catalog, now: datetime) -> dict:
         {windows[r.window_id].activity_id for r in catalog.reviews if r.approved}
     )
     for w in catalog.windows:
-        if w.event and (
-            w.canceled or datetime.combine(w.day, time.fromisoformat(w.closes), ALASKA) <= now
-        ):
+        if w.event and (w.canceled or w.close_at <= now):
             counts["retired_events"] += 1
         elif w.day >= day and not w.canceled:
             counts[f"windows_{w.day:%Y-%m}"] += 1

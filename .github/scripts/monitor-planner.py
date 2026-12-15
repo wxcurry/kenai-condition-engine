@@ -6,9 +6,10 @@ import json
 import os
 import runpy
 import subprocess
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime, timedelta
 from http.client import HTTPSConnection
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 SITE = "kenai-scout.wxcurry.workers.dev"
 RUNS = "/repos/wxcurry/kenai-condition-engine/actions/workflows/publish-planner.yml/runs"
@@ -81,24 +82,61 @@ def problems(now):
     return issues
 
 
+def catalog_checks(now, schedule, credentials):
+    path = "/api/v1/activities"
+    if read(SITE, path)[0] != 401:
+        raise RuntimeError("Catalog access check failed")
+    status, digest, body = read(SITE, path, credentials())
+    versions = schedule["versions"]
+    current = max(int(t) for t in versions if int(t) <= now.timestamp())
+    if (
+        status != 200
+        or digest != versions[str(current)]
+        or digest != hashlib.sha256(body).hexdigest()
+    ):
+        raise RuntimeError("Catalog does not match reviewed projection")
+    day = now.astimezone(ZoneInfo("America/Anchorage")).date()
+    deadlines = {date.fromisoformat(d): n for d, n in schedule["deadlines"].items()}
+    if not deadlines:
+        raise ValueError("No review schedule")
+    overdue = sum(n for d, n in deadlines.items() if d <= day)
+    soon = sum(n for d, n in deadlines.items() if day < d <= day + timedelta(days=2))
+    if overdue or soon:
+        return f"Catalog reviews · {overdue} overdue, {soon} due within two days"
+    return ""
+
+
+def notify(message, state):
+    previous = state.read_text() if state.exists() else ""
+    if previous != message:
+        subprocess.run(
+            [
+                "/usr/bin/osascript",
+                "-e",
+                "on run argv\n"
+                'display notification (item 1 of argv) with title "Kenai Scout"\nend run',
+                message or "Kenai Scout check recovered",
+            ],
+            check=True,
+            timeout=15,
+        )
+        state.write_text(message)
+
+
 if __name__ == "__main__":
-    issues = problems(datetime.now(UTC))
+    now = datetime.now(UTC)
+    issues = problems(now)
+    folder = Path(__file__).parent
+    try:
+        reminder = catalog_checks(
+            now, json.loads((folder / "catalog-schedule.json").read_text()), login
+        )
+    except Exception:
+        issues.append("Check private catalog, schedule and deployment")
+        reminder = None
     if os.environ.get("PLANNER_MAC_ALERTS") == "1":
-        state = Path(__file__).with_name("last-alert")
-        previous = state.read_text() if state.exists() else ""
-        message = ". ".join(issues)
-        if previous != message:
-            subprocess.run(
-                [
-                    "/usr/bin/osascript",
-                    "-e",
-                    "on run argv\n"
-                    'display notification (item 1 of argv) with title "Kenai Scout"\nend run',
-                    message or "Hourly publication and private readings recovered",
-                ],
-                check=True,
-                timeout=15,
-            )
-            state.write_text(message)
+        notify(". ".join(issues), folder / "last-alert")
+        if reminder is not None:
+            notify(reminder, folder / "last-catalog-reminder")
     if issues:
         raise SystemExit(". ".join(issues))

@@ -290,6 +290,8 @@ export async function readDirectory() {
   for (const item of result.items) {
     check(["name","place","hub","category","publisher"].every(key => typeof item[key] === "string" && item[key]))
     check(new URL(item.source).protocol === "https:")
+    if (item.event_end !== undefined) check(item.category==="Event" && item.level==="Verified" &&
+      typeof item.event_end==="string" && Date.parse(item.event_end)>Date.now())
     if (item.indoor) check(item.level === "Verified" && new URL(item.indoor_source).protocol === "https:")
     check(item.level === "Listed" && item.detail === null ||
       item.level === "Verified" && typeof item.detail === "string" && item.checked && item.review_by)

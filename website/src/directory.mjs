@@ -178,7 +178,8 @@ reset.onclick = () => {
 retry.onclick = load
 window.addEventListener("hashchange",openTown)
 function recheck(event) {
-  if (event?.persisted || day !== alaska.format()) {
+  const ended = items.some(item=>item.event_end && Date.parse(item.event_end)<=Date.now())
+  if (event?.persisted || ended || day !== alaska.format()) {
     items = []
     showGuide([])
     setCatalog(items)

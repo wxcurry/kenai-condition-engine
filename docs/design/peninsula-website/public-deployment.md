@@ -178,6 +178,32 @@ recommendations and at least 8 of 10 participants independently explaining
 the limitation and next action for each critical journey. Automated tests
 do not count as participant sessions.
 
+## Catalog maintenance
+
+1. Run `PYTHONPATH=src python website/scripts/catalog_maintenance.py` locally each
+   day and before deployment. Replay must match the private inventory. Keep
+   output private. Review overdue, disputed and unreviewed records first, then
+   the next 14 days. Check event citations expiring on or before the visit.
+   Projection changes show what the hosted directory will do without edits.
+   Source review deadlines and directory downgrades are different counts.
+2. Follow each source's check instructions. Confirm the actual occurrence,
+   cancellations, seasonal exceptions and reuse rights. Preserve disputed
+   evidence and withhold unsupported claims. Never advance a review date
+   merely because a page responds. Archive superseded evidence privately.
+3. After approved edits run the [catalog build and verification](../../../website/README.md#run-the-planner),
+   repeat the worklist and inspect removals, restorations and downgrades.
+   Rebuild and deploy the private Worker with authorization. Compare the
+   signed-in directory to engine replay and check anonymous denial.
+4. After deployment or rollback run
+   `PYTHONPATH=src python website/scripts/catalog_maintenance.py --install-monitor-schedule`
+   against the matching catalog. Install the matching monitor script beside
+   the existing publisher in the private Mac monitor folder. The schedule
+   contains review counts by day and SHA-256 digests by transition time only.
+   The ten-minute Mac check verifies anonymous denial and current projection
+   integrity. Changed overdue or two-day counts trigger a separate reminder.
+   Missing schedules and mismatches are monitor failures. Verify recovery
+   after corrections. These checks require an awake, logged-in Mac.
+
 ## Recovery and monitoring
 
 Follow the [source-specific cadence](12-operations.md#collection-and-publication)

@@ -1371,3 +1371,52 @@ def test_secondary_detail_cannot_extend_primary_review(sample, kind):
     assert before["review_by"] == "2027-07-17"
     after = ac.directory(catalog, NOW.replace(hour=8))["items"][0]
     assert after["level"] == "Listed" and after["detail"] is None and after["note"] is None
+
+
+def test_dated_event_and_monitor_schedule(sample, monkeypatch):
+    import hashlib
+    import json
+    import runpy
+
+    root = Path(__file__).resolve().parents[1]
+    monkeypatch.syspath_prepend(str(root / "website/scripts"))
+    from catalog_maintenance import directory_versions, schedule, worklist
+
+    sample.update(mode="research")
+    sample["activities"][1].update(
+        listed=True, verified_detail="Festival", fact_sources={"verified_detail": "agency"}
+    )
+    assert ac.directory(parse(sample), NOW)["items"][0]["level"] == "Listed"
+    sample["windows"][1]["canceled"] = False
+    catalog = parse(sample)
+    end = catalog.windows[1].close_at
+    versions = directory_versions(catalog, NOW)
+    assert json.loads(versions[int(NOW.timestamp())])["items"][0]["event_end"] == end.isoformat()
+    after = json.loads(versions[int(end.timestamp())])["items"][0]
+    assert after["level"] == "Listed" and "event_end" not in after
+    report = worklist(catalog, NOW)
+    assert report["directory"][1]["downgraded"] == ["game"]
+    assert report["sources"][0]["links"]["windows"] == 2
+    assert not report["event_checks"]
+    sample["windows"][1]["day"] = "2027-07-20"
+    assert worklist(parse(sample), NOW)["event_checks"][0]["renew_before_visit"] == ["agency"]
+    sample["windows"].append(dict(sample["windows"][1], id="repeat", day="2027-07-21"))
+    assert ac.directory(parse(sample), NOW)["items"][0]["level"] == "Listed"
+    plan = schedule(catalog, NOW)
+    assert "agency" not in json.dumps(plan)
+    check = runpy.run_path(str(root / ".github/scripts/monitor-planner.py"))["catalog_checks"]
+    data = versions[int(NOW.timestamp())].encode()
+
+    def read(host, path, auth=None):
+        return (200, hashlib.sha256(data).hexdigest(), data) if auth else (401, None, b"")
+
+    monkeypatch.setitem(check.__globals__, "read", read)
+    assert check(NOW, plan, lambda: True) == ""
+    with pytest.raises(RuntimeError):
+        check(end, plan, lambda: True)
+    data = versions[int(end.timestamp())].encode()
+    assert "1 due" in check(NOW.replace(day=18), plan, lambda: True)
+    assert "1 overdue" in check(NOW.replace(day=20), plan, lambda: True)
+    monkeypatch.setitem(check.__globals__, "read", lambda *args: (200, None, b""))
+    with pytest.raises(RuntimeError):
+        check(NOW, plan, lambda: True)
