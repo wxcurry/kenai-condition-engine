@@ -7,12 +7,29 @@ const form = find("form")
 const tabs = [...document.querySelectorAll("#tabs button")]
 let current
 
+// Keep native pickers and their accessible names while allowing long choices to wrap.
+const labels = [...form.querySelectorAll(".control select")].map(select=>{
+  const value = element("span")
+  value.className = "picked"
+  value.setAttribute("aria-hidden","true")
+  select.after(value)
+  const sync = ()=>{value.textContent = select.selectedOptions[0]?.textContent || ""}
+  select.addEventListener("change",sync)
+  return sync
+})
+const syncLabels = ()=>labels.forEach(sync=>sync())
+window.addEventListener("pageshow",syncLabels)
+new ResizeObserver(([entry])=>{
+  document.documentElement.style.setProperty("--nav",entry.target.offsetHeight+"px")
+}).observe(find("nav"))
+
 function clock(value) {
   const [hour,minute] = value.split(":").map(Number)
   return (hour%12 || 12) + (minute ? ":" + String(minute).padStart(2,"0") : "") + (hour<12?" AM":" PM")
 }
 
 export function syncControls(record) {
+  syncLabels()
   const {start,end,hours,deadline} = form.elements
   const time = deadline.value
   find("#return").textContent = time ? "Return by " + clock(time) : "Set return time"
@@ -64,6 +81,14 @@ export function outlook(record) {
 tabs.forEach(tab=>tab.onclick=()=>{
   for (const t of tabs) t.setAttribute("aria-pressed",String(t===tab))
   outlook(current)
+})
+const dates = find("#dates")
+dates.addEventListener("keydown",event=>{
+  if (event.key==="Escape" && dates.open) {
+    event.preventDefault()
+    dates.open = false
+    dates.querySelector("summary").focus()
+  }
 })
 find("#applyDates").onclick=()=>{
   if (form.elements.start.reportValidity() && form.elements.end.reportValidity()) {

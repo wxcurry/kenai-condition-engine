@@ -1005,9 +1005,59 @@ async function checkDirectory(browser) {
   await page.close()
 }
 
+async function checkMobileAccess(browser) {
+  const page = await testPage(browser,{viewport:{width:320,height:680},hasTouch:true,isMobile:true})
+  page.setDefaultTimeout(15000)
+  await page.addInitScript(()=>{
+    Object.defineProperty(window,"localStorage",{get(){throw new DOMException("Denied","SecurityError")}})
+  })
+  await page.goto(base.href)
+  await page.locator("#save").waitFor()
+  await page.keyboard.press("Tab")
+  assert.equal(await page.evaluate(()=>document.activeElement.className),"skip")
+  await page.keyboard.press("Enter")
+  assert.equal(await page.evaluate(()=>document.activeElement.id),"plan")
+  await page.locator("#dates summary").tap()
+  await page.locator("#applyDates").press("Escape")
+  assert.equal(await page.evaluate(()=>document.activeElement===document.querySelector("#dates summary") &&
+    !document.querySelector("#dates").open),true)
+  await page.getByRole("combobox",{name:"Help me choose"}).selectOption("seward")
+  assert.equal(await page.locator("#focus + .picked").textContent(),"Seward train connections")
+  await page.locator("#save").tap()
+  assert.match(await page.locator("#message").textContent(),/Save failed/)
+  await page.getByRole("link",{name:"Map",exact:true}).tap()
+  const pins = page.locator("#map button")
+  const entries = page.locator("#legend button")
+  assert.deepEqual(await pins.evaluateAll(nodes=>nodes.map(e=>e.getAttribute("aria-label"))),
+    await entries.allTextContents())
+  assert.equal(await pins.evaluateAll(nodes=>nodes.every(n=>{
+    const a=n.getBoundingClientRect()
+    return a.width>=44 && a.height>=44 && nodes.every(m=>{
+      const b=m.getBoundingClientRect()
+      return n===m || Math.hypot(b.x-a.x,b.y-a.y)>=44
+    })
+  })),true)
+  await pins.first().tap()
+  assert.equal(await page.locator("#place").inputValue(),await pins.first().getAttribute("data-pin"))
+  await page.locator(".list-jump").tap()
+  assert.equal(await page.evaluate(()=>document.activeElement.id),"legend")
+  await entries.last().tap()
+  assert.equal(await page.locator("#place").inputValue(),await entries.last().getAttribute("data-pin"))
+  await page.emulateMedia({media:"print"})
+  assert.ok(await page.locator("#printout").isVisible())
+  assert.ok(await page.locator("nav").isHidden())
+  await page.emulateMedia({media:"screen"})
+  await page.addStyleTag({content:"html{font-size:200%} *{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}"})
+  await page.evaluate(()=>document.querySelectorAll("details").forEach(el=>el.open=true))
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  await page.close()
+}
+
 async function main() {
   const browser = await chromium.launch({channel:"chrome", args:["--mute-audio"]})
   try {
+    await checkMobileAccess(browser)
+    console.log("Mobile focus, touch map, storage denial, print and enlarged text passed")
     await checkDay(browser)
     console.log("Today, cancellation, independent backup and undo passed")
     await checkBay(browser)

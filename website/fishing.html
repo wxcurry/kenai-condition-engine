@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Kenai Scout · Fishing from Soldotna</title>
 <link rel="stylesheet" href="./src/site.css">
+<a class="skip" href="#readings">Skip to river readings</a>
 <header>
   <div class="hero">
     <div class="top"><span></span><span class="feed">Private pilot</span></div>
@@ -15,7 +16,7 @@
     </div>
   </div>
 </header>
-<main class="wrap">
+<main class="wrap" id="readings" tabindex="-1">
   <h2>Sockeye from shore</h2>
   <aside>Passage counts don’t predict your catch. Check the exact water, access, weather,
     <a href="https://www.adfg.alaska.gov/index.cfm?adfg=fishregulations.sport">sport regulations</a>
@@ -30,7 +31,7 @@
   <section id="estimate" hidden>
     <h2>Can I get back on time?</h2>
     <p>Use today’s Alaska times and your own driving estimates, including delays. Entries stay on this page.</p>
-    <form>
+    <form aria-label="Compare driving estimates">
       <div class="fields">
         <label>Leave Soldotna<input required type="time" name="departure"></label>
         <label>Return by<input required type="time" name="deadline"></label>
