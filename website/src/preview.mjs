@@ -2,7 +2,7 @@ import {outlook,markNav} from "./scout.mjs"
 import {readLive,validUntil} from "./contract.mjs"
 import {clearBrief, updateBrief} from "./library.mjs"
 import {changes, knownSelection, passageComparison, readings, reviewChanges, savedTime, shareURL} from "./brief.mjs"
-import {describeTrip, routeEstimates, states} from "./trip.mjs"
+import {describeTrip, routeEstimates, compareRoutes, states} from "./trip.mjs"
 import {element, link, notices, drawPins, gauge, renderPilot, scope, stationDetails} from "./pilot.mjs"
 
 const find = selector => document.querySelector(selector)
@@ -49,6 +49,7 @@ function render(record) {
     " · Release " + release
   record.cautions = notices(record.context)
   record.routes = routeEstimates(trip,{...data,expires_at:record.expires})
+  record.comparison = compareRoutes(trip,record.routes)
   renderPilot(record)
   const picker = find("#place")
   const selection = history.state?.selection
@@ -165,7 +166,8 @@ for (const id of ["40","41"]) {
   }
   find("#routes").append(group)
 }
-privateFields.push(...routeFields)
+const preferenceFields = [...find("#preferences").elements].map(field=>field.name)
+privateFields.push(...routeFields,...preferenceFields)
 
 function syncRoutes(planner) {
   const fields = planner.elements
@@ -173,6 +175,11 @@ function syncRoutes(planner) {
   planner.querySelector("#quick").hidden = separate
   fields.travel.disabled = fields.cost.disabled = separate
   planner.querySelector("#routes").hidden = !separate
+  planner.querySelector("#preferences").disabled = !separate
+  fields.quietExtra.disabled = planner.querySelector("#quiet").hidden = fields.priority.value!=="quiet"
+  const preferred = fields.preferred.value, limit = fields.travelLimit.value
+  fields.travelLimit.setCustomValidity(preferred && limit && +preferred > +limit
+    ? "Your maximum must cover your preferred round trip." : "")
   for (const group of planner.querySelectorAll("[data-station]")) {
     const id = group.dataset.station
     group.disabled = group.hidden = !separate || !["both",id].includes(fields.destination.value)
@@ -265,8 +272,10 @@ function validSavedTrip(trip) {
 
 async function reopen(row) {
   let {trip,place,water} = row.plan
-  if (trip && typeof trip==="object" && routeFields.every(key=>!Object.hasOwn(trip,key))) {
-    trip = {...trip,...Object.fromEntries(routeFields.map(key=>[key,""]))}
+  // Old briefs can lack a whole group. Never silently repair a partial group.
+  for (const group of [routeFields,preferenceFields]) {
+    if (trip && typeof trip==="object" && group.every(key=>!Object.hasOwn(trip,key)))
+      trip = {...trip,...Object.fromEntries(group.map(key=>[key,""]))}
   }
   if (!validSavedTrip(trip)) {
     const message = find("#message")

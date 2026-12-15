@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 import {changes, shareURL} from "../src/brief.mjs"
-import {budget, reminder, routeEstimates, describeTrip, passageHistory, week} from "../src/trip.mjs"
+import {budget, reminder, routeEstimates, compareRoutes, describeTrip, passageHistory, week} from "../src/trip.mjs"
 
 const data = {alaska_date:"2026-07-17"}
 const trip = {activity:"bank", start:data.alaska_date, origin:"Soldotna", hours:"4"}
@@ -132,4 +132,51 @@ test("a same-day reminder respects the return deadline even without a departure"
   }
   assert.throws(()=>reminder({...plan,departure:"15:00"},trip.start+"T14:00",now),/return/)
   assert.throws(()=>reminder(plan,"2026-02-30T10:00",now))
+})
+
+const preferences = {...separate, travel40:"50", longest40:"70", cost40:"26.01",upper40:"",
+  travel41:"100", longest41:"120", cost41:"10", upper41:"15", budget:"",minimum:"45"}
+function compare(priority,patch={}) {
+  const plan = {...preferences,priority,...patch}
+  return compareRoutes(plan,routeEstimates(plan,rivers)).join(" ")
+}
+
+test("changing priorities compares only that measure and preserves both ranges",()=>{
+  assert.equal(compare(""),"")
+  assert.match(compare("travel"),/Kenai · 30–70 min less travel/)
+  assert.match(compare("time"),/Kenai · 30–70 min more fishing time/)
+  assert.match(compare("cost"),/Kasilof · \$11.01–\$16.01 lower party cost/)
+  assert.match(compare("cost",{cost40:"0",cost41:"0",upper41:""}),/equal/)
+  assert.match(compare("travel",{travel41:"70"}),/Similar options/)
+  assert.match(compare("travel",{travel41:"60"}),/Similar options/)
+  assert.match(compare("time",{departure:""}),/Add valid departure/)
+  assert.match(compare("cost",{cost41:"",upper41:""}),/Enter both party costs/)
+  assert.match(compare("travel",{origin:""}),/starting town/)
+  assert.match(compare("time",{destination:"41"}),/Choose both/)
+  assert.match(compare("time",{activity:"boat"}),/Compare one day/)
+  assert.match(compare("time",{end:"2026-07-18"}),/Compare one day/)
+})
+
+test("hard constraints block comparisons, preferred limits only explain",()=>{
+  for (const patch of [{travelLimit:"0"},{budget:"26"},{exclude40:"Road"},{minimum:"150"}])
+    assert.match(compare("cost",patch),/withheld/)
+  const [a,b]=routeEstimates({...preferences,preferred:"55",travelLimit:"60"},rivers)
+  assert.match(a.checks.join(" "),/could exceed.*longer than preferred/)
+  assert.equal(b.state,"Blocked")
+  assert.doesNotMatch(b.facts.join(" "),/window/)
+  assert.match(compare("travel",{preferred:"0"}),/Kenai · 30–70/)
+  assert.match(compare("quiet",{travelLimit:"105",quietExtra:"70"}),/Check your travel limit.*fits your allowance/)
+  assert.match(compare("travel",{budget:"27",upper40:"30"}),/Confirm both party totals/)
+  assert.match(compare("cost",{minimum:"130"}),/minimum fishing time is unconfirmed/)
+})
+
+test("a quiet preference tests the travel allowance without claiming crowd knowledge",()=>{
+  for (const [quietExtra,expected] of [["0",/exceeds/],["30",/over your allowance/],
+    ["45",/over your allowance/],["70",/fits your allowance/]]) {
+    const text=compare("quiet",{quietExtra})
+    assert.match(text,/Crowd levels are unknown/)
+    assert.match(text,expected)
+  }
+  assert.match(compare("quiet",{travel41:"65",quietExtra:"0"}),/overlap/)
+  assert.doesNotMatch(compare("quiet",{quietExtra:"",travelLimit:"100"}),/fits your allowance/)
 })

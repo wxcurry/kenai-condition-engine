@@ -42,7 +42,27 @@
             <label>Trip cost ($)<input type="number" name="cost" min="0" max="999999" step="0.01"></label>
           </div>
           <div id="routes" hidden>
-            <p>Use your own round-trip totals for each river. Add an outbound time for a fishing window. Leave unknowns blank. These estimates stay in your browser.</p>
+            <fieldset id="preferences">
+              <legend>Your priorities</legend>
+              <label>Compare the two rivers by
+                <select name="priority">
+                  <option value="">Side by side only</option>
+                  <option value="travel">Shorter round trip</option>
+                  <option value="time">More fishing time</option>
+                  <option value="cost">Lower party cost</option>
+                  <option value="quiet">Quieter spot</option>
+                </select>
+              </label>
+              <label id="quiet" hidden>Extra minutes you'd travel for a quieter spot
+                <input name="quietExtra" type="number" min="0" max="1440" aria-describedby="quietHelp">
+                <span id="quietHelp">Crowds are unknown. Compare the extra travel only. Your maximum still applies.</span>
+              </label>
+              <div class="fields">
+                <label>Preferred round trip (min)<input name="preferred" type="number" min="0" max="1440"></label>
+                <label>Hard maximum (min)<input name="travelLimit" type="number" min="0" max="1440"></label>
+              </div>
+            </fieldset>
+            <p>Include parking, setup and return in each round trip. Add outbound time for a fishing window. Leave unknowns blank. These estimates stay in your browser.</p>
             <template id="route">
               <fieldset>
                 <legend></legend>

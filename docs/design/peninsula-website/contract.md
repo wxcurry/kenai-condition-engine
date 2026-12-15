@@ -15,6 +15,7 @@ python -m kenai_engine.peninsula verify data/reports/peninsula/RELEASE_ID
 python -m kenai_engine.peninsula reconcile ORIGIN LATER [LATER ...]
 python -m kenai_engine.peninsula changes BEFORE AFTER
 python -m kenai_engine.peninsula plan RELEASE < trip.json
+python -m kenai_engine.peninsula personalize RELEASE < preferences.json
 python -m kenai_engine.peninsula vacation RELEASE < vacation.json
 python -m kenai_engine.peninsula.inspect_handoff STAGING TRUSTED_ID
 ```
@@ -93,8 +94,9 @@ A previous release without a planning version can still be verified with its
 producer. It cannot supply Phase 1 queries. Do not rewrite older archives.
 
 - **plan** reads the [trip request](trips.md) as JSON from standard input.
+  **personalize** adds a single priority and optional round-trip limits.
   **vacation** accepts the [historical window request](calendar.md). The examples
-  in those documents can be piped directly to the commands. Both commands echo
+  in those documents can be piped directly to the commands. These commands echo
   the request with the result. Use synthetic inputs and keep outputs private.
   They have a 64 KiB input limit and write no files.
 - **changes** returns [saved-trip refresh events](changes.md) in issue order.

@@ -134,6 +134,16 @@ export function renderPilot(record) {
     edit.href = "#drive"
     estimate.append(edit)
   }
+  if (record.comparison.length) {
+    const box = element("div")
+    box.id = "tradeoff"
+    const [heading,...details] = record.comparison
+    box.append(element("h3",heading),...details.map(paragraph))
+    const edit = element("a","Edit travel preferences")
+    edit.href = "#drive"
+    box.append(edit)
+    estimate.append(box)
+  }
   for (const route of record.routes) {
     const card = element("article")
     card.toggleAttribute("data-blocked",route.blocks.length>0)

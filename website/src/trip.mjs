@@ -81,6 +81,16 @@ function estimate(trip, suffix) {
   const exclude = field("exclude")
   const blocks = [], checks = [], facts = []
   if (exclude) blocks.push("Excluded by you · " + exclude)
+  if (suffix && trip.travelLimit) {
+    if (!travel) checks.push("Travel time unknown. Verify your round-trip limit.")
+    else if (+travel > +trip.travelLimit) blocks.push("Even the shortest round trip exceeds your travel limit.")
+    else if (+longest > +trip.travelLimit) checks.push("Delays could exceed your travel limit.")
+  }
+  if (suffix && trip.preferred && travel) {
+    if (+travel > +trip.preferred) checks.push("The round trip is longer than preferred.")
+    else if (+longest > +trip.preferred) checks.push("Delays could make the round trip longer than preferred.")
+    else facts.push("Within your preferred travel time.")
+  }
   if (cost) {
     const price = "$" + cost + (upper ? "–$" + upper : "")
     if (trip.budget && +cost > +trip.budget) blocks.push("Budget $" + trip.budget + " exceeded")
@@ -118,7 +128,10 @@ function estimate(trip, suffix) {
     facts.push("Estimated fishing window with delays · " + time.format(arrival) + " to " +
       time.format(arrival+low*60000))
   }
-  return {blocks,checks,facts,low,high,start,stop}
+  return {blocks,checks,facts,low,high,start,stop,
+    travel:travel ? [+travel,+longest] : null,
+    cost:cost ? [Math.round(+cost*100), Math.round(+(upper || cost)*100)] : null,
+    time:low===null ? null : [low,high]}
 }
 
 export function routeEstimates(trip,data) {
@@ -141,6 +154,62 @@ export function routeEstimates(trip,data) {
       !trip.origin || low===null || !dated ? "Planning only" : "Needs verification"
     return {...result,river:s.river,state}
   })
+}
+
+const priorities = {
+  travel:"Shorter round trip", time:"More fishing time", cost:"Lower party cost", quiet:"Quieter spot"
+}
+
+// Only compare the requested dimension. Distances are bounds, not predictions.
+export function compareRoutes(trip, routes) {
+  if (!routes.length || !(trip.priority || trip.preferred || trip.travelLimit)) return []
+  const key = trip.priority
+  const lines = [priorities[key] || "Your travel limits"]
+  if (trip.preferred) lines.push("Preferred round trip · "+trip.preferred+" min")
+  if (trip.travelLimit) lines.push("Hard maximum · "+trip.travelLimit+" min round trip")
+  if (!key) return lines
+  const quiet = key==="quiet"
+  if (quiet) {
+    lines.push("Crowd levels are unknown. Check the exact site and time before choosing.")
+    if (trip.quietExtra) lines.push("Extra travel allowance · "+trip.quietExtra+" min")
+  }
+  if (routes.length!==2) return [...lines,"Choose both rivers for a comparison."]
+  if (routes.some(r=>r.blocks.length)) return [...lines,"Comparison withheld. Review the blocked routes below."]
+  if (trip.activity!=="bank" || (trip.end && trip.start!==trip.end))
+    return [...lines,"Compare one day of sockeye fishing from shore."]
+  if (!trip.origin) return [...lines,"Choose a starting town to compare routes."]
+  const [a,b] = routes.map(r=>r[quiet ? "travel" : key])
+  if (!a || !b) return [...lines,key==="cost" ? "Enter both party costs to compare." :
+    key==="time" ? "Add valid departure, return and both round trips." : "Enter both round trips to compare."]
+  // A favorable difference never cancels an unresolved hard constraint.
+  if (trip.travelLimit && routes.some(r=>!r.travel || r.travel[1]>+trip.travelLimit))
+    lines.push("Check your travel limit. At least one round trip could exceed it.")
+  if (trip.budget && routes.some(r=>!r.cost || r.cost[1]>Math.round(+trip.budget*100)))
+    lines.push("Confirm both party totals against your budget.")
+  if (trip.minimum && routes.some(r=>r.low===null || r.low<+trip.minimum))
+    lines.push("Your minimum fishing time is unconfirmed.")
+  const min = Math.max(0,a[0]-b[1],b[0]-a[1])
+  const max = Math.max(a[1]-b[0],b[1]-a[0])
+  const format = n=>key==="cost" ? "$"+(n/100).toFixed(2) : String(n)
+  const range = (lo,hi)=>format(lo)+(lo===hi ? "" : "–"+format(hi))+(key==="cost" ? "" : " min")
+  const gap = range(min,max)
+  lines.push(routes[0].river+" "+range(...a)+" · "+routes[1].river+" "+range(...b))
+  if (quiet) {
+    if (min) lines.push(routes[a[0]>b[1] ? 0 : 1].river+" adds "+gap+" of travel.")
+    else lines.push(max ? "The round trips overlap. The difference could be "+gap+"." : "Both round trips take the same time.")
+    if (trip.quietExtra) lines.push(max <= +trip.quietExtra
+      ? "That difference fits your allowance." : min > +trip.quietExtra
+        ? "The longer trip exceeds your allowance." : "Delays could put the longer trip over your allowance.")
+  } else if (!min) {
+    lines.push(max ? "Similar options. Your ranges overlap or touch." : "Both estimates are equal.")
+  } else {
+    const lower = a[1]<b[0] ? 0 : 1
+    const river = routes[key==="time" ? 1-lower : lower].river
+    const difference = {travel:" less travel",time:" more fishing time",cost:" lower party cost"}
+    lines.push(river+" · "+gap+difference[key]+".")
+  }
+  lines.push("Your estimates only. No scores or fishing forecast.")
+  return lines
 }
 
 export function budget(trip) {

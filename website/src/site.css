@@ -181,5 +181,11 @@ dialog::backdrop{background:#21120988}
 .passage>div{padding:10px 0;border-top:1px solid #ddd3cd}
 .passage span{display:block;height:6px;border-radius:3px;background:#10615b;margin:3px 0 6px}
 .passage>div>div:nth-of-type(2) span{background:var(--red)}
-#routes label:last-child{grid-column:1/-1}
+#routes [data-station] label:last-child{grid-column:1/-1}
 #routes .fields{align-items:end}
+
+#preferences label:not([hidden]){display:block}
+#quiet{margin-top:12px}
+#quietHelp{display:block;font-weight:normal;margin-top:6px}
+#tradeoff{background:#e9f4ee;color:#184e42;border-radius:8px;margin-top:14px;padding:14px}
+#tradeoff a{display:inline-flex;align-items:center;min-height:44px}
