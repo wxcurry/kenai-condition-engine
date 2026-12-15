@@ -68,7 +68,8 @@ Restrict examples, manifests, benchmarks and frozen inputs to local tools.
 | Phase 1 reader | Planning schema 1.0.0 adds conditions, calendar, trip presets and method status alongside context | Require the entire release. Reject mismatched identity, interval, mode or file digests |
 | Earlier private releases | Missing companion versions preserve their original layout | Use the corresponding producer revision for historical replay. Never retrofit metadata or mix benchmark versions |
 
-The public-facing projection has no approved live distribution path. All
+The local research projection stays on loopback. Only the separate hosted
+export below may reach the private planner. All
 payloads carry information-only semantics. The manifest identifies an immutable
 release by its input digest. SHA-256 checks integrity.
 It cannot establish publisher identity. Pin trusted manifests separately. Changes to producer code or config
@@ -176,7 +177,12 @@ deadline withdraws the comparison.
 The hourly publisher runs on main with read-only repository permission
 and one dedicated upload credential. Set the repository variable
 `KENAI_PLANNER_ENABLED` to `false` to pause. The separate upload Worker
-validates the pair before writing one current value. KV propagation can
+validates the pair before writing one current value. The job then sends
+authenticated HEAD requests to the same URL with the quoted SHA-256 of
+the uploaded bytes in `If-Match`. A 204 confirms a current matching digest.
+A 412 means a different value. A 503 means missing, expired or damaged data.
+The check returns no readings. Retry reads for up to 100 seconds of backoff,
+never write again to repair a delayed read. KV propagation can
 temporarily expose an earlier valid pair. Every comparison must specify its
 own release ID. Reject mismatches and refresh. Keep the previous pair for
 operator review only until its original deadline. Never reinstate a stale

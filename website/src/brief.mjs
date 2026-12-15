@@ -127,6 +127,8 @@ export function brief({trip, routes = [], comparison = [], data, planning, relea
 
 export function shareURL(base, trip) {
   const url = new URL(base)
+  url.username = ""
+  url.password = ""
   url.search = ""
   url.hash = ""
   for (const key of ["destination","start","end","hours","activity"]) {

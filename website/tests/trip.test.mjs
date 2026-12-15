@@ -76,9 +76,12 @@ test("trip history follows the chosen month and day without carrying observation
 })
 
 test("public preview uses an allowlist and comparison shows only changed rows", () => {
-  const url = shareURL("https://example.org/?access=private#saved",
+  const base = new URL("https://example.org/?access=private#saved")
+  base.username = "private"
+  base.password = crypto.randomUUID()
+  const url = shareURL(base,
     {...trip, origin:"private", deadline:"private", travel:"private", cost:"private"}, "winter")
-  assert.doesNotMatch(url, /private|saved/)
+  assert.doesNotMatch(url, /private|saved|@/)
   assert.doesNotMatch(url, /example=|winter/)
   assert.deepEqual(changes(["zero","missing"],["zero","failed"]), ["missing → failed"])
 })

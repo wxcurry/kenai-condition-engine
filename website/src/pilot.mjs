@@ -117,7 +117,11 @@ export function renderPilot(record) {
       ...record.cautions.slice(important).map(paragraph))
     alerts.append(details)
   }
-  for (const n of c.priority_notices) if (n.official_url) alerts.append(link(n.label,n.official_url)," ")
+  for (const n of c.priority_notices) if (n.official_url) {
+    const source = link(n.label,n.official_url)
+    if (n.title) source.setAttribute("aria-label",n.label+" · "+n.title)
+    alerts.append(source," ")
+  }
   for (const order of c.unresolved_orders ?? []) {
     if (order.source_url) alerts.append(link("Review ADF&G notice ↗",order.source_url)," ")
   }
@@ -275,7 +279,7 @@ export function drawPins(data, conditions, picker) {
     const name = data.places.find(item=>item.id===id).name
     const marker = element("button",i+1)
     marker.title = name
-    marker.setAttribute("aria-label",name)
+    marker.setAttribute("aria-label",(i+1) + ". " + name)
     marker.style.left = scale(p.lon,lons) + "%"
     marker.style.top = 100-scale(p.lat,lats) + "%"
     const entry = element("button",(i+1) + ". " + name)

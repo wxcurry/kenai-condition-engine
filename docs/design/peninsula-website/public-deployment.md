@@ -6,8 +6,8 @@ Keep public traffic disabled until the pilot and support checks below are met.
 
 ## Deployment
 
-- GitHub Actions runs [Publish planner readings](../../../.github/workflows/publish-planner.yml)
-  hourly at minute 11 or by dispatch on main. Set repository variable
+- GitHub Actions schedules [Publish planner readings](../../../.github/workflows/publish-planner.yml)
+  hourly at minute 49 or by dispatch on main. Set repository variable
   `KENAI_PLANNER_ENABLED` to `false` to stop new jobs. Cancel any running job
   separately. Only this serialized writer may promote an issue.
 - The job sends the [approved projection](contract.md) to the separate
@@ -16,6 +16,9 @@ Keep public traffic disabled until the pilot and support checks below are met.
   Stage [publisher.jsonc](../../../website/cloudflare/publisher.jsonc) outside Git
   with the planner KV ID substituted for the placeholder and the relative paths
   to `publish.mjs` and `../src/contract.mjs` intact. Keep the test namespace separate.
+  Deploy the publisher with HEAD support before enabling the
+  [upload and readback job](../../../.github/scripts/publish-planner.py).
+  Keep this support on rollback while that job is enabled.
 - Run `PYTHONPATH=src python website/scripts/cloudflare_site.py NEW_DIRECTORY --namespace-file ID_FILE`
   from the repository root with a private file containing only the planner KV ID.
   The new directory contains allowlisted assets and the Python comparison code.
@@ -24,6 +27,8 @@ Keep public traffic disabled until the pilot and support checks below are met.
   at least eight characters. Prefer a long random secret. The separate synthetic
   test requires at least 32 characters. Missing credentials deny access.
   Worker-first routing covers every asset. Preview URLs and Worker logs are disabled.
+  Retain the private noindex directives and login until release approval.
+  Confirm the final hostname before configuring canonical URLs, redirects or a sitemap.
   Never upload a local trial directory.
 - After rollout, verify anonymous denial, run the [browser suite](../../../website/README.md#private-hosted-planner)
   and check the release ID on readings, refresh and date comparisons. A code
@@ -90,6 +95,12 @@ expiry. A gap between expiry and a successful update withdraws readings.
 Test peak season sizes, billed CPU and usage against [Workers limits](https://developers.cloudflare.com/workers/platform/limits/)
 and [KV limits](https://developers.cloudflare.com/kv/platform/limits/) before launch.
 
+For sizing, 24 hourly writes plus up to 24 previous copies cost at most 48
+writes per day without manual dispatches. Each run adds one initial KV read
+and up to six readbacks. Worker-first asset requests also count toward
+request volume. Measure requests per visit and CPU on representative traffic.
+Elapsed HTTP time and Worker startup time do not establish billed CPU.
+
 ## Local Cloudflare trial
 
 The [trial launcher](../../../website/README.md#local-cloudflare-trial)
@@ -143,7 +154,22 @@ do not count as participant sessions.
 Follow the [source-specific cadence](12-operations.md#collection-and-publication)
 once rights and service limits are known. Monitor issue age, time to expiry,
 failed jobs, response errors, mismatched releases and disappearing notices.
-Alert the assigned operator before expiry. Use the earliest applicable
+Inspect each Actions summary for release, deadline and source status.
+A warning flags failed receipts or less than 75 minutes of remaining coverage.
+A successful readback verifies storage at the responding edge only. Check
+the actual planner separately. A missing run produces no job warning.
+After a scheduled publication the job compares the last two scheduled start
+times. A gap over 75 minutes fails the run after storage verification. Manual
+refreshes and drills do not count. Check the first two scheduled starts and
+their hosted release IDs. Assign someone to monitor gaps independently since
+the check cannot run during a scheduler outage.
+
+To test GitHub Actions failure delivery, dispatch the workflow on main with
+`test_notification=true`. Only the intentional failure job should run. Match
+its run ID to the received notification and confirm publication was skipped.
+Check that the account receiving scheduled failures is the last editor of
+the [cron expression](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+Warnings alone do not trigger a failed run. Use the earliest applicable
 report, gauge or tide deadline. Never reset it on refresh.
 
 On a bad promotion, stop promotion and restore a compatible application and

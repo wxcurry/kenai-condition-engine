@@ -65,13 +65,53 @@ def test_ingress_matches_browser_and_refuses_other_contracts(tmp_path):
     path = archive(tmp_path, report, frozen.receipts, synthetic=False)
     raw = export(path)
     script = """
-    import {validatePair} from './website/cloudflare/publish.mjs'
+    import publisher, {validatePair} from './website/cloudflare/publish.mjs'
+    import {timingSafeEqual,randomBytes,createHash} from 'node:crypto'
     import {validateLive} from './website/src/contract.mjs'
     import {readFileSync} from 'node:fs'
     import assert from 'node:assert/strict'
     const pair = JSON.parse(readFileSync(0))
     const now = pair.issued*1000
     validatePair(pair,now)
+
+    // Simulate the one serialized writer, with a late job and a corrupt predecessor.
+    Date.now = ()=>now
+    Object.defineProperty(crypto.subtle,"timingSafeEqual",{value:timingSafeEqual})
+    const values = new Map()
+    const env = {
+      UPLOAD_URL:"https://publisher.invalid/current",
+      PUBLISH_TOKEN:randomBytes(32).toString("hex"),
+      RELEASES:{
+        getWithMetadata:async key=>values.get(key) ?? {value:null,metadata:null},
+        put:async (key,value,options)=>values.set(key,{value,...options})
+      }
+    }
+    const upload = async ()=>{
+      const body = JSON.stringify(pair)
+      const request = new Request(env.UPLOAD_URL,{method:"PUT",body,
+        headers:{"Authorization":"Bearer "+env.PUBLISH_TOKEN,
+                 "Content-Length":String(Buffer.byteLength(body))}})
+      return (await publisher.fetch(request,env)).status
+    }
+    assert.equal(await upload(),204)
+    const accepted=values.get("current")
+    assert.equal(accepted.expiration,Math.ceil(pair.deadline))
+    assert.equal(await upload(),204)
+    assert.equal(values.get("current"),accepted)
+    values.set("current",{...accepted, value:"corrupt"})
+    assert.equal(await upload(),409)
+    values.set("current",{...accepted,metadata:{...accepted.metadata,sha256:"other",issued:pair.issued+1}})
+    assert.equal(await upload(),409)
+    const prior = JSON.stringify({...pair,issued:pair.issued-1,deadline:pair.deadline-1})
+    const metadata = {issued:pair.issued-1, deadline:pair.deadline-1,
+      sha256:createHash("sha256").update(prior).digest("hex")}
+    values.set("current",{value:prior+" ",metadata})
+    assert.equal(await upload(),204)
+    assert.equal(values.has("previous"),false)
+    values.set("current",{value:prior,metadata})
+    assert.equal(await upload(),204)
+    assert.equal(values.get("previous").expiration,accepted.expiration-1)
+    assert.equal(values.get("previous").value,prior)
     assert.throws(()=>validateLive(pair.readings,now))
     assert.throws(()=>validatePair(pair,pair.deadline*1000))
     for (const change of [
@@ -90,3 +130,71 @@ def test_ingress_matches_browser_and_refuses_other_contracts(tmp_path):
     }
     """
     subprocess.run(["node", "--input-type=module", "-e", script], input=raw, check=True)
+
+
+def test_release_confirmation_retries_reads_only(monkeypatch, tmp_path):
+    import hashlib
+    from pathlib import Path
+    from runpy import run_path
+
+    import httpx
+
+    job = run_path(str(Path(__file__).resolve().parents[1] / ".github/scripts/publish-planner.py"))
+    raw = b"one issue"
+    methods = []
+    statuses = iter((204, 503, 412, 204))
+
+    def handle(request):
+        methods.append(request.method)
+        if request.method == "HEAD":
+            assert request.headers["If-Match"] == '"' + hashlib.sha256(raw).hexdigest() + '"'
+            assert not request.content
+        else:
+            assert request.content == raw
+        return httpx.Response(next(statuses))
+
+    with httpx.Client(transport=httpx.MockTransport(handle)) as client:
+        job["publish"](client, raw, sleep=lambda _: None)
+        assert methods == ["PUT", "HEAD", "HEAD", "HEAD"]
+        for responses, message in (
+            (iter([409]), "Publication failed"),
+            (iter([204, 403]), "readback failed"),
+            (iter([204] + [412] * 6), "readback failed"),
+        ):
+            statuses = responses
+            methods.clear()
+            with pytest.raises(RuntimeError, match=message):
+                job["publish"](client, raw, sleep=lambda _: None)
+            assert methods.count("PUT") == 1
+
+    summary = tmp_path / "summary"
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
+    issue = {
+        "release": "a" * 64,
+        "deadline": datetime.now(UTC).timestamp() + 120,
+        "readings": {"context": {"sources": [{"source": "usgs", "status": "failed"}]}},
+    }
+    job["report"](issue)
+    assert "| usgs | failed |" in summary.read_text()
+    with pytest.raises(RuntimeError, match="expired"):
+        job["report"]({**issue, "deadline": 0})
+
+
+def test_publisher_detects_missing_schedule_after_refresh(capsys):
+    from pathlib import Path
+    from runpy import run_path
+
+    job = run_path(str(Path(__file__).resolve().parents[1] / ".github/scripts/publish-planner.py"))
+    current = {"id": 2, "run_started_at": "2026-12-15T11:49:00Z"}
+    history = {"workflow_runs": [current]}
+    job["check_schedule"](history, 2)
+    assert "First scheduled" in capsys.readouterr().out
+    with pytest.raises(RuntimeError, match="Cannot verify"):
+        job["check_schedule"](history, 3)
+    prior = {"id": 1, "run_started_at": "2026-12-15T10:49:00Z"}
+    history["workflow_runs"].append(prior)
+    job["check_schedule"](history, 2)
+    assert "60.0 minutes" in capsys.readouterr().out
+    prior["run_started_at"] = "2026-12-15T09:49:00Z"
+    with pytest.raises(RuntimeError, match="hourly tolerance"):
+        job["check_schedule"](history, 2)

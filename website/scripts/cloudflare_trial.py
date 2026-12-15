@@ -57,6 +57,8 @@ def copy_assets(folder: Path):
     (folder / "assets/_headers").write_text(
         "/*\n  Referrer-Policy: no-referrer\n  X-Content-Type-Options: nosniff\n"
         "  Cross-Origin-Resource-Policy: same-origin\n  Cache-Control: no-store\n"
+        "  X-Robots-Tag: noindex, nofollow\n"
+        "  Permissions-Policy: camera=(), microphone=(), geolocation=()\n"
         "  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; "
         "object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'\n"
     )

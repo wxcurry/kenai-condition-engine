@@ -4,7 +4,7 @@ import {readFile} from "node:fs/promises"
 import test from "node:test"
 
 import {readEvidence,readPilot,scenarios} from "../scripts/fixtures.mjs"
-import {validate,validateEvents,validateLive,validUntil} from "../src/contract.mjs"
+import {validate,validateEvents,validateLive,validateWindows,validUntil} from "../src/contract.mjs"
 import {notices,vacationPeriods} from "../src/pilot.mjs"
 import {knownSelection,passageComparison,readings,savedDifference,savedTime} from "../src/brief.mjs"
 
@@ -248,4 +248,24 @@ test("change notices identify the station, run and source and reject broken scop
   assert.throws(()=>validateEvents([...events,event],current.data))
   assert.throws(()=>validateEvents([{...event,run_id:"419"}],current.data))
   assert.throws(()=>validateEvents([{...event,station_id:null}],current.data))
+})
+
+test("history rejects shifted, duplicated and unsupported date results", async () => {
+  const {data,planning} = await readPilot("winter",read)
+  const original = planning.vacation_example
+  validateWindows(original,data.stations)
+  for (const mutate of [
+    v=>v.windows[0].start="2027-07-12",
+    v=>v.windows[0].end="2027-07-16",
+    v=>v.windows[0]=v.windows[1],
+    v=>v.windows[0].complete_years--,
+    v=>v.windows[0].matched_years++,
+    v=>v.windows[0].qualifying_days_by_year["2022"]=12,
+    v=>v.windows[0].historical_fraction=1,
+    v=>v.request.unavailable.push(v.request.start)
+  ]) {
+    const v = structuredClone(original)
+    mutate(v)
+    assert.throws(()=>validateWindows(v,data.stations))
+  }
 })

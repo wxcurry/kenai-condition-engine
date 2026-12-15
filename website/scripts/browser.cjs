@@ -366,6 +366,9 @@ async function check(page) {
   for (const [i,s] of data.stations.entries()) {
     const card = page.locator("#cards article").nth(i)
     const stage = planning.conditions.stages.find(g=>g.station_id===s.station_id)
+    const stationLink = card.locator("a[href^='#station-']")
+    assert.ok((await stationLink.boundingBox()).height>=44)
+    assert.ok((await stationLink.innerText()).includes(s.river))
     const text = await card.innerText()
     assert.ok(text.includes(s.river) && text.includes(stage.gauge_id))
     if (stage.state==="observed") assert.ok(text.includes(stage.feet+" ft"))
@@ -401,6 +404,8 @@ async function check(page) {
   await page.getByRole("link",{name:"Map",exact:true}).click()
   assert.ok(await page.locator("#facilities").evaluate(node=>node.open))
   assert.equal(await page.locator("#map button").count(),10)
+  assert.ok(await page.locator("#map button").evaluateAll(buttons=>buttons.every(button=>
+    button.getAttribute("aria-label")===button.textContent+". "+button.title)))
   await page.locator("#legend [data-pin=izaak_walton]").press("Enter")
   assert.equal(await page.locator("#water option").count(),3)
   assert.match(await page.locator("#arrivalTitle").innerText(), /Izaak Walton/)
@@ -445,6 +450,11 @@ async function check(page) {
   assert.equal(await page.locator("#waters p").count(), 4)
   assert.equal(await page.locator("#water").inputValue(), "")
   await page.locator("#water").selectOption("area_b")
+  await page.getByText("Report a correction",{exact:true}).click()
+  const reference = await page.locator("#reference").innerText()
+  assert.ok(reference.includes(record.release) && reference.includes("area_b"))
+  assert.doesNotMatch(reference,/Soldotna|14:30|step-free|budget/i)
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   await page.locator("#share").click()
   assert.doesNotMatch(await page.locator("#link input").inputValue(), /origin|access|deadline/)
   await page.locator("#save").click()
@@ -581,6 +591,28 @@ async function checkReference(browser) {
   await page.close()
 }
 
+async function checkPublicationGap(browser) {
+  const page = await testPage(browser,{viewport:{width:390,height:850}})
+  await page.clock.install()
+  await page.route(readings,route=>route.fulfill({status:503}),{times:1})
+  await page.goto(base.href)
+  await page.locator("#retry").waitFor()
+  assert.match(await page.locator("#status").innerText(),/retry in five minutes/)
+  assert.equal(await page.locator("#cards article").count(),0)
+  assert.equal(await page.locator("#rules a:visible").count(),2)
+  await page.evaluate(()=>window.dispatchEvent(new Event("focus")))
+  await page.clock.fastForward(301000)
+  await page.locator("#cards article").first().waitFor()
+  await page.route(readings,route=>route.fulfill({status:503}),{times:1})
+  await page.locator(submit).click()
+  await page.locator("#retry").waitFor()
+  await page.selectOption("[name=origin]","Kenai")
+  await page.clock.fastForward(301000)
+  assert.match(await page.locator("#status").innerText(),/Trip changed/)
+  assert.equal(await page.locator("#cards article").count(),0)
+  await page.close()
+}
+
 async function main() {
   const browser = await chromium.launch({channel:"chrome", args:["--mute-audio"]})
   try {
@@ -589,6 +621,10 @@ async function main() {
       await check(page)
       await page.close()
       console.log("Passed at", width)
+    }
+    if (hosted) {
+      await checkPublicationGap(browser)
+      console.log("Expired publication recovery and edit cancellation passed")
     }
     await checkReference(browser)
     console.log("No-script references, delayed readings and keyboard navigation passed")
