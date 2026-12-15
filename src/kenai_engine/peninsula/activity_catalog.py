@@ -23,6 +23,7 @@ from kenai_engine.peninsula.backup import (
 )
 from kenai_engine.peninsula.evidence import Contract
 from kenai_engine.peninsula.trips import Cents, Clock, Minutes, TripRequest
+from kenai_engine.peninsula.wildlife import seasonal_guide
 from kenai_engine.peninsula_context import ALASKA
 from kenai_engine.utils.time import utc_now
 
@@ -187,7 +188,7 @@ class Travel(Record):
 
 class Closure(Record):
     reason: Literal["closure", "weather", "fishing_order"] = "closure"
-    scope: Literal["places", "entrances", "activities"]
+    scope: Literal["places", "entrances", "activities", "wildlife_hubs"]
     subject_id: Id
     start: date
     end: date
@@ -259,7 +260,14 @@ class Catalog(Contract):
         for leg in self.travel:
             yield "travel", leg.id, "entrances", leg.entrance_id
         for closure in self.closures:
-            yield "closures", closure.id, closure.scope, closure.subject_id
+            if closure.scope == "wildlife_hubs":
+                members = [p for p in self.places if p.hub == closure.subject_id]
+                if not members:
+                    raise ValueError("Unknown wildlife hub")
+                for place in members:
+                    yield "closures", closure.id, "places", place.id
+            else:
+                yield "closures", closure.id, closure.scope, closure.subject_id
         for review in self.reviews:
             yield "reviews", review.id, "windows", review.window_id
             yield "reviews", review.id, "travel", review.outbound_id
@@ -380,6 +388,8 @@ class Catalog(Contract):
             elif a.reservation is not False or a.check_in_minutes != 0:
                 checks.append("Confirm reservation and arrival requirements.")
             scopes = {("places", p.id), ("activities", a.id), ("entrances", e.id)}
+            if a.category == "wildlife":
+                scopes.add(("wildlife_hubs", p.hub))
             restrictions = {
                 c.reason
                 for c in self.closures
@@ -609,11 +619,21 @@ def directory(catalog: Catalog, now: datetime) -> dict:
         raise ValueError("Directory requires research records")
     tables = catalog.tables()
     today = now.astimezone(ALASKA).date()
+    holds = {(c.scope, c.subject_id) for c in catalog.closures if c.start <= today <= c.end}
+    suppressed = {key for kind, key in holds if kind == "wildlife_hubs"}
     items = []
     for activity in catalog.activities:
         if not activity.listed:
             continue
         place = tables["places"][activity.place_id]
+        scopes = {("places", place.id), ("activities", activity.id)}
+        scopes.update(("entrances", e.id) for e in catalog.entrances if e.place_id == place.id)
+        if activity.category == "wildlife":
+            scopes.add(("wildlife_hubs", place.hub))
+        if not holds.isdisjoint(scopes):
+            if activity.category == "wildlife":
+                suppressed.add(place.hub)
+            continue
         source = tables["sources"][activity.source_id]
         place_source = tables["sources"][place.source_id]
         if any(
@@ -676,7 +696,15 @@ def directory(catalog: Catalog, now: datetime) -> dict:
                 "review_by": source.next_review.isoformat() if detail else None,
             }
         )
-    return {"schema_version": "1.0.0", "items": sorted(items, key=lambda i: (i["hub"], i["name"]))}
+    if not any(item["id"] == "refuge_exhibits" and item["detail"] for item in items):
+        suppressed.add("soldotna")
+    return {
+        "schema_version": "1.0.0",
+        "items": sorted(items, key=lambda i: (i["hub"], i["name"])),
+        "wildlife": seasonal_guide(today, suppressed)
+        if any(a.category == "wildlife" for a in catalog.activities)
+        else [],
+    }
 
 
 def live_directory(now: datetime) -> dict:

@@ -223,14 +223,14 @@ dialog::backdrop{background:#21120988}
 #explore .fields{grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr));gap:12px}
 #activity-count{display:inline-block;margin:18px 12px 14px 0;font-weight:600}
 #activity-reset{background:transparent;color:var(--red);padding:0;text-decoration:underline;margin:0}
-#activity-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px}
-#activity-results article{display:flex;flex-direction:column;align-items:flex-start;padding:18px;background:#f7f3ee;border:0;overflow-wrap:anywhere}
-#activity-results h3{font-size:24px;line-height:1.15}
-#activity-results p{margin:6px 0 12px}
-#activity-results b,#activity-results time{font-size:14px;color:#405850}
-#activity-results small{background:#f5e3d9;padding:4px 9px;border-radius:18px;font-size:11px}
-#activity-results .Verified{color:#115543;background:#deeee5}
-#activity-results a{margin-top:auto;padding-top:10px}
+:is(#activity-results,#wildCards){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px}
+:is(#activity-results,#wildCards) article{display:flex;flex-direction:column;align-items:flex-start;padding:18px;background:#f7f3ee;border:0;overflow-wrap:anywhere}
+:is(#activity-results,#wildCards) h3{font-size:24px;line-height:1.15}
+:is(#activity-results,#wildCards) p{margin:6px 0 12px}
+:is(#activity-results,#wildCards) b,:is(#activity-results,#wildCards) time{font-size:14px;color:#405850}
+:is(#activity-results,#wildCards) small{background:#f5e3d9;padding:4px 9px;border-radius:18px;font-size:11px}
+:is(#activity-results,#wildCards) .Verified{color:#115543;background:#deeee5}
+:is(#activity-results,#wildCards) a{margin-top:auto;padding-top:10px}
 
 :is(#seward,#bay,#dayPlan) input[type=checkbox]{width:22px;height:22px;flex:none}
 :is(#seward,#bay,#dayPlan) button{min-height:46px;height:auto;padding:10px 14px;margin:10px 6px 0 0}
@@ -244,3 +244,8 @@ dialog::backdrop{background:#21120988}
 #dayPlan .shore,#dayPlan .dayResult article{background:var(--cream);border-radius:10px;padding:14px;margin-top:14px}
 #dayPlan select{max-width:100%}
 #dayPlan .choices legend{overflow-wrap:anywhere;max-width:100%}
+
+#wildlife .fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+#wildlife summary{padding:12px 0}
+#wildlife a{display:inline-block;padding:10px 0}
+#wildListings{padding:10px 16px;height:auto;min-height:46px;margin:0 0 12px}

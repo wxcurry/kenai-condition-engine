@@ -294,5 +294,15 @@ export async function readDirectory() {
     check(item.level === "Listed" && item.detail === null ||
       item.level === "Verified" && typeof item.detail === "string" && item.checked && item.review_by)
   }
-  return result.items
+  const guide = result.wildlife ?? []
+  check(Array.isArray(guide))
+  for (const card of guide) {
+    check(["title","area","topic","description","publisher","checked","review_by"]
+      .every(key=>typeof card[key]==="string" && card[key]))
+    const url = new URL(card.source)
+    check(url.protocol==="https:" && ["www.nps.gov","www.adfg.alaska.gov","www.fws.gov"].includes(url.host)
+      && !url.username && !url.password && Array.isArray(card.seasons) && card.seasons.length>0 &&
+      card.seasons.every(s=>["Spring","Summer","Fall","Winter"].includes(s)))
+  }
+  return {items:result.items,guide}
 }

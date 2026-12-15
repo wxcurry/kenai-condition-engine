@@ -90,6 +90,10 @@ For M11 record outing duration, route family, observer effort, visibility, date 
 
 Do not accept precise den, nest or sensitive animal locations. Delay and aggregate reports, consult resource managers, allow suppression by area and provide official viewing guidance. Avoid directing crowds to active encounters. On a manager closure remove the recommendation even if reports are frequent.
 
+P34 uses reviewed editorial cards only. A dated catalog closure with scope `wildlife_hubs` targets an existing hub ID. It removes wildlife listings for that hub and overlapping regional cards through the final Alaska day. Use one record per affected hub. Venue and entrance closures also withhold affected listings. Rebuild, verify and redeploy the private catalog for new notices. This is not a live closure feed.
+
+Manager consultation, observation coverage and baseline validation remain open before any encounter modeling.
+
 ## T4 · Shared coastal card
 
 Display port, activity, date and local time first. Put notices and operator confirmation next, followed by relevant route segments or station events, their source and age, comfort or observation limitations, travel time, alternatives and save action. Show a simple sentence explaining what a missing field changes. Distinguish “operator confirmed,” “user-entered reservation,” “published schedule” and “unknown.” Never turn a booking link into an availability claim.

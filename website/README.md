@@ -168,6 +168,12 @@ and download include the private entries. Delete downloads separately.
 Enable the offline reader before disconnecting to view or delete copies.
 
 **Explore** searches the [Peninsula activity directory](../docs/design/peninsula-website/10-itineraries.md#directory-levels).
+The Wildlife tile and `#wildlife` open a seasonal guide with agency sources.
+Review the copy and links in `peninsula/wildlife.py` before its review deadline.
+Expired cards disappear at Alaska midnight. For manager holds follow
+[T3](../docs/design/peninsula-website/09-coast.md#t3--wildlife-and-seasonal-discovery)
+and rebuild the private deployment. Do not enter encounter locations.
+
 The catalog is independent of fishing readings. Verified covers the displayed
 source detail. A recommendation requires a successful private trip check.
 Open `#explore/Homer` for a town view. Filter by indoor setting or Event
