@@ -53,3 +53,15 @@ For station forecasts retain the experimental governance screen as a proposed mi
 For crowds, comfort and activity models agree on maximum consequential error rates with site managers, operators or users in advance. Validate each independently. A model that improves averages while increasing missed hard constraints stays off. Always retain a one-step fallback to supported facts.
 
 Public accuracy pages show issue date, forecast curve, eventual observation, lead, sample size, baseline, exclusions, missing labels, revision history, metric definitions and largest misses. Provide seasonal and station filters and accessible tables. Include an example explaining how a wide interval affects a real choice. A visitor must be able to find a failed prediction as easily as a successful one. Suppress private low-volume breakdowns. Review each season's results before enabling the next.
+
+### Private M03 persistence review
+
+Run `python -m kenai_engine.peninsula.scorecard ISSUE ISSUE ...` with complete
+verified archive directories from one mode. Supply all captures, including
+corrections. The last issue of each Alaska day before the final day is the
+origin. Repeated copies count once. Distinct simultaneous issues are ambiguous.
+Each station/run/target year reports matched one-day mean absolute error and
+signed bias (prediction minus observation, fish/day), exclusions and individual
+cases. No matches yield null metrics. Days without an eligible forecast add no
+target. The last issue is label evidence only. This is a private diagnostic
+without uncertainty intervals or publication eligibility.

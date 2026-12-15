@@ -181,6 +181,13 @@ def reconcile(origin: Path, followups: list[Path]) -> dict:
         ((*_read(path), path.name) for path in set(followups)),
         key=lambda pair: (pair[0].issued_at, pair[2]),
     )
+    return reconcile_verified(origin.name, forecast, history)
+
+
+def reconcile_verified(
+    origin_id: str, forecast: Evidence, history: list[tuple[Evidence, FrozenInput, str]]
+) -> dict:
+    """Evaluate verified, chronologically ordered inputs without repeating file reads."""
     for evidence, _, _ in history:
         if evidence.mode != forecast.mode or evidence.issued_at <= forecast.issued_at:
             raise ValueError("Expected later releases in the same mode")
@@ -226,4 +233,4 @@ def reconcile(origin: Path, followups: list[Path]) -> dict:
         results.append(
             {**target, "labels": labels, "gaps": gaps, "state": state, "absolute_error": error}
         )
-    return {"origin": origin.name, "mode": forecast.mode, "results": results}
+    return {"origin": origin_id, "mode": forecast.mode, "results": results}
