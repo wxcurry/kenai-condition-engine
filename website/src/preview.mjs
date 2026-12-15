@@ -1,3 +1,4 @@
+import {setPier} from "./today.mjs"
 import {backupLines,checkBackup,checkFishing,renderBackup,renderOuting} from "./backup.mjs"
 import {outlook,markNav} from "./scout.mjs"
 import {readLive,validUntil} from "./contract.mjs"
@@ -52,6 +53,7 @@ function render(record) {
   record.routes = routeEstimates(trip,{...data,expires_at:record.expires})
   record.comparison = compareRoutes(trip,record.routes)
   renderPilot(record)
+  setPier(record.planning.conditions.lower_kenai_pier,validUntil(record))
   const picker = find("#place")
   const selection = history.state?.selection
   if (selection && !knownSelection(selection,data)) throw Error("Unknown saved water")
@@ -83,7 +85,7 @@ function render(record) {
     water.onchange()
   }
 
-  find("#today").after(find("#releaseStatus"))
+  find("#dayPlan").after(find("#releaseStatus"))
   status.textContent = "Engine checked " + savedTime(data.issued_at) + " · Alaska date " + data.alaska_date
   find("#update").disabled = false
   find("#summary").replaceChildren(...describeTrip(trip, data).map(line => element("p", line)))
@@ -117,6 +119,7 @@ function clear(message) {
   find("#reopened").hidden = true
   find("#retry").hidden = true
   active = null
+  setPier(null,0)
   find("#urgent").hidden = true
   find("#alerts").hidden = true
   find("#alerts").replaceChildren()
@@ -473,7 +476,11 @@ form.addEventListener("input", event => {
 form.addEventListener("submit", async event => {
   event.preventDefault()
   let target = find("#focus").value
-  if (!["itinerary","seward","bay"].includes(target) && !await compare()) return
+  if (target==="dayPlan") {
+    const mode = find("#dayPlan [data-key=mode]")
+    if (!mode.closest("fieldset").disabled) { mode.value = "My trip was canceled"; mode.onchange() }
+  }
+  if (!["itinerary","seward","bay","dayPlan"].includes(target) && !await compare()) return
   markNav("#fish")
   if (target==="fish" && active.routes.length) target = "estimate"
   const section = find(target === "fish" ? "#heading" : "#" + target)
@@ -532,6 +539,7 @@ document.addEventListener("click", event => {
   if (anchor.hash.startsWith("#explore/")) return
   event.preventDefault()
   const target = anchor.hash
+  if (target==="#today") find("#dayPlan").open = true
   const nav = ["#today","#fish","#explore","#plan","#saved"]
   markNav(nav.includes(target) ? target : "#fish")
   history.replaceState(history.state, "", target)

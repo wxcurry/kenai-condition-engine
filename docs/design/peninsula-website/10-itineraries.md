@@ -381,4 +381,23 @@ A traveler can start with just current town, time remaining, next fixed commitme
 - If none fit, give the reason, the closest verified service desk or contact and one controllable constraint. Never arrange transport, book or cancel on someone's behalf without a separately approved transaction flow.
 - Preserve the original itinerary, a before-and-after summary, pending refund reminders and a manual undo. Rebuild the printable plan and retire superseded reminders.
 
+### Private P33 coverage
+
+The Today worksheet evaluates one gap for one party at a time. The next
+commitment includes any check-in allowance. Later bookings remain untouched.
+The traveler identifies the cancellation and dependent transfers. Weather
+alone never cancels an item. Exclude the affected venue and require indoor
+alternatives for a weather disruption, plus explicit confirmation that both
+travel legs and the activity are independent. Directory details alone cannot
+establish a fit. Compare verified opening windows, full visit duration, maximum
+travel times, cost, access and party confirmations. Reject expired evidence
+through the return date. Rank distinct places by preferred activity, return
+cushion and extra cost. Potential refunds never increase available funds.
+
+This tab holds the original and printable revisions. Undo discards the revision.
+Imported calendar alerts need manual removal. No automatic provider updates,
+nearest-desk routing or linked split-party plans are available. Use separate
+checks per party. Shore references follow [T2](09-coast.md#t2--tide-dependent-outings).
+Site-specific windows require independently reviewed applicability and access.
+
 **Proof cases** — Rain and no car, an unconfirmed pickup, a canceled last departure, inaccessible transfer, delayed ship, no budget left, family climbing restrictions, a seasonal venue ending yesterday, party splitting into two groups and a trip crossing midnight. Treat unsupported split-party logistics as separate linked drafts until each has its own verified return.

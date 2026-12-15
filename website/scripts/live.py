@@ -41,6 +41,8 @@ ASSETS = {
             "seward.mjs",
             "transfer-fields.mjs",
             "bay.mjs",
+            "today.mjs",
+            "day-plan.mjs",
             "economics.mjs",
             "trip.mjs",
             "backup.mjs",

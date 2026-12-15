@@ -35,6 +35,17 @@ Run the same muted browser suite with the exact HTTPS URL as its argument
 and supply the pilot password from a credential manager on standard input.
 Never include it in a URL, command argument, file in the repository or log.
 
+## P33 · Today and cancellations
+
+Open `#today`, choose Resident, Visitor or My trip was canceled, then lock the
+gap before the next commitment. Add local directory ideas and verify each
+visit and its return independently. The comparison uses Alaska time. Recheck
+after edits or a clock change. Print a revision or undo to recover the original
+inputs. Nothing is submitted, booked, canceled or added to a calendar.
+
+The Kenai City Pier tide reference uses the existing verified readings only.
+See [cancellation limits](../docs/design/peninsula-website/10-itineraries.md#i3--my-trip-was-canceled).
+
 ## P32 · Homer and bay pickups
 
 Open `#bay` or choose Homer & bay pickups. Enter Alaska dates, both operators,

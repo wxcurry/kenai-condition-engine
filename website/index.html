@@ -84,7 +84,7 @@
           <h2>Trip planner</h2>
           <div class="fields">
             <label>Destination<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#pin"/></svg><select name="destination"><option value="both">Kenai Peninsula</option><option value="40">Kenai River</option><option value="41">Kasilof River</option></select></span></label>
-            <label>Help me choose<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#spark"/></svg><select id="focus"><option value="fish">Help me choose</option><option value="estimate">Worth the drive</option><option value="comparison">Compare rivers</option><option value="access">Find access</option><option value="vacation">Explore dates</option><option value="charters">Charters &amp; packing</option><option value="bay">Homer &amp; bay pickups</option><option value="seward">Seward train connections</option><option value="itinerary">Charter itinerary</option></select></span></label>
+            <label>Help me choose<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#spark"/></svg><select id="focus"><option value="fish">Help me choose</option><option value="estimate">Worth the drive</option><option value="comparison">Compare rivers</option><option value="access">Find access</option><option value="vacation">Explore dates</option><option value="charters">Charters &amp; packing</option><option value="dayPlan">My trip was canceled</option><option value="bay">Homer &amp; bay pickups</option><option value="seward">Seward train connections</option><option value="itinerary">Charter itinerary</option></select></span></label>
             <details id="dates"><summary>Dates<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#date"/></svg><span id="dateLabel">Select dates</span></span></summary>
               <div><label>Trip date<input name="start" type="date" max="9998-12-31" required></label><label>End date (optional)<input name="end" type="date"></label><button type="button" id="applyDates">Done</button></div>
             </details>
@@ -287,6 +287,29 @@
       <div class="links"><a href="#access">Access</a><a href="#facilities">Map</a><a href="#brief">Trip brief</a><a href="#saved">Saved trips</a></div>
       <h2 id="comparison" tabindex="-1">River comparison</h2>
       <p id="today" tabindex="-1"></p>
+      <details id="dayPlan" hidden>
+        <summary>Plan today · My trip was canceled</summary>
+        <p>Check the gap before your next fixed commitment. Use Alaska dates and times. Entries stay in this tab. Leave out personal details and booking codes.</p>
+        <p class="hint"></p>
+        <fieldset><legend>Original plan</legend></fieldset>
+        <button type="button" class="lock">Lock commitments</button>
+        <div class="revision" hidden>
+          <pre class="before"></pre>
+          <button type="button" class="undo">Undo · restore original</button>
+          <p class="ideas"></p>
+          <label>Nearby activities<select class="candidate"></select></label>
+          <button type="button" class="addIdea">Add to comparison</button>
+          <div class="choices"></div>
+          <button type="button" class="compare">Compare alternatives</button>
+        </div>
+        <div class="dayResult" role="status" tabindex="-1"></div>
+        <div class="shore"></div>
+        <div class="indoorIdea"></div>
+        <a href="#cityChecks">Kenai beach access and closures →</a>
+        <a href="https://www.cityofhomer-ak.gov/parks-trails/bishops-beach-park">Bishop’s Beach rules ↗</a>
+        <a href="#coastal">Port forecasts, station references and beach rules →</a>
+        <a href="#explore">Browse other activities →</a>
+      </details>
       <button id="update" disabled>Refresh readings</button>
       <div id="releaseStatus"><p id="status" role="status" tabindex="-1"></p>
       <button hidden id="retry">Retry readings</button><noscript>Enable JavaScript to check the latest readings. Official checks remain available below.</noscript></div>

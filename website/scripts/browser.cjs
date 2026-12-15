@@ -317,6 +317,48 @@ async function checkRecovery(page) {
   assert.match(await live.locator("pre").textContent(),/DATED FISHING BRIEF/)
 }
 
+async function checkDay(browser) {
+  const page = await testPage(browser,{viewport:{width:320,height:780},timezoneId:"Asia/Tokyo"})
+  page.setDefaultTimeout(9000)
+  await page.goto(base.href+"#today")
+  const panel = page.locator("#dayPlan")
+  const field = key=>panel.locator("[data-key="+key+"]")
+  const date = new Intl.DateTimeFormat("sv-SE",{timeZone:"America/Anchorage"}).format(new Date())
+  const tomorrow = new Date(Date.parse(date)+86400000).toISOString().slice(0,10)
+  await field("mode").selectOption("My trip was canceled")
+  await field("town").selectOption("Homer")
+  await field("transport").selectOption("No car")
+  await field("reason").selectOption("Weather")
+  await field("excluded").selectOption("outside")
+  for (const [key,value] of Object.entries({start:date+"T00:01",end:tomorrow+"T06:00",next:"Fixed pickup",
+      budget:"0",lost:"Canceled tour",dependent:"Boat transfer",sunk:"30",refund:"50"}))
+    await field(key).fill(value)
+  await field("confirmed").check()
+  await panel.locator(".lock").click()
+  assert.ok(await field("next").isDisabled())
+  await panel.locator(".candidate").selectOption({index:1})
+  await panel.locator(".addIdea").click()
+  for (const [key,value] of Object.entries({opens:date+"T00:01",closes:tomorrow+"T05:00",out:"10",visit:"15",back:"20",cost:"0"}))
+    await field(key).fill(value)
+  for (const key of ["service","travel","conditions","noCar"]) await field(key).check()
+  await panel.locator(".compare").click()
+  const result = panel.locator(".dayResult")
+  assert.match(await result.innerText(),/No verified fit/)
+  await field("independent").check()
+  await panel.locator(".compare").click()
+  assert.match(await result.innerText(),/Revised.*Fixed pickup/s)
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  await page.evaluate(()=>{ window.print = ()=>{window.printedDay = document.querySelector("#printout").textContent} })
+  await result.getByRole("button",{name:"Print revised plan"}).click()
+  assert.match(await page.evaluate(()=>window.printedDay),/possible refund.*Revised.*Fixed pickup/s)
+  await field("cost").fill("1")
+  assert.equal(await result.innerText(),"")
+  await panel.locator(".undo").click()
+  assert.equal(await field("next").inputValue(),"Fixed pickup")
+  assert.ok(await field("next").isEditable())
+  await page.close()
+}
+
 async function checkBay(browser) {
   const page = await testPage(browser,{viewport:{width:320,height:780},timezoneId:"Asia/Tokyo"})
   page.setDefaultTimeout(9000)
@@ -954,6 +996,8 @@ async function checkDirectory(browser) {
 async function main() {
   const browser = await chromium.launch({channel:"chrome", args:["--mute-audio"]})
   try {
+    await checkDay(browser)
+    console.log("Today, cancellation, independent backup and undo passed")
     await checkBay(browser)
     console.log("Bay overnight, offline download and cancellation passed")
     await checkSeward(browser)

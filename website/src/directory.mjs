@@ -1,3 +1,4 @@
+import {setCatalog} from "./today.mjs"
 import {readDirectory} from "./contract.mjs"
 import {element} from "./pilot.mjs"
 
@@ -79,6 +80,7 @@ async function load() {
     const next = await readDirectory()
     if (revision !== token) return
     items = next
+    setCatalog(items)
     for (const [select,key] of [[hub,"hub"],[type,"category"]]) {
       const previous = select.value
       select.length = 1
@@ -92,6 +94,7 @@ async function load() {
   } catch {
     if (revision !== token) return
     items = []
+    setCatalog(items)
     results.replaceChildren()
     filters.hidden = more.hidden = reset.hidden = true
     count.textContent = "Activity catalog unavailable. Check your connection and retry."
@@ -118,6 +121,7 @@ window.addEventListener("hashchange",openTown)
 function recheck(event) {
   if (event?.persisted || day !== alaska.format()) {
     items = []
+    setCatalog(items)
     render()
     load()
   }
