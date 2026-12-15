@@ -143,6 +143,16 @@ removed on normal shutdown. No account, remote KV or publisher is used.
 Never upload the staged files. See the [deployment plan](../docs/design/peninsula-website/public-deployment.md)
 for the remaining work before hosted testing.
 
+## Restricted hosting test
+
+`PYTHONPATH=src python website/scripts/cloudflare_preview.py NEW_TEMP_DIRECTORY`
+builds a separate synthetic API check. The directory must not exist. The
+default config targets local Wrangler on port 8788. The builder does not
+start a server or deploy. The test uses no planner photos or real readings.
+The three endpoints and the test page require a private password, even
+locally. See the [restricted test procedure](../docs/design/peninsula-website/public-deployment.md#restricted-cloudflare-test)
+before preparing a hosted package. Keep the full planner on loopback.
+
 ## Verification and pilot review
 
 Run `ruff check .`, `python -m pytest -q` and `node --test` from the repository

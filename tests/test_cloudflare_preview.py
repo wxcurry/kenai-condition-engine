@@ -1,0 +1,124 @@
+"""Check the synthetic hosting package without an account, browser or remote writes."""
+
+import asyncio
+import base64
+import json
+import secrets
+import sys
+from pathlib import Path
+from runpy import run_path
+from types import SimpleNamespace
+from unittest.mock import AsyncMock
+
+import httpx
+import pytest
+
+from kenai_engine.peninsula.archive import digest
+
+
+@pytest.fixture
+def preview(tmp_path, monkeypatch):
+    scripts = Path(__file__).resolve().parents[1] / "website/scripts"
+    monkeypatch.syspath_prepend(str(scripts))
+    build = run_path(str(scripts / "cloudflare_preview.py"))["build"]
+    folder = tmp_path / "test"
+    build(folder)
+    return folder, build
+
+
+def test_preview_separates_assets_and_publication_target(preview, tmp_path):
+    folder, build = preview
+    config = json.loads((folder / "wrangler.jsonc").read_text())
+    assert not config["workers_dev"] and not config["preview_urls"]
+    assert config["assets"] == {
+        "directory": "./assets",
+        "binding": "ASSETS",
+        "run_worker_first": True,
+    }
+    assert {p.name for p in (folder / "assets").iterdir()} == {
+        "index.html",
+        "check.mjs",
+        "contract.mjs",
+        "_headers",
+    }
+    with pytest.raises(FileExistsError):
+        build(folder)
+    remote = tmp_path / "remote"
+    with pytest.raises(ValueError):
+        build(remote, namespace="a" * 32)
+    with pytest.raises(ValueError):
+        build(remote, namespace="a" * 32, subdomain="example.org")
+    build(remote, namespace="a" * 32, subdomain="example")
+    config = json.loads((remote / "wrangler.jsonc").read_text())
+    assert config["workers_dev"] and not config["preview_urls"]
+    assert config["vars"]["TEST_ORIGIN"] == "https://kenai-scout-test.example.workers.dev"
+    assert "PREVIEW_PASSWORD" not in config["vars"]
+    pair = json.loads((remote / "issue.json").read_text())
+    assert pair["deadline"] - pair["issued"] == 86400
+    assert pair["mode"] == "synthetic"
+    assert set(json.loads(pair["readings"])["data"]) == {"alaska_date", "mode", "stations"}
+    assert set(pair["series"]) == {"40", "41"}
+
+
+def test_authentication_precedes_assets_and_kv(preview, monkeypatch):
+    folder, _ = preview
+    config = json.loads((folder / "wrangler.jsonc").read_text())
+    raw = (folder / "issue.json").read_text()
+    pair = json.loads(raw)
+    mock_workers = SimpleNamespace(
+        WorkerEntrypoint=object,
+        Response=lambda body, status, headers: httpx.Response(
+            status, content=body, headers=headers
+        ),
+    )
+    monkeypatch.setitem(sys.modules, "workers", mock_workers)
+    api = run_path(str(folder / "src/api.py"))
+    monkeypatch.setitem(sys.modules, "api", SimpleNamespace(**api))
+    worker = run_path(str(folder / config["main"]))["Default"]()
+    get = AsyncMock(return_value=raw)
+    fetch = AsyncMock(return_value=httpx.Response(200))
+    env = worker.env = SimpleNamespace(
+        **config["vars"], ASSETS=SimpleNamespace(fetch=fetch), RELEASES=SimpleNamespace(get=get)
+    )
+
+    def request(path, auth="", *, origin=env.TEST_ORIGIN, body=None):
+        req = SimpleNamespace(
+            url=origin + path,
+            method="GET" if body is None else "POST",
+            headers={
+                "Origin": origin,
+                "Authorization": auth,
+                "Content-Length": str(len(body or b"")),
+                "Content-Type": "application/json",
+                "X-Kenai-Release": pair["release"],
+            },
+            bytes=AsyncMock(return_value=body),
+        )
+        return asyncio.run(worker.fetch(req))
+
+    assert request("/").status_code == 503
+    env.PREVIEW_PASSWORD = secrets.token_urlsafe(32)
+    auth = "Basic " + base64.b64encode(("scout:" + env.PREVIEW_PASSWORD).encode()).decode()
+    for path in ("/", "/check.mjs", "/contract.mjs", "/api/v1/readings", "/api/v1/vacation"):
+        assert request(path).status_code == 401
+        assert request(path, "Basic invalid").status_code == 401
+    assert request("/", auth, origin="https://example.org").status_code == 403
+    assert request("/issue.json", auth).status_code == 404
+    get.assert_not_awaited()
+    fetch.assert_not_awaited()
+    assert request("/", auth).status_code == 200
+    fetch.assert_awaited_once_with(env.TEST_ORIGIN + "/")
+    readings = request("/api/v1/readings", auth)
+    assert readings.json()["data"]["mode"] == "synthetic"
+    assert request("/api/v1/refresh", auth, body=b"").content == readings.content
+    dates = b'{"start":"2027-07-13","end":"2027-07-15","length_days":3,"minimum_count":100}'
+    result = request("/api/v1/vacation", auth, body=dates).json()
+    assert result["vacation"]["mode"] == "synthetic"
+    assert result["release"] == pair["release"]
+    for invalid in (dict(pair, mode="local_research"), dict(pair, release="0" * 64)):
+        get.return_value = json.dumps(invalid)
+        env.PAIR_SHA256 = digest(get.return_value.encode())
+        assert request("/api/v1/readings", auth).status_code == 503
+    env.TEST_UNTIL = "0"
+    assert request("/", auth).status_code == 503
+    assert request("/api/v1/readings", auth).status_code == 503

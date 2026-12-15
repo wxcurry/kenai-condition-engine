@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kenai Scout · Private hosting test</title>
+<style>
+  * {box-sizing:border-box}
+  body {max-width:34rem;margin:0 auto;padding:1.4rem;color:#20261f;background:#fffdfa;font:1rem/1.5 system-ui,sans-serif}
+  header {display:flex;justify-content:space-between;align-items:center;gap:1rem;border-bottom:1px solid #dfd6c9;padding-bottom:.75rem}
+  header strong,h1 {font:normal 1.7rem Georgia,serif}
+  header span {font-weight:700;color:#9a350e}
+  h1 {font-size:2.1rem;margin-bottom:0}
+  h2 {font-size:1.1rem;margin-top:1.6rem}
+  section {padding:1rem;border-radius:.8rem;background:#f5efe7}
+  section h2 {margin:0 0 .5rem}
+  button {display:block;width:100%;font:inherit;font-weight:650;color:white;background:#943412;border:0;border-radius:.5rem;padding:.8rem;margin-top:1rem;cursor:pointer}
+  button:disabled {opacity:.6}
+  output {display:block;margin:1rem 0;white-space:pre-line}
+</style>
+<header><strong>Kenai Scout</strong><span>Private test</span></header>
+<main>
+  <h1>River comparison</h1>
+  <p>All counts and dates are fictional examples. Do not use them for trip planning.</p>
+  <section>
+    <h2>Sample readings</h2>
+    <output id="readings">Checking the test release…</output>
+    <button id="refresh" disabled>Recheck sample</button>
+  </section>
+  <h2>July 13–15, 2027</h2>
+  <p>How many sample years had at least two days with 100 or more fish passing each counter?</p>
+  <button id="compare" disabled>Compare test dates</button>
+  <output id="result"></output>
+  <small id="status" role="status"></small>
+</main>
+<script type="module" src="/check.mjs"></script>
+</html>

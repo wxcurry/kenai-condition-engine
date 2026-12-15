@@ -29,6 +29,7 @@ def stage(folder: Path, feed: Feed) -> None:
     series = historical_series(data, station_series(data, frozen.receipts, frozen.history or []))
     pair = json.dumps(
         {
+            "mode": data.mode,
             "release": context.release_id,
             "issued": data.issued_at.timestamp(),
             "deadline": feed.deadline(feed.issue).timestamp(),
@@ -53,16 +54,22 @@ def stage(folder: Path, feed: Feed) -> None:
         "  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; "
         "object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'\n"
     )
+    config = runtime(folder, pair)
+    shutil.copyfile(SITE / "cloudflare/entry.py", folder / "src/entry.py")
+    (folder / "wrangler.jsonc").write_text(json.dumps(config))
+
+
+def runtime(folder: Path, pair: bytes) -> dict:
+    """Copy only the pure comparison dependencies into a new Worker package."""
     for module in MODULES:
         dest = folder / "src/kenai_engine" / module
         dest.parent.mkdir(exist_ok=True, parents=True)
         shutil.copyfile(SITE.parent / "src/kenai_engine" / module, dest)
-    shutil.copyfile(SITE / "cloudflare/entry.py", folder / "src/entry.py")
     (folder / "pyproject.toml").write_text(
         '[project]\nname="kenai-scout-trial"\nversion="0.0.1"\n'
         'requires-python=">=3.12"\ndependencies=["pydantic>=2.7"]\n'
     )
-    config = {
+    return {
         "name": "kenai-scout-local",
         "main": "src/entry.py",
         "compatibility_date": "2025-10-01",
@@ -73,7 +80,6 @@ def stage(folder: Path, feed: Feed) -> None:
         "kv_namespaces": [{"binding": "RELEASES", "id": "local"}],
         "vars": {"PAIR_SHA256": digest(pair)},
     }
-    (folder / "wrangler.jsonc").write_text(json.dumps(config))
 
 
 def main():

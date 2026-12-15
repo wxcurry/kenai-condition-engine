@@ -100,11 +100,30 @@ against real usage before committing to free hosting. One valid API call
 uses one KV read. A visible page can recheck every 30 seconds once a
 pinned issue is 15 minutes old. Set a suitable polling interval before hosting.
 
-For a restricted hosted trial, use an authorized test dataset, a private
-origin and a separate namespace. Check edge CPU for cold and warm requests,
-expiry, delayed KV updates and rollback. A future scheduled publisher could
-use GitHub Actions after source and logging review. Keep it independent of
-the Pages workflow. Local research releases stay on loopback.
+## Restricted Cloudflare test
+
+The [test builder](../../../website/scripts/cloudflare_preview.py) generates
+a small, separate browser test for the three operations. It accepts no input
+release. It replays the synthetic summer scenario, exports two sample counts
+and their generated history, and displays the original example dates. The
+24-hour access window starts at build time. This test cannot certify the
+production planner, agency permissions or performance with real payloads.
+
+1. Confirm the free account and a dedicated, empty test KV namespace. Build in
+   a new private temporary directory with the account's workers.dev subdomain.
+   Keep local research, archives, production assets and the Pages workflow out.
+2. Pin the test release and its digest together. Store only the generated
+   `issue.json` as `current` in that namespace with an expiry. Deploy the
+   matching Worker with a unique random `PREVIEW_PASSWORD` secret. The login
+   name is `scout`. Do not put credentials in Git, URLs or command arguments.
+3. Verify anonymous requests cannot retrieve the HTML, scripts or API.
+   [Worker-first routing](https://developers.cloudflare.com/workers/static-assets/routing/worker-script/)
+   applies to every asset. A missing password or expired test denies access.
+   Test credentials over HTTPS only on the exact test host. Measure edge CPU,
+   test mismatched releases and confirm recovery after [KV propagation](https://developers.cloudflare.com/kv/concepts/how-kv-works/).
+4. Remove the test deployment and test data when finished. A scheduled GitHub
+   Actions publisher for the planner follows hosted verification, source
+   permissions and logging review. Never automate uploads of loopback releases.
 
 ## Delivery sequence and acceptance
 

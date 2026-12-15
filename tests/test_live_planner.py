@@ -198,7 +198,15 @@ def test_trial_projects_only_paired_readings_and_read_only_code(tmp_path, captur
     raw = (tmp_path / "issue.json").read_text()
     assert digest(raw.encode()) == config["vars"]["PAIR_SHA256"]
     pair = json.loads(raw)
-    assert set(pair) == {"issued", "deadline", "alaska_date", "series", "readings", "release"}
+    assert set(pair) == {
+        "mode",
+        "issued",
+        "deadline",
+        "alaska_date",
+        "series",
+        "readings",
+        "release",
+    }
     assert pair["readings"].encode() == feed.payload
     assert pair["deadline"] == feed.deadline(feed.issue).timestamp()
 
