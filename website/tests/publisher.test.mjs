@@ -34,6 +34,8 @@ test("publisher confirms only a current, matching and intact value without retur
   await verify(503)
   current = {value,metadata:{...metadata,deadline:0}}
   await verify(503)
+  current = {value,metadata:{sha256}}
+  await verify(503)
   current = {value:null,metadata:null}
   await verify(503)
 })

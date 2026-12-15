@@ -42,7 +42,7 @@ export default {
       const wanted = request.headers.get("If-Match") || ""
       if (!/^"[0-9a-f]{64}"$/.test(wanted)) return reply(400)
       const {value,metadata} = await env.RELEASES.getWithMetadata("current")
-      if (!value || !metadata || metadata.deadline*1000<=Date.now()) return reply(503)
+      if (!value || !Number.isFinite(metadata?.deadline) || metadata.deadline*1000<=Date.now()) return reply(503)
       const actual = await digest(new TextEncoder().encode(value))
       if (metadata.sha256!==actual) return reply(503)
       return reply(wanted==='"'+actual+'"' ? 204 : 412)
