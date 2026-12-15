@@ -1,53 +1,84 @@
 # Phase 0 contract and local operations
 
-From a configured engine checkout, run the following locally.
+## Generate, verify and transfer
+
+Use the engine checkout with its configured Python environment and repository root
+as the working directory. Commands return a local path or a read-only result.
 
 ```sh
-python -m kenai_engine.peninsula fixture summer
-python -m kenai_engine.peninsula fixture outage
-python -m kenai_engine.peninsula fixture winter
+python -m kenai_engine.peninsula handoff
+python -m kenai_engine.peninsula fixture advisory
 python -m kenai_engine.peninsula collect
 python -m kenai_engine.peninsula verify data/reports/peninsula/RELEASE_ID
+python -m kenai_engine.peninsula reconcile ORIGIN LATER [LATER ...]
 ```
 
-Each build prints its release directory. Use that path in place of the example.
-Fixtures have frozen clocks and synthetic receipts. Collection runs current sources
-with a fresh temporary database and private output directories. No Pages changes
-or scheduler edits are required. Archive only the normalized v1 snapshot, producer
-and source hashes, attempt states and exact issue instant. Raw payloads leave with
-the temporary database. This enables projection replay, not original parser replay.
+Replace the release arguments with printed directories. The **handoff** command
+generates and verifies summer, winter, outage and advisory examples from fixed
+inputs. It stages only their web files and evidence/context JSON Schemas in a
+content-addressed directory under `data/reports/peninsula/handoff/`. It checks
+the final bytes and refuses damaged copies. Only this output may go into the
+website checkout. Follow the [website integration checklist](website-handoff.md).
 
-- Keep input.json and shadow.json private. Never serve an archive directory.
-- Only the three synthetic web/v1 pairs can be copied into website fixtures.
-  Verify the release first. Use node --test in the website checkout.
-- A manifest references exactly evidence.json. Verify length and SHA-256 over bytes.
-  Release ID is the canonical private input digest. Schema and policy are independent
-  of Android's existing v1. Hashes detect damaged files, not untrusted publishers.
-- The verifier is read-only. It reconstructs output from the pinned issue time and
-  frozen report using the checked-out implementation. Preserve the associated code
-  revision for restores. Test by copying the entire release directory with its name
-  intact and verifying it in a separate location.
-- Local research includes dated observations only. It cannot authorize fishing,
-  rank rivers, represent all official alerts, infer catches or establish safe access.
-  The website currently rejects local research mode. Do not deploy.
-- A stale or missing observation never becomes a zero. The consumer may show a
-  synthetic expired fixture only with a persistent example label. Any live reader
-  will require full notice handling, source rights, version and expiry enforcement.
-- Existing Android consumption of v1/latest.json and the engine Pages reader stay
-  unchanged. The CLI returns its in-memory report to preserve the precise timestamp.
-  The new archive must stay outside the public artifact.
+**Collect** runs the existing adapters, normalization and report build in an
+isolated temporary database. The local research archive retains the normalized
+report, exact issue clock, producer and config hashes, latest attempt receipts,
+in-season daily count audit and private benchmark. Original payloads leave with
+the temporary database. This permits projection replay, not full parser replay.
+Never serve the archive or copy real research examples into the website.
+
+## Compatibility
+
+| Consumer | Change | Required action |
+|---|---|---|
+| Android and existing Pages v1 | No wire changes. Both counter fetches select the Alaska calendar and matching year | Retain existing URLs and date-only generated_at semantics |
+| Existing pinned synthetic reader | Evidence schema 1.0.0 remains unchanged. New manifests add a context descriptor | Keep existing pins until the companion file is validated. Old pins cannot verify regenerated releases |
+| Context-aware synthetic reader | Context schema 1.0.0 has its own byte hash and length in manifest.context | Require both files and matching release, mode and time interval. Render warnings first |
+| Earlier private releases | Without a context version they retain the original file layout | Use the corresponding producer revision for historical replay. Never retrofit metadata or mix benchmark versions |
+
+The public-facing projection has no approved live distribution path. Both
+payloads carry information-only semantics. The manifest identifies an immutable
+release by its input digest. SHA-256 detects damaged bytes, not an untrusted
+publisher. Pin trusted manifests separately. Changes to producer code or config
+may change IDs even if the comparison is identical.
+
+Context contains dated access references, attempted and successful checks where
+available, scoped matched orders, unresolved notices, weather evidence, observed
+parser coverage and source failures. It deliberately excludes raw payloads,
+internal error logs, private benchmark values and personal records. Source state
+`ok` describes the adapter result. A skipped winter counter can have an empty
+payload and no count audit. Use the series state for actual availability.
+The check at a navigation pin is distinct from conditions on a fishing water.
+
+Expire evidence by the earliest current dependency deadline, Alaska midnight,
+report expiry or known upcoming alert transition. Preserve ambiguous times as
+text for review. Never infer permission, access, safe travel or predictive skill.
+
+## Recovery and audit
+
+- Store private releases only in an access-controlled location outside public
+  artifacts. Keep the directory name, original bytes and matching code revision.
+  Before a restore, copy the entire release to an empty private staging root.
+  Run verify there, compare the original ID and ensure no unexpected files or
+  links exist. Never repair a damaged historical issue with newly downloaded data.
+- Validate synthetic fixtures in a temporary consumer checkout, refresh pins
+  there and compare with the prior known-good evidence. Roll back all files and
+  matching reader pins together on failure. Keep the live workflow unchanged.
+- Direct observation, retention rights, backup provider and scheduling remain
+  independent decisions. No upload, notification or active collector is implied.
 
 ## Private benchmark review
 
-Run `python -m kenai_engine.peninsula reconcile ORIGIN LATER [LATER ...]`
-with complete release directories. Use one issue at a time and include all relevant
-later captures. The verifier rejects links and requires producer hashes for Python
-and configuration. Keep pre-hash experiments separate. Never retrofit provenance.
+One eligible station observation supplies the next complete in-season Alaska
+day's persistence benchmark. Reconcile uses only verified later releases of the
+same mode. Include all relevant subsequent captures. It looks up the exact
+station, run and target date even after the station advances. Older examples
+without audit data can compare only the displayed observation.
 
-Each target uses the last eligible observation for the next Alaska calendar day.
-Match only the exact station, run and target date in later releases of the same mode.
-The result lists contributing release IDs. Equal counts yield one absolute error,
-including zero. Different values mark a revision and missing labels remain unmatched.
-Neither receives an error. An empty list means no eligible targets at issue time.
-This checks projected observations only. A later omission cannot establish withdrawal.
-Keep output private and never use synthetic errors for model selection.
+Repeated equal labels yield a single absolute error, including measured zero.
+Different values mark a revision. A conflicting export, explicit gap or a
+previously observed date disappearing inside a later series requires review.
+No error is awarded for revised, missing or disputed labels. Omission alone
+cannot prove a withdrawal. A total feed outage provides no new evidence.
+No eligible target produces an empty result. Synthetic errors cannot promote a
+model. Keep all benchmark outputs private.

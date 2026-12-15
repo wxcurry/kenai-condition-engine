@@ -2,7 +2,7 @@
 
 import hashlib
 import json
-from datetime import timedelta
+from datetime import date, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import Annotated, Literal
@@ -10,7 +10,9 @@ from typing import Annotated, Literal
 from pydantic import AwareDatetime, Field
 
 from kenai_engine.models import Report
-from kenai_engine.peninsula.evidence import Contract, Evidence, Receipt, in_window, project
+from kenai_engine.peninsula.context import context
+from kenai_engine.peninsula.evidence import SOURCES, Contract, Evidence, Receipt, in_window, project
+from kenai_engine.peninsula_context import ALASKA
 
 POLICY = "peninsula-phase0-v1"
 
@@ -45,6 +47,7 @@ class FrozenInput(Contract):
     policy: Literal["peninsula-phase0-v1"] = POLICY
     receipts: list[Receipt]
     report: dict
+    context_version: Literal["1.0.0"] | None = None
 
 
 def shadow(evidence: Evidence) -> dict:
@@ -78,8 +81,17 @@ def artifacts(frozen: FrozenInput) -> dict[str, bytes]:
     if report.engine_version != frozen.engine_version:
         raise ValueError("Inconsistent engine version")
     report.generated_at = frozen.issued_at
+    if frozen.context_version and not frozen.synthetic:
+        for receipt in frozen.receipts:
+            if receipt.source in SOURCES.values() and receipt.status == "ok":
+                station = next(k for k, v in SOURCES.items() if v == receipt.source)
+                if (
+                    in_window(station, frozen.issued_at.astimezone(ALASKA).date())
+                    and receipt.counts is None
+                ):
+                    raise ValueError("A research count requires an audited export")
     data = project(report, frozen.receipts, synthetic=frozen.synthetic)
-    raw = encode(frozen.model_dump(mode="json"))
+    raw = encode(frozen.model_dump(mode="json", exclude_none=True))
     payload = encode(data.model_dump(mode="json"))
     Evidence.model_validate_json(payload)
     manifest = {
@@ -94,7 +106,19 @@ def artifacts(frozen: FrozenInput) -> dict[str, bytes]:
         "sha256": digest(payload),
         "bytes": len(payload),
     }
+    extra = {}
+    if frozen.context_version:
+        supplement = context(report, data, frozen.receipts, digest(raw))
+        contents = encode(supplement.model_dump(mode="json"))
+        extra["web/v1/context.json"] = contents
+        manifest["context"] = {
+            "file": "context.json",
+            "schema_version": frozen.context_version,
+            "bytes": len(contents),
+            "sha256": digest(contents),
+        }
     return {
+        **extra,
         "input.json": raw,
         "shadow.json": encode(shadow(data)),
         "web/v1/manifest.json": encode(manifest),
@@ -102,13 +126,14 @@ def artifacts(frozen: FrozenInput) -> dict[str, bytes]:
     }
 
 
-def verify(path: Path) -> Evidence:
+def _read(path: Path) -> tuple[Evidence, FrozenInput]:
     if path.is_symlink() or any(item.is_symlink() for item in path.rglob("*")):
         raise ValueError("Linked release files are not allowed")
     raw = (path / "input.json").read_bytes()
     if path.name != digest(raw):
         raise ValueError("Input digest differs from release ID")
-    expected = artifacts(FrozenInput.model_validate_json(raw))
+    frozen = FrozenInput.model_validate_json(raw)
+    expected = artifacts(frozen)
     files = {str(entry.relative_to(path)) for entry in path.rglob("*") if entry.is_file()}
     if files != expected.keys():
         raise ValueError("Missing or unexpected release files")
@@ -116,12 +141,17 @@ def verify(path: Path) -> Evidence:
         item = path / name
         if item.read_bytes() != content:
             raise ValueError(f"Release mismatch in {name}")
-    return Evidence.model_validate_json(expected["web/v1/evidence.json"])
+    return Evidence.model_validate_json(expected["web/v1/evidence.json"]), frozen
+
+
+def verify(path: Path) -> Evidence:
+    return _read(path)[0]
 
 
 def archive(root: Path, report: Report, attempts: list[Receipt], *, synthetic: bool) -> Path:
     frozen = FrozenInput(
         producer=producer_digests(),
+        context_version="1.0.0",
         issued_at=report.generated_at,
         synthetic=synthetic,
         engine_version=report.engine_version,
@@ -148,26 +178,52 @@ def reconcile(origin: Path, followups: list[Path]) -> dict:
     """Compare one frozen issue with subsequent dated observations, never pooled."""
     forecast = verify(origin)
     history = sorted(
-        ((verify(path), path.name) for path in set(followups)),
-        key=lambda pair: (pair[0].issued_at, pair[1]),
+        ((*_read(path), path.name) for path in set(followups)),
+        key=lambda pair: (pair[0].issued_at, pair[2]),
     )
-    for evidence, _ in history:
+    for evidence, _, _ in history:
         if evidence.mode != forecast.mode or evidence.issued_at <= forecast.issued_at:
             raise ValueError("Expected later releases in the same mode")
     results = []
     for target in shadow(forecast)["targets"]:
         labels = []
-        for evidence, release in history:
+        gaps = []
+        target_day = date.fromisoformat(target["target_day"])
+        for evidence, frozen, release in history:
+            source = SOURCES[target["station"]]
+            receipt = next((r for r in frozen.receipts if r.source == source), None)
+            audit = receipt.counts if receipt else None
+            if audit is not None:
+                # A subsequent full export may revise a target that is no longer the latest.
+                if receipt.status != "ok" or audit.station != target["station"]:
+                    continue
+                if audit.state == "conflicting":
+                    gaps.append(release)
+                if audit.state != "checked" or not audit.days:
+                    continue
+                if target_day in audit.days:
+                    count = audit.days[target_day]
+                    if count is None:
+                        gaps.append(release)
+                    else:
+                        labels.append({"release": release, "count": count})
+                elif labels and min(audit.days) <= target_day <= max(audit.days):
+                    gaps.append(release)
+                continue
             for station in evidence.stations:
                 observation = station.observation
                 if (
                     (station.station_id, station.run_id) == (target["station"], target["run"])
                     and observation
-                    and observation.day.isoformat() == target["target_day"]
+                    and observation.day == target_day
                 ):
                     labels.append({"release": release, "count": observation.daily_count})
         values = {label["count"] for label in labels}
         state = "unmatched" if not values else "matched" if len(values) == 1 else "revised"
+        if gaps:
+            state = "needs_review"
         error = abs(values.pop() - target["fish_per_day"]) if state == "matched" else None
-        results.append({**target, "labels": labels, "state": state, "absolute_error": error})
+        results.append(
+            {**target, "labels": labels, "gaps": gaps, "state": state, "absolute_error": error}
+        )
     return {"origin": origin.name, "mode": forecast.mode, "results": results}

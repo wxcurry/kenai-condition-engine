@@ -8,6 +8,7 @@ from typing import Literal
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
 from kenai_engine.models import Report
+from kenai_engine.peninsula.counts import CountAudit, audit_counts
 from kenai_engine.peninsula_context import ALASKA, coverage
 from kenai_engine.public_access import FACILITIES
 from kenai_engine.scoring import FRESHNESS_LIMIT_HOURS
@@ -30,6 +31,7 @@ class Receipt(Contract):
     fetched_at: AwareDatetime
     sha256: str = Field(pattern="^[a-f0-9]{64}$")
     status: Literal["ok", "degraded", "error", "unverified"]
+    counts: CountAudit | None = None
 
 
 def receipts(connection: sqlite3.Connection) -> list[Receipt]:
@@ -44,15 +46,25 @@ def receipts(connection: sqlite3.Connection) -> list[Receipt]:
         ORDER BY s.source
         """
     )
-    return [
-        Receipt(
-            source=name,
-            fetched_at=datetime.fromisoformat(at),
-            sha256=hashlib.sha256(body.encode()).hexdigest(),
-            status=status or "unverified",
+    result = []
+    by_source = {source: station for station, source in SOURCES.items()}
+    for name, at, body, status in rows:
+        fetched = datetime.fromisoformat(at)
+        day = fetched.astimezone(ALASKA).date()
+        station = by_source.get(name)
+        counts = None
+        if station and status == "ok" and in_window(station, day):
+            counts = audit_counts(body, station, day)
+        result.append(
+            Receipt(
+                source=name,
+                fetched_at=fetched,
+                sha256=hashlib.sha256(body.encode()).hexdigest(),
+                status=status or "unverified",
+                counts=counts,
+            )
         )
-        for name, at, body, status in rows
-    ]
+    return result
 
 
 class Observation(Contract):
@@ -139,6 +151,15 @@ def station_evidence(report: Report, station: str, checks: dict[str, Receipt]) -
     if now - receipt.fetched_at >= timedelta(hours=FRESHNESS_LIMIT_HOURS[KENAI]):
         return base.model_copy(update={"state": "stale"})
 
+    audit = receipt.counts
+    if audit is not None:
+        if audit.station != station or audit.state == "malformed":
+            return base.model_copy(update={"state": "unverified"})
+        if audit.state != "checked":
+            return base.model_copy(update={"state": audit.state})
+        if not audit.days or audit.days[max(audit.days)] is None:
+            return base.model_copy(update={"state": "missing"})
+
     trend = "unavailable"
     if station == "40":
         rows = [r for r in report.run_comparisons if (r.station_id, r.run_id) == ("40", "420")]
@@ -176,6 +197,11 @@ def station_evidence(report: Report, station: str, checks: dict[str, Receipt]) -
         return base.model_copy(update={"state": "conflicting"})
     if (today - day).days > 3:
         return base.model_copy(update={"state": "stale"})
+    if audit is not None:
+        if max(audit.days) != day or audit.days[day] != count:
+            return base.model_copy(update={"state": "conflicting"})
+        if any(audit.days.get(day - timedelta(days=i)) is None for i in range(6)):
+            trend = "unavailable"
     observation = Observation(day=day, daily_count=count)
     return base.model_copy(update={"state": "observed", "observation": observation, "trend": trend})
 
@@ -221,6 +247,13 @@ def project(report: Report, attempts: list[Receipt], *, synthetic: bool) -> Evid
         datetime.combine(today + timedelta(days=1), datetime.min.time(), ALASKA),
     ]
     for row in attempts:
+        if row.counts is not None:
+            observed = row.counts.days
+            captured = row.fetched_at.astimezone(ALASKA).date()
+            if SOURCES[row.counts.station] != row.source or any(
+                day > captured or day.year != captured.year for day in observed
+            ):
+                raise ValueError("Count evidence outside its capture scope")
         source = {KASILOF: KENAI, KasilofGaugeAdapter.source_name: "usgs"}.get(
             row.source, row.source
         )
@@ -234,6 +267,22 @@ def project(report: Report, attempts: list[Receipt], *, synthetic: bool) -> Evid
             end = check.checked_at + timedelta(hours=FRESHNESS_LIMIT_HOURS["nws"])
             if end > now:
                 deadlines.append(end)
+    boundaries = [time for alert in report.alerts for time in (alert.effective, alert.expires)]
+    boundaries.extend(
+        time
+        for loc in report.locations
+        if loc.nws_check
+        for notice in loc.nws_check.notices
+        for time in (notice.effective, notice.expires)
+    )
+    for boundary in boundaries:
+        if boundary:
+            try:
+                at = datetime.fromisoformat(boundary)
+            except ValueError:
+                continue  # Preserve ambiguous text for review.
+            if at.tzinfo and at > now:
+                deadlines.append(at)
     return Evidence(
         mode="synthetic" if synthetic else "local_research",
         issued_at=now,

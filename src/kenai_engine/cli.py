@@ -74,20 +74,20 @@ def fetch(settings: Settings) -> None:
     settings.raw_dir.mkdir(parents=True, exist_ok=True)
     with connect(settings.db_path) as connection:
         initialize_database(connection)
+        today = utc_now().astimezone(ALASKA).date()
         adapters = [
             UsgsModernAdapter(settings),
             StageHistoryAdapter(settings),
             UsgsStatisticsAdapter(settings),
             AdfgEmergencyOrdersAdapter(settings),
             RegionalOrdersAdapter(settings),
-            AdfgFishCountsAdapter(settings),
+            AdfgFishCountsAdapter(settings, active_on=today),
             AdfgFishingReportsAdapter(settings),
             NwsAdapter(settings),
             SpotWeatherAdapter(settings, DEFAULT_LOCATIONS),
             NoaaTidesAdapter(settings),
             KasilofGaugeAdapter(settings),
         ]
-        today = utc_now().astimezone(ALASKA).date()
         if today.month in {6, 7, 8}:
             adapters.append(KasilofCountsAdapter(settings, today.year))
         for adapter in adapters:

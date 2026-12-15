@@ -147,7 +147,7 @@ def test_shadow_matches_exact_day_and_excludes_revisions(summer, tmp_path):
     assert reconcile(origin, [second])["results"][1]["absolute_error"] == 9
     revised = reconcile(origin, [first, second])["results"][1]
     assert revised["state"] == "revised" and revised["absolute_error"] is None
-    private = archive(tmp_path, report, checks, synthetic=False)
+    private = archive(tmp_path, report, [], synthetic=False)
     for invalid in (origin, private):
         with pytest.raises(ValueError, match="later releases"):
             reconcile(origin, [invalid])

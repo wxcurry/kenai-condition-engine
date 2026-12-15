@@ -7,14 +7,14 @@ The master plan applies to the Kenai Peninsula website. The separate local repos
 owns ingestion, interpretation, scoring and the web contract. The local worktree is
 `~/.codex/worktrees/peninsula-plan/kenai-condition-engine` on
 `codex/peninsula-phase-0`. The website checkout is
-`~/Documents/GitHub/kenai-peninsula-website` on `codex/phase-0`.
+`~/Documents/GitHub/kenai-peninsula-website`. Refresh its active branch before editing.
 
 | Package | Evidence available | Remaining gate |
 |---|---|---|
 | P00 | Ownership selected, public question review, six products checked, data terms inventoried | Direct interviews, rights clarification and hosting decision before public release |
 | P01 | Frozen report, exact issue clock, content-addressed local receipts, two isolated collections, replay and restore tests | Decide durable off-machine retention and which raw bytes can be retained |
 | P02 | 16 named locations and their water IDs, 10 facilities, separate series, documented first boardwalk | Field verification, next-season booklets, separate Kasilof and personal-use coverage |
-| P03 | Synthetic static consumer and private web projection, strict replay, expiry, mixed-release and corruption tests | No live publication. Require full warning parity and gated rights before accepting live data |
+| P03 | Synthetic static consumer and private web projection, strict replay, expiry, mixed-release and corruption tests | Integrate context, verify warnings in the website and resolve distribution rights before any live release |
 | P04 | Reproduced failed experiments and started a private persistence archive | Winter supplies no active targets. Independent in-season validation and approved scheduling still needed |
 
 ## R01–R03 · Planner and site boundary
@@ -63,10 +63,8 @@ listing does not verify performance, subscriptions or paid functionality.
   and [Kasilof methods](https://www.adfg.alaska.gov/index.cfm?adfg=sonar.site_sonartools&site=5).
   Resolve the 2010 versus 2011 Kasilof sonar transition discrepancy before pooling.
   Missing counts are unknown. A monitoring calendar cannot determine opening dates.
-- High-risk technical gap for live use: v1 uses some UTC calendar checks and some
-  Alaska dates. The projection uses Alaska dates and suppresses future observations.
-  Independently test midnight source activation, parser row losses, conflicting raw
-  revisions, lag and withdrawals before promotion. An OK fetch does not certify coverage.
+- The v1 report retains legacy UTC calendar fields. The projection uses Alaska dates.
+  Monitor actual publication lag, gaps and withdrawals during the next season. An OK fetch does not certify coverage.
   Retain exact receipt timestamps alongside v1's date-only generated field.
 
 ## R06–R07 and R12 · Model evidence
@@ -117,16 +115,18 @@ and each relevant current fishery before drawing a conclusion.
 
 ## Engineering handoff
 
-- The projection requires a matching latest Kenai station/run daily record without
-  parser or review flags. Kasilof still depends on its separate context summary.
-  Test coverage includes the next July monitoring boundary in Alaska, all place and
-  water IDs against v1, and unknown permission across the season change.
-- Use the [private reconciliation command](contract.md#private-benchmark-review)
-  for P04. In-season validation still needs repeated independent observations.
-- Website fixtures pin the generating release. Producer changes can change the ID
-  even when evidence is identical. Refresh complete synthetic pairs together.
-- The website can proceed locally with the [pilot](16-pilot.md) using examples.
-  Add source links, explicit failure states, request restoration and browser tests.
-  Before live use, the engine still owes notice details, source-specific evidence,
-  withdrawal handling and reviewed access and rule coverage. Never infer an all-clear
-  from notice totals or use station counts as trip rankings.
+- The CLI selects the same Alaska day for both river fetches. The private capture
+  audits the scoped export before using a count. Wrong series, damaged rows,
+  inconsistent dates, missing or conflicting counts withhold affected evidence.
+  The baseline retains revisions separately. See [contract](contract.md).
+- The first crosswalk covers 16 locations and 20 named water relationships. Ten
+  entries are navigation facilities. The new companion file carries warning details,
+  point checks, water matches, source status and dated Soldotna access references.
+  It gives no verified access or fishing permission.
+- The website has a synthetic trip planner with a budget, dated comparison and
+  offline reader. The [next website change](website-handoff.md) is to consume
+  verified context and exercise the fourth synthetic example. The existing
+  three evidence files remain compatible after refreshing their manifest pins.
+- External gates remain open for direct interviews, municipal or field review,
+  seasonal rules, permissions, retention, hosting and in-season labels. No
+  publication, permanent storage provider or model promotion is authorized.
