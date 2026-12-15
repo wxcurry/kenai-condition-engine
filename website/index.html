@@ -30,17 +30,36 @@
           <p>Enter same-day Alaska times and your own travel and cost estimates. The planner accounts for clock changes. Include both drives, parking, walking and a delay buffer.</p>
           <div class="fields">
             <label>Departure<input type="time" name="departure"></label>
-            <label>Travel + buffer (min)<input type="number" name="travel" min="0" max="1440"></label>
             <label>Minimum fishing (min)<input type="number" name="minimum" min="1" max="1440"></label>
-            <label>Trip cost ($)<input type="number" name="cost" min="0" max="999999" step="0.01"></label>
             <label>Budget ($)<input type="number" name="budget" min="0" max="999999" step="0.01"></label>
+          </div>
+          <label>Worth the drive<select name="routes"><option value="">Quick estimate</option><option value="separate">Estimate each river separately</option></select></label>
+          <div class="fields" id="quick">
+            <label>Travel + buffer (min)<input type="number" name="travel" min="0" max="1440"></label>
+            <label>Trip cost ($)<input type="number" name="cost" min="0" max="999999" step="0.01"></label>
+          </div>
+          <div id="routes" hidden>
+            <p>Use your own round-trip totals for each river. Add an outbound time for a fishing window. Leave unknowns blank. These estimates stay in your browser.</p>
+            <template id="route">
+              <fieldset>
+                <legend></legend>
+                <div class="fields">
+                  <label>Round trip (min)<input type="number" min="0" max="1440" name="travel"></label>
+                  <label>With delays (min)<input type="number" min="0" max="1440" name="longest"></label>
+                  <label>Outbound (min)<input type="number" min="0" max="1440" name="outbound"></label>
+                  <label>Party cost ($)<input type="number" min="0" max="999999" step="0.01" name="cost"></label>
+                  <label>Upper cost ($)<input type="number" min="0" max="999999" step="0.01" name="upper"></label>
+                  <label>Exclude this route<select name="exclude"><option value="">No exclusion entered</option><option>Road</option><option>Access</option><option>Rules</option><option>Weather</option><option>Cancellation</option></select></label>
+                </div>
+              </fieldset>
+            </template>
           </div>
         </details>
         <div class="planner">
           <h2>Trip planner</h2>
           <div class="fields">
             <label>Destination<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#pin"/></svg><select name="destination"><option value="both">Kenai Peninsula</option><option value="40">Kenai River</option><option value="41">Kasilof River</option></select></span></label>
-            <label>Help me choose<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#spark"/></svg><select id="focus"><option value="fish">Help me choose</option><option value="comparison">Compare rivers</option><option value="access">Find access</option><option value="vacation">Explore dates</option></select></span></label>
+            <label>Help me choose<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#spark"/></svg><select id="focus"><option value="fish">Help me choose</option><option value="estimate">Worth the drive</option><option value="comparison">Compare rivers</option><option value="access">Find access</option><option value="vacation">Explore dates</option></select></span></label>
             <details id="dates"><summary>Dates<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#date"/></svg><span id="dateLabel">Select dates</span></span></summary>
               <div><label>Trip date<input name="start" type="date" max="9998-12-31" required></label><label>End date (optional)<input name="end" type="date"></label><button type="button" id="applyDates">Done</button></div>
             </details>

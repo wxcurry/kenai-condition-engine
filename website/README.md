@@ -50,7 +50,13 @@ time as needed. Only sport bank fishing for sockeye has decision coverage.
   days and fixed bookings. Inspect the matching and complete years for each
   station. Only the comparison dates, excluded days and thresholds go to the
   local engine. Changing the comparison leaves the original itinerary intact.
-- **Trip time and budget** uses your estimates. The shorter of available hours
+- **Worth the drive** uses your estimates. Open the time strip for a quick
+  estimate or choose **Estimate each river separately**. Enter each round trip,
+  optional total with delays, outbound minutes, party cost and optional upper
+  cost. Exclude a route for a known constraint. Only the selected rivers enter
+  the comparison. Blank estimates stay unknown. An estimated window needs
+  outbound time and enough minutes with delays. Blocked options show no window.
+  Route inputs stay in the browser and any private briefs you save. The shorter of available hours
   and the elapsed Alaska time to return limits the outing. Deduct round-trip
   travel and buffer. Overnight, skipped or repeated clock times need another choice.
 - **Bank access** maps facility references to named waters. Review notices,

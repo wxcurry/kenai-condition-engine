@@ -12,7 +12,9 @@ export function describeTrip(trip, data) {
     lines.push("No trip-specific coverage for these dates. The current report covers " + data.alaska_date + ".")
   }
   if (trip.access) lines.push("No confirmed match for your access requirement.")
-  lines.push(...budget(trip))
+  if (trip.routes==="separate") {
+    lines.push("Verify the exact water, fishing rules, weather, roads, access and return route for each option.")
+  } else lines.push(...budget(trip))
   lines.push("Backup plan · If access or rules remain unclear, postpone fishing and recheck another day.")
   return lines
 }
@@ -49,34 +51,101 @@ function alaskaInstant(day, time) {
   return matches.length === 1 ? wall - matches[0] : null
 }
 
-export function budget(trip) {
-  const lines = []
-  if (trip.cost) {
-    lines.push("Estimated cost $" + trip.cost + (trip.budget
-      ? " · Budget $" + trip.budget + (+trip.cost > +trip.budget ? " exceeded" : " within limit")
-      : " · No spending limit entered"))
-  } else if (trip.budget) lines.push("Budget $" + trip.budget + " · Cost unknown")
+function schedule(trip) {
   if (!trip.deadline || !trip.departure) {
-    lines.push(trip.deadline ? "Add departure time. The return deadline cannot be verified." : "Add a return time to check your schedule.")
-  } else if (trip.end && trip.end !== trip.start) {
-    lines.push("Choose one date for a same-day calculation.")
-  } else {
-    const start = alaskaInstant(trip.start,trip.departure)
-    const end = alaskaInstant(trip.start,trip.deadline)
-    if (start === null || end === null) {
-      const field = start === null ? "departure" : "return"
-      lines.push("Choose a different " + field + " time. The Alaska clock change skips or repeats this time.")
-    } else if (end <= start) lines.push("Return must be after departure on the same day.")
-    else if (!trip.travel) lines.push("Add round-trip minutes including a delay buffer.")
-    else {
-      const remaining = Math.min((end-start)/60000, Number(trip.hours)*60) - Number(trip.travel)
-      if (remaining <= 0 || remaining < Number(trip.minimum)) {
-        lines.push("Not enough time. Shorten travel or change your outing.")
-      } else lines.push(remaining + " minutes left after travel and buffer, using your estimates.")
-    }
+    return {prompt:trip.deadline ? "Add departure time. The return deadline cannot be verified." :
+      "Add a return time to check your schedule."}
   }
-  lines.push("Routes and delays are unverified. Arithmetic alone cannot confirm a trip.")
-  return lines
+  if (trip.end && trip.end !== trip.start) return {prompt:"Choose one date for a same-day calculation."}
+  const start = alaskaInstant(trip.start,trip.departure)
+  const end = alaskaInstant(trip.start,trip.deadline)
+  if (start === null || end === null) {
+    const field = start === null ? "departure" : "return"
+    return {prompt:"Choose a different " + field + " time. The Alaska clock change skips or repeats this time."}
+  }
+  if (end <= start) return {block:"Return must be after departure on the same day."}
+  return {start, stop:Math.min(end,start + Number(trip.hours)*3600000)}
+}
+
+const time = new Intl.DateTimeFormat("en-US", {
+  timeZone:"America/Anchorage",hour:"numeric",minute:"2-digit",timeZoneName:"short"
+})
+
+function estimate(trip, suffix) {
+  const field = key => trip[key+suffix] || ""
+  const travel = field("travel")
+  const longest = field("longest") || travel
+  const outbound = field("outbound")
+  const cost = field("cost")
+  const upper = field("upper")
+  const exclude = field("exclude")
+  const blocks = [], checks = [], facts = []
+  if (exclude) blocks.push("Excluded by you · " + exclude)
+  if (cost) {
+    const price = "$" + cost + (upper ? "–$" + upper : "")
+    if (trip.budget && +cost > +trip.budget) blocks.push("Budget $" + trip.budget + " exceeded")
+    else if (trip.budget && +upper > +trip.budget) checks.push("Upper cost exceeds budget. Confirm the total.")
+    facts.push("Estimated cost " + price + (trip.budget
+      ? " · Budget $" + trip.budget + (+(upper || cost) <= +trip.budget ? " within limit" : "")
+      : " · No spending limit entered"))
+  } else if (trip.budget) checks.push("Budget $" + trip.budget + " · Cost unknown")
+  else if (suffix) checks.push("Cost unknown")
+  const {start,stop,prompt,block} = schedule(trip)
+  const minimum = Number(trip.minimum || 1)
+  if (prompt) checks.push(prompt)
+  if (block) blocks.push(block)
+  if (!travel) checks.push("Add round-trip minutes including a delay buffer.")
+  if (suffix && travel) facts.push("Round trip " + travel + (longest!==travel ? "–"+longest : "") +
+    " min" + (outbound ? " · Outbound " + outbound + " min" : ""))
+  let low = null, high = null
+  if (stop != null) {
+    const available = (stop-start)/60000
+    if (travel) {
+      low = Math.max(0,available-Number(longest))
+      high = Math.max(0,available-Number(travel))
+      if (high < minimum) blocks.push("Not enough time. Shorten travel or change your outing.")
+      else {
+        if (low < minimum) checks.push("Delays could leave too little fishing time.")
+        facts.push((low===high ? low : low+"–"+high) + " minutes left after travel and buffer, using your estimates.")
+      }
+    } else if (available < minimum) blocks.push("Not enough time even before travel.")
+  } else if ((!trip.departure || !trip.deadline) && (!trip.end || trip.start===trip.end) &&
+      Number(travel)+minimum > Number(trip.hours)*60) {
+    blocks.push("Not enough time for travel and fishing within your available hours.")
+  }
+  if (outbound && low >= minimum && !blocks.length && trip.activity==="bank") {
+    const arrival = start + Number(outbound)*60000
+    facts.push("Estimated fishing window with delays · " + time.format(arrival) + " to " +
+      time.format(arrival+low*60000))
+  }
+  return {blocks,checks,facts,low,high,start,stop}
+}
+
+export function routeEstimates(trip,data) {
+  if (trip.routes!=="separate") return []
+  return data.stations.filter(s=>trip.destination==="both" || trip.destination===s.station_id).map(s=>{
+    const result = estimate(trip,s.station_id)
+    const {blocks,checks,low,start,stop} = result
+    const supported = trip.activity==="bank"
+    const dated = trip.start===data.alaska_date
+    if (!trip.origin) checks.push("Choose a starting town.")
+    if (!trip.minimum) checks.push("Set a minimum fishing time.")
+    if (!supported) checks.push("Only sockeye fishing from shore is covered.")
+    if (!dated) checks.push("No trip-specific evidence for this date.")
+    else if (!s.observation) checks.push("No current count. Check the monitoring dates.")
+    if (start<Date.parse(data.issued_at) || stop>=Date.parse(data.expires_at))
+      checks.push("The report misses part of this outing. Recheck before travel.")
+    if (trip.access) checks.push("No confirmed match for " + trip.access + ".")
+    if (s.station_id==="41") checks.push("No reviewed Kasilof facility.")
+    const state = blocks.length ? "Blocked" : !supported ? "Unavailable" :
+      !trip.origin || low===null || !dated ? "Planning only" : "Needs verification"
+    return {...result,river:s.river,state}
+  })
+}
+
+export function budget(trip) {
+  const {blocks,checks,facts} = estimate(trip,"")
+  return [...blocks,...checks,...facts,"Routes and delays are unverified. Arithmetic alone cannot confirm a trip."]
 }
 
 export function week(start, stations) {

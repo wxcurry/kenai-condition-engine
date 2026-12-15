@@ -89,8 +89,26 @@ export function renderPilot(record) {
   for (const order of c.unresolved_orders ?? []) {
     if (order.source_url) alerts.append(link("Review ADF&G notice ↗",order.source_url)," ")
   }
-  find("#estimate").replaceChildren(element("b","Trip time and budget"),
+  const estimate = find("#estimate")
+  estimate.replaceChildren(element("b","Worth the drive"),
     paragraph("Use your own time and cost estimates. Check each route and water before leaving."))
+  if (record.cautions.length) {
+    const warning = element("a","Review fishing notices before comparing")
+    warning.href = "#alerts"
+    estimate.append(warning,element("br"))
+  }
+  if (!record.routes.length) {
+    const edit = element("a","Compare time and costs by river")
+    edit.href = "#drive"
+    estimate.append(edit)
+  }
+  for (const route of record.routes) {
+    const card = element("article")
+    card.toggleAttribute("data-blocked",route.blocks.length>0)
+    card.append(element("h3",route.river),element("b",route.state),
+      ...[...route.blocks,...route.facts,...route.checks].map(paragraph))
+    estimate.append(card)
+  }
   const methods = find("#sources")
   methods.replaceChildren(paragraph(p.calendar.methods),paragraph(p.calendar.limitation))
   for (const o of c.reviewed_notices ?? []) methods.append(paragraph("Reviewed regional notice · " + o.title))

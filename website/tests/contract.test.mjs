@@ -1,3 +1,4 @@
+import {routeEstimates} from "../src/trip.mjs"
 import assert from "node:assert/strict"
 import {readFile} from "node:fs/promises"
 import test from "node:test"
@@ -186,4 +187,18 @@ test("fictional costs and times remain confined to the test handoff", async () =
   assert.deepEqual(record.planning.presets[1].options.map(o=>o.usable_minutes),[190,150])
   assert.equal(record.planning.presets[0].options[1].state,"blocked")
   assert.throws(()=>validateLive({...record,schema_version:"1.0.0"},Date.parse(record.data.issued_at)))
+})
+
+test("browser time limits and blockers agree with all engine outing presets",async()=>{
+  const {planning,data} = await readPilot("summer",read)
+  for (const {request,options} of planning.presets) {
+    const trip = {...request,routes:"separate",budget:String(request.budget_cents/100)}
+    for (const row of request.estimates) {
+      trip["travel"+row.station_id] = String(row.travel_minutes)
+      trip["cost"+row.station_id] = String(row.cost_cents/100)
+    }
+    const results = routeEstimates(trip,data)
+    assert.deepEqual(results.map(r=>r.low), options.map(o=>o.usable_minutes))
+    assert.deepEqual(results.map(r=>r.state==="Blocked"),options.map(o=>o.state==="blocked"))
+  }
 })

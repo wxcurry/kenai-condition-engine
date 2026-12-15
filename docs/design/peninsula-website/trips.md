@@ -7,6 +7,13 @@ archives. The website may show an engine preset only when the assumptions match.
 The three Soldotna presets span two, four and eight hours. Only synthetic
 examples include fictional times, costs and buffers. They illustrate the form.
 
+The browser keeps quick estimates separate from per-river estimates. In the
+time strip choose **Estimate each river separately** to use independent time
+and cost ranges, outbound minutes and traveler exclusions. The browser handles
+these inputs locally and compares its arithmetic with engine presets in tests.
+Only the private engine request supports unavailable intervals and subtotals.
+Saved copies retain assumptions for the selected routes. A shared link omits them.
+
 ## Request example
 
 ```json

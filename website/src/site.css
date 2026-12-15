@@ -160,3 +160,10 @@ dialog::backdrop{background:#21120988}
 #bookings label{display:flex;align-items:center;gap:6px;padding:9px 0}
 #bookings input{width:20px;height:20px;margin:0}
 #windowStatus{font-weight:650}
+#drive .fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));margin:12px 0}
+#drive fieldset{margin:12px 0 0;border:1px solid #c8afa3;border-radius:10px;min-width:0;background:#fffaf8}
+#drive legend{font:24px Georgia;padding:0 6px}
+#estimate h3{font-size:23px}
+#estimate article{padding:12px;margin:12px 0}
+#estimate article[data-blocked]{border-color:#822b15;background:#fff5f1}
+#estimate article b{color:#822b15}

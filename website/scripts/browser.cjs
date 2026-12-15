@@ -51,6 +51,46 @@ async function checkWindows(page,record) {
   await page.locator("#vacation > summary").click()
 }
 
+async function checkRoutes(page) {
+  const requests = []
+  page.on("request", request=>requests.push(request.url()+" "+(request.postData() || "")))
+  await page.goto(base.href)
+  await page.locator("#estimate a").click()
+  await page.locator("[name=routes]").selectOption("separate")
+  const field = name=>page.locator("#drive [name="+name+"]")
+  for (const [key,value] of Object.entries({departure:"12:00",deadline:"16:00",budget:"33.33",
+    minimum:"60",travel40:"50",outbound40:"20",longest40:"70",cost40:"26.25",travel41:"110",cost41:"45"}))
+    await field(key).fill(value)
+  await field("exclude41").selectOption("Road")
+  await field("longest40").fill("49")
+  assert.equal(await field("longest40").evaluate(el=>el.checkValidity()),false)
+  await field("longest40").fill("70")
+  await page.locator("[name=origin]").selectOption("Soldotna")
+  await page.locator(submit).click()
+  const cards = page.locator("#estimate article")
+  await cards.nth(1).waitFor()
+  assert.equal(await page.evaluate(()=>document.activeElement.id),"estimate")
+  assert.match(await cards.first().innerText(),/170–190 minutes.*12:20 PM/s)
+  assert.match(await cards.last().innerText(),/Blocked.*Road.*exceeded/s)
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  assert.match(await page.locator("#printout").textContent(),/Kasilof River · Blocked/)
+  await page.locator("#save").click()
+  await page.locator("[name=destination]").selectOption("40")
+  await page.locator(submit).click()
+  await cards.first().waitFor()
+  assert.equal(await cards.count(),1)
+  assert.doesNotMatch(await page.locator("#printout").textContent(),/Excluded by you/)
+  await page.locator("#library summary").click()
+  await page.getByText("Reopen in planner").click()
+  await page.locator("#reopened").waitFor()
+  assert.equal(await field("exclude41").inputValue(),"Road")
+  assert.equal(await cards.count(),2)
+  await page.reload()
+  await cards.nth(1).waitFor()
+  assert.equal(await field("cost40").inputValue(),"26.25")
+  assert.doesNotMatch(requests.join(" "),/26\.25|33\.33|exclude41|Soldotna/)
+}
+
 async function checkReopen(page) {
   const entry = page.locator("#library details").first()
   const original = await entry.locator("pre").textContent()
@@ -354,6 +394,11 @@ async function main() {
       await page.close()
       console.log("Passed at", width)
     }
+    const routes = await browser.newPage({viewport:{width:320,height:750},hasTouch:true,isMobile:true})
+    routes.setDefaultTimeout(5000)
+    await checkRoutes(routes)
+    await routes.close()
+    console.log("Private route comparison and reopen passed")
     const recovery = await browser.newPage({viewport:{width:390,height:850},timezoneId:"Asia/Tokyo"})
     recovery.setDefaultTimeout(4000)
     await checkTripHistory(recovery)

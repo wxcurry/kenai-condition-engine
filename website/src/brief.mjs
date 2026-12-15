@@ -81,7 +81,7 @@ export function savedDifference(row, current) {
   ].join("\n")
 }
 
-export function brief({trip, data, planning, release, checked, expires, cautions, scope, stages, tides}, place, links) {
+export function brief({trip, routes = [], data, planning, release, checked, expires, cautions, scope, stages, tides}, place, links) {
   return [
     "KENAI SCOUT · DATED FISHING BRIEF",
     "Saved snapshot. Recheck conditions, access and fishing rules before leaving.",
@@ -91,6 +91,7 @@ export function brief({trip, data, planning, release, checked, expires, cautions
     "",
     "Destination · " + (data.stations.find(s => s.station_id === trip.destination)?.river ?? "Compare rivers"),
     "Activity · " + ({bank:"Sport bank fishing for sockeye",boat:"Boat fishing",personal:"Personal use"})[trip.activity],
+    ...routes.flatMap(r=>[r.river+" · "+r.state,...r.blocks,...r.facts,...r.checks]),
     ...describeTrip(trip, data),
     ...[["departure","Depart"],["travel","Round-trip minutes with buffer"],["minimum","Minimum fishing minutes"]]
       .filter(([key]) => trip[key]).map(([key,label]) => label + " · " + trip[key]),
