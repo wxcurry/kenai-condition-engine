@@ -15,6 +15,8 @@ The [trip calculator](trips.md), [historical calendar](calendar.md) and [saved-t
 are available locally. [Phase 0 research](phase-0.md) explains the outstanding evidence gates.
 The [website](../../../website/README.md) and Python engine share a repository.
 The trip selector centers destination, dates and activity with an optional starting town.
+The [separate public deployment plan](public-deployment.md) proposes how to
+serve the full planner while preserving the existing Pages report and Android URLs.
 
 The working name describes the project. Brand, domain, hosting, staffing, commercial terms and launch are open decisions. This is a design proposal for a website. Existing app consumers remain supported. The examples below are design fixtures, never current conditions or fishing instructions.
 
