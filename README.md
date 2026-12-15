@@ -2,6 +2,8 @@
 
 `kenai-condition-engine` is a standalone Python backend/data project for building production app-facing Kenai River condition reports. It fetches official source data, stores raw snapshots, normalizes records, scores conditions, persists data in SQLite, and writes versioned JSON reports for app consumption.
 
+See the [Kenai Peninsula Decision Engine website plan](docs/design/peninsula-website/README.md) for the proposed web product, research and migration sequence.
+
 ## What It Does
 
 Each fetch records an NWS active-alert check at each monitored spot pin. Saved reports and

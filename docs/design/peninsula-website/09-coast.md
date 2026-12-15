@@ -1,0 +1,49 @@
+# 09 · Marine comfort, tides and wildlife
+
+## T1 · Marine comfort by excursion
+
+A harbor forecast cannot describe every stretch of a long tour. A passenger wants to know which portions may feel exposed, how long they last and which alternative better fits the party. Keep the captain, operator and official marine authorities responsible for departure and navigation.
+
+### Build the route catalog
+
+| Area | Route families to research | Required confirmation |
+|---|---|---|
+| Seward | Resurrection Bay outings, Kenai Fjords tours and offshore fishing | Actual route variants, exposed segments, turnaround options and vessel class |
+| Homer | Kachemak Bay sightseeing, water taxis and halibut charters | Embarkation point, destination, crossings and forecast zone fit |
+| Cook Inlet | Peninsula charter departures including appropriate Ninilchik and Anchor Point services | Operator departure method, tide dependencies and route uncertainty |
+
+For each operator-approved public route template store service date span, approximate segment order, forecast zones, shelter classification with source, typical duration range, departure variability, vessel category and confirmation contact. Keep commercial fishing coordinates and private routes out of public storage. Use a broad-area view when routes vary.
+
+1. Inventory [NWS Anchorage coastal forecast zones](https://www.weather.gov/marine/afcmz), relevant warnings and [buoy observations](https://www.ndbc.noaa.gov/). Verify coverage, issue cadence, valid intervals, units, station exposure and whether each field is actually available. A distant buoy is a reference only.
+2. Map the earliest and latest time on each segment to all overlapping official periods. Preserve wave height, period, wind direction, speed, gusts, swell components, visibility and uncertainty when provided. Never fill a missing offshore field with airport conditions.
+3. Show the largest relevant reported values and likely exposure duration alongside the full range. Avoid averaging away the most exposed leg. Separate observed sea conditions from forecast conditions and display the current advisory source prominently.
+4. Begin with a descriptive comparison of route length and exposure. Gather voluntary ordinal passenger reports with vessel class and resulting route changes. Measure missing canceled trips and selection bias. Introduce comfort bands only after M09 review.
+5. Allow a preference for shorter or less exposed trips without collecting medical histories. Offer alternate tour questions, operator contacts and a shore-based fallback. Do not diagnose motion sickness, prescribe medication, classify a crossing as safe or infer a cancellation.
+6. If a zone is stale, official warnings are unresolved, a segment is unmatched or the route changed, withhold a combined comfort recommendation. Keep supported segment details, missing reasons and official links.
+
+Test calm harbor with a different offshore forecast, mixed departure windows, canceled or rerouted trip, missing wave period, conflicting forecasts, stale buoy, uncomfortable report and a service with no traceable route.
+
+## T2 · Tide-dependent outings
+
+The same tide event can matter differently to a beach visitor, charter operator and angler. Build a station-event service once, then use reviewed activity-specific interpretation.
+
+- Inventory NOAA station metadata, applicable subordinate corrections, available time range, datum, units and coverage rights through [NOAA CO-OPS](https://api.tidesandcurrents.noaa.gov/api/prod/). Select a station only with reviewed applicability to the location.
+- Fetch high and low events and, where supported, prediction curves extending beyond both ends of the local day. Keep official prediction time, reference frame and observation status. Avoid double-applying local offsets. Represent heights below datum correctly.
+- Combine site opening times, manager guidance, available daylight and the requested activity. Show event times and reason for relevance. A tide height cannot determine whether a beach route is passable or when a person can safely cross.
+- First candidate pages are Homer beachcombing, [Bishop's Beach](https://www.cityofhomer-ak.gov/parks-trails/bishops-beach-park), approved tide-pooling sites, Kachemak Bay and Cook Inlet photography, sunsets, scenic shoreline stops and public wildlife viewing.
+- Obtain site-specific rules on access, collecting, dogs, vehicles, habitat and closures. Provide a manager link and a non-tidal alternative. Never infer legal collection rights from public access.
+- If location-specific evidence is missing, return the named reference station only. Never produce a precise “safe until” time or transfer a Kenai prediction to Homer.
+
+Test changing daylight, midnight events, unavailable stations, different datums, duplicate times, daylight-saving transitions and an official closure during an attractive tide.
+
+## T3 · Wildlife and seasonal discovery
+
+Start with reviewed broad-season descriptions for marine wildlife, birds, salmon viewing and established public observation facilities. Attribute local information to park managers or consenting nonprofits and operators. A seasonal guide has value even without a prediction.
+
+For M11 record outing duration, route family, observer effort, visibility, date bucket, observation or non-detection and sampling method. Exclude accidental duplicates, compare like outings and evaluate whether effort explains apparent patterns. A non-detection is not proof of absence. Separate sightings from the probability of encountering an animal.
+
+Do not accept precise den, nest or sensitive animal locations. Delay and aggregate reports, consult resource managers, allow suppression by area and provide official viewing guidance. Avoid directing crowds to active encounters. On a manager closure remove the recommendation even if reports are frequent.
+
+## T4 · Shared coastal card
+
+Display port, activity, date and local time first. Put notices and operator confirmation next, followed by relevant route segments or station events, their source and age, comfort or observation limitations, travel time, alternatives and save action. Show a simple sentence explaining what a missing field changes. Distinguish “operator confirmed,” “user-entered reservation,” “published schedule” and “unknown.” Never turn a booking link into an availability claim.
