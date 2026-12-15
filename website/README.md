@@ -1,6 +1,6 @@
 # Kenai Peninsula Decision Engine
 
-The standalone browser project for the Kenai Peninsula trip planner. The Phase 1
+The browser planner shares this repository with the Python engine. The Phase 1
 fishing pilot uses only the pinned Phase 0 synthetic records. This is a local
 developer preview. No source data is fetched from external services.
 
@@ -11,22 +11,19 @@ this folder. Open [the local preview](http://127.0.0.1:8766/). No account, insta
 SDK or external feed is required. The fixture includes an intentional zero and two
 observation dates. Use the scenario selector to check winter and failed-source states.
 
-## Project handoff
+## Engine and website
 
-- [Master plan](../../../.codex/worktrees/peninsula-plan/kenai-condition-engine/docs/design/peninsula-website/README.md)
-- [Phase 0 evidence and remaining gates](../../../.codex/worktrees/peninsula-plan/kenai-condition-engine/docs/design/peninsula-website/phase-0.md)
-- [First build specification](../../../.codex/worktrees/peninsula-plan/kenai-condition-engine/docs/design/peninsula-website/16-pilot.md)
+- [Master plan](../docs/design/peninsula-website/README.md)
+- [Phase 0 evidence and remaining gates](../docs/design/peninsula-website/phase-0.md)
+- [First build specification](../docs/design/peninsula-website/16-pilot.md)
+- [Phase 1 integration and rollback](../docs/design/peninsula-website/website-handoff.md)
 
-These local links assume the sibling engine worktree on this Mac. Its branch is
-`codex/peninsula-phase-0`. The portable plan path in the engine repo is
-`docs/design/peninsula-website/`. Keep that as the single master copy.
-
-For each of `summer`, `winter` and `outage`, run
-`python -m kenai_engine.peninsula fixture summer` (substitute the scenario) in the
-engine environment. Verify the printed directory with `python -m kenai_engine.peninsula
-verify RELEASE`. Copy only its synthetic `web/v1/manifest.json` and
-`web/v1/evidence.json` to `fixtures/SCENARIO/`. Run the tests before consuming.
-The digest detects accidental mismatch, it does not establish publisher identity.
+Run engine commands from the [repository root](../README.md). Run the browser
+scripts below from `website/`. The current reader uses three pinned evidence
+pairs. The engine's newer handoff also includes planning, context and an
+advisory scenario. Upgrade the reader and fixtures together following the
+integration guide. Never serve the repository root or copy the private archive
+into this directory.
 
 ## Fishing pilot
 

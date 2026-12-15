@@ -2,12 +2,11 @@
 
 ## Scope and ownership
 
-The master plan applies to the Kenai Peninsula website. The separate local repository
-`kenai-peninsula-website` owns browser presentation. The existing Python repository
-owns ingestion, interpretation, scoring and the web contract. The local worktree is
-`~/.codex/worktrees/peninsula-plan/kenai-condition-engine` on
-`codex/peninsula-phase-1`. The Phase 0 branch preserves the earlier contract. The website checkout is
-`~/Documents/GitHub/kenai-peninsula-website`. Refresh its active branch before editing.
+The [website](../../../website/README.md) owns presentation in `website/`.
+The Python package in `src/kenai_engine/` owns ingestion, interpretation,
+scoring and the web contract. Both are in this repository. Keep the separate
+Android app and existing Pages reader compatible. See the [integration
+guide](website-handoff.md) for the supported transfer of synthetic fixtures.
 
 | Package | Evidence available | Remaining gate |
 |---|---|---|

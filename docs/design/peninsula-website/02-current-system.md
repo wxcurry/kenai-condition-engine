@@ -4,7 +4,7 @@
 
 The reference is the fetched main snapshot `091b367`, including the source changes in `91c610d` and `cfa124c`. This describes code and generated examples, not a check of the live deployment. Refresh the comparison before implementation. Preserve the current Python package, Pydantic contracts, SQLite, static publication and existing consumers for the first proof.
 
-The [architecture standards](../../../.codex/standards/engine-architecture-standards.md) assign the new browser website to kenai-peninsula-website. The engine retains interpretation and existing Pages readers. Kenai Pulse retains Android UI. The website consumes a separate versioned projection.
+The [architecture standards](../../../.codex/standards/engine-architecture-standards.md) assign the browser planner to [website/](../../../website/README.md) in this repository. The engine retains interpretation and existing Pages readers. Kenai Pulse retains Android UI. The website consumes a separate versioned projection.
 
 | Code line | Reusable work | Treatment |
 |---|---|---|

@@ -1,6 +1,15 @@
 # Kenai Condition Engine
 
-`kenai-condition-engine` is a standalone Python backend/data project for building production app-facing Kenai River condition reports. It fetches official source data, stores raw snapshots, normalizes records, scores conditions, persists data in SQLite, and writes versioned JSON reports for app consumption.
+This repository contains the Python [condition engine](src/kenai_engine/), the
+[Kenai Peninsula trip planner](website/README.md) and the existing river dashboard.
+The engine fetches official data, stores snapshots, normalizes observations,
+scores conditions and writes versioned reports. The planner reads pinned synthetic
+examples. The Android app and public dashboard continue to use `data/public/`.
+
+Preview the planner from the repository root with
+`python3 -m http.server 8766 --bind 127.0.0.1 --directory website`.
+Open [the planner](http://127.0.0.1:8766/). Only serve the website directory.
+The repository root can contain private archives and local configuration.
 
 See the [Kenai Peninsula Decision Engine website plan](docs/design/peninsula-website/README.md) for the web product, research and migration sequence.
 Use the [synthetic handoff](docs/design/peninsula-website/website-handoff.md) for website integration and [local operations](docs/design/peninsula-website/contract.md) for the private archive.
@@ -169,6 +178,13 @@ See `docs/design/production_delivery.md`.
 ```bash
 ruff check .
 pytest
+node --test
+```
+
+The Node suite covers the dashboard and planner. Run the following engine commands
+separately when refreshing local reports. They can write generated files.
+
+```bash
 python -m kenai_engine.cli validate
 python -m kenai_engine.cli run-daily
 ```

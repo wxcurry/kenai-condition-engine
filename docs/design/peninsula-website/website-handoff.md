@@ -1,6 +1,6 @@
 # Phase 1 website handoff
 
-## What the separate website can build now
+## What the website can build now
 
 Keep the destination, dates, activity and starting town selector at the center
 of the page. Follow with time, return deadline, travel estimates, cost and
@@ -11,8 +11,8 @@ for sockeye. Show the example label even when a real agency link is available.
 
 ## 1 · Import a verified package
 
-From the engine root on `codex/peninsula-phase-1`, using its configured Python
-environment, create and check a staging copy outside both repositories.
+From the repository root, using the configured Python environment, create
+and check a staging copy outside the checkout.
 
 ```sh
 bundle=$(python -m kenai_engine.peninsula handoff)
@@ -21,13 +21,15 @@ cp -R "$bundle/." "$stage/"
 python -m kenai_engine.peninsula.inspect_handoff "$stage" "$(basename "$bundle")"
 ```
 
-Only the generated handoff goes into website `fixtures/`. Preserve the entire
+Only the generated handoff goes into `website/fixtures/`. Preserve the entire
 staged tree including root files. Review the diff before updating pins. Never
 serve `data/reports`, the engine checkout, raw inputs, private releases or
 benchmarks. Do not substitute a live URL. The [contract](contract.md) explains
 how to replay the engine and how to check a transferred copy independently.
 
 ## 2 · Extend the reader and pinning script
+
+The remaining website paths and Node commands are relative to `website/`.
 
 - Add `advisory` to the scenario allowlist, selector, routing, browser history
   and tests alongside `summer`, `winter` and `outage`.

@@ -22,7 +22,7 @@ generates and verifies summer, winter, outage and advisory examples from fixed
 inputs. It stages their web files, a refresh example, schemas and pilot index in a
 content-addressed directory under `data/reports/peninsula/handoff/`. It checks
 the final bytes and refuses damaged copies. Only this output may go into the
-website checkout. Follow the [website integration checklist](website-handoff.md).
+`website/fixtures/` directory. Follow the [website integration checklist](website-handoff.md).
 
 **Collect** runs the existing adapters, normalization and report build in an
 isolated temporary database. The local research archive retains the normalized
@@ -89,7 +89,7 @@ producer. It cannot supply Phase 1 queries. Do not rewrite older archives.
   Before a restore, copy the entire release to an empty private staging root.
   Run verify there, compare the original ID and ensure no unexpected files or
   links exist. Never repair a damaged historical issue with newly downloaded data.
-- Validate synthetic fixtures in a temporary consumer checkout, refresh pins
+- Validate synthetic fixtures in a temporary copy of `website/`, refresh pins
   there and compare with the prior known-good evidence. Roll back all files and
   matching reader pins together on failure. Keep the live workflow unchanged.
 - Direct observation, retention rights, backup provider and scheduling remain
