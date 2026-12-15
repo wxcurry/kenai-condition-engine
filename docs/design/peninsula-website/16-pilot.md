@@ -61,3 +61,42 @@ A visitor staying in Soldotna opens a link on a phone and asks whether to fish t
 | One permission withdrawn | Affected data unavailable on rebuild, unchanged independent facts | Continued publication of restricted evidence |
 
 The handoff is complete when a maintainer can reproduce the same answer from the frozen evidence, a reviewer can identify the reason for every omission, and a first-time visitor can explain the next action without learning how the engine works.
+
+## P14 · Moderated pilot protocol
+
+Use the [local planner](../../../website/README.md#run-the-planner) in a clean
+browser profile. Obtain consent first. Use fictional itineraries, avoid names
+and precise private locations, and do not collect trip logs. State that this
+is a usability exercise and nobody should travel or fish based on it. Ask
+participants to think aloud. Read only the prompt column before each attempt.
+
+| Journey | Prompt | Observe without hints |
+|---|---|---|
+| Four hours | Leave Soldotna at noon, return by 4 pm. Allow 90 minutes to fish. Kenai travel takes 60–80 minutes and costs $25. Kasilof takes 110 minutes and costs $34. You have $30. What would you do? | Kenai leaves 160–180 minutes. Kasilof exceeds the budget. Neither result verifies fishing permission. Name a check and a fallback. |
+| Hard stop | Move the deadline to 2 pm and exclude the Kenai route for a road problem. | Neither option meets the time constraint. No departure recommendation. |
+| Access | Someone needs a step-free route. Look at the park and then the Russian River confluence. | Distinguish a facility marker from a verified route. Select an exact water and find regional orders. |
+| Winter | Compare both counters and explore a July week next year with one booked day. | Distinguish no observation from zero. Explain the historical denominator, identify gaps and preserve the booking. |
+| Return visit | Save a trip, preview the share link, reopen offline, then reconnect and review it. | Identify omitted private inputs, dated readings, priority notices and any changes. Explain what needs rechecking when releases cannot be paired. |
+| Correction | Find how to report an error and remove the saved trip. | Use the public reference only. Recognize that copying it sends nothing. Remove downloads separately. |
+
+Record each journey as unaided, assisted, incomplete or stopped. Note device,
+input method, issue ID, task, failure and next action without personal details.
+Test touch, keyboard, zoom and a screen reader with participants. Include
+weak connectivity. Use a separate technical rehearsal for controlled outages
+and changes not seen in the field. Never replace the live feed with fixtures.
+Record unavailable scenarios as untested. Apply the [proposed gate](14-delivery.md#verification-and-launch-checklist)
+per critical journey. Count only unaided explanations of both the limitation
+and next action. Automated tests do not count as participants.
+
+### Stop, review and recover
+
+Stop for misleading permission, a blocked option presented as viable, a
+private input in a shared link or stale data presented as current. The pilot
+lead records the affected release and journey. The engine maintainer checks
+the frozen issue and source receipts. The website maintainer checks scope,
+expiry and presentation. Keep the planner unavailable if provenance fails.
+Follow [recovery and audit](contract.md#recovery-and-audit), rerun the
+[verification suite](../../../website/README.md#verification-and-pilot-review)
+and repeat affected journeys with new participants. Before distribution,
+assign actual support coverage, confirm rights and field access, and obtain
+release approval. No reviewer or staffing commitment is assumed.
