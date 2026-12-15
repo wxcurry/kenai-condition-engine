@@ -209,6 +209,20 @@ def test_private_site_requires_auth_and_valid_current_pair(tmp_path, monkeypatch
     assert not (folder / "issue.json").exists()
     assert (folder / "assets/src/images/sockeye.webp").is_file()
     assert (folder / "assets/src/images/outdoors.webp").is_file()
+    from live import ASSETS
+
+    scope = json.loads((folder / "scope.json").read_text())
+    assert set(scope["routes"]) == set(ASSETS) | {"/economics.html"}
+    reduced = tmp_path / "no-economics"
+    build(reduced, "a" * 32, economics=False)
+    reduced_scope = json.loads((reduced / "scope.json").read_text())
+    assert set(scope["routes"]) - set(reduced_scope["routes"]) == {
+        "/economics",
+        "/economics.html",
+        "/src/economics.mjs",
+    }
+    assert not (reduced / "assets/economics.html").exists()
+    assert not (reduced / "assets/src/economics.mjs").exists()
     assert set(config["vars"]) == {"PLANNER_ORIGIN"}
     origin = config["vars"]["PLANNER_ORIGIN"]
     mock_workers = SimpleNamespace(
@@ -301,3 +315,98 @@ def test_private_site_requires_auth_and_valid_current_pair(tmp_path, monkeypatch
     pair.update(release=readings["release"], deadline=now - 1)
     install()
     assert request(route).status_code == 503
+
+
+def test_fishing_profile_has_no_production_binding_or_excluded_routes(tmp_path, monkeypatch):
+    scripts = Path(__file__).resolve().parents[1] / "website/scripts"
+    monkeypatch.syspath_prepend(str(scripts))
+    build = run_path(str(scripts / "cloudflare_site.py"))["build"]
+    folder = tmp_path / "pilot"
+    for profile, namespace, tools in [
+        ("public", None, None),
+        ("fishing", "a" * 32, None),
+        ("fishing", None, True),
+    ]:
+        with pytest.raises(ValueError):
+            build(folder, namespace, profile=profile, economics=tools)
+    assert not folder.exists()
+    build(folder, None, profile="fishing")
+    config = json.loads((folder / "wrangler.jsonc").read_text())
+    manifest = json.loads((folder / "scope.json").read_text())
+    assert not config["workers_dev"] and not config["preview_urls"]
+    assert config["assets"]["run_worker_first"]
+    assert config["kv_namespaces"] == [{"binding": "RELEASES", "id": "local"}]
+    assert manifest["apis"] == ["/api/v1/readings", "/api/v1/refresh"]
+    assert manifest["origin"] == "http://127.0.0.1:18796"
+    for path, sha in manifest["hashes"].items():
+        assert digest((folder / path).read_bytes()) == sha
+    assert {
+        str(f.relative_to(folder / "assets")) for f in (folder / "assets").rglob("*") if f.is_file()
+    } == {
+        "_headers",
+        "index.html",
+        "src/site.css",
+        "src/images/sockeye.webp",
+        "src/contract.mjs",
+        "src/pilot.mjs",
+        "src/brief.mjs",
+        "src/trip.mjs",
+        "src/fishing.mjs",
+    }
+    monkeypatch.setitem(
+        sys.modules,
+        "workers",
+        SimpleNamespace(
+            WorkerEntrypoint=object,
+            Response=lambda body, status, headers: httpx.Response(
+                status, content=body, headers=headers
+            ),
+        ),
+    )
+    api = run_path(str(folder / "src/api.py"))
+    assert api["DIRECTORY"] == {}
+    monkeypatch.setitem(sys.modules, "api", SimpleNamespace(**api))
+    worker = run_path(str(folder / config["main"]))["Default"]()
+    token = secrets.token_urlsafe(32)
+    fetch = AsyncMock(return_value=httpx.Response(200))
+    get = AsyncMock()
+    worker.env = SimpleNamespace(
+        **config["vars"],
+        PREVIEW_PASSWORD=token,
+        ASSETS=SimpleNamespace(fetch=fetch),
+        RELEASES=SimpleNamespace(getWithMetadata=get),
+    )
+    headers = {}
+
+    def request(path, method="GET"):
+        return asyncio.run(
+            worker.fetch(
+                SimpleNamespace(url=manifest["origin"] + path, headers=headers, method=method)
+            )
+        )
+
+    assert request("/").status_code == 401
+    headers["Authorization"] = "Basic " + base64.b64encode(("scout:" + token).encode()).decode()
+    for path in [
+        "/economics",
+        "/economics.html",
+        "/offline.js",
+        "/scope.json",
+        "/src/library.mjs",
+        "/src/directory.mjs",
+        "/api/v1/activities",
+        "/api/v1/vacation",
+        "/api/v1/backup",
+        "/api/v1/fishing",
+        "/src/../economics",
+        "/%65conomics",
+        "//economics",
+    ]:
+        for method in ["GET", "POST"]:
+            assert request(path, method).status_code == 404
+    fetch.assert_not_awaited()
+    get.assert_not_awaited()
+    for path in manifest["routes"]:
+        assert request(path).status_code == 200
+    assert request("/?profile=private").status_code == 200
+    fetch.assert_awaited_with(manifest["origin"] + "/")

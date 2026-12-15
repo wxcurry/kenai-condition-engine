@@ -54,12 +54,16 @@ class Default(WorkerEntrypoint):
                 },
             )
         if site:
+            if url.path in api.SITE_ROUTES:
+                if request.method != "GET":
+                    return reply(405)
+                return await self.env.ASSETS.fetch(origin + url.path)
+            if url.path not in api.SITE_APIS:
+                return reply(404)
             if request.method == "GET" and url.path == "/api/v1/activities":
                 now = time()
                 current = max((t for t in api.DIRECTORY if t <= now), default=None)
                 return reply(503) if current is None else reply(200, api.DIRECTORY[current])
-            if request.method == "GET" and not url.path.startswith("/api/"):
-                return await self.env.ASSETS.fetch(origin + url.path)
             return await serve_api(request, self.env, origin, "public")
         if request.method == "GET" and url.path in (
             "/",

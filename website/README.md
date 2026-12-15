@@ -91,6 +91,23 @@ The old static server cannot supply readings. Keep the listener on loopback.
   serves only listed assets and versioned projections. It leaves Pages and Android
   output untouched. See the [local contract](../docs/design/peninsula-website/contract.md).
 
+## Fishing-only rehearsal
+
+Use a current local release directory collected with the engine's approved
+`public.ALLOWED` providers. Run from the root with the existing Playwright
+environment, Chrome and Wrangler available. Choose a new receipt filename.
+
+```sh
+PYTHONPATH=src python website/scripts/rehearse_fishing.py --release "$RELEASE" --receipt data/reports/fishing-scope.json
+```
+
+The runner verifies replay, seeds disposable local storage, starts the restricted
+Worker on 127.0.0.1 port 18796 and tests the [fishing scope](../docs/design/peninsula-website/public-deployment.md#pl03--build-scope)
+in muted Chromium. It checks old saves, direct requests, the four-hour budget
+scenario, refresh, invalid digest and connection loss. It removes temporary
+storage after the run. The receipt records the issue and build without login
+material. Keep it out of the website and source control.
+
 ## Fishing pilot
 
 Start with the destination, dates and activity selector. The default date is

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Kenai Scout · Fishing from Soldotna</title>
+<link rel="stylesheet" href="./src/site.css">
+<header>
+  <div class="hero">
+    <div class="top"><span></span><span class="feed">Private pilot</span></div>
+    <h1>Kenai Scout</h1><div class="motto">Explore with confidence</div>
+    <div class="intro"><h2>Fishing from<br>Soldotna</h2>
+      <p>Compare the Kenai and Kasilof rivers before you leave.</p>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <h2>Sockeye from shore</h2>
+  <aside>Passage counts don’t predict your catch. Check the exact water, access, weather,
+    <a href="https://www.adfg.alaska.gov/index.cfm?adfg=fishregulations.sport">sport regulations</a>
+    and <a href="https://www.adfg.alaska.gov/sf/EONR/index.cfm?adfg=region.r2">emergency orders</a>
+    before leaving. If you can’t confirm them, postpone the trip.</aside>
+  <noscript>Enable JavaScript to compare readings. Official links remain available.</noscript>
+  <p id="status" role="status"></p>
+  <button id="refresh" hidden>Refresh readings</button>
+  <div id="alerts" role="alert"></div>
+  <div id="paired" hidden></div>
+  <div id="cards"></div>
+  <section id="estimate" hidden>
+    <h2>Can I get back on time?</h2>
+    <p>Use today’s Alaska times and your own driving estimates, including delays. Entries stay on this page.</p>
+    <form>
+      <div class="fields">
+        <label>Leave Soldotna<input required type="time" name="departure"></label>
+        <label>Return by<input required type="time" name="deadline"></label>
+        <label>Minimum fishing minutes<input required type="number" min="1" max="1440" name="minimum"></label>
+        <label>Budget ($)<input type="number" min="0" step="0.01" name="budget"></label>
+      </div>
+      <div id="routes"></div>
+      <button>Compare my estimates</button>
+    </form>
+    <div id="results" role="status"></div>
+  </section>
+</main>
+<script type="module" src="./src/fishing.mjs"></script>
+</html>
