@@ -36,10 +36,46 @@ outside sport bank fishing show reference information only. The engine owns all
 station states and trends. Travel time, accessibility, permission and current
 conditions remain unverified. There is no reservation service.
 
-The URL carries the example, destination, dates, hours and activity. Starting town,
-return deadline and access needs stay in browser history state for Back and reload.
-Opening the URL in a new tab omits these fields. Use example inputs only.
-Offline briefs, route maps, live data and verified access remain future work.
+The seven-day table starts at the requested date and never fills gaps. Open
+`#station-40` or `#station-41` for station details. The directory maps locations
+to named waters, without claiming a route or an entrance. Worth the drive uses
+entered estimates only. It caps a same-day outing at the shorter of available
+hours and the departure-to-return interval, then subtracts travel and buffer.
+These are wall-clock estimates. Avoid overnight and clock-change trips.
+
+The URL and link preview carry the example, destination, dates, hours and activity.
+Other form values stay in browser history for Back and reload. Local saves and
+downloads include private inputs in plain text. Use synthetic inputs only.
+Delete saved trips on shared devices and remove downloaded files separately.
+
+## Offline and recovery
+
+Save on device writes one dated snapshot per action. Enable offline reader on
+localhost to install the optional worker under the site path. It handles only
+failed navigations to the planner root and index.html, serving a self-contained
+reader for local copies. It never caches feeds or serves a fallback comparison.
+A downloaded text brief works independently of browser storage. Clearing site
+data removes the reader and saved trips. Neither method verifies current rules.
+
+Check for changes revalidates the selected pair. Saved copies show differences
+against the open station readings. Different scenarios are examples, not an
+incident history. On corrupt input, keep the old brief and withhold the comparison.
+Restore the last verified fixture pairs and matching pins together, rerun checks
+and reload. Record the release reference for corrections without trip inputs.
+
+## Moderated pilot checklist
+
+- Ask a visitor to compare a fixed four-hour Soldotna outing. Have them explain
+  why neither counter establishes catch odds or permission and identify the dates.
+- Try a short deadline, a step-free requirement and two waters at one entrance.
+  Confirm the visitor can identify missing checks and find the official sources.
+- Switch to winter and outage. Distinguish unavailable counts from the summer zero.
+- Save, enable offline reading, disconnect and reopen. Reconnect and compare a
+  changed example. Confirm the visitor can identify the old copy and delete it.
+- Repeat with keyboard, screen reader, zoom and constrained mobile connectivity.
+  Stop release review on any mistaken permission, false access assurance or
+  confusion between synthetic and current conditions. Retest after correction.
+  No visitor data collection or connected feedback is enabled.
 
 ## Fixture verification
 

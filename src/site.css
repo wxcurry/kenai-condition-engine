@@ -33,3 +33,25 @@ li{margin-bottom:14px}
 main{padding-bottom:80px}
 @media(max-width:1000px){.fields{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.fields,#cards{grid-template-columns:minmax(0,1fr)}form,article{padding:16px}button{width:100%}.fields{gap:12px}h2{font-size:30px}}
+#drive{margin-top:12px}
+#drive+button,.actions button, #library button{margin-top:8px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.actions button:not(:first-child),#library button{background:#164d49}
+#waters{border-left:4px solid #187369;padding-left:16px}
+#waters p,details[open]{background:white;padding:14px;border-radius:8px}
+details{border-bottom:1px solid #b4c7bf}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-weight:bold}
+th,td{text-align:left;padding:8px 3px;border-bottom:1px solid #b4c7bf}
+pre,output,#receipt{white-space:pre-wrap;overflow-wrap:anywhere}
+pre{font:inherit}
+#printout{display:none}
+@media print{
+header,main{display:none}
+#printout{display:block;font:10pt/1.35 system-ui;color:black}
+body{background:white}
+}
+#scope{font-weight:600}
+#waters,#library,summary,article{overflow-wrap:anywhere}
+#expiry{color:#84331e}
+#place,#water{display:block;max-width:100%}

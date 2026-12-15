@@ -1,5 +1,7 @@
 import {readEvidence} from "./contract.mjs"
-import {describeTrip, states} from "./trip.mjs"
+import {clearBrief, updateBrief} from "./library.mjs"
+import {changes, readings, shareURL} from "./brief.mjs"
+import {describeTrip, states, week} from "./trip.mjs"
 
 const find = selector => document.querySelector(selector)
 const menu = find("#scenario")
@@ -22,18 +24,63 @@ function card(row, destination) {
   const source = element("a", "ADF&G · " + row.river + " counts ↗")
   source.href = row.source_url
   const observation = row.observation
+  const series = element("details", "")
+  series.id = "station-" + row.station_id
+  const permalink = element("a", "Open station link")
+  permalink.href = "#" + series.id
+  series.append(element("summary", "Station details"), element("p",
+    "Sockeye · Run " + row.run_id + " · Station " + row.station_id +
+    " · Daily passage only. No cumulative or historical comparison available."))
   article.append(
     element("small", role + row.reach + " · Station " + row.station_id),
     element("h3", row.river),
     element("strong", observation ? observation.daily_count + " fish" : states[row.state]),
     element("p", observation ? "Observed " + observation.day : "No count available"),
     element("p", "Six-day trend · " + row.trend),
-    source
+    source, series, permalink
   )
   return article
 }
 
-function render(data, trip) {
+let active
+function render(record) {
+  const {data, trip, release} = record
+  active = record
+  find("#receipt").textContent = "Issued " + data.issued_at + " · Expires " + data.expires_at +
+    " · Synthetic release " + release
+  find("tbody").replaceChildren(...week(trip.start, data.stations).map(values => {
+    const row = document.createElement("tr")
+    const label = element("th", values[0])
+    label.scope = "row"
+    row.append(label, ...values.slice(1).map(value => element("td", value)))
+    return row
+  }))
+  const picker = find("#place")
+  const selected = picker.value || "soldotna_creek_park"
+  picker.replaceChildren(...data.places.map(p => new Option(p.name, p.id)))
+  picker.value = selected
+  picker.onchange = () => {
+    const place = data.places.find(p => p.id === picker.value)
+    find("#waters").replaceChildren(
+      element("h3", place.name),
+      element("b", place.kind === "reach" ? "Reach" : "Navigation only"),
+      ...Object.values(place.waters).map(water => element("p", "↳ " + water))
+    )
+    const water = find("#water")
+    const last = water.value
+    water.replaceChildren(new Option("Choose the exact water", ""),
+      ...Object.entries(place.waters).map(([id, name]) => new Option(name, id)))
+    if (Object.hasOwn(place.waters, last)) water.value = last
+    else if (water.options.length === 2) water.selectedIndex = 1
+    water.onchange = () => {
+      find("#scope").textContent = water.value
+        ? water.selectedOptions[0].text + " · Rules unresolved. Check the official maps and orders."
+        : "Several waters share this location. Choose one before checking restrictions."
+      updateBrief(record)
+    }
+    water.onchange()
+  }
+
   status.textContent = "Synthetic example · Alaska date " + data.alaska_date + " · No live conditions"
   find("#summary").replaceChildren(...describeTrip(trip, data).map(line => element("p", line)))
   cards.replaceChildren(...data.stations.map(row => card(row, trip.destination)))
@@ -47,17 +94,22 @@ function render(data, trip) {
     item.append(element("div", Object.values(place.waters).join(" / ")))
     return item
   }))
+  picker.onchange()
   content.hidden = false
+  today()
+  openStation()
 }
 
 function clear(message) {
+  active = null
+  clearBrief()
   revision++
   content.hidden = true
   cards.replaceChildren()
   status.textContent = message
 }
 
-async function load() {
+async function load(previous) {
   clear("Checking example…")
   const request = revision
   const scenario = menu.value
@@ -67,14 +119,23 @@ async function load() {
       ["manifest.json","evidence.json"].map(file =>
         fetch("./fixtures/" + scenario + "/" + file, {cache:"no-store"})))
     if (!manifest.ok || !evidence.ok) throw Error()
-    const data = await readEvidence(await manifest.json(), await evidence.arrayBuffer(), scenario)
-    if (request === revision) render(data, trip)
+    const metadata = await manifest.json()
+    const data = await readEvidence(metadata, await evidence.arrayBuffer(), scenario)
+    if (request !== revision) return
+    render({data, trip, scenario, release:metadata.release_id, checked:new Date().toISOString()})
+    if (previous) {
+      const diff = changes(readings(previous.data), readings(data))
+      status.textContent += previous.release === metadata.release_id
+        ? " · Rechecked, same example release."
+        : " · Release changed. " + diff.join(" / ")
+      find("#status").scrollIntoView()
+    }
   } catch {
     if (request === revision) clear("Example unavailable. Check the files and local server.")
   }
 }
 
-const privateFields = ["origin", "access", "deadline"]
+const privateFields = ["origin", "access", "deadline", "departure", "travel", "minimum", "cost", "budget"]
 let currentSearch
 let currentId
 
@@ -96,6 +157,7 @@ function restore() {
     field.value = value
     if (field.value !== value || !field.validity.valid) field.value = original
   }
+  find("#drive").open = privateFields.slice(3).some(name => form.elements[name].value)
   if (!validDates()) form.elements.end.value = ""
   validDates()
   load()
@@ -110,20 +172,22 @@ function validDates() {
 function compare() {
   validDates()
   if (!form.reportValidity()) return
-  const params = new URLSearchParams(new FormData(form))
-  params.set("example", menu.value)
+  const trip = Object.fromEntries(new FormData(form))
   currentId = crypto.randomUUID()
   const local = {id: currentId}
   for (const name of privateFields) {
-    local[name] = params.get(name)
-    params.delete(name)
+    local[name] = trip[name]
   }
-  currentSearch = "?" + params
+  currentSearch = new URL(shareURL(location.href, trip, menu.value)).search
   history.pushState(local, "", currentSearch)
   load()
 }
 
-form.addEventListener("input", () => {
+find("#preset").addEventListener("input", event => {
+  if (event.target.value) form.elements.hours.value = event.target.value
+})
+form.addEventListener("input", event => {
+  if (event.target.name === "hours") find("#preset").value = ""
   validDates()
   clear("Trip changed. Compare trips to update the example.")
 })
@@ -136,7 +200,32 @@ menu.addEventListener("change", () => {
   clear("Check trip dates and compare again.")
   compare()
 })
-find("button").disabled = false
+find("#refresh").onclick = () => load(active)
+function openStation() {
+  if (!active || !/^#station-4[01]$/.test(location.hash)) return
+  const panel = find(location.hash)
+  panel.open = true
+  panel.querySelector("summary").focus()
+  panel.scrollIntoView()
+}
+window.addEventListener("hashchange", openStation)
+function today() {
+  if (active) {
+    const now = Date.now()
+    find("#expiry").textContent = now >= Date.parse(active.data.expires_at)
+      ? "Expired example · Historical reference only."
+      : now < Date.parse(active.data.issued_at)
+        ? "Example issued after device time. Check your clock and the example date."
+        : "Simulation only · No current verification."
+  }
+  const date = new Intl.DateTimeFormat("en-US", {timeZone:"America/Anchorage", dateStyle:"long"})
+  find("#today").textContent = "Today in Alaska · " + date.format(new Date()) +
+    (navigator.onLine ? " · No live feed" : " · Offline")
+}
+today()
+setInterval(today, 60000)
+for (const event of ["pageshow","online","offline","focus"]) window.addEventListener(event, today)
+find("form button").disabled = false
 find("nav").addEventListener("click", event => {
   if (!event.target.hash || event.metaKey || event.ctrlKey || event.shiftKey) return
   event.preventDefault()
