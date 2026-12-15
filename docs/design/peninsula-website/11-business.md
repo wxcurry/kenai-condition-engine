@@ -59,3 +59,46 @@ Recruit guides, charters, processors, equipment rentals, campgrounds, lodges, RV
 Give partners a preview, claim-verification workflow, rate editor, expired-offer warnings and aggregate referral counts. Keep sponsored placements separately labeled and outside comparison results. Test that changing payment status alone leaves rankings, exclusions, source confidence and editorial warnings unchanged.
 
 For each offer estimate net contribution as paid receipts less refunds, payment fees, incremental hosting, support, data and messaging. Calculate break-even customers as allocated fixed cost divided by positive contribution per customer. Model winter and peak demand separately. Defer offers that cannot fund their servicing cost or erode trust. No revenue projection is justified yet.
+
+### P25 · Private readiness checks
+
+Open [season costs](https://kenai-scout.wxcurry.workers.dev/economics) with the pilot
+login or use `/economics` on the local planner. The worksheet has no checkout,
+partner records, storage or link into engine decisions. Work through one offer
+above at a time. For recurring offers, include every billed period in receipts
+but count each distinct customer once within the season. Use separate seasonal
+cost allocations. Clear both forms between offers. A zero break-even count means
+no allocated fixed cost. A positive margin alone does not establish demand.
+
+Before recruiting participants or activating an offer, record the following
+evidence and obtain separate approval. Unknowns keep the experiment on hold.
+
+1. **P14** — Review moderated decisions, winter usefulness, support staffing
+   and rollback. Verify the free path with no account or paid entitlement
+   in the proposed release, retaining the pilot login until release approval.
+2. **R26** — Obtain qualified review of terms, timing, renewal, cancellation,
+   refunds, tax, accessibility, consent and retention. Assign a support owner
+   and escalation route. Rehearse recovery and deletion before collecting data.
+3. **R24** — Interview visitors, residents and operators separately after
+   consent approval. Ask what decision they completed for free, which feature
+   they would use at the proposed price, when they expect access to end, why
+   they would cancel and which results they believe are sponsored. For ranges,
+   test both endpoints. Record aggregate counts asked, interested, declining
+   and unsure per audience and price. Track minutes per support case and cost
+   per hour. Keep stated intent separate from actual conversions.
+4. **Decision** — Compare plausible volume with break-even in both seasons.
+   Defer on unsupported costs, trust concerns or inadequate coverage. Document
+   who authorized the next test, its scope and stop conditions.
+
+#### Required drills before commercial activation
+
+These checks require future approved integrations. Worksheet arithmetic cannot
+verify receipt processing or partner neutrality in a live system.
+
+| Drill | Pass condition |
+|---|---|
+| Neutrality | Replay identical inputs and evidence with unpaid, paid, refunded and expired states. Diff ordered IDs, exclusions, confidence, warnings and free features. Require identical results. Show any labeled placement separately. |
+| Refund | Replay a verified test purchase twice, cancel renewal, refund, then replay the delayed purchase. Confirm one credit, no new charge or restored access, correct expiry and a matching support record. Reconcile partial refunds against approved terms. |
+| Recovery | Restore on another browser from verified entitlement. Reject unverified claims. During an outage retain free read-only evidence and withhold uncertain access. |
+| Support | Rehearse a missing receipt and disputed renewal. Verify minimal intake, owner handoff, acknowledgement and resolution against the approved service window, redaction, deletion and measured staff cost. |
+| Partner | Reject unverified claims and unlicensed material. Verify attributed preview, rate edits, stale warnings, aggregate-only referrals, conflict disclosure and removal on request. |

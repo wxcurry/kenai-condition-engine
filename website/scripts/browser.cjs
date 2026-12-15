@@ -17,6 +17,35 @@ function testPage(browser,options) {
 const readings = "**/api/v1/readings"
 const submit = "#plan [type=submit]"
 
+async function checkEconomics(browser) {
+  const page = await testPage(browser,{viewport:{width:320,height:760}})
+  await page.goto(new URL("economics",base).href)
+  const peak = page.getByRole("form",{name:"Peak"})
+  const winter = page.getByRole("form",{name:"Winter"})
+  await peak.waitFor({timeout:5000})
+  await page.evaluate(() => localStorage.setItem("trip-marker","unchanged"))
+  const requests = []
+  page.on("request", request => requests.push(request.method()))
+  for (const form of [peak,winter]) {
+    for (const field of await form.locator("input").all()) await field.fill("0")
+    await form.getByLabel("Customers").fill("2")
+    await form.getByLabel("Gross receipts").fill("9.98")
+    await form.getByLabel("Fixed cost allocation").fill("10")
+  }
+  await winter.getByLabel("Support").fill("10")
+  assert.match(await winter.locator("output").innerText(),/Defer/)
+  assert.match(await peak.locator("output").innerText(),/Break-even at 3/)
+  await peak.getByLabel("Refunds").fill("12")
+  assert.match(await peak.locator("output").innerText(),/refunds for these receipts/)
+  await peak.getByRole("button").click()
+  assert.match(await peak.locator("output").innerText(),/Enter totals/)
+  assert.match(await winter.locator("output").innerText(),/Defer/)
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  assert.deepEqual(await page.evaluate(() => [Object.entries(localStorage),sessionStorage.length]),[[["trip-marker","unchanged"]],0])
+  assert.deepEqual(requests,[])
+  await page.close()
+}
+
 async function checkWindows(page,record) {
   const year = Number(record.data.alaska_date.slice(0,4)) + 1
   const form = page.locator("#windows")
@@ -695,6 +724,8 @@ async function main() {
       await checkPublicationGap(browser)
       console.log("Expired publication recovery and edit cancellation passed")
     }
+    await checkEconomics(browser)
+    console.log("Private season costs, isolation and reset passed")
     await checkJourney(browser)
     console.log("Charter cutoff, disruption, local and offline copies passed")
     await checkReference(browser)

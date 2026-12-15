@@ -5,6 +5,12 @@ research releases. The Python engine owns collection, station identity, coverage
 notices, trend classification and historical comparisons. The local server
 and the private hosted planner use separate contracts. Ranking and catch forecasts remain unavailable.
 
+## P25 · Operator worksheet
+
+Open `/economics` directly for a temporary peak and winter cost comparison.
+Use the [business plan and readiness drills](../docs/design/peninsula-website/11-business.md#p25--private-readiness-checks).
+Payments, signups and partner access remain disabled.
+
 ## Private hosted planner
 
 [Kenai Scout](https://kenai-scout.wxcurry.workers.dev/) requires the pilot
