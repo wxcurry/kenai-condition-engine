@@ -1,1 +1,1 @@
-"""Private Phase 0 evidence projection. Independent of the published v1 contract."""
+"""Local Peninsula evidence and planning contracts, independent of published v1."""

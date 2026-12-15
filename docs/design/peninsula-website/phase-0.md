@@ -6,7 +6,7 @@ The master plan applies to the Kenai Peninsula website. The separate local repos
 `kenai-peninsula-website` owns browser presentation. The existing Python repository
 owns ingestion, interpretation, scoring and the web contract. The local worktree is
 `~/.codex/worktrees/peninsula-plan/kenai-condition-engine` on
-`codex/peninsula-phase-0`. The website checkout is
+`codex/peninsula-phase-1`. The Phase 0 branch preserves the earlier contract. The website checkout is
 `~/Documents/GitHub/kenai-peninsula-website`. Refresh its active branch before editing.
 
 | Package | Evidence available | Remaining gate |
@@ -14,7 +14,7 @@ owns ingestion, interpretation, scoring and the web contract. The local worktree
 | P00 | Ownership selected, public question review, six products checked, data terms inventoried | Direct interviews, rights clarification and hosting decision before public release |
 | P01 | Frozen report, exact issue clock, content-addressed local receipts, two isolated collections, replay and restore tests | Decide durable off-machine retention and which raw bytes can be retained |
 | P02 | 16 named locations and their water IDs, 10 facilities, separate series, documented first boardwalk | Field verification, next-season booklets, separate Kasilof and personal-use coverage |
-| P03 | Synthetic static consumer and private web projection, strict replay, expiry, mixed-release and corruption tests | Integrate context, verify warnings in the website and resolve distribution rights before any live release |
+| P03 | Synthetic static consumer and private web projection, strict replay, expiry, mixed-release and corruption tests | Integrate context and planning, verify warnings in the website and resolve distribution rights before any live release |
 | P04 | Reproduced failed experiments and started a private persistence archive | Winter supplies no active targets. Independent in-season validation and approved scheduling still needed |
 
 ## R01–R03 · Planner and site boundary
@@ -124,9 +124,9 @@ and each relevant current fishery before drawing a conclusion.
   point checks, water matches, source status and dated Soldotna access references.
   It gives no verified access or fishing permission.
 - The website has a synthetic trip planner with a budget, dated comparison and
-  offline reader. The [next website change](website-handoff.md) is to consume
-  verified context and exercise the fourth synthetic example. The existing
-  three evidence files remain compatible after refreshing their manifest pins.
+  offline reader. The [website handoff](website-handoff.md) covers the current
+  companion files and the fourth synthetic example. The existing three evidence
+  files remain compatible after refreshing their manifest pins.
 - External gates remain open for direct interviews, municipal or field review,
   seasonal rules, permissions, retention, hosting and in-season labels. No
   publication, permanent storage provider or model promotion is authorized.

@@ -19,8 +19,8 @@ class HistoricalExport(Contract):
     mode: Literal["synthetic", "local_research"]
     as_of: AwareDatetime
     station: Literal["40", "41"]
-    sha256: str | None = Field(pattern="^[a-f0-9]{64}$")
-    audit: CountAudit | None
+    sha256: str | None = Field(default=None, pattern="^[a-f0-9]{64}$")
+    audit: CountAudit | None = None
 
 
 def prior_years(year: int) -> range:

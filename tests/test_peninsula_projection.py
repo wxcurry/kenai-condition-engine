@@ -57,7 +57,10 @@ def test_dates_and_source_failures_are_independent(summer):
     report.kasilof_context.sockeye_observed_on -= timedelta(days=5)
     assert project(report, checks, synthetic=True).stations[1].state == "stale"
     assert project(report, [], synthetic=True).stations[0].state == "unverified"
-    old = checks[0].model_copy(update={"fetched_at": report.generated_at - timedelta(hours=36)})
+    # A capture from 36 hours ago cannot contain today's illustrative export.
+    old = checks[0].model_copy(
+        update={"fetched_at": report.generated_at - timedelta(hours=36), "counts": None}
+    )
     assert project(report, [old], synthetic=True).stations[0].state == "stale"
     with pytest.raises(ValueError, match="Duplicate"):
         project(report, checks * 2, synthetic=True)
@@ -94,7 +97,14 @@ def test_cold_rebuild_restore_and_shadow(tmp_path):
 
 @pytest.mark.parametrize(
     "name",
-    ["input.json", "web/v1/evidence.json", "web/v1/manifest.json", "shadow.json", "web/private"],
+    [
+        "input.json",
+        "web/v1/evidence.json",
+        "web/v1/manifest.json",
+        "web/v1/planning.json",
+        "shadow.json",
+        "web/private",
+    ],
 )
 def test_validator_rejects_damage_without_repair(tmp_path, name):
     path = fixture(tmp_path, "summer")

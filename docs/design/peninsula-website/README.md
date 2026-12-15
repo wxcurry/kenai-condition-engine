@@ -8,7 +8,9 @@ The website will bring official observations, dated local knowledge, verified pu
 
 **Master plan · December 2026**
 
-Start with [Phase 0 findings and gates](phase-0.md) and the [local contract](contract.md). See the [website handoff](website-handoff.md) for consumer changes and acceptance tests.
+Start with the [Phase 1 website handoff](website-handoff.md) and [engine commands](contract.md).
+The [trip calculator](trips.md), [historical calendar](calendar.md) and [saved-trip comparisons](changes.md)
+are available locally. [Phase 0 research](phase-0.md) explains the outstanding evidence gates.
 The new website lives in the separate kenai-peninsula-website repository.
 Its trip selector will center destination, dates and activity with an optional starting town.
 

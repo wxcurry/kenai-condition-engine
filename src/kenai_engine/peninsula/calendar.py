@@ -9,6 +9,7 @@ from typing import Literal, Self
 from pydantic import Field, model_validator
 
 from kenai_engine.peninsula.evidence import SOURCES, Contract, Evidence, Station, in_window
+from kenai_engine.peninsula.history import prior_years
 
 Counts = dict[date, int | None]
 Series = dict[str, Counts]
@@ -90,11 +91,6 @@ class Calendar(HistoricalContext):
         "totals. Above 120% is rising and below 80% is fading when the base is positive. "
         "Season milestones need complete monitoring and positive passage."
     )
-
-
-def _prior(evidence: Evidence) -> list[int]:
-    year = evidence.alaska_date.year
-    return list(range(year - 4, year))
 
 
 def _stations(evidence: Evidence, series: Series) -> list[tuple[Station, Counts]]:
@@ -251,7 +247,7 @@ def _calendar(station: Station, counts: Counts, today: date, years: list[int]) -
 
 
 def build_calendar(evidence: Evidence, series: Series) -> Calendar:
-    years = _prior(evidence)
+    years = list(prior_years(evidence.alaska_date.year))
     stations = [
         _calendar(s, rows, evidence.alaska_date, years) for s, rows in _stations(evidence, series)
     ]
@@ -320,7 +316,7 @@ def compare_dates(
 ) -> VacationComparison:
     if request.start.year not in (evidence.alaska_date.year, evidence.alaska_date.year + 1):
         raise ValueError("Choose the issue year or following year")
-    years = _prior(evidence)
+    years = list(prior_years(evidence.alaska_date.year))
     stations = _stations(evidence, series)
     windows = []
     day_count = (request.end - request.start).days + 1

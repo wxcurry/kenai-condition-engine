@@ -10,8 +10,10 @@ from typing import Annotated, Literal
 from pydantic import AwareDatetime, Field
 
 from kenai_engine.models import Report
-from kenai_engine.peninsula.context import context
+from kenai_engine.peninsula.context import Context, context
 from kenai_engine.peninsula.evidence import SOURCES, Contract, Evidence, Receipt, in_window, project
+from kenai_engine.peninsula.history import HistoricalExport
+from kenai_engine.peninsula.planning import Planning, planning
 from kenai_engine.peninsula_context import ALASKA
 
 POLICY = "peninsula-phase0-v1"
@@ -48,6 +50,8 @@ class FrozenInput(Contract):
     receipts: list[Receipt]
     report: dict
     context_version: Literal["1.0.0"] | None = None
+    planning_version: Literal["1.0.0"] | None = None
+    history: list[HistoricalExport] | None = None
 
 
 def shadow(evidence: Evidence) -> dict:
@@ -107,6 +111,10 @@ def artifacts(frozen: FrozenInput) -> dict[str, bytes]:
         "bytes": len(payload),
     }
     extra = {}
+    if frozen.planning_version and not frozen.context_version:
+        raise ValueError("Planning requires the context companion")
+    if (frozen.history is None) != (frozen.planning_version is None):
+        raise ValueError("History requires a matching planning version")
     if frozen.context_version:
         supplement = context(report, data, frozen.receipts, digest(raw))
         contents = encode(supplement.model_dump(mode="json"))
@@ -117,6 +125,17 @@ def artifacts(frozen: FrozenInput) -> dict[str, bytes]:
             "bytes": len(contents),
             "sha256": digest(contents),
         }
+        if frozen.planning_version:
+            plan = planning(report, data, supplement, frozen.receipts, frozen.history or [])
+            contents = encode(plan.model_dump(mode="json"))
+            Planning.model_validate_json(contents)
+            extra["web/v1/planning.json"] = contents
+            manifest["planning"] = {
+                "file": "planning.json",
+                "schema_version": plan.schema_version,
+                "bytes": len(contents),
+                "sha256": digest(contents),
+            }
     return {
         **extra,
         "input.json": raw,
@@ -148,10 +167,28 @@ def verify(path: Path) -> Evidence:
     return _read(path)[0]
 
 
-def archive(root: Path, report: Report, attempts: list[Receipt], *, synthetic: bool) -> Path:
+def planning_inputs(path: Path) -> tuple[Evidence, Context, FrozenInput]:
+    data, frozen = _read(path)
+    if not frozen.planning_version:
+        raise ValueError("This release predates the planning contract")
+    report = Report.model_validate(frozen.report)
+    report.generated_at = frozen.issued_at
+    return data, context(report, data, frozen.receipts, path.name), frozen
+
+
+def archive(
+    root: Path,
+    report: Report,
+    attempts: list[Receipt],
+    *,
+    synthetic: bool,
+    history: list[HistoricalExport] | None = None,
+) -> Path:
     frozen = FrozenInput(
         producer=producer_digests(),
         context_version="1.0.0",
+        planning_version="1.0.0",
+        history=sorted(history or [], key=lambda row: row.station),
         issued_at=report.generated_at,
         synthetic=synthetic,
         engine_version=report.engine_version,

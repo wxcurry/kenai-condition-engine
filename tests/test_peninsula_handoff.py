@@ -151,6 +151,7 @@ def test_handoff_is_synthetic_repeatable_and_detects_tampering(tmp_path):
         assert {p.name for p in root.iterdir()} == {
             "manifest.json",
             "context.json",
+            "planning.json",
             "evidence.json",
         }
         manifest = json.loads((root / "manifest.json").read_bytes())

@@ -1,4 +1,4 @@
-# Phase 0 contract and local operations
+# Peninsula pilot contract and local operations
 
 ## Generate, verify and transfer
 
@@ -11,11 +11,15 @@ python -m kenai_engine.peninsula fixture advisory
 python -m kenai_engine.peninsula collect
 python -m kenai_engine.peninsula verify data/reports/peninsula/RELEASE_ID
 python -m kenai_engine.peninsula reconcile ORIGIN LATER [LATER ...]
+python -m kenai_engine.peninsula changes BEFORE AFTER
+python -m kenai_engine.peninsula plan RELEASE < trip.json
+python -m kenai_engine.peninsula vacation RELEASE < vacation.json
+python -m kenai_engine.peninsula.inspect_handoff STAGING TRUSTED_ID
 ```
 
 Replace the release arguments with printed directories. The **handoff** command
 generates and verifies summer, winter, outage and advisory examples from fixed
-inputs. It stages only their web files and evidence/context JSON Schemas in a
+inputs. It stages their web files, a refresh example, schemas and pilot index in a
 content-addressed directory under `data/reports/peninsula/handoff/`. It checks
 the final bytes and refuses damaged copies. Only this output may go into the
 website checkout. Follow the [website integration checklist](website-handoff.md).
@@ -23,7 +27,7 @@ website checkout. Follow the [website integration checklist](website-handoff.md)
 **Collect** runs the existing adapters, normalization and report build in an
 isolated temporary database. The local research archive retains the normalized
 report, exact issue clock, producer and config hashes, latest attempt receipts,
-in-season daily count audit and private benchmark. Original payloads leave with
+in-season daily count audit, prior-year samples and private benchmark. Original payloads leave with
 the temporary database. This permits projection replay, not full parser replay.
 Never serve the archive or copy real research examples into the website.
 
@@ -32,14 +36,15 @@ Never serve the archive or copy real research examples into the website.
 | Consumer | Change | Required action |
 |---|---|---|
 | Android and existing Pages v1 | No wire changes. Both counter fetches select the Alaska calendar and matching year | Retain existing URLs and date-only generated_at semantics |
-| Existing pinned synthetic reader | Evidence schema 1.0.0 remains unchanged. New manifests add a context descriptor | Keep existing pins until the companion file is validated. Old pins cannot verify regenerated releases |
+| Existing pinned synthetic reader | Evidence schema 1.0.0 remains unchanged. Additional manifest descriptors identify context and planning | Keep existing pins until all companion files are validated. Old pins cannot verify regenerated releases |
 | Context-aware synthetic reader | Context schema 1.0.0 has its own byte hash and length in manifest.context | Require both files and matching release, mode and time interval. Render warnings first |
-| Earlier private releases | Without a context version they retain the original file layout | Use the corresponding producer revision for historical replay. Never retrofit metadata or mix benchmark versions |
+| Phase 1 reader | Planning schema 1.0.0 adds conditions, calendar, trip presets and method status alongside context | Require the entire release. Reject mismatched identity, interval, mode or file digests |
+| Earlier private releases | Missing companion versions preserve their original layout | Use the corresponding producer revision for historical replay. Never retrofit metadata or mix benchmark versions |
 
-The public-facing projection has no approved live distribution path. Both
+The public-facing projection has no approved live distribution path. All
 payloads carry information-only semantics. The manifest identifies an immutable
-release by its input digest. SHA-256 detects damaged bytes, not an untrusted
-publisher. Pin trusted manifests separately. Changes to producer code or config
+release by its input digest. SHA-256 checks integrity.
+It cannot establish publisher identity. Pin trusted manifests separately. Changes to producer code or config
 may change IDs even if the comparison is identical.
 
 Context contains dated access references, attempted and successful checks where
@@ -53,6 +58,29 @@ The check at a navigation pin is distinct from conditions on a fishing water.
 Expire evidence by the earliest current dependency deadline, Alaska midnight,
 report expiry or known upcoming alert transition. Preserve ambiguous times as
 text for review. Never infer permission, access, safe travel or predictive skill.
+
+## Local planning queries
+
+Use private release directories from `fixture` or `collect` for RELEASE, BEFORE
+and AFTER. The archive validator replays the original issue before every query.
+A previous release without a planning version can still be verified with its
+producer. It cannot supply Phase 1 queries. Do not rewrite older archives.
+
+- **plan** reads the [trip request](trips.md) as JSON from standard input.
+  **vacation** accepts the [historical window request](calendar.md). The examples
+  in those documents can be piped directly to the commands. Both commands echo
+  the request with the result. Use synthetic inputs and keep outputs private.
+  They have a 64 KiB input limit and write no files.
+- **changes** returns [saved-trip refresh events](changes.md) in issue order.
+  For a reproducible example use the summer and advisory release directories.
+  The advisory issue is one hour later, with unchanged station observations.
+- **verify** checks the entire tree and prints only the original evidence shape.
+  The checked companions are under `web/v1/`. The manifest retains the
+  `peninsula-phase0-v1` evidence policy. The new files have independent versions.
+- The [private scorecard](05-forecasts.md#private-m03-persistence-review) runs
+  separately. The website receives method limits and no accuracy claims.
+  Historical date comparisons use published series IDs provisionally. A
+  qualified year in a three-day sample can still have incomplete seasonal data.
 
 ## Recovery and audit
 
