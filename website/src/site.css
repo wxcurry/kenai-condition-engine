@@ -56,7 +56,7 @@ body{background:white}
 #legend button{background:#f7f0ea;color:#191512;margin:0;text-align:left;height:auto;padding:12px}
 #legend button[aria-pressed=true],#map button[aria-pressed=true]{color:white;background:#a63c1e}
 #checks,#sources,#alerts,#estimate,#cards,#vacation,#forecast{overflow-wrap:anywhere}
-#cards details[open]{max-height:32rem;overflow:auto}
+#cards details details[open]{max-height:32rem;overflow:auto}
 #library details p{white-space:pre-line}
 #alerts a{display:inline-block;margin:6px}
 #alerts summary{color:#673314}
@@ -167,3 +167,8 @@ dialog::backdrop{background:#21120988}
 #estimate article{padding:12px;margin:12px 0}
 #estimate article[data-blocked]{border-color:#822b15;background:#fff5f1}
 #estimate article b{color:#822b15}
+.passage{margin:16px 0;font-size:15px;font-variant-numeric:tabular-nums}
+.passage figcaption{font-weight:bold}
+.passage>div{padding:10px 0;border-top:1px solid #ddd3cd}
+.passage span{display:block;height:6px;border-radius:3px;background:#10615b;margin:3px 0 6px}
+.passage>div>div:nth-of-type(2) span{background:var(--red)}

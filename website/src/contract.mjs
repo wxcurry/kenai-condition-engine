@@ -31,6 +31,20 @@ export function decode(bytes) {
   return JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes))
 }
 
+function validateHistory(sample,years,minimumYears) {
+  if (sample===null) return
+  const covered = [...sample.years,...sample.missing_years]
+  check(sample.sample_size===sample.years.length && sample.sample_size>0 &&
+    covered.length===years.length && years.every(y=>covered.includes(y)))
+  const {minimum,median,maximum} = sample
+  if (sample.sample_size < minimumYears) {
+    check(minimum===null && median===null && maximum===null)
+  } else {
+    check(Number.isSafeInteger(minimum) && Number.isSafeInteger(maximum) &&
+      Number.isFinite(median) && minimum>=0 && minimum<=median && median<=maximum)
+  }
+}
+
 export function validate(data, context, planning, manifest) {
   for (const item of [context, planning, ...planning.presets]) {
     check(item.mode === data.mode && item.schema_version === "1.0.0" &&
@@ -67,15 +81,21 @@ export function validate(data, context, planning, manifest) {
   }
   check(!facilities.size && Object.keys(planning.conditions.navigation).length === 10)
   const calendar = planning.calendar
+  const year = Number(data.alaska_date.slice(0,4))
+  check(calendar.minimum_years===3 && calendar.prior_years.length===4 &&
+    calendar.prior_years.every((y,i)=>y===year-4+i))
   const observedDays = []
   for (const s of data.stations) {
     const rows = calendar.stations.filter(r => r.station_id === s.station_id && r.run_id === s.run_id)
     check(rows.length === 1 && rows[0].forecast.length === 7 &&
-      rows[0].forecast.every(d => d.predicted_count === null))
+      rows[0].forecast.every((d,i) => d.predicted_count === null &&
+        ["off_season","unapproved"].includes(d.state) &&
+        Date.parse(d.day)===Date.parse(data.alaska_date)+(i+1)*86400000))
     const days = rows[0].days
     check(days.every((d,i) => (!i || d.day > days[i-1].day) &&
       (d.state === "observed" ? Number.isSafeInteger(d.daily_count) && d.daily_count >= 0 &&
         d.day <= data.alaska_date : d.daily_count === null)))
+    for (const d of days) validateHistory(d.history,calendar.prior_years,calendar.minimum_years)
     const observed = days.filter(d => d.daily_count !== null)
     observedDays.push(observed.map(d=>d.day))
     const latest = observed.at(-1)

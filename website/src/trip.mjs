@@ -158,12 +158,27 @@ export function week(start, stations) {
   })
 }
 
+// Exact-day observations and same-month/day history must never share a date lookup.
+export function passageWeek(calendar, station, start) {
+  const series = calendar.stations.find(s=>s.station_id===station.station_id && s.run_id===station.run_id)
+  return week(start,[series]).map(([date,count])=>{
+    const sample = historicalDay(calendar,series,date)?.history
+    return {date,observed:count==="—" ? null : count,median:sample?.median ?? null,
+      years:sample?.years ?? [],missing:sample?.missing_years ?? calendar.prior_years}
+  })
+}
+
+function historicalDay(calendar,series,day) {
+  const year = calendar.alaska_date.slice(0,4)
+  if (![+year,+year+1].includes(Number(day.slice(0,4)))) return null
+  return series.days.find(d=>d.day===year+day.slice(4))
+}
+
 // Only the engine's historical sample crosses years. An observation stays on its exact date.
 export function passageHistory(calendar, station, day) {
-  const year = Number(calendar.alaska_date.slice(0,4))
-  if (![year,year+1].includes(Number(day.slice(0,4)))) return "Outside date coverage"
   const series = calendar.stations.find(s=>s.station_id===station.station_id && s.run_id===station.run_id)
-  const row = series.days.find(d=>d.day===year+day.slice(4))
+  const row = historicalDay(calendar,series,day)
+  if (row===null) return "Outside date coverage"
   if (!row) return "Outside monitoring season"
   const h = row.history
   if (!h) return "No historical sample"

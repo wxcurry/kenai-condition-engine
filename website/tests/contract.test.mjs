@@ -1,4 +1,4 @@
-import {routeEstimates} from "../src/trip.mjs"
+import {routeEstimates,passageWeek} from "../src/trip.mjs"
 import assert from "node:assert/strict"
 import {readFile} from "node:fs/promises"
 import test from "node:test"
@@ -200,5 +200,34 @@ test("browser time limits and blockers agree with all engine outing presets",asy
     const results = routeEstimates(trip,data)
     assert.deepEqual(results.map(r=>r.low), options.map(o=>o.usable_minutes))
     assert.deepEqual(results.map(r=>r.state==="Blocked"),options.map(o=>o.state==="blocked"))
+  }
+})
+
+test("station weeks keep measured zero, gaps and future history distinct",async()=>{
+  const {planning:{calendar},data} = await readPilot("summer",read)
+  const river = data.stations[1]
+  const rows = passageWeek(calendar,river,"2026-07-16")
+  assert.equal(rows.length,7)
+  assert.equal(rows[0].observed,0)
+  assert.equal(rows[1].observed,null)
+  const next = passageWeek(calendar,river,"2027-07-16")
+  assert.equal(next[0].observed,null)
+  assert.ok(rows[0].median>0)
+  assert.equal(next[0].median,rows[0].median)
+  assert.equal(passageWeek(calendar,river,"2028-07-16")[0].median,null)
+})
+
+test("reject invalid history samples and unverified forecast intervals",async()=>{
+  const {data,planning,context,release} = await readPilot("summer",read)
+  for (const corrupt of [
+    s=>s.forecast[0].day=s.forecast[1].day,
+    s=>s.forecast[0].state="observed",
+    s=>s.days.find(d=>d.history).history.median=-1,
+    s=>s.days.find(d=>d.history).history.years.fill(2023),
+    s=>s.days.find(d=>d.history).history.sample_size=0
+  ]) {
+    const edited = structuredClone(planning)
+    corrupt(edited.calendar.stations[0])
+    assert.throws(()=>validate(data,context,edited,{release_id:release}))
   }
 })

@@ -43,7 +43,9 @@ time as needed. Only sport bank fishing for sockeye has decision coverage.
   remain unknown. A measured zero stays zero. Check the last shared date before
   comparing counters. Pier predictions are specific to Kenai City Pier.
 - **History** shows prior passage on the trip start's month and day. Select a
-  river for the monitoring window, years, gaps and complete seasons. The
+  river for a seven-day chart of observed counts and historical medians.
+  Each chart has its own scale. Text labels give counts, sample years and gaps.
+  Only matching dates have observations, including measured zeros. The
   seven-day table shows only exact dated observations. Forecasts stay withheld.
 - **Explore fishing dates** compares 1–31 day trips within up to 62 days in one
   calendar year, this year or next. Enter the minimum daily count, required

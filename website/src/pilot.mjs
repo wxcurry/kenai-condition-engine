@@ -1,4 +1,4 @@
-import {passageHistory,week} from "./trip.mjs"
+import {passageHistory,passageWeek,week} from "./trip.mjs"
 import {savedTime} from "./brief.mjs"
 import {compareDates} from "./contract.mjs"
 
@@ -46,6 +46,37 @@ export function gauge(g) {
     ? g.feet + " ft at " + savedTime(g.observed_at) + " · Expires " + savedTime(g.expires_at) : label(g.state))
 }
 
+function passageChart(calendar,station,start) {
+  const rows = passageWeek(calendar,station,start)
+  const box = element("figure")
+  box.className = "passage"
+  box.append(element("figcaption",station.river+" · Seven days from "+start))
+  const scale = Math.max(1,...rows.flatMap(row=>[row.observed,row.median]))
+  if (rows.every(row=>row.observed===null && row.median===null)) {
+    box.append(paragraph("No observations or supported medians for this week. See monitoring dates above."))
+    return box
+  }
+  box.append(paragraph("Daily passage and prior-year medians for the same month and day. Missing values are unknown."))
+  for (const row of rows) {
+    const day = element("div")
+    day.append(element("b",row.date))
+    for (const [name,value] of [["Observed",row.observed],["Median",row.median]]) {
+      const line = element("div",name+" · "+(value===null ? "Unavailable" : value.toLocaleString("en-US")+" fish"))
+      if (value!==null) {
+        const bar = element("span")
+        bar.setAttribute("aria-hidden","true")
+        bar.style.width = value/scale*100+"%"
+        line.append(bar)
+      }
+      day.append(line)
+    }
+    if (row.years.length) day.append(element("div","Years · "+row.years.join(", ")+
+      (row.missing.length ? " · Missing "+row.missing.join(", ") : "")))
+    box.append(day)
+  }
+  return box
+}
+
 export function stationDetails(series, row, plan, start) {
   const calendar = plan.calendar.stations.find(s=>s.station_id === row.station_id)
   const trend = calendar.observed_trend
@@ -57,6 +88,7 @@ export function stationDetails(series, row, plan, start) {
     Object.entries(calendar.excluded_seasons).map(([y,r])=>y + " " + label(r)).join(", ")))
   series.append(paragraph("Monitoring window · " + calendar.days[0].day + " to " + calendar.days.at(-1).day),
     paragraph("Historical passage for " + start + " · " + passageHistory(plan.calendar,row,start)))
+  series.append(passageChart(plan.calendar,row,start))
   const history = element("details")
   history.append(element("summary","Daily history and gaps"))
   for (const d of calendar.days) {

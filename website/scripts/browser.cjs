@@ -55,7 +55,7 @@ async function checkRoutes(page) {
   const requests = []
   page.on("request", request=>requests.push(request.url()+" "+(request.postData() || "")))
   await page.goto(base.href)
-  await page.locator("#estimate a").click()
+  await page.locator("#estimate a[href='#drive']").click()
   await page.locator("[name=routes]").selectOption("separate")
   const field = name=>page.locator("#drive [name="+name+"]")
   for (const [key,value] of Object.entries({departure:"12:00",deadline:"16:00",budget:"33.33",
@@ -153,9 +153,13 @@ async function checkTripHistory(page) {
   assert.ok((await page.locator("#tabText").innerText()).includes(date))
   for (const station of calendar.stations) {
     const expected = station.days.find(d=>d.day.endsWith("-07-15")).history
+    const chart = page.locator("#station-"+station.station_id+" .passage")
+    assert.ok((await chart.textContent()).includes(date))
+    assert.doesNotMatch(await chart.textContent(),/Observed · [0-9]/)
     const card = page.locator("#rivers a[href='#station-"+station.station_id+"']")
     if (expected?.median != null) {
       const text = "Median "+expected.median.toLocaleString("en-US")+" fish"
+      assert.ok((await chart.textContent()).includes("Median · "+expected.median.toLocaleString("en-US")))
       assert.ok((await card.innerText()).includes(text))
       assert.ok((await page.locator("#printout").textContent()).includes(text))
     } else assert.doesNotMatch(await card.innerText(),/Median/)
