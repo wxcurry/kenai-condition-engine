@@ -39,6 +39,7 @@ class Source(Contract):
     url: Annotated[str, Field(pattern=r"^https://[^\s@]+$")]
     owner: Text
     review_owner: Text | None = None
+    # Legacy eligibility flag for private trip checks, never a redistribution license.
     public_facts: bool = False
     reviewer: Text | None
     captured_at: AwareDatetime
@@ -46,6 +47,14 @@ class Source(Contract):
     rights: Text
     refresh: Text
     status: Literal["ok", "changed", "broken", "disputed"] = "ok"
+
+    def reviewed_at(self, now: datetime) -> bool:
+        return bool(
+            self.reviewer and self.review_owner and self.status == "ok" and self.captured_at <= now
+        )
+
+    def current_at(self, now: datetime) -> bool:
+        return self.reviewed_at(now) and now.astimezone(ALASKA).date() < self.next_review
 
     @model_validator(mode="after")
     def dates(self) -> Self:
@@ -381,15 +390,7 @@ class Catalog(Contract):
                 for key in (row.source_id, *row.fact_sources.values())
             }
             sources = [by["sources"][key] for key in sorted(refs)]
-            if not all(
-                s.public_facts
-                and s.review_owner
-                and s.reviewer
-                and s.status == "ok"
-                and s.captured_at <= now
-                and s.next_review > now.astimezone(ALASKA).date()
-                for s in sources
-            ):
+            if not all(s.public_facts and s.current_at(now) for s in sources):
                 continue
             checks = []
             if review.checks or a.checks:
@@ -625,6 +626,13 @@ def replay(path: Path, catalog: Catalog) -> Catalog:
     return Catalog.model_validate_json(encode(stored))
 
 
+def directory_identity(activity: Activity, place: Place) -> set[str]:
+    refs = {activity.source_id, place.source_id}
+    for row, fields in [(place, ("name", "hub")), (activity, ("name", "category"))]:
+        refs.update(row.fact_sources[f] for f in fields if f in row.fact_sources)
+    return refs
+
+
 def directory(catalog: Catalog, now: datetime) -> dict:
     """Only expose directory copy. Recommendations are private, trip-specific decisions."""
     if catalog.mode != "research":
@@ -647,13 +655,10 @@ def directory(catalog: Catalog, now: datetime) -> dict:
                 suppressed.add(place.hub)
             continue
         source = tables["sources"][activity.source_id]
-        place_source = tables["sources"][place.source_id]
-        if any(
-            s.status != "ok" or not s.reviewer or s.captured_at > now
-            for s in [source, place_source]
-        ):
+        identity = [tables["sources"][k] for k in directory_identity(activity, place)]
+        if not all(s.reviewed_at(now) for s in identity):
             continue
-        primary_due = min(source.next_review, place_source.next_review)
+        primary_due = min(s.next_review for s in identity)
         event_end = None
         if activity.category == "event":
             dates = [w for w in catalog.windows if w.activity_id == activity.id and w.event]
@@ -671,7 +676,7 @@ def directory(catalog: Catalog, now: datetime) -> dict:
                 if (
                     window.canceled
                     or window.close_at <= now
-                    or any(s.status != "ok" or not s.reviewer or s.captured_at > now for s in refs)
+                    or any(not s.reviewed_at(now) for s in refs)
                 ):
                     primary_due = today
                 else:
@@ -681,36 +686,19 @@ def directory(catalog: Catalog, now: datetime) -> dict:
             reference = tables["sources"][
                 activity.fact_sources.get("listing_note", activity.source_id)
             ]
-            if (
-                reference.status == "ok"
-                and reference.reviewer
-                and reference.captured_at <= now
-                and today < reference.next_review
-            ):
+            if reference.current_at(now):
                 source = reference
             else:
                 note = None
         detail = activity.verified_detail if today < primary_due else None
         if detail:
             evidence = tables["sources"][activity.fact_sources["verified_detail"]]
-            if (
-                evidence.status == "ok"
-                and evidence.reviewer
-                and evidence.captured_at <= now
-                and today < evidence.next_review
-            ):
+            if evidence.current_at(now):
                 source = evidence
             else:
                 detail = None
         setting = tables["sources"][activity.fact_sources.get("indoor", activity.source_id)]
-        indoor = bool(
-            activity.indoor
-            and detail
-            and setting.status == "ok"
-            and setting.reviewer
-            and setting.captured_at <= now
-            and today < setting.next_review
-        )
+        indoor = bool(activity.indoor and detail and setting.current_at(now))
         items.append(
             {
                 "id": activity.id,
@@ -931,7 +919,7 @@ def review_queue(catalog: Catalog, now: datetime) -> dict:
         for field in type(row).model_fields.keys() - {"id", "source_id", "fact_sources", "checks"}
         if getattr(row, field) not in (None, [])
     )
-    counts["reviewed_sources"] = sum(bool(s.reviewer) and s.status == "ok" for s in catalog.sources)
+    counts["reviewed_sources"] = sum(s.current_at(now) for s in catalog.sources)
     counts["reviewed_activities"] = len(
         {windows[r.window_id].activity_id for r in catalog.reviews if r.approved}
     )

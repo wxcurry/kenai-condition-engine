@@ -1420,3 +1420,78 @@ def test_dated_event_and_monitor_schedule(sample, monkeypatch):
     monkeypatch.setitem(check.__globals__, "read", lambda *args: (200, None, b""))
     with pytest.raises(RuntimeError):
         check(NOW, plan, lambda: True)
+
+
+def test_distribution_decisions_are_distinct_from_private_visit_eligibility(sample):
+    from kenai_engine.peninsula.source_permissions import Permission, audit
+
+    sample.update(mode="research")
+    sample["activities"][0].update(listed=True)
+    sample["sources"].append(
+        dict(sample["sources"][0], id="unused", status="disputed", reviewer=None)
+    )
+    catalog = parse(sample)
+    report = audit(catalog, NOW, [])
+    assert report["status"] == "hold"
+    assert report["blocked_listings"] == ["walk"]
+    assert report["scopes"] == {"directory": 1, "unlinked": 1}
+    assert report["sources"][0]["private_visit_flag"]
+    assert "disputed" in report["sources"][1]["issues"]
+    receipt = Permission(
+        source="agency",
+        fingerprint=report["sources"][0]["fingerprint"],
+        reviewed=DAY,
+        expires=date(2027, 7, 19),
+        reviewer="Reviewer",
+        authority="Private receipt",
+        attribution="Test owner",
+        fetch="Manual",
+        transformation="Summary",
+        retention="30 days",
+        processing_allowed=True,
+        directory=True,
+        offline=False,
+        commercial=False,
+    )
+    assert audit(catalog, NOW, [receipt])["status"] == "ready_for_manual_review"
+    for use in ("offline", "commercial"):
+        assert audit(catalog, NOW, [receipt], use)["blocked_listings"] == ["walk"]
+    for edits in (
+        dict(directory=False),
+        dict(processing_allowed=False),
+        dict(expires=DAY),
+        dict(reviewed=date(2027, 7, 15)),
+        dict(reviewed=date(2027, 7, 18)),
+    ):
+        assert audit(catalog, NOW, [receipt.model_copy(update=edits)])["status"] == "hold"
+    for records in ([receipt, receipt], [receipt.model_copy(update={"source": "missing"})]):
+        with pytest.raises(ValueError, match="Duplicate or unknown"):
+            audit(catalog, NOW, records)
+    sample["activities"][0]["name"] = "Updated"
+    changed = audit(parse(sample), NOW, [receipt])
+    assert "changed_evidence" in changed["sources"][0]["issues"]
+    sample["places"][0]["manager"] = "Manager to verify"
+    assert audit(parse(sample), NOW, [])["pending_managers"] == ["park"]
+
+
+def test_citations_for_identity_and_review_ownership_are_enforced(sample):
+    from kenai_engine.peninsula.source_permissions import audit
+
+    sample.update(mode="research")
+    sample["activities"][0].update(
+        listed=True, verified_detail="Detail", fact_sources={"verified_detail": "agency"}
+    )
+    sample["sources"].append(dict(sample["sources"][0], id="identity", status="disputed"))
+    sample["places"][0]["fact_sources"] = {"name": "identity"}
+    catalog = parse(sample)
+    assert not ac.directory(catalog, NOW)["items"]
+    assert audit(catalog, NOW, [])["sources"][1]["listings"] == ["walk"]
+    sample["sources"][1].update(status="ok", review_owner=None)
+    assert not ac.directory(parse(sample), NOW)["items"]
+    sample["sources"][1].update(review_owner="Editor")
+    assert ac.directory(parse(sample), NOW)["items"][0]["level"] == "Verified"
+    sample["activities"][0]["fact_sources"]["verified_detail"] = "identity"
+    sample["places"][0]["fact_sources"] = {}
+    sample["sources"][1]["review_owner"] = None
+    assert ac.directory(parse(sample), NOW)["items"][0]["level"] == "Listed"
+    assert ac.review_queue(parse(sample), NOW)["coverage"]["reviewed_sources"] == 1

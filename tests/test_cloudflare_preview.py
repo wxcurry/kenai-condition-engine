@@ -157,6 +157,7 @@ def test_private_site_requires_auth_and_valid_current_pair(tmp_path, monkeypatch
                         url="https://example.org",
                         owner="Test",
                         reviewer="Internal reviewer",
+                        review_owner="Fixture editor",
                         captured_at="2025-01-01T00:00:00Z",
                         next_review="2025-01-02",
                         rights="Test",
