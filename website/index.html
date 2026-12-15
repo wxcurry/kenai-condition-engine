@@ -3,31 +3,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Plan a fishing trip · Kenai Peninsula</title>
+<title>Kenai Scout · Plan a trip to the Kenai Peninsula</title>
 <link rel="stylesheet" href="./src/site.css">
-<header><div class="wrap">
-  <b>Kenai Peninsula</b>
-  <nav aria-label="Trip planner"><a href="#today">Today</a><a href="#plan">Plan</a><a href="#fish">Fish</a><a href="#access">Access</a><a href="#saved">Saved</a></nav>
-</div></header>
+<header id="explore">
+  <div class="hero">
+    <div class="top"><svg aria-hidden="true"><use href="./src/icons.svg#mountain"/></svg>
+      <label class="sample"><span id="sampleLabel">Sample data</span>
+        <select id="scenario" aria-label="Example"><option value="summer">Summer</option><option value="winter">Winter</option><option value="outage">Source failure</option><option value="advisory">Advisory</option></select>
+      </label>
+    </div>
+    <h1>Kenai Scout</h1><div class="motto">Explore with confidence</div>
+    <div class="intro"><h2>Plan a Trip to the<br>Kenai Peninsula</h2>
+      <p>Fish world-class rivers, hike alpine trails, and explore wild Alaska—on your terms.</p>
+    </div>
+  </div>
+  <nav aria-label="Trip planner"><a href="#today"><svg aria-hidden="true"><use href="./src/icons.svg#date"/></svg>Today</a><a href="#fish"><svg aria-hidden="true"><use href="./src/icons.svg#fish"/></svg>Fish</a><a href="#explore" aria-current="location"><svg aria-hidden="true"><use href="./src/icons.svg#mountain"/></svg>Explore</a><a href="#plan"><svg aria-hidden="true"><use href="./src/icons.svg#date"/></svg>Plan</a><a href="#saved"><svg aria-hidden="true"><use href="./src/icons.svg#save"/></svg>Saved</a></nav>
+</header>
 <main>
   <section id="plan">
     <div class="wrap">
-      <div class="bar"><span>Synthetic examples only · No live advice</span>
-        <label>Example <select id="scenario"><option value="summer">Summer</option><option value="winter">Winter</option><option value="outage">Source failure</option><option value="advisory">Advisory</option></select></label>
-      </div>
-      <p id="today"></p><a hidden id="urgent" href="#fish">Example notices need review ↓</a><h1>Plan a day on the river</h1>
+      <a hidden id="urgent" href="#fish">Example notices need review ↓</a>
       <form>
-        <div class="fields">
-          <label>Destination<select name="destination"><option value="both">Help me choose</option><option value="40">Kenai River</option><option value="41">Kasilof River</option></select></label>
-          <label>Trip date<input name="start" type="date" max="9998-12-31" required value="2026-07-17"></label>
-          <label>End date (optional)<input name="end" type="date"></label>
-          <label>Activity<select name="activity"><option value="bank">Sockeye · Sport bank</option><option value="boat">Boat fishing</option><option value="personal">Personal use</option></select></label>
-          <label>Starting town (optional)<select name="origin"><option value="">Undecided</option><option selected>Soldotna</option><option>Kenai</option><option>Anchorage</option><option>Other</option></select></label>
-          <label>Hours available<input name="hours" type="number" min="1" max="24" required value="4"></label>
-          <label>Return by (Alaska time)<input name="deadline" type="time"></label>
-          <label>Access needs<select name="access"><option value="">No preference</option><option>Step-free route</option><option>Short walk</option><option>Toilets</option></select></label>
-        </div>
-        <details id="drive"><summary>Worth the drive? Add time and cost estimates</summary>
+        <details id="drive"><summary><svg aria-hidden="true"><use href="./src/icons.svg#clock"/></svg><span id="duration">4 hours available</span><span id="return">Set return time</span></summary>
+          <div class="fields"><label>Hours available<input name="hours" type="number" min="1" max="24" required value="4"></label><label>Return by (Alaska time)<input name="deadline" type="time"></label></div>
           <label>Outing length preset<select id="preset"><option value="">Use hours above</option><option value="2">Short outing · 2 hours</option><option value="4">Half day · 4 hours</option><option value="8">Full day · 8 hours</option></select></label>
           <p>The Soldotna demonstration assumes a noon departure and an 8 pm return deadline. Editing these fields switches to custom estimates. Use your own same-day estimates in Alaska local time. Include both directions, parking, walking and a delay buffer.</p>
           <div class="fields">
@@ -38,22 +36,63 @@
             <label>Budget ($)<input type="number" name="budget" min="0" max="999999" step="0.01"></label>
           </div>
         </details>
-        <button disabled>Compare trips →</button>
+        <div class="planner">
+          <h2>Trip planner</h2>
+          <div class="fields">
+            <label>Destination<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#pin"/></svg><select name="destination"><option value="both">Kenai Peninsula</option><option value="40">Kenai River</option><option value="41">Kasilof River</option></select></span></label>
+            <label>Help me choose<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#spark"/></svg><select id="focus"><option value="fish">Help me choose</option><option value="comparison">Compare rivers</option><option value="access">Find access</option><option value="vacation">Explore dates</option></select></span></label>
+            <details id="dates"><summary>Dates<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#date"/></svg><span id="dateLabel">Select dates</span></span></summary>
+              <div><label>Trip date<input name="start" type="date" max="9998-12-31" required value="2026-07-17"></label><label>End date (optional)<input name="end" type="date"></label><button type="button" id="applyDates">Done</button></div>
+            </details>
+            <label>Activity<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#fish"/></svg><select name="activity"><option value="bank">Fishing</option><option value="boat">Boat fishing</option><option value="personal">Personal use</option></select></span></label>
+            <label>From<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#car"/></svg><select name="origin"><option value="">Undecided</option><option selected>Soldotna</option><option>Kenai</option><option>Anchorage</option><option>Other</option></select></span></label>
+            <label>Access needs<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#access"/></svg><select name="access"><option value="">None</option><option>Step-free route</option><option>Short walk</option><option>Toilets</option></select></span></label>
+          </div>
+          <button type="submit" disabled>Plan trip <span>→</span></button>
+        </div>
       </form>
     </div>
   </section>
   <div class="wrap">
     <section id="fish" aria-labelledby="heading">
-      <h2 id="heading" tabindex="-1">River comparison</h2>
+      <div class="outlook">
+        <h2 id="heading" tabindex="-1">Fishing Outlook</h2>
+        <div id="tabs" role="group" aria-label="Outlook view">
+          <button aria-pressed="false">Observed</button><button aria-pressed="false">History</button><button aria-pressed="true">Forecast</button>
+        </div>
+      </div>
+      <aside hidden id="alerts"></aside>
+      <div id="outlookBody" hidden>
+        <div id="rivers">
+          <a href="#station-40">Kenai River<span>Sockeye passage at the RM 19 sonar station.</span></a>
+          <a href="#station-41">Kasilof River<span>Sockeye passage at the RM 8 sonar station.</span></a>
+        </div>
+        <div class="notice">
+          <div id="tabText" aria-live="polite"></div>
+          <div class="pair"><a href="#rules">Check rules ↗</a><a href="#comparison">Compare rivers ↔</a></div>
+        </div>
+      </div>
+      <button class="backup" data-idea="River walk"><svg aria-hidden="true"><use href="./src/icons.svg#walk"/></svg><span><b>Backup idea</b>River walk</span><span>Enjoy a scenic stroll along the river, spot wildlife, and take in the Alaska landscape.</span>→</button>
+      <h2>More Activities</h2>
+      <div id="activities">
+        <button data-idea="Hiking" style="--tile:0%"><svg aria-hidden="true"><use href="./src/icons.svg#walk"/></svg>Hiking →</button>
+        <button data-idea="Wildlife" style="--tile:25%"><svg aria-hidden="true"><use href="./src/icons.svg#wild"/></svg>Wildlife →</button>
+        <button data-idea="Camping" style="--tile:50%"><svg aria-hidden="true"><use href="./src/icons.svg#tent"/></svg>Camping →</button>
+        <button data-idea="Boating" style="--tile:75%"><svg aria-hidden="true"><use href="./src/icons.svg#boat"/></svg>Boating →</button>
+        <button data-idea="Winter" style="--tile:100%"><svg aria-hidden="true"><use href="./src/icons.svg#snow"/></svg>Winter →</button></div>
+      <dialog id="idea"><h2></h2><p></p><p>Planning idea only. Check local access, weather and opening times before leaving.</p><button>Close</button></dialog>
+      <div class="links"><a href="#access">Access</a><a href="#brief">Trip brief</a><a href="#saved">Saved trips</a></div>
+      <h2 id="comparison" tabindex="-1">River comparison</h2>
+      <p id="today" tabindex="-1"></p>
       <p id="status" role="status"></p>
       <button hidden id="retry">Retry example</button><noscript>Enable JavaScript to compare examples. Official checks remain available below.</noscript>
-        <aside><b>Check before you go</b> · Fishing permission, weather and access are unverified.
+        <aside id="rules" tabindex="-1"><b>Check before you go</b> · Fishing permission, weather and access are unverified.
           Check the exact water, date and method against the
           <a href="https://www.adfg.alaska.gov/index.cfm?adfg=fishregulations.sport">sport regulations</a>
           and <a href="https://www.adfg.alaska.gov/sf/EONR/index.cfm?adfg=region.r2">regional emergency orders</a>.
         </aside>
       <div id="content" hidden>
-        <aside hidden id="alerts"></aside><p id="expiry"></p><div id="estimate"></div><div id="summary"></div>
+        <p id="expiry"></p><div id="estimate"></div><div id="summary"></div>
         <div id="cards"></div>
         <p>These dated sonar counts measure fish passing separate stations. They cannot predict your catch or rank the rivers.</p>
         <details id="methods"><summary>Sources, methods and release details</summary>

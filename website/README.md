@@ -1,8 +1,13 @@
-# Kenai Peninsula Decision Engine
+# Kenai Scout · Kenai Peninsula Decision Engine
 
 The browser planner shares this repository with the Python engine. The Phase 1
 fishing pilot uses only the pinned engine-generated synthetic releases. This is a local
 developer preview. No source data is fetched from external services.
+
+The mobile layout follows the Pocket mockup. Tap Sample data to switch examples
+or the time strip to edit the trip. The summer example uses the engine’s July 17
+date and 8 PM return. Observed and History describe station passage. Forecast
+stays unavailable. The backup and activity tiles offer ideas only.
 
 ## Local checks
 
@@ -28,7 +33,7 @@ without rewriting pins. Browser checks validate hashes over the original bytes.
 
 ## Fishing pilot
 
-Start with the four-hour Soldotna example. Compare trips keeps the requested
+Start with the four-hour Soldotna example. Plan trip keeps the requested
 dates fixed when switching scenarios. Multi-day trips, other dates and activities
 outside sport bank fishing show reference information only. The engine owns all
 station states and trends. Travel time, accessibility, permission and current

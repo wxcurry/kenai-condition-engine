@@ -21,7 +21,7 @@ guide](website-handoff.md) for the supported transfer of synthetic fixtures.
 Use a central travel-search form for the first product screen. Start with destination
 or **Help me choose**, date or date range, activity and optional starting town. Preserve
 locked dates. Follow with a hard return or check-in, access needs and preferences.
-Use **Compare trips** as the action. Show evidence, limitations and a backup. Do not
+Use **Plan trip** as the action. Show evidence, limitations and a backup. Do not
 imply seat availability, issue reservations or collect payment.
 
 Public examples include [limited walking and a useful zero-catch trip](https://www.reddit.com/r/anchorage/comments/1lxmsh2/looking_for_a_spot_to_fish_for_reds_thats/),

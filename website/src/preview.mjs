@@ -1,3 +1,4 @@
+import {outlook,markNav} from "./scout.mjs"
 import {readPilot} from "./contract.mjs"
 import {clearBrief, updateBrief} from "./library.mjs"
 import {changes, readings, shareURL} from "./brief.mjs"
@@ -88,6 +89,7 @@ function render(record) {
   }))
   picker.onchange()
   content.hidden = false
+  outlook(record)
   today()
   openStation()
 }
@@ -96,6 +98,7 @@ function clear(message) {
   find("#retry").hidden = true
   active = null
   find("#urgent").hidden = true
+  outlook(null)
   clearBrief()
   revision++
   content.hidden = true
@@ -154,7 +157,7 @@ function restore() {
     field.value = value
     if (field.value !== value || !field.validity.valid) field.value = original
   }
-  find("#drive").open = privateFields.slice(3).some(name => form.elements[name].value)
+  find("#drive").open = privateFields.slice(2).some(name => form.elements[name].value)
   if (!validDates()) form.elements.end.value = ""
   validDates()
   load()
@@ -177,7 +180,7 @@ function compare() {
   }
   currentSearch = new URL(shareURL(location.href, trip, menu.value)).search
   history.pushState(local, "", currentSearch)
-  load()
+  return load()
 }
 
 find("#preset").addEventListener("input", event => {
@@ -186,12 +189,19 @@ find("#preset").addEventListener("input", event => {
 form.addEventListener("input", event => {
   if (event.target.name === "hours") find("#preset").value = ""
   validDates()
-  clear("Trip changed. Compare trips to update the example.")
+  clear("Trip changed. Select Plan trip to update the example.")
 })
-form.addEventListener("submit", event => {
+form.addEventListener("submit", async event => {
   event.preventDefault()
-  compare()
-  find("#heading").focus()
+  await compare()
+  if (!active) return
+  markNav("#fish")
+  const target = find("#focus").value
+  const section = find(target === "fish" ? "#heading" : "#" + target)
+  if (target==="vacation") section.open=true
+  section.tabIndex = -1
+  section.focus()
+  section.scrollIntoView()
 })
 menu.addEventListener("change", () => {
   clear("Check trip dates and compare again.")
@@ -202,6 +212,7 @@ find("#refresh").onclick = () => load(active)
 function openStation() {
   if (!active || !/^#station-4[01]$/.test(location.hash)) return
   const panel = find(location.hash)
+  markNav("#fish")
   panel.open = true
   panel.querySelector("summary").focus()
   panel.scrollIntoView()
@@ -223,12 +234,16 @@ function today() {
 today()
 setInterval(today, 60000)
 for (const event of ["pageshow","online","offline","focus"]) window.addEventListener(event, today)
-find("form button").disabled = false
-find("nav").addEventListener("click", event => {
-  if (!event.target.hash || event.metaKey || event.ctrlKey || event.shiftKey) return
+find("form [type=submit]").disabled = false
+document.addEventListener("click", event => {
+  const anchor = event.target.closest("a")
+  if (!anchor?.getAttribute("href")?.startsWith("#") || event.metaKey || event.ctrlKey || event.shiftKey) return
   event.preventDefault()
-  const target = event.target.hash === "#access" && content.hidden ? "#fish" : event.target.hash
+  const target = anchor.hash
+  const nav = ["#today","#fish","#explore","#plan","#saved"]
+  markNav(nav.includes(target) ? target : "#fish")
   history.replaceState(history.state, "", target)
+  if (target.startsWith("#station-")) return openStation()
   const section = find(target)
   section.tabIndex = -1
   section.focus()
