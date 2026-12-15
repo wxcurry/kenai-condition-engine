@@ -188,3 +188,25 @@ export function passageHistory(calendar, station, day) {
   return "Median " + format(h.median) + " fish · Range " + format(h.minimum) + "–" +
     format(h.maximum) + " · " + years
 }
+
+// A calendar may sync elsewhere. Only the chosen recheck instant and generic text leave here.
+export function reminder(trip, local, now = Date.now()) {
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(local))
+    throw Error("Choose an Alaska date and time.")
+  const [day,clock] = local.split("T")
+  const instant = alaskaInstant(day,clock)
+  if (instant===null) throw Error("Choose another time. The Alaska clock change skips or repeats this time.")
+  if (instant<=now) throw Error("Choose a future time.")
+  if (day>trip.start || (day===trip.start && trip.departure && clock>=trip.departure))
+    throw Error("Choose a reminder before departure or on an earlier date.")
+  const stamp = value=>new Date(value).toISOString().slice(0,19).replace(/[-:]/g,"")+"Z"
+  return [
+    "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Kenai Scout//Trip Recheck//EN",
+    "BEGIN:VEVENT","UID:"+crypto.randomUUID()+"@kenai-scout.local",
+    "DTSTAMP:"+stamp(now),"DTSTART:"+stamp(instant),"DURATION:PT5M",
+    "SUMMARY:Recheck trip conditions","TRANSP:TRANSPARENT",
+    "DESCRIPTION:Check current rules and notices. Review access and weather.",
+    "BEGIN:VALARM","ACTION:DISPLAY","TRIGGER:PT0M","DESCRIPTION:Recheck trip conditions",
+    "END:VALARM","END:VEVENT","END:VCALENDAR",""
+  ].join("\r\n")
+}

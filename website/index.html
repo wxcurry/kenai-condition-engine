@@ -169,6 +169,15 @@
             <button id="print">Print brief</button><button id="share">Preview link</button>
             <button id="refresh">Check for changes</button>
           </div>
+          <details id="reminder">
+            <summary>Set a recheck reminder</summary>
+            <p>Choose a future Alaska time by the trip start date, before departure if entered. Import the downloaded file into your calendar. Only the reminder time and a general checklist are included. Your calendar controls alerts, sync and deletion. Reschedule it there if your trip changes.</p>
+            <form id="recheck">
+              <label>Recheck in Alaska time<input type="datetime-local" required></label>
+              <button type="submit">Download reminder</button>
+              <p role="status"></p>
+            </form>
+          </details>
           <div id="link" hidden><label>Link includes destination, dates, hours, and activity only<input readonly></label></div>
           <details><summary>Report a correction</summary><p>Copy this reference for the pilot reviewer. No submission is sent. Recheck official sources before using any disputed information.</p><output id="reference"></output><button id="copy">Copy public reference</button><span id="copied" role="status"></span></details>
         </section>

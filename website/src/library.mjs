@@ -1,3 +1,4 @@
+import {reminder} from "./trip.mjs"
 import {brief, knownSelection, readings, reviewChanges, savedDifference, savedTime, shareURL} from "./brief.mjs"
 
 const find = selector => document.querySelector(selector)
@@ -17,6 +18,11 @@ function offlineFile() {
 }
 
 export function updateBrief(record, reopen) {
+  if (current?.trip.start !== record.trip.start || current?.trip.departure !== record.trip.departure) {
+    find("#recheck").reset()
+    find("#recheck p").textContent = ""
+    find("#recheck input").max = record.trip.start+"T23:59"
+  }
   current = {...record,reopen}
   find("#link").hidden = true
   find("#reference").textContent = [record.release,
@@ -110,12 +116,24 @@ find("#share").onclick = () => {
   input.value = shareURL(location.href, current.trip)
   input.select()
 }
-find("#download").onclick = () => {
+function download(file,name) {
   const anchor = document.createElement("a")
-  anchor.download = "kenai-fishing-" + current.trip.start + ".txt"
-  anchor.href = URL.createObjectURL(offlineFile())
+  anchor.download = name
+  anchor.href = URL.createObjectURL(file)
   anchor.click()
   setTimeout(() => URL.revokeObjectURL(anchor.href), 10000)
+}
+find("#download").onclick = () => download(offlineFile(),"kenai-fishing-" + current.trip.start + ".txt")
+find("#recheck").onsubmit = event => {
+  event.preventDefault()
+  const status = find("#recheck p")
+  try {
+    const contents = reminder(current.trip,find("#recheck input").value)
+    download(new Blob([contents],{type:"text/calendar;charset=utf-8"}),"trip-recheck.ics")
+    status.textContent = "Import the file in your calendar and verify the alert time."
+  } catch (error) {
+    status.textContent = error.message
+  }
 }
 find("#print").onclick = () => window.print()
 

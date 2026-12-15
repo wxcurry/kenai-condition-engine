@@ -175,6 +175,15 @@ async function checkTripHistory(page) {
       assert.ok((await page.locator("#printout").textContent()).includes(text))
     } else assert.doesNotMatch(await card.innerText(),/Median/)
   }
+  await page.locator("#reminder summary").click()
+  await page.locator("#recheck input").fill(date+"T09:15")
+  const download = page.waitForEvent("download")
+  await page.locator("#recheck button").click()
+  const file = await download
+  assert.equal(file.suggestedFilename(),"trip-recheck.ics")
+  const calendarFile = require("node:fs").readFileSync(await file.path(),"utf8")
+  assert.ok(calendarFile.includes("DTSTART:"+date.replaceAll("-","")+"T171500Z"))
+  assert.doesNotMatch(calendarFile,/Soldotna|127\.0\.0\.1|sockeye|release/)
   await page.locator("#tabText a").click()
   assert.equal(await page.locator("#windows [name=start]").inputValue(),date)
   await page.locator("#windows [name=minimum_count]").fill("10000")

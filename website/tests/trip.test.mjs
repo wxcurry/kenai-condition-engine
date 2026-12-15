@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 import {changes, shareURL} from "../src/brief.mjs"
-import {budget, routeEstimates, describeTrip, passageHistory, week} from "../src/trip.mjs"
+import {budget, reminder, routeEstimates, describeTrip, passageHistory, week} from "../src/trip.mjs"
 
 const data = {alaska_date:"2026-07-17"}
 const trip = {activity:"bank", start:data.alaska_date, origin:"Soldotna", hours:"4"}
@@ -108,4 +108,17 @@ test("delayed return caps the fishing window and exclusions suppress it",()=>{
   }
   assert.equal(options({activity:"boat"})[0].state,"Unavailable")
   assert.equal(options({end:"2026-07-19"})[0].low,null)
+})
+
+test("private calendar rechecks convert Alaska times without sharing itinerary details",()=>{
+  const now = Date.parse("2026-01-01T12:00Z")
+  const plan = {...separate,start:"2026-12-14",access:"Toilets"}
+  const file = reminder(plan,"2026-07-17T20:45",now)
+  assert.match(file,/DTSTART:20260718T044500Z\r\n/)
+  assert.match(file,/TRIGGER:PT0M/)
+  assert.doesNotMatch(file,/Soldotna|Toilets|20261214|travel40|budget|bank/)
+  assert.ok(file.split("\r\n").every(line=>line.length<=75))
+  assert.match(reminder(plan,"2026-12-14T09:30",now),/DTSTART:20261214T183000Z/)
+  for (const value of ["2025-12-31T12:00","2026-12-15T12:00","2026-12-14T12:00",
+    "2026-03-08T02:15","2026-11-01T01:15","bad"]) assert.throws(()=>reminder(plan,value,now))
 })
