@@ -7,6 +7,7 @@ from pydantic import AwareDatetime, Field
 from kenai_engine.peninsula.archive import Hash, digest, encode
 from kenai_engine.peninsula.context import Context
 from kenai_engine.peninsula.evidence import SOURCES, Contract, Evidence, Station
+from kenai_engine.peninsula.planning import Planning
 from kenai_engine.peninsula_context import ALASKA
 
 Identifier = Annotated[str, Field(pattern=r"^[a-z][a-z0-9_]{0,99}$")]
@@ -24,6 +25,9 @@ Reason = Literal[
     "trend_changed",
     "previous_expired",
     "earlier_expiry",
+    "stage_changed",
+    "pier_tides_changed",
+    "history_changed",
 ]
 ACTIONS: dict[Reason, str] = {
     "orders_changed": "Recheck official orders and unresolved boundaries for your date.",
@@ -39,6 +43,9 @@ ACTIONS: dict[Reason, str] = {
     "trend_changed": "Review the updated station trend and its coverage.",
     "previous_expired": "The saved report expired. Review the latest dated evidence.",
     "earlier_expiry": "The new report expires sooner. Recheck before departure.",
+    "stage_changed": "Review the reference gauge and the time of the reading.",
+    "pier_tides_changed": "Review the latest Kenai City Pier prediction times and heights.",
+    "history_changed": "Recheck this station's historical range and the years included.",
 }
 
 
@@ -70,7 +77,7 @@ class ChangeSet(Contract):
     events: list[Change]
 
 
-def _validate_pair(data: Evidence, context: Context) -> None:
+def validate_pair(data: Evidence, context: Context) -> None:
     stations = {s.station_id: s for s in data.stations}
     places = {p.id: p for p in data.places}
     sources = {s.source: s.status for s in context.sources}
@@ -194,12 +201,54 @@ def _station_change(old: Station, new: Station) -> Reason | None:
     return "trend_changed" if old.trend != new.trend else None
 
 
+def validate_planning(data: Evidence, context: Context, plan: Planning) -> None:
+    expected = {(s.station_id, s.run_id) for s in data.stations}
+    if (
+        plan.mode != data.mode
+        or plan.release_id != context.release_id
+        or plan.issued_at != data.issued_at
+        or plan.expires_at != data.expires_at
+        or plan.alaska_date != data.alaska_date
+        or {(s.station_id, s.run_id) for s in plan.calendar.stations} != expected
+        or not plan.conditions.navigation.keys()
+        <= {p.id for p in data.places if p.kind == "navigation_only"}
+    ):
+        raise ValueError("Mixed planning release")
+
+
+def _physical_and_historical(plan: Planning) -> dict:
+    # A new fetch instant alone should never generate an event.
+    stages = {s.source: (s.gauge_id, s.state, s.feet) for s in plan.conditions.stages}
+    histories = {}
+    for station in plan.calendar.stations:
+        histories[station.station_id] = (
+            plan.calendar.prior_years,
+            [
+                d.history.model_dump(exclude={"percentile"}) if d.history else None
+                for d in station.days
+            ],
+            [season.model_dump(mode="json") for season in station.complete_seasons],
+            station.excluded_seasons,
+        )
+    pier = plan.conditions.lower_kenai_pier
+    return {
+        "stage_changed": stages,
+        "history_changed": histories,
+        "pier_tides_changed": {"noaa_tides": pier.model_dump(mode="json") if pier else None},
+    }
+
+
 def compare_releases(
-    before: Evidence, before_context: Context, after: Evidence, after_context: Context
+    before: Evidence,
+    before_context: Context,
+    after: Evidence,
+    after_context: Context,
+    *,
+    plans: tuple[Planning, Planning] | None = None,
 ) -> ChangeSet:
     """Compare manifest-verified pairs in issue order, using only their issue clocks."""
-    _validate_pair(before, before_context)
-    _validate_pair(after, after_context)
+    validate_pair(before, before_context)
+    validate_pair(after, after_context)
     same_id = before_context.release_id == after_context.release_id
     if (
         before.mode != after.mode
@@ -250,6 +299,21 @@ def compare_releases(
                 station_id=new.station_id,
                 run_id=new.run_id,
             )
+    if plans:
+        old_plan, new_plan = plans
+        validate_planning(*previous, old_plan)
+        validate_planning(*current, new_plan)
+        if same_id and old_plan != new_plan:
+            raise ValueError("Conflicting planning data for the same release")
+        past = _physical_and_historical(old_plan)
+        for reason, values in _physical_and_historical(new_plan).items():
+            if reason != "history_changed":
+                scoped(reason, "sources", past[reason], values)
+                continue
+            for key in sorted(past[reason].keys() | values.keys()):
+                old_value, new_value = past[reason].get(key), values.get(key)
+                if old_value != new_value:
+                    add(reason, [key, old_value, new_value], station_id=key, run_id="420")
     return ChangeSet(
         mode=after.mode,
         previous_release_id=before_context.release_id,

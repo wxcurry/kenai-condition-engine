@@ -269,9 +269,11 @@ def handoff(root: Path) -> Path:
 
 
 def changes(before: Path, after: Path) -> ChangeSet:
-    first, first_context, _ = planning_inputs(before)
-    second, second_context, _ = planning_inputs(after)
-    return compare_releases(first, first_context, second, second_context)
+    first, first_context, first_plan, _ = planning_inputs(before)
+    second, second_context, second_plan, _ = planning_inputs(after)
+    return compare_releases(
+        first, first_context, second, second_context, plans=(first_plan, second_plan)
+    )
 
 
 def main() -> None:
@@ -294,7 +296,7 @@ def main() -> None:
     if args.command == "verify":
         print(verify(args.release).model_dump_json(indent=2))
     elif args.command in ("plan", "vacation"):
-        data, context, frozen = planning_inputs(args.release)
+        data, context, _, frozen = planning_inputs(args.release)
         raw = sys.stdin.buffer.read(65537)
         if len(raw) > 65536:
             parser.error("Request exceeds 64 KiB")

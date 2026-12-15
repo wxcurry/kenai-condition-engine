@@ -31,7 +31,13 @@ dated copy on failure and reload a complete release before comparing again.
   Deduplicate by event ID within the saved comparison, then start fresh when
   the reader accepts a new baseline. Never silently replace a reservation.
 
-This compares projected evidence, including the latest station readings.
-Historical revisions outside those readings, route closures, prices and
-changes to user preferences require separate evidence. The function has
-no storage, notification channel, delivery promise or automatic trip edits.
+The CLI and exported refresh example also supply the two validated planning
+companions via `plans=(before_plan, after_plan)`. This adds gauge readings
+and coverage by source, pier tide changes by source and historical range
+changes by station and run. New fetch times alone produce no event. A changed
+percentile caused only by the latest daily reading stays a count event.
+Keep a stage change at its gauge and tide changes at Kenai City Pier.
+
+The comparison cannot detect a historical revision that leaves projected
+summaries unchanged. Route closures, prices and changes to user preferences
+require separate evidence. No events are sent or stored. No trip is edited.

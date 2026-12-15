@@ -145,7 +145,7 @@ def artifacts(frozen: FrozenInput) -> dict[str, bytes]:
     }
 
 
-def _read(path: Path) -> tuple[Evidence, FrozenInput]:
+def _verified_files(path: Path) -> tuple[dict[str, bytes], FrozenInput]:
     if path.is_symlink() or any(item.is_symlink() for item in path.rglob("*")):
         raise ValueError("Linked release files are not allowed")
     raw = (path / "input.json").read_bytes()
@@ -160,20 +160,28 @@ def _read(path: Path) -> tuple[Evidence, FrozenInput]:
         item = path / name
         if item.read_bytes() != content:
             raise ValueError(f"Release mismatch in {name}")
-    return Evidence.model_validate_json(expected["web/v1/evidence.json"]), frozen
+    return expected, frozen
+
+
+def _read(path: Path) -> tuple[Evidence, FrozenInput]:
+    files, frozen = _verified_files(path)
+    return Evidence.model_validate_json(files["web/v1/evidence.json"]), frozen
 
 
 def verify(path: Path) -> Evidence:
     return _read(path)[0]
 
 
-def planning_inputs(path: Path) -> tuple[Evidence, Context, FrozenInput]:
-    data, frozen = _read(path)
+def planning_inputs(path: Path) -> tuple[Evidence, Context, Planning, FrozenInput]:
+    files, frozen = _verified_files(path)
     if not frozen.planning_version:
         raise ValueError("This release predates the planning contract")
-    report = Report.model_validate(frozen.report)
-    report.generated_at = frozen.issued_at
-    return data, context(report, data, frozen.receipts, path.name), frozen
+    return (
+        Evidence.model_validate_json(files["web/v1/evidence.json"]),
+        Context.model_validate_json(files["web/v1/context.json"]),
+        Planning.model_validate_json(files["web/v1/planning.json"]),
+        frozen,
+    )
 
 
 def archive(

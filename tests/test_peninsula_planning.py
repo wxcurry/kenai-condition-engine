@@ -6,9 +6,9 @@ from datetime import date
 import pytest
 from pydantic import ValidationError
 
-from kenai_engine.peninsula.__main__ import fixture, handoff, main
+from kenai_engine.peninsula.__main__ import changes, fixture, handoff, main
 from kenai_engine.peninsula.archive import FrozenInput, artifacts, digest, planning_inputs, verify
-from kenai_engine.peninsula.changes import ChangeSet
+from kenai_engine.peninsula.changes import ChangeSet, compare_releases
 from kenai_engine.peninsula.history import HistoricalExport
 from kenai_engine.peninsula.planning import Planning
 
@@ -62,7 +62,7 @@ def test_planning_integration_across_complete_examples(tmp_path):
 
 def test_legacy_layout_and_unavailable_history_replay(tmp_path):
     release = fixture(tmp_path, "summer")
-    data, _, frozen = planning_inputs(release)
+    data, _, _, frozen = planning_inputs(release)
     legacy = frozen.model_copy(update={"planning_version": None, "history": None})
     files = artifacts(legacy)
     assert "web/v1/planning.json" not in files
@@ -115,3 +115,34 @@ def test_cli_private_requests_are_not_saved_or_echoed_on_error(tmp_path, monkeyp
         invoke("plan", {"origin": "private-entry"})
     assert "private-entry" not in capsys.readouterr().err
     assert prior == {f: f.read_bytes() for f in tmp_path.rglob("*") if f.is_file()}
+
+
+def test_refresh_covers_gauge_tides_and_history_without_count_alerts(tmp_path):
+    a, ac, pa, _ = planning_inputs(fixture(tmp_path, "summer"))
+    b, bc, pb, _ = planning_inputs(fixture(tmp_path, "advisory"))
+    winter = load_plan(fixture(tmp_path, "winter") / "web/v1")
+    with pytest.raises(ValueError, match="Mixed planning"):
+        compare_releases(a, ac, b, bc, plans=(pa, winter))
+    original = compare_releases(a, ac, b, bc, plans=(pa, pb))
+    assert not {"stage_changed", "history_changed", "pier_tides_changed"} & {
+        event.reason for event in original.events
+    }
+    station = pb.calendar.stations[0]
+    day = next(d for d in station.days if d.history and d.daily_count)
+    index = station.days.index(day)
+    station.days[index] = day.model_copy(
+        update={"history": day.history.model_copy(update={"percentile": 0.25})}
+    )
+    assert compare_releases(a, ac, b, bc, plans=(pa, pb)) == original
+    station.days[index] = day.model_copy(update={"history": None})
+    delta = compare_releases(a, ac, b, bc, plans=(pa, pb))
+    event = delta.events[-1]
+    assert (event.reason, event.station_id, event.run_id) == ("history_changed", "40", "420")
+    events = changes(fixture(tmp_path, "summer"), fixture(tmp_path, "winter")).events
+    physical = {
+        e.reason: e.sources for e in events if e.reason in {"stage_changed", "pier_tides_changed"}
+    }
+    assert physical == {
+        "stage_changed": ["kasilof_usgs", "usgs"],
+        "pier_tides_changed": ["noaa_tides"],
+    }
