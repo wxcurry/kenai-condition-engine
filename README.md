@@ -1,7 +1,8 @@
 # Kenai Peninsula Decision Engine
 
-The standalone browser project for the Kenai Peninsula trip planner. Phase 0 tests
-the engine handoff using synthetic records. This is a developer preview only.
+The standalone browser project for the Kenai Peninsula trip planner. The Phase 1
+fishing pilot uses only the pinned Phase 0 synthetic records. This is a local
+developer preview. No source data is fetched from external services.
 
 ## Local checks
 
@@ -27,10 +28,20 @@ verify RELEASE`. Copy only its synthetic `web/v1/manifest.json` and
 `web/v1/evidence.json` to `fixtures/SCENARIO/`. Run the tests before consuming.
 The digest detects accidental mismatch, it does not establish publisher identity.
 
-Phase 1 will center the planner on destination or “Help me choose,” one date or a
-range, activity and optional departure town. Offer check-in or return deadlines and
-mobility constraints when relevant. A trip search returns choices and limitations.
-There is no inventory or reservation service.
+## Fishing pilot
+
+Start with the four-hour Soldotna example. Compare trips keeps the requested
+dates fixed when switching scenarios. Multi-day trips, other dates and activities
+outside sport bank fishing show reference information only. The engine owns all
+station states and trends. Travel time, accessibility, permission and current
+conditions remain unverified. There is no reservation service.
+
+The URL carries the example, destination, dates, hours and activity. Starting town,
+return deadline and access needs stay in browser history state for Back and reload.
+Opening the URL in a new tab omits these fields. Use example inputs only.
+Offline briefs, route maps, live data and verified access remain future work.
+
+## Fixture verification
 
 After copying all verified pairs, run `node scripts/pin.mjs` and review the
 generated manifest fingerprints in src/pins.mjs. The reader rejects swapped
