@@ -6,7 +6,14 @@ const launches = new Set(JSON.parse(require("node:child_process").execFileSync("
   'import json; from kenai_engine.public_access import FACILITIES; print(json.dumps([k for k,v in FACILITIES.items() if "boat" in v.modes]))'
 ], {cwd:require("node:path").resolve(__dirname,"../../src"),encoding:"utf8"})))
 const base = new URL(process.argv[2] || "http://127.0.0.1:8766/")
-assert.ok(["127.0.0.1","localhost"].includes(base.hostname))
+const hosted = base.href === "https://kenai-scout.wxcurry.workers.dev/"
+assert.ok(hosted || ["127.0.0.1","localhost"].includes(base.hostname))
+const password = hosted ? require("node:fs").readFileSync(0,"utf8").trim() : ""
+if (hosted) assert.ok(password.length>=32)
+function testPage(browser,options) {
+  if (hosted) options.httpCredentials = {origin:base.origin,username:"scout",password}
+  return browser.newPage(options)
+}
 const readings = "**/api/v1/readings"
 const submit = "#plan [type=submit]"
 
@@ -351,7 +358,7 @@ async function check(page) {
   await page.goto(base.href+"?example=summer")
   const record = await (await loaded).json()
   const {data,planning} = record
-  assert.equal(data.mode,"local_research")
+  assert.equal(data.mode,hosted ? "public" : "local_research")
   await page.locator("#cards article").first().waitFor()
   assert.equal(await page.locator("#scenario").count(),0)
   assert.equal(await page.locator("#dates [name=start]").inputValue(),data.alaska_date)
@@ -524,7 +531,7 @@ async function check(page) {
 }
 
 async function checkReference(browser) {
-  const reference = await browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:780}})
+  const reference = await testPage(browser,{javaScriptEnabled:false,viewport:{width:320,height:780}})
   await reference.goto(base.href)
   assert.equal(await reference.locator("#plan").isVisible(),false)
   assert.equal(await reference.locator("#feed").isVisible(),false)
@@ -536,7 +543,7 @@ async function checkReference(browser) {
   assert.equal(await reference.locator("#packing").isVisible(),false)
   await reference.close()
 
-  const page = await browser.newPage({viewport:{width:390,height:850}})
+  const page = await testPage(browser,{viewport:{width:390,height:850}})
   page.setDefaultTimeout(8000)
   let resume
   const pending = new Promise(resolve=>{resume=resolve})
@@ -544,7 +551,7 @@ async function checkReference(browser) {
   await page.goto(base.href+"#charters")
   assert.ok(await page.locator("#charters").evaluate(node=>node.open))
   await page.locator("#charters summary").click()
-  await page.locator("#status").getByText(/Checking USGS/).waitFor()
+  await page.locator("#status").getByText(hosted ? /Checking published readings/ : /Checking USGS/).waitFor()
   assert.equal(await page.locator("#rules a:visible").count(),2)
   assert.equal(await page.locator("#outlookBody").isVisible(),false)
   await page.locator("#feed").press("Enter")
@@ -578,19 +585,19 @@ async function main() {
   const browser = await chromium.launch({channel:"chrome", args:["--mute-audio"]})
   try {
     for (const width of [320, 390, 768, 1440]) {
-      const page = await browser.newPage({viewport:{width,height:850}})
+      const page = await testPage(browser,{viewport:{width,height:850}})
       await check(page)
       await page.close()
       console.log("Passed at", width)
     }
     await checkReference(browser)
     console.log("No-script references, delayed readings and keyboard navigation passed")
-    const routes = await browser.newPage({viewport:{width:320,height:750},hasTouch:true,isMobile:true})
+    const routes = await testPage(browser,{viewport:{width:320,height:750},hasTouch:true,isMobile:true})
     routes.setDefaultTimeout(5000)
     await checkRoutes(routes)
     await routes.close()
     console.log("Private route comparison and reopen passed")
-    const recovery = await browser.newPage({viewport:{width:390,height:850},timezoneId:"Asia/Tokyo"})
+    const recovery = await testPage(browser,{viewport:{width:390,height:850},timezoneId:"Asia/Tokyo"})
     recovery.setDefaultTimeout(4000)
     await checkTripHistory(recovery)
     console.log("Trip-date history and booking recovery passed")
@@ -603,4 +610,9 @@ async function main() {
     await browser.close()
   }
 }
-main().catch(error => { console.error(error); process.exitCode = 1 })
+main().catch(error => {
+  // Never include request headers or the test login in hosted test diagnostics.
+  if (hosted) console.error(error.name, error.stack.split("\n").filter(line=>line.includes("browser.cjs:")))
+  else console.error(error)
+  process.exitCode = 1
+})

@@ -20,12 +20,6 @@ def check(folder: Path):
     build(folder)
     issue = json.loads((folder / "issue.json").read_bytes())
     env = {**os.environ, "WRANGLER_SEND_METRICS": "false", "WRANGLER_LOG": "error"}
-    subprocess.run(
-        ["uvx", "--from", "workers-py==1.17.10", "pywrangler", "sync"],
-        check=True,
-        cwd=folder,
-        env=env,
-    )
 
     def publish(filename):
         subprocess.run(

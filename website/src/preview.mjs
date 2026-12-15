@@ -127,7 +127,7 @@ function clear(message) {
 
 let timer
 async function load(previous, force = false) {
-  clear("Checking USGS, NOAA, NWS and ADF&G sources…")
+  clear(location.protocol === "https:" ? "Checking published readings…" : "Checking USGS, NOAA, NWS and ADF&G sources…")
   if (force) status.scrollIntoView()
   const request = revision
   const trip = inputs()
@@ -148,7 +148,7 @@ async function load(previous, force = false) {
     return true
   } catch {
     if (request === revision) {
-      clear("Verified readings unavailable. Check the local engine, connection and clock, then retry.")
+      clear("Verified readings unavailable. Check your connection and clock, then retry.")
       find("#retry").hidden = false
     }
   }
@@ -354,7 +354,8 @@ function today() {
   const issued = Date.parse(active.data.issued_at)
   const now = Date.now()
   // A device clock slightly ahead of the server must not cause a fetch loop.
-  const recheck = Math.max(issued + 900000, Date.parse(active.checked) + 30000)
+  const recheck = active.data.mode === "public" ? Date.parse(active.checked) + 900000 :
+    Math.max(issued + 900000, Date.parse(active.checked) + 30000)
   if (now < issued || now >= expires || (now >= recheck && !document.hidden)) {
     if (!currentId && !location.search && form.elements.start.value===active.data.alaska_date)
       form.elements.start.value = alaskaDate()

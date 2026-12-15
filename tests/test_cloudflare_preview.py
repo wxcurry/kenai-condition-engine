@@ -136,3 +136,90 @@ def test_authentication_precedes_assets_and_kv(preview, monkeypatch):
     env.TEST_UNTIL = "0"
     assert request("/", auth).status_code == 503
     assert request("/api/v1/readings", auth).status_code == 503
+
+
+def test_private_site_requires_auth_and_valid_current_pair(tmp_path, monkeypatch):
+    scripts = Path(__file__).resolve().parents[1] / "website/scripts"
+    monkeypatch.syspath_prepend(str(scripts))
+    build = run_path(str(scripts / "cloudflare_site.py"))["build"]
+    folder = tmp_path / "site"
+    with pytest.raises(ValueError):
+        build(folder, "local")
+    build(folder, "a" * 32)
+    config = json.loads((folder / "wrangler.jsonc").read_text())
+    assert config["assets"]["run_worker_first"] and not config["preview_urls"]
+    assert not (folder / "issue.json").exists()
+    assert (folder / "assets/src/images/sockeye.webp").is_file()
+    assert (folder / "assets/src/images/outdoors.webp").is_file()
+    assert set(config["vars"]) == {"PLANNER_ORIGIN"}
+    origin = config["vars"]["PLANNER_ORIGIN"]
+    mock_workers = SimpleNamespace(
+        WorkerEntrypoint=object,
+        Response=lambda body, status, headers: httpx.Response(
+            status, content=body, headers=headers
+        ),
+    )
+    monkeypatch.setitem(sys.modules, "workers", mock_workers)
+    api = run_path(str(folder / "src/api.py"))
+    monkeypatch.setitem(sys.modules, "api", SimpleNamespace(**api))
+    worker = run_path(str(folder / config["main"]))["Default"]()
+    fetch = AsyncMock(return_value=httpx.Response(200))
+    current = SimpleNamespace(value=None, metadata=None)
+    get = AsyncMock(return_value=current)
+    token = secrets.token_urlsafe(32)
+    worker.env = SimpleNamespace(
+        **config["vars"],
+        PREVIEW_PASSWORD=token,
+        ASSETS=SimpleNamespace(fetch=fetch),
+        RELEASES=SimpleNamespace(getWithMetadata=get),
+    )
+    headers = {}
+
+    def request(path):
+        return asyncio.run(
+            worker.fetch(SimpleNamespace(url=origin + path, headers=headers, method="GET"))
+        )
+
+    for path in ("/", "/offline.js", "/src/images/sockeye.webp", "/api/v1/readings"):
+        assert request(path).status_code == 401
+    fetch.assert_not_awaited()
+    get.assert_not_awaited()
+    headers["Authorization"] = "Basic " + base64.b64encode(("scout:" + token).encode()).decode()
+    assert request("/?destination=both").status_code == 200
+    fetch.assert_awaited_once_with(origin + "/")
+    headers.update(
+        {"Sec-Fetch-Site": "cross-site", "Sec-Fetch-Mode": "navigate", "Sec-Fetch-Dest": "document"}
+    )
+    assert request("/?destination=both").status_code == 200
+    assert request("/api/v1/readings").status_code == 403
+    headers["Sec-Fetch-Dest"] = "iframe"
+    assert request("/").status_code == 403
+    headers["Sec-Fetch-Site"] = "same-origin"
+    route = "/api/v1/readings"
+    assert request(route).status_code == 503
+    now = api["datetime"].now(api["UTC"]).timestamp()
+    readings = dict(
+        schema_version="2.0.0", release="a" * 64, data=dict(mode="public", alaska_date="2026-12-15")
+    )
+    pair = dict(
+        issued=now - 60,
+        deadline=now + 60,
+        release=readings["release"],
+        readings=readings,
+        series={"40": {}, "41": {}},
+    )
+
+    def install():
+        current.value = json.dumps(pair)
+        current.metadata = SimpleNamespace(sha256=digest(current.value.encode()))
+
+    install()
+    assert request(route).json() == readings
+    current.value += " "
+    assert request(route).status_code == 503
+    pair["release"] = "b" * 64
+    install()
+    assert request(route).status_code == 503
+    pair.update(release=readings["release"], deadline=now - 1)
+    install()
+    assert request(route).status_code == 503
