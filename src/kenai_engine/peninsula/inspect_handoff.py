@@ -6,8 +6,10 @@ from datetime import datetime
 from pathlib import Path
 
 from kenai_engine.peninsula.archive import digest, encode
+from kenai_engine.peninsula.changes import _validate_pair, compare_releases
 from kenai_engine.peninsula.context import Context
 from kenai_engine.peninsula.evidence import Evidence
+from kenai_engine.peninsula.planning import Planning
 
 
 def inspect_handoff(root: Path, trusted_id: str) -> dict:
@@ -33,6 +35,7 @@ def inspect_handoff(root: Path, trusted_id: str) -> dict:
         raise ValueError("Staged files differ from trusted handoff")
 
     releases = {}
+    pairs = {}
     for path in sorted(files):
         if not path.endswith("/manifest.json"):
             continue
@@ -70,7 +73,40 @@ def inspect_handoff(root: Path, trusted_id: str) -> dict:
             or len(context.priority_notices) != data.notice_count
         ):
             raise ValueError("Mixed release")
+        _validate_pair(data, context)
+        if "planning" in manifest:
+            plan = Planning.model_validate_json(files[f"{scenario}/planning.json"])
+            if (
+                manifest["planning"]["file"] != "planning.json"
+                or manifest["planning"]["schema_version"] != plan.schema_version
+                or plan.mode != data.mode
+                or plan.release_id != context.release_id
+                or plan.issued_at != data.issued_at
+                or plan.expires_at != data.expires_at
+                or plan.alaska_date != data.alaska_date
+                or {(s.station_id, s.run_id) for s in plan.calendar.stations}
+                != {(s.station_id, s.run_id) for s in data.stations}
+                or not plan.conditions.navigation.keys()
+                <= {p.id for p in data.places if p.kind == "navigation_only"}
+            ):
+                raise ValueError("Mixed planning release")
+        pairs[scenario] = data, context
         releases[scenario] = context.release_id
+    if "pilot.json" in files:
+        expected = {
+            name: {"sha256": digest(raw), "bytes": len(raw)}
+            for name, raw in files.items()
+            if name != "pilot.json"
+        }
+        if json.loads(files["pilot.json"]) != {
+            "mode": "synthetic",
+            "schema_version": "1.0.0",
+            "files": expected,
+        }:
+            raise ValueError("Mismatched pilot index")
+        delta = compare_releases(*pairs["summer"], *pairs["advisory"])
+        if files.get("summer-to-advisory.json") != encode(delta.model_dump(mode="json")):
+            raise ValueError("Mismatched advisory comparison")
     if not releases:
         raise ValueError("No synthetic manifests")
     return {
