@@ -1,0 +1,186 @@
+{
+  "$defs": {
+    "Change": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "title": "Action",
+          "type": "string"
+        },
+        "event_id": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "places": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]{0,99}$",
+            "type": "string"
+          },
+          "title": "Places",
+          "type": "array"
+        },
+        "reason": {
+          "enum": [
+            "orders_changed",
+            "water_checks_changed",
+            "notices_changed",
+            "weather_changed",
+            "places_changed",
+            "source_checks_changed",
+            "count_revised",
+            "count_advanced",
+            "count_regressed",
+            "station_coverage_changed",
+            "trend_changed",
+            "previous_expired",
+            "earlier_expiry",
+            "stage_changed",
+            "pier_tides_changed",
+            "history_changed"
+          ],
+          "title": "Reason",
+          "type": "string"
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "const": "420",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Run Id"
+        },
+        "sources": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]{0,99}$",
+            "type": "string"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "station_id": {
+          "anyOf": [
+            {
+              "enum": [
+                "40",
+                "41"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Station Id"
+        },
+        "waters": {
+          "items": {
+            "$ref": "#/$defs/WaterScope"
+          },
+          "title": "Waters",
+          "type": "array"
+        }
+      },
+      "required": [
+        "event_id",
+        "reason",
+        "action"
+      ],
+      "title": "Change",
+      "type": "object"
+    },
+    "WaterScope": {
+      "additionalProperties": false,
+      "properties": {
+        "place_id": {
+          "pattern": "^[a-z][a-z0-9_]{0,99}$",
+          "title": "Place Id",
+          "type": "string"
+        },
+        "water_id": {
+          "pattern": "^[a-z][a-z0-9_]{0,99}$",
+          "title": "Water Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "place_id",
+        "water_id"
+      ],
+      "title": "WaterScope",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "events": {
+      "items": {
+        "$ref": "#/$defs/Change"
+      },
+      "title": "Events",
+      "type": "array"
+    },
+    "expires_at": {
+      "format": "date-time",
+      "title": "Expires At",
+      "type": "string"
+    },
+    "issued_at": {
+      "format": "date-time",
+      "title": "Issued At",
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "synthetic",
+        "local_research"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "previous_expires_at": {
+      "format": "date-time",
+      "title": "Previous Expires At",
+      "type": "string"
+    },
+    "previous_issued_at": {
+      "format": "date-time",
+      "title": "Previous Issued At",
+      "type": "string"
+    },
+    "previous_release_id": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Previous Release Id",
+      "type": "string"
+    },
+    "release_id": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Release Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "mode",
+    "previous_release_id",
+    "previous_issued_at",
+    "previous_expires_at",
+    "release_id",
+    "issued_at",
+    "expires_at",
+    "events"
+  ],
+  "title": "ChangeSet",
+  "type": "object"
+}

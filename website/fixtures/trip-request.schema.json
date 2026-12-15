@@ -1,0 +1,297 @@
+{
+  "$defs": {
+    "Exclusion": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$",
+          "title": "End",
+          "type": "string"
+        },
+        "start": {
+          "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$",
+          "title": "Start",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "title": "Exclusion",
+      "type": "object"
+    },
+    "TripEstimate": {
+      "additionalProperties": false,
+      "description": "Private inputs scoped to one river. Times include delays and all non-fishing overhead.",
+      "properties": {
+        "before_fishing_minutes": {
+          "anyOf": [
+            {
+              "maximum": 1440,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fixed outbound minutes with all buffers. Remaining range covers return.",
+          "title": "Before Fishing Minutes"
+        },
+        "blocked_by": {
+          "anyOf": [
+            {
+              "enum": [
+                "road",
+                "access",
+                "rules",
+                "weather",
+                "cancellation"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Blocked By"
+        },
+        "cost_cents": {
+          "anyOf": [
+            {
+              "maximum": 99999999,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cost Cents"
+        },
+        "cost_incomplete": {
+          "default": false,
+          "title": "Cost Incomplete",
+          "type": "boolean"
+        },
+        "cost_max_cents": {
+          "anyOf": [
+            {
+              "maximum": 99999999,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cost Max Cents"
+        },
+        "station_id": {
+          "enum": [
+            "40",
+            "41"
+          ],
+          "title": "Station Id",
+          "type": "string"
+        },
+        "travel_max_minutes": {
+          "anyOf": [
+            {
+              "maximum": 1440,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Travel Max Minutes"
+        },
+        "travel_minutes": {
+          "anyOf": [
+            {
+              "maximum": 1440,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Travel Minutes"
+        },
+        "unavailable_at_water": {
+          "items": {
+            "$ref": "#/$defs/Exclusion"
+          },
+          "maxItems": 24,
+          "title": "Unavailable At Water",
+          "type": "array"
+        }
+      },
+      "required": [
+        "station_id"
+      ],
+      "title": "TripEstimate",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "access": {
+      "anyOf": [
+        {
+          "enum": [
+            "Step-free route",
+            "Short walk",
+            "Toilets"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Access"
+    },
+    "activity": {
+      "default": "bank",
+      "enum": [
+        "bank",
+        "boat",
+        "personal"
+      ],
+      "title": "Activity",
+      "type": "string"
+    },
+    "budget_cents": {
+      "anyOf": [
+        {
+          "maximum": 99999999,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Budget Cents"
+    },
+    "deadline": {
+      "anyOf": [
+        {
+          "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Deadline"
+    },
+    "departure": {
+      "anyOf": [
+        {
+          "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Departure"
+    },
+    "destination": {
+      "default": "both",
+      "enum": [
+        "both",
+        "40",
+        "41"
+      ],
+      "title": "Destination",
+      "type": "string"
+    },
+    "end": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "End"
+    },
+    "estimates": {
+      "items": {
+        "$ref": "#/$defs/TripEstimate"
+      },
+      "maxItems": 2,
+      "title": "Estimates",
+      "type": "array"
+    },
+    "hours": {
+      "default": 4,
+      "maximum": 24,
+      "minimum": 1,
+      "title": "Hours",
+      "type": "integer"
+    },
+    "minimum": {
+      "anyOf": [
+        {
+          "maximum": 1440,
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Minimum"
+    },
+    "origin": {
+      "anyOf": [
+        {
+          "enum": [
+            "Soldotna",
+            "Kenai",
+            "Anchorage",
+            "Other"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Origin"
+    },
+    "start": {
+      "format": "date",
+      "title": "Start",
+      "type": "string"
+    }
+  },
+  "required": [
+    "start"
+  ],
+  "title": "TripRequest",
+  "type": "object"
+}

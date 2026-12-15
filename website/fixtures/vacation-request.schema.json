@@ -1,0 +1,49 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "end": {
+      "format": "date",
+      "title": "End",
+      "type": "string"
+    },
+    "length_days": {
+      "maximum": 31,
+      "minimum": 1,
+      "title": "Length Days",
+      "type": "integer"
+    },
+    "minimum_count": {
+      "minimum": 1,
+      "title": "Minimum Count",
+      "type": "integer"
+    },
+    "minimum_days": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Minimum Days",
+      "type": "integer"
+    },
+    "start": {
+      "format": "date",
+      "title": "Start",
+      "type": "string"
+    },
+    "unavailable": {
+      "items": {
+        "format": "date",
+        "type": "string"
+      },
+      "maxItems": 62,
+      "title": "Unavailable",
+      "type": "array"
+    }
+  },
+  "required": [
+    "start",
+    "end",
+    "length_days",
+    "minimum_count"
+  ],
+  "title": "VacationRequest",
+  "type": "object"
+}

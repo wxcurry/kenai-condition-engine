@@ -1,4 +1,4 @@
-import {brief, readings, changes, shareURL} from "./brief.mjs"
+import {brief, readings, savedDifference, shareURL} from "./brief.mjs"
 
 const find = selector => document.querySelector(selector)
 const prefix = "kenai.example.v1."
@@ -7,7 +7,7 @@ let current
 
 function snapshot() {
   const place = current.data.places.find(p => p.id === find("#place").value)
-  const links = [...document.querySelectorAll("aside a, #cards a")].map(a => a.textContent + " " + a.href)
+  const links = [...document.querySelectorAll("aside a, #cards a[href^=https], #checks a")].map(a => a.textContent + " " + a.href)
   return brief(current, place, links) + "\nWater to recheck · " +
     (find("#water").value ? find("#water").selectedOptions[0].text : "Unresolved")
 }
@@ -19,7 +19,10 @@ function offlineFile() {
 export function updateBrief(record) {
   current = record
   find("#link").hidden = true
-  find("#reference").textContent = record.scenario + " · " + record.release
+  find("#reference").textContent = [record.scenario,record.release,
+    find("#place").value, find("#water").value || "unresolved water",
+    "stations 40 and 41 · run 420"].join(" · ")
+  find("#copied").textContent = ""
   find("#download").textContent = "Download offline · " + Math.ceil(offlineFile().size/1024) + " KB"
   find("#printout").textContent = snapshot()
   library()
@@ -48,10 +51,9 @@ function library() {
         copy.textContent = row.text
         const diff = document.createElement("p")
         if (current) {
-          const changed = changes(row.readings, readings(current.data))
-          diff.textContent = "Compared with open " + current.scenario + " example · " +
-            (row.release === current.release ? "Same release" : "Different release") +
-            " · " + (changed.join(" / ") || "Station readings unchanged")
+          diff.textContent = savedDifference(row,current)
+          if (current.delta?.previous_release_id === row.release)
+            title.textContent += " · Advisory changed — review before use"
         } else diff.textContent = "No verified comparison available."
         item.append(diff, copy)
       } catch {
@@ -117,4 +119,36 @@ find("#offline").onclick = async () => {
   } catch {
     message.textContent = "Offline reader unavailable. Download a text brief instead."
   }
+}
+
+find("#copy").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(find("#reference").textContent)
+    find("#copied").textContent = " Reference copied."
+  } catch {
+    find("#copied").textContent = " Select the public reference above to copy it manually."
+  }
+}
+
+const exercise = find("#practice")
+exercise.addEventListener("toggle", async () => {
+  if (!exercise.open || find("#sample").textContent) return
+  try {
+    const response = await fetch("./src/practice.json")
+    if (!response.ok) throw Error()
+    const sample = await response.json()
+    if (sample.mode !== "synthetic") throw Error()
+    find("#sample").textContent = JSON.stringify(sample,null,2)
+    find("#printSample").disabled = false
+  } catch {
+    find("#sample").textContent = "Example unavailable."
+  }
+})
+find("#printSample").onclick = () => {
+  const output = find("#printout")
+  output.textContent = "Practice only · Synthetic log\n" + find("#sample").textContent
+  window.addEventListener("afterprint", () => {
+    output.textContent = current ? snapshot() : ""
+  },{once:true})
+  window.print()
 }

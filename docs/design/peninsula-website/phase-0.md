@@ -13,7 +13,7 @@ guide](website-handoff.md) for the supported transfer of synthetic fixtures.
 | P00 | Ownership selected, public question review, six products checked, data terms inventoried | Direct interviews, rights clarification and hosting decision before public release |
 | P01 | Frozen report, exact issue clock, content-addressed local receipts, two isolated collections, replay and restore tests | Decide durable off-machine retention and which raw bytes can be retained |
 | P02 | 16 named locations and their water IDs, 10 facilities, separate series, documented first boardwalk | Field verification, next-season booklets, separate Kasilof and personal-use coverage |
-| P03 | Synthetic static consumer and private web projection, strict replay, expiry, mixed-release and corruption tests | Integrate context and planning, verify warnings in the website and resolve distribution rights before any live release |
+| P03 | Synthetic static consumer and private web projection, strict replay, expiry, mixed-release and corruption tests | Review warning comprehension with pilot users and resolve distribution rights before any live release |
 | P04 | Reproduced failed experiments and started a private persistence archive | Winter supplies no active targets. Independent in-season validation and approved scheduling still needed |
 
 ## R01–R03 · Planner and site boundary
@@ -124,8 +124,8 @@ and each relevant current fishery before drawing a conclusion.
   It gives no verified access or fishing permission.
 - The website has a synthetic trip planner with a budget, dated comparison and
   offline reader. The [website handoff](website-handoff.md) covers the current
-  companion files and the fourth synthetic example. The existing three evidence
-  files remain compatible after refreshing their manifest pins.
+  companion files and the fourth synthetic example. All four scenarios require pinned
+  evidence, context and planning files from the same release.
 - External gates remain open for direct interviews, municipal or field review,
   seasonal rules, permissions, retention, hosting and in-season labels. No
   publication, permanent storage provider or model promotion is authorized.

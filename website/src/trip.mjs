@@ -1,4 +1,4 @@
-export function describeTrip(trip, data) {
+export function describeTrip(trip, data, example = []) {
   const dates = trip.end ? trip.start + " to " + trip.end : trip.start
   const lines = [
     [dates, trip.origin || "Origin undecided", trip.hours + " h available",
@@ -12,6 +12,7 @@ export function describeTrip(trip, data) {
     lines.push("No trip-specific coverage for these dates. The example below is fixed to " + data.alaska_date + ".")
   }
   if (trip.access) lines.push("No confirmed match for your access requirement.")
+  if (example.length) return lines
   lines.push(...budget(trip))
   lines.push("Backup plan · If access or rules remain unclear, postpone fishing and recheck another day.")
   return lines
@@ -61,7 +62,7 @@ export function week(start, stations) {
   return Array.from({length:7}, () => {
     const date = day.toISOString().slice(0,10)
     day.setUTCDate(day.getUTCDate()+1)
-    return [date, ...stations.map(({observation}) =>
-      observation?.day === date ? observation.daily_count : "—")]
+    return [date, ...stations.map(({days}) =>
+      days.find(d=>d.day===date)?.daily_count ?? "—")]
   })
 }

@@ -1,7 +1,8 @@
-import {readEvidence} from "./contract.mjs"
+import {readPilot} from "./contract.mjs"
 import {clearBrief, updateBrief} from "./library.mjs"
 import {changes, readings, shareURL} from "./brief.mjs"
-import {describeTrip, states, week} from "./trip.mjs"
+import {describeTrip, states} from "./trip.mjs"
+import {element, link, notices, drawPins, renderPilot, scope, stationDetails} from "./pilot.mjs"
 
 const find = selector => document.querySelector(selector)
 const menu = find("#scenario")
@@ -11,18 +12,11 @@ const status = find("#status")
 const content = find("#content")
 let revision = 0
 
-function element(tag, text) {
-  const node = document.createElement(tag)
-  node.textContent = text
-  return node
-}
-
-function card(row, destination) {
+function card(row, destination, planning) {
   const article = document.createElement("article")
   const role = destination === "both" ? "" :
     row.station_id === destination ? "Selected · " : "Alternative · "
-  const source = element("a", "ADF&G · " + row.river + " counts ↗")
-  source.href = row.source_url
+  const source = link("ADF&G · " + row.river + " counts ↗", row.source_url)
   const observation = row.observation
   const series = element("details", "")
   series.id = "station-" + row.station_id
@@ -30,7 +24,8 @@ function card(row, destination) {
   permalink.href = "#" + series.id
   series.append(element("summary", "Station details"), element("p",
     "Sockeye · Run " + row.run_id + " · Station " + row.station_id +
-    " · Daily passage only. No cumulative or historical comparison available."))
+    " · Independent station observations."))
+  stationDetails(series, row, planning)
   article.append(
     element("small", role + row.reach + " · Station " + row.station_id),
     element("h3", row.river),
@@ -48,17 +43,13 @@ function render(record) {
   active = record
   find("#receipt").textContent = "Issued " + data.issued_at + " · Expires " + data.expires_at +
     " · Synthetic release " + release
-  find("tbody").replaceChildren(...week(trip.start, data.stations).map(values => {
-    const row = document.createElement("tr")
-    const label = element("th", values[0])
-    label.scope = "row"
-    row.append(label, ...values.slice(1).map(value => element("td", value)))
-    return row
-  }))
+  record.cautions = notices(record.context)
+  renderPilot(record)
   const picker = find("#place")
   const selected = picker.value || "soldotna_creek_park"
   picker.replaceChildren(...data.places.map(p => new Option(p.name, p.id)))
   picker.value = selected
+  drawPins(data,record.planning.conditions,picker)
   picker.onchange = () => {
     const place = data.places.find(p => p.id === picker.value)
     find("#waters").replaceChildren(
@@ -76,14 +67,15 @@ function render(record) {
       find("#scope").textContent = water.value
         ? water.selectedOptions[0].text + " · Rules unresolved. Check the official maps and orders."
         : "Several waters share this location. Choose one before checking restrictions."
+      scope(record,place,water.value)
       updateBrief(record)
     }
     water.onchange()
   }
 
   status.textContent = "Synthetic example · Alaska date " + data.alaska_date + " · No live conditions"
-  find("#summary").replaceChildren(...describeTrip(trip, data).map(line => element("p", line)))
-  cards.replaceChildren(...data.stations.map(row => card(row, trip.destination)))
+  find("#summary").replaceChildren(...describeTrip(trip, data, record.example).map(line => element("p", line)))
+  cards.replaceChildren(...data.stations.map(row => card(row, trip.destination, record.planning)))
   const facilities = data.places.filter(place => place.kind === "navigation_only")
   const park = facilities.find(place => place.id === "soldotna_creek_park")
   find("#candidate").textContent = park
@@ -101,7 +93,9 @@ function render(record) {
 }
 
 function clear(message) {
+  find("#retry").hidden = true
   active = null
+  find("#urgent").hidden = true
   clearBrief()
   revision++
   content.hidden = true
@@ -115,23 +109,26 @@ async function load(previous) {
   const scenario = menu.value
   const trip = Object.fromEntries(new FormData(form))
   try {
-    const [manifest, evidence] = await Promise.all(
-      ["manifest.json","evidence.json"].map(file =>
-        fetch("./fixtures/" + scenario + "/" + file, {cache:"no-store"})))
-    if (!manifest.ok || !evidence.ok) throw Error()
-    const metadata = await manifest.json()
-    const data = await readEvidence(metadata, await evidence.arrayBuffer(), scenario)
+    const record = await readPilot(scenario, async path => {
+      const response = await fetch("./fixtures/" + path, {cache:"no-store"})
+      if (!response.ok) throw Error("Unavailable")
+      return response.arrayBuffer()
+    })
     if (request !== revision) return
-    render({data, trip, scenario, release:metadata.release_id, checked:new Date().toISOString()})
+    const {data,release} = record
+    render({...record, trip, checked:new Date().toISOString()})
     if (previous) {
       const diff = changes(readings(previous.data), readings(data))
-      status.textContent += previous.release === metadata.release_id
+      status.textContent += previous.release === release
         ? " · Rechecked, same example release."
         : " · Release changed. " + diff.join(" / ")
       find("#status").scrollIntoView()
     }
   } catch {
-    if (request === revision) clear("Example unavailable. Check the files and local server.")
+    if (request === revision) {
+      clear("Example unavailable. Check the files and local server.")
+      find("#retry").hidden = false
+    }
   }
 }
 
@@ -200,6 +197,7 @@ menu.addEventListener("change", () => {
   clear("Check trip dates and compare again.")
   compare()
 })
+find("#retry").onclick = () => load()
 find("#refresh").onclick = () => load(active)
 function openStation() {
   if (!active || !/^#station-4[01]$/.test(location.hash)) return

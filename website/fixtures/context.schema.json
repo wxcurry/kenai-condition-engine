@@ -1,0 +1,841 @@
+{
+  "$defs": {
+    "AccessReference": {
+      "additionalProperties": false,
+      "properties": {
+        "documented": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Documented",
+          "type": "array"
+        },
+        "guide_year": {
+          "title": "Guide Year",
+          "type": "integer"
+        },
+        "needs_field_check": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Needs Field Check",
+          "type": "array"
+        },
+        "official_map": {
+          "title": "Official Map",
+          "type": "string"
+        },
+        "place_id": {
+          "title": "Place Id",
+          "type": "string"
+        },
+        "visitor_guide": {
+          "title": "Visitor Guide",
+          "type": "string"
+        },
+        "water_id": {
+          "title": "Water Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "place_id",
+        "water_id",
+        "guide_year",
+        "official_map",
+        "visitor_guide",
+        "documented",
+        "needs_field_check"
+      ],
+      "title": "AccessReference",
+      "type": "object"
+    },
+    "Alert": {
+      "description": "Weather, river, or operational alert.",
+      "properties": {
+        "advisory_explanation": {
+          "default": "",
+          "title": "Advisory Explanation",
+          "type": "string"
+        },
+        "area": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Area"
+        },
+        "effective": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective"
+        },
+        "expires": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expires"
+        },
+        "fishing_impact": {
+          "default": "",
+          "title": "Fishing Impact",
+          "type": "string"
+        },
+        "notice_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notice Url"
+        },
+        "severity": {
+          "enum": [
+            "info",
+            "watch",
+            "warning"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "weather_hazard": {
+          "default": false,
+          "title": "Weather Hazard",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "title",
+        "severity",
+        "summary",
+        "source"
+      ],
+      "title": "Alert",
+      "type": "object"
+    },
+    "Check": {
+      "additionalProperties": false,
+      "properties": {
+        "count_audit": {
+          "anyOf": [
+            {
+              "enum": [
+                "checked",
+                "missing",
+                "malformed",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Count Audit"
+        },
+        "explicit_gaps": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Explicit Gaps"
+        },
+        "fetched_at": {
+          "format": "date-time",
+          "title": "Fetched At",
+          "type": "string"
+        },
+        "freshness": {
+          "anyOf": [
+            {
+              "enum": [
+                "current",
+                "stale",
+                "missing"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Freshness"
+        },
+        "last_success_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Last Success At"
+        },
+        "report_status": {
+          "anyOf": [
+            {
+              "enum": [
+                "ok",
+                "degraded",
+                "failed"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Report Status"
+        },
+        "rows_seen": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Rows Seen"
+        },
+        "season_days": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Season Days"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "degraded",
+            "error",
+            "unverified"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "fetched_at",
+        "status",
+        "report_status",
+        "freshness",
+        "last_success_at",
+        "count_audit",
+        "rows_seen",
+        "season_days",
+        "explicit_gaps"
+      ],
+      "title": "Check",
+      "type": "object"
+    },
+    "PriorityNotice": {
+      "properties": {
+        "area": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Area"
+        },
+        "details": {
+          "title": "Details",
+          "type": "string"
+        },
+        "ends": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ends"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "official_url": {
+          "title": "Official Url",
+          "type": "string"
+        },
+        "species": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Species"
+        },
+        "starts": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Starts"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "title",
+        "details",
+        "official_url"
+      ],
+      "title": "PriorityNotice",
+      "type": "object"
+    },
+    "Regulation": {
+      "description": "Current regulatory state as understood by the engine.",
+      "properties": {
+        "content_type": {
+          "default": "html",
+          "enum": [
+            "html",
+            "pdf",
+            "unknown"
+          ],
+          "title": "Content Type",
+          "type": "string"
+        },
+        "effective_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective Date"
+        },
+        "expires_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expires Date"
+        },
+        "manual_review_required": {
+          "default": false,
+          "title": "Manual Review Required",
+          "type": "boolean"
+        },
+        "notice_kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "emergency_order",
+                "press_release"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notice Kind"
+        },
+        "reviewed_water_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reviewed Water Ids",
+          "type": "array"
+        },
+        "source_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Url"
+        },
+        "status": {
+          "enum": [
+            "open",
+            "restricted",
+            "closed",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "status",
+        "summary"
+      ],
+      "title": "Regulation",
+      "type": "object"
+    },
+    "SourceWarning": {
+      "description": "User-visible warning derived from source health or manual-review requirements.",
+      "properties": {
+        "affects_legal_status": {
+          "default": false,
+          "title": "Affects Legal Status",
+          "type": "boolean"
+        },
+        "affects_score": {
+          "default": false,
+          "title": "Affects Score",
+          "type": "boolean"
+        },
+        "severity": {
+          "enum": [
+            "info",
+            "watch",
+            "warning",
+            "critical"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "user_message": {
+          "title": "User Message",
+          "type": "string"
+        },
+        "user_title": {
+          "title": "User Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "severity",
+        "user_title",
+        "user_message"
+      ],
+      "title": "SourceWarning",
+      "type": "object"
+    },
+    "SpotWeatherCheck": {
+      "properties": {
+        "checked_at": {
+          "format": "date-time",
+          "title": "Checked At",
+          "type": "string"
+        },
+        "notices": {
+          "items": {
+            "$ref": "#/$defs/SpotWeatherNotice"
+          },
+          "title": "Notices",
+          "type": "array"
+        },
+        "point": {
+          "title": "Point",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "title": "Reason",
+          "type": "string"
+        },
+        "verified": {
+          "title": "Verified",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "checked_at",
+        "point",
+        "verified"
+      ],
+      "title": "SpotWeatherCheck",
+      "type": "object"
+    },
+    "SpotWeatherNotice": {
+      "properties": {
+        "area": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Area"
+        },
+        "effective": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective"
+        },
+        "expires": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expires"
+        },
+        "reason": {
+          "default": "",
+          "title": "Reason",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "active",
+            "needs_review"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "status"
+      ],
+      "title": "SpotWeatherNotice",
+      "type": "object"
+    },
+    "WaterCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "attempted_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Attempted At"
+        },
+        "checked_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Checked At"
+        },
+        "orders": {
+          "items": {
+            "$ref": "#/$defs/Regulation"
+          },
+          "title": "Orders",
+          "type": "array"
+        },
+        "orders_check_status": {
+          "title": "Orders Check Status",
+          "type": "string"
+        },
+        "permission": {
+          "const": "not_verified",
+          "default": "not_verified",
+          "title": "Permission",
+          "type": "string"
+        },
+        "place_id": {
+          "title": "Place Id",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "unmatched": {
+          "title": "Unmatched",
+          "type": "integer"
+        },
+        "water_id": {
+          "title": "Water Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "place_id",
+        "water_id",
+        "orders_check_status",
+        "attempted_at",
+        "checked_at",
+        "unmatched",
+        "orders",
+        "source"
+      ],
+      "title": "WaterCheck",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "access_references": {
+      "items": {
+        "$ref": "#/$defs/AccessReference"
+      },
+      "title": "Access References",
+      "type": "array"
+    },
+    "alerts": {
+      "items": {
+        "$ref": "#/$defs/Alert"
+      },
+      "title": "Alerts",
+      "type": "array"
+    },
+    "decision": {
+      "const": "information_only",
+      "default": "information_only",
+      "title": "Decision",
+      "type": "string"
+    },
+    "emergency_orders": {
+      "items": {
+        "$ref": "#/$defs/Regulation"
+      },
+      "title": "Emergency Orders",
+      "type": "array"
+    },
+    "expires_at": {
+      "format": "date-time",
+      "title": "Expires At",
+      "type": "string"
+    },
+    "issued_at": {
+      "format": "date-time",
+      "title": "Issued At",
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "synthetic",
+        "local_research"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "orders_url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Orders Url"
+    },
+    "point_checks": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SpotWeatherCheck"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "title": "Point Checks",
+      "type": "object"
+    },
+    "priority_notices": {
+      "items": {
+        "$ref": "#/$defs/PriorityNotice"
+      },
+      "title": "Priority Notices",
+      "type": "array"
+    },
+    "release_id": {
+      "title": "Release Id",
+      "type": "string"
+    },
+    "reviewed_notices": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/Regulation"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Reviewed Notices"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/Check"
+      },
+      "title": "Sources",
+      "type": "array"
+    },
+    "unresolved_orders": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/Regulation"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Unresolved Orders"
+    },
+    "warnings": {
+      "items": {
+        "$ref": "#/$defs/SourceWarning"
+      },
+      "title": "Warnings",
+      "type": "array"
+    },
+    "waters": {
+      "items": {
+        "$ref": "#/$defs/WaterCheck"
+      },
+      "title": "Waters",
+      "type": "array"
+    }
+  },
+  "required": [
+    "release_id",
+    "mode",
+    "issued_at",
+    "expires_at",
+    "priority_notices",
+    "alerts",
+    "warnings",
+    "emergency_orders",
+    "unresolved_orders",
+    "reviewed_notices",
+    "orders_url",
+    "waters",
+    "point_checks",
+    "sources",
+    "access_references"
+  ],
+  "title": "Context",
+  "type": "object"
+}

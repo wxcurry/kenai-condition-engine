@@ -1,12 +1,24 @@
 {
   "bytes": 6924,
+  "context": {
+    "bytes": 10665,
+    "file": "context.json",
+    "schema_version": "1.0.0",
+    "sha256": "6822084d3c08413466fcc4dc53ac6e36b9b5bfd89d15889341cfca7f9263fb78"
+  },
   "engine_version": "0.1.0",
   "expires_at": "2026-12-18T00:00:00+00:00",
   "file": "evidence.json",
   "issued_at": "2026-12-17T18:00:00+00:00",
   "mode": "synthetic",
+  "planning": {
+    "bytes": 58658,
+    "file": "planning.json",
+    "schema_version": "1.0.0",
+    "sha256": "8ad07cd47303d0f3eadd5fdd6d07b4f9edc2ec14116b1206a86244a8080cb216"
+  },
   "policy": "peninsula-phase0-v1",
-  "release_id": "ca708201c00d53dfd0c62c9827cd385c768845de743574e13d0605861d9fa72c",
+  "release_id": "58d439b009c1d1af4f04de64f5c4cef3d37687a59402e2975038a42e6bb1c7bd",
   "schema_version": "1.0.0",
   "sha256": "7d9dc067158d82bd8ac050d3cf525c8d752710ea2d27d103d7cb20bbed91d0d1"
 }

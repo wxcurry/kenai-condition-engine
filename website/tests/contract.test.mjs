@@ -1,7 +1,10 @@
 import assert from "node:assert/strict"
 import {readFile} from "node:fs/promises"
 import test from "node:test"
-import {readEvidence} from "../src/contract.mjs"
+
+import {readEvidence,readPilot,scenarios,validate} from "../src/contract.mjs"
+import {matchPreset,notices,presetLines} from "../src/pilot.mjs"
+import {readings,savedDifference} from "../src/brief.mjs"
 
 async function fixture(name) {
   const path = new URL("../fixtures/" + name + "/", import.meta.url)
@@ -43,4 +46,53 @@ test("reject swapped complete pairs and changed release identities", async () =>
   const [m, bytes] = await fixture("summer")
   await assert.rejects(readEvidence(m, bytes, "winter"))
   await assert.rejects(readEvidence({...m, release_id:"0".repeat(64)}, bytes, "summer"))
+})
+
+const read = path => readFile(new URL("../fixtures/" + path,import.meta.url))
+test("four complete releases include historical windows, ten pins and withheld methods", async () => {
+  for (const scenario of scenarios) {
+    const {planning:p} = await readPilot(scenario,read,undefined,true)
+    assert.equal(Object.keys(p.conditions.navigation).length,10)
+    assert.equal(p.vacation_example.windows.length,10)
+    assert.ok(p.methods.every(m=>m.forecast==="withheld"))
+    assert.equal(p.calendar.stations[0].forecast.length,7)
+    if (scenario==="winter") assert.ok(p.conditions.stages.every(s=>s.observed_at))
+  }
+})
+
+test("reject mixed or damaged index, companions and notices", async () => {
+  for (const bad of ["pilot.json","advisory/planning.json","advisory/context.json","summer-to-advisory.json"]) {
+    await assert.rejects(readPilot("advisory",path=>path===bad?Buffer.from("{}"):read(path)))
+  }
+  await assert.rejects(readPilot("summer",path=>read(path.replace("summer/context","winter/context"))))
+  const {data,context,planning,release} = await readPilot("advisory",read)
+  const check = () => validate(data,context,planning,{release_id:release})
+  planning.presets[1].release_id = "0".repeat(64)
+  assert.throws(check)
+  planning.presets[1].release_id = release
+  context.priority_notices.pop()
+  assert.throws(check)
+})
+
+test("changes in notices surface when summer and advisory readings match", async () => {
+  const prior = await readPilot("summer",read)
+  const record = await readPilot("advisory",read)
+  record.cautions = notices(record.context)
+  assert.deepEqual(readings(prior.data),readings(record.data))
+  const row = {release:prior.release,readings:readings(prior.data)}
+  const diff = savedDifference(row,record)
+  assert.match(diff,/Example weather warning/)
+  assert.match(diff,/Recheck official orders/)
+  assert.match(savedDifference({...row,release:"older"},record),/No verified change list/)
+})
+
+test("preset results stay bound to assumptions and include blocked alternatives", async () => {
+  const {planning,data} = await readPilot("summer",read)
+  const trip = {start:data.alaska_date,origin:"Soldotna",hours:"4",activity:"bank",destination:"both"}
+  const lines = presetLines(matchPreset(trip,planning),data.stations)
+  assert.match(lines[1],/190 min/)
+  assert.match(lines[2],/150 min/)
+  assert.equal(matchPreset({...trip,hours:"2"},planning).options[1].state,"blocked")
+  for (const key of ["start","origin","access","activity","budget","departure","travel","cost","minimum","deadline","end","destination"])
+    assert.equal(matchPreset({...trip,[key]:"changed"},planning),undefined)
 })

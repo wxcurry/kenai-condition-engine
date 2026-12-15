@@ -13,9 +13,9 @@
   <section id="plan">
     <div class="wrap">
       <div class="bar"><span>Synthetic examples only · No live advice</span>
-        <label>Example <select id="scenario"><option value="summer">Summer</option><option value="winter">Winter</option><option value="outage">Source failure</option></select></label>
+        <label>Example <select id="scenario"><option value="summer">Summer</option><option value="winter">Winter</option><option value="outage">Source failure</option><option value="advisory">Advisory</option></select></label>
       </div>
-      <p id="today"></p><h1>Plan a day on the river</h1>
+      <p id="today"></p><a hidden id="urgent" href="#fish">Example notices need review ↓</a><h1>Plan a day on the river</h1>
       <form>
         <div class="fields">
           <label>Destination<select name="destination"><option value="both">Help me choose</option><option value="40">Kenai River</option><option value="41">Kasilof River</option></select></label>
@@ -29,7 +29,7 @@
         </div>
         <details id="drive"><summary>Worth the drive? Add time and cost estimates</summary>
           <label>Outing length preset<select id="preset"><option value="">Use hours above</option><option value="2">Short outing · 2 hours</option><option value="4">Half day · 4 hours</option><option value="8">Full day · 8 hours</option></select></label>
-          <p>Use your own same-day estimates in Alaska local time. Include both directions, parking, walking and a delay buffer.</p>
+          <p>The Soldotna demonstration assumes a noon departure and an 8 pm return deadline. Editing these fields switches to custom estimates. Use your own same-day estimates in Alaska local time. Include both directions, parking, walking and a delay buffer.</p>
           <div class="fields">
             <label>Departure<input type="time" name="departure"></label>
             <label>Travel + buffer (min)<input type="number" name="travel" min="0" max="1440"></label>
@@ -46,32 +46,37 @@
     <section id="fish" aria-labelledby="heading">
       <h2 id="heading" tabindex="-1">River comparison</h2>
       <p id="status" role="status"></p>
-      <noscript>Enable JavaScript to compare examples. Official checks remain available below.</noscript>
+      <button hidden id="retry">Retry example</button><noscript>Enable JavaScript to compare examples. Official checks remain available below.</noscript>
         <aside><b>Check before you go</b> · Fishing permission, weather and access are unverified.
           Check the exact water, date and method against the
           <a href="https://www.adfg.alaska.gov/index.cfm?adfg=fishregulations.sport">sport regulations</a>
           and <a href="https://www.adfg.alaska.gov/sf/EONR/index.cfm?adfg=region.r2">regional emergency orders</a>.
         </aside>
       <div id="content" hidden>
-        <p id="expiry"></p><div id="summary"></div>
+        <aside hidden id="alerts"></aside><p id="expiry"></p><div id="estimate"></div><div id="summary"></div>
         <div id="cards"></div>
         <p>These dated sonar counts measure fish passing separate stations. They cannot predict your catch or rank the rivers.</p>
         <details id="methods"><summary>Sources, methods and release details</summary>
-          <p>Each counter measures one run at one station. A zero is an observation. Missing days remain unknown. The engine supplies six-day trends. Historical ranges, cumulative totals, forecasts and live warnings are unavailable.</p>
-          <p id="receipt"></p>
+          <p>Each counter measures one run at one station. A zero is an observation. Missing days remain unknown. The engine supplies six-day trends. Incomplete series stop cumulative totals. Live guidance is unavailable.</p>
+          <div id="sources"></div><p id="receipt"></p>
         </details>
         <details><summary>Seven-day calendar</summary>
           <p>From the requested start date. Only supplied observations appear. A dash means no observation.</p>
-          <table><caption>Example daily counts by station</caption><thead><tr><th scope="col">Alaska date</th><th scope="col">Kenai 40</th><th scope="col">Kasilof 41</th></tr></thead><tbody></tbody></table>
+          <table><caption>Example daily counts by station</caption><thead><tr><th scope="col">Alaska date</th><th scope="col">Kenai 40</th><th scope="col">Kasilof 41</th></tr></thead><tbody id="week"></tbody></table>
         </details>
+          <div id="forecast"></div><details id="vacation"></details><div id="tide"></div>
         <section id="access">
           <h2>Bank access</h2>
           <p id="candidate"></p>
           <p>Kasilof access is missing from this example. No entrance, route or amenity is confirmed.</p>
+          <details id="facilities"><summary>Facility map and numbered list</summary>
+            <p>Schematic · North up. Markers show facility locations only. No entrance, path or fishing boundary is mapped.</p>
+            <div class="map-scroll"><div id="map"></div></div><div id="legend"></div>
+          </details>
           <label>Explore locations<select id="place"></select></label>
           <div id="waters"></div>
           <label>Water to recheck<select id="water"></select></label>
-          <p id="scope" role="status"></p>
+          <p id="scope" role="status"></p><div id="checks"></div>
           <p>Location and water relationships only. Entrance coordinates and travel routes are unavailable.</p>
           <details><summary>Browse Kenai locations and waters</summary><ul></ul></details>
         </section>
@@ -84,7 +89,11 @@
             <button id="refresh">Check for changes</button>
           </div>
           <div id="link" hidden><label>Link includes destination, dates, hours, activity and example only<input readonly></label></div>
-          <details><summary>Report a correction</summary><p>Copy this reference for the pilot reviewer. No submission is sent. Recheck official sources before using any disputed information.</p><output id="reference"></output></details>
+          <details><summary>Report a correction</summary><p>Copy this reference for the pilot reviewer. No submission is sent. Recheck official sources before using any disputed information.</p><output id="reference"></output><button id="copy">Copy public reference</button><span id="copied" role="status"></span></details>
+          <details id="practice"><summary>Practice log · Fictional example</summary>
+            <p>Zero landed is a completed outing. A canceled outing has no active time or catch totals. This exercise is separate from saved trips.</p>
+            <pre id="sample"></pre><button disabled id="printSample">Print practice log</button>
+          </details>
         </section>
       </div>
     </section>
@@ -92,5 +101,5 @@
   </div>
 </main>
 <script type="module" src="./src/preview.mjs"></script>
-</html>
 <pre id="printout"></pre>
+</html>

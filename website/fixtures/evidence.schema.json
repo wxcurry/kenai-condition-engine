@@ -1,0 +1,259 @@
+{
+  "$defs": {
+    "Observation": {
+      "additionalProperties": false,
+      "properties": {
+        "daily_count": {
+          "minimum": 0,
+          "title": "Daily Count",
+          "type": "integer"
+        },
+        "day": {
+          "format": "date",
+          "title": "Day",
+          "type": "string"
+        }
+      },
+      "required": [
+        "day",
+        "daily_count"
+      ],
+      "title": "Observation",
+      "type": "object"
+    },
+    "Place": {
+      "additionalProperties": false,
+      "properties": {
+        "current_access": {
+          "const": "unknown",
+          "default": "unknown",
+          "title": "Current Access",
+          "type": "string"
+        },
+        "fishing_permission": {
+          "const": "not_verified",
+          "default": "not_verified",
+          "title": "Fishing Permission",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "navigation_only",
+            "reach"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "waters": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Waters",
+          "type": "object"
+        },
+        "weather": {
+          "enum": [
+            "unverified",
+            "checked",
+            "notices"
+          ],
+          "title": "Weather",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "waters",
+        "weather"
+      ],
+      "title": "Place",
+      "type": "object"
+    },
+    "Station": {
+      "additionalProperties": false,
+      "properties": {
+        "observation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Observation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reach": {
+          "title": "Reach",
+          "type": "string"
+        },
+        "river": {
+          "title": "River",
+          "type": "string"
+        },
+        "run_id": {
+          "const": "420",
+          "default": "420",
+          "title": "Run Id",
+          "type": "string"
+        },
+        "source_url": {
+          "title": "Source Url",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "observed",
+            "off_season",
+            "unsupported",
+            "missing",
+            "failed",
+            "stale",
+            "conflicting",
+            "unverified"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "station_id": {
+          "enum": [
+            "40",
+            "41"
+          ],
+          "title": "Station Id",
+          "type": "string"
+        },
+        "trend": {
+          "default": "unavailable",
+          "enum": [
+            "rising",
+            "steady",
+            "fading",
+            "unavailable"
+          ],
+          "title": "Trend",
+          "type": "string"
+        }
+      },
+      "required": [
+        "station_id",
+        "river",
+        "reach",
+        "source_url",
+        "state",
+        "observation"
+      ],
+      "title": "Station",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "alaska_date": {
+      "format": "date",
+      "title": "Alaska Date",
+      "type": "string"
+    },
+    "catch_prediction": {
+      "default": null,
+      "title": "Catch Prediction",
+      "type": "null"
+    },
+    "decision": {
+      "const": "information_only",
+      "default": "information_only",
+      "title": "Decision",
+      "type": "string"
+    },
+    "expires_at": {
+      "format": "date-time",
+      "title": "Expires At",
+      "type": "string"
+    },
+    "issued_at": {
+      "format": "date-time",
+      "title": "Issued At",
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "synthetic",
+        "local_research"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "notice_count": {
+      "minimum": 0,
+      "title": "Notice Count",
+      "type": "integer"
+    },
+    "places": {
+      "items": {
+        "$ref": "#/$defs/Place"
+      },
+      "title": "Places",
+      "type": "array"
+    },
+    "ranking": {
+      "default": null,
+      "title": "Ranking",
+      "type": "null"
+    },
+    "rule_check": {
+      "enum": [
+        "review_required",
+        "unavailable"
+      ],
+      "title": "Rule Check",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "stations": {
+      "items": {
+        "$ref": "#/$defs/Station"
+      },
+      "title": "Stations",
+      "type": "array"
+    },
+    "unresolved_orders": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Unresolved Orders"
+    }
+  },
+  "required": [
+    "mode",
+    "issued_at",
+    "expires_at",
+    "alaska_date",
+    "stations",
+    "places",
+    "notice_count",
+    "unresolved_orders",
+    "rule_check"
+  ],
+  "title": "Evidence",
+  "type": "object"
+}

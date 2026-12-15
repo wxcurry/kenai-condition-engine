@@ -36,7 +36,7 @@ test("return deadline and available hours both cap time, including zero costs", 
 })
 
 test("calendar keeps missing and zero distinct across year boundary", () => {
-  const days = week("2026-12-31", [{observation:null},{observation:{day:"2027-01-01",daily_count:0}}])
+  const days = week("2026-12-31", [{days:[]},{days:[{day:"2027-01-01",daily_count:0}]}])
   assert.equal(days.length, 7)
   assert.deepEqual(days[1], ["2027-01-01","—",0])
   assert.deepEqual(days[6], ["2027-01-06","—","—"])

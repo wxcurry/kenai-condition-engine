@@ -1,6 +1,6 @@
 # Phase 1 website handoff
 
-## What the website can build now
+## Supported website integration
 
 Keep the destination, dates, activity and starting town selector at the center
 of the page. Follow with time, return deadline, travel estimates, cost and
@@ -21,17 +21,22 @@ cp -R "$bundle/." "$stage/"
 python -m kenai_engine.peninsula.inspect_handoff "$stage" "$(basename "$bundle")"
 ```
 
+Run `pytest tests/test_website_integration.py` after import. It independently
+builds a reference bundle and compares the browser payloads after accounting
+for producer-only release ID changes. It also validates the printable practice
+sample against the engine effort model. Node tests verify the committed pins.
+
 Only the generated handoff goes into `website/fixtures/`. Preserve the entire
 staged tree including root files. Review the diff before updating pins. Never
 serve `data/reports`, the engine checkout, raw inputs, private releases or
 benchmarks. Do not substitute a live URL. The [contract](contract.md) explains
 how to replay the engine and how to check a transferred copy independently.
 
-## 2 · Extend the reader and pinning script
+## 2 · Reader and pinning requirements
 
 The remaining website paths and Node commands are relative to `website/`.
 
-- Add `advisory` to the scenario allowlist, selector, routing, browser history
+- Keep `advisory` in the scenario allowlist, selector, routing, browser history
   and tests alongside `summer`, `winter` and `outage`.
 - In `scripts/pin.mjs`, keep each manifest pin over UTF-8
   `JSON.stringify(manifest)`. Also pin SHA-256 of the raw `pilot.json` bytes.
@@ -60,7 +65,7 @@ The remaining website paths and Node commands are relative to `website/`.
 | `context.json` | Priority notices, warning summaries, point checks, orders, unresolved scope, freshness and dated access references. Show urgent notices before results |
 | `planning.json` | Facility navigation pins, reference gauges, lower Kenai pier events, historical coverage, calendar, trip presets, vacation example and withheld model status |
 
-## 3 · Build the fishing journey
+## 3 · Fishing journey acceptance checks
 
 1. **Today and Fish.** Show a station detail and independent condition cards.
    Link alerts to the official source. Show unknown authority coverage even

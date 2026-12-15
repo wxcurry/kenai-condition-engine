@@ -1,7 +1,7 @@
 # Kenai Peninsula Decision Engine
 
 The browser planner shares this repository with the Python engine. The Phase 1
-fishing pilot uses only the pinned Phase 0 synthetic records. This is a local
+fishing pilot uses only the pinned engine-generated synthetic releases. This is a local
 developer preview. No source data is fetched from external services.
 
 ## Local checks
@@ -9,7 +9,7 @@ developer preview. No source data is fetched from external services.
 Run `node --test` then `python3 -m http.server 8766 --bind 127.0.0.1` from
 this folder. Open [the local preview](http://127.0.0.1:8766/). No account, install,
 SDK or external feed is required. The fixture includes an intentional zero and two
-observation dates. Use the scenario selector to check winter and failed-source states.
+observation dates. Use the scenario selector to check winter, failed-source and advisory states.
 
 ## Engine and website
 
@@ -19,11 +19,12 @@ observation dates. Use the scenario selector to check winter and failed-source s
 - [Phase 1 integration and rollback](../docs/design/peninsula-website/website-handoff.md)
 
 Run engine commands from the [repository root](../README.md). Run the browser
-scripts below from `website/`. The current reader uses three pinned evidence
-pairs. The engine's newer handoff also includes planning, context and an
-advisory scenario. Upgrade the reader and fixtures together following the
-integration guide. Never serve the repository root or copy the private archive
-into this directory.
+scripts below from `website/`. The reader pins the
+engine's pilot index and four manifests. Each release requires evidence, context
+and planning together. Only the verified synthetic handoff belongs in fixtures.
+Never serve the repository root or copy the private archive into this directory.
+The Python integration test compares the browser examples against a fresh build
+without rewriting pins. Browser checks validate hashes over the original bytes.
 
 ## Fishing pilot
 
@@ -32,6 +33,17 @@ dates fixed when switching scenarios. Multi-day trips, other dates and activitie
 outside sport bank fishing show reference information only. The engine owns all
 station states and trends. Travel time, accessibility, permission and current
 conditions remain unverified. There is no reservation service.
+
+The default Soldotna example uses the engine's four-hour preset. Select two
+or eight hours for other estimates. Changing the origin, activity, destination,
+date or private assumptions removes the match. Custom arithmetic runs locally.
+The vacation example has fixed dates and thresholds. The website does not
+send private plan or vacation requests to an HTTP service.
+
+Station details show daily history, gaps, reference gauges and monitoring
+coverage. Winter includes pier predictions. Map markers are facility references
+only. The station forecast week remains withheld. The printable zero-catch
+practice log is fictional and independent of local saves.
 
 The seven-day table starts at the requested date and never fills gaps. Open
 `#station-40` or `#station-41` for station details. The directory maps locations
@@ -54,10 +66,11 @@ reader for local copies. It never caches feeds or serves a fallback comparison.
 A downloaded text brief works independently of browser storage. Clearing site
 data removes the reader and saved trips. Neither method verifies current rules.
 
-Check for changes revalidates the selected pair. Saved copies show differences
-against the open station readings. Different scenarios are examples, not an
+Check for changes revalidates the full selected release. Save summer and switch
+to advisory to see changed orders and weather with unchanged counts. Other
+release combinations prompt a manual review alongside the reading differences. Different scenarios are examples, not an
 incident history. On corrupt input, keep the old brief and withhold the comparison.
-Restore the last verified fixture pairs and matching pins together, rerun checks
+Restore the last verified bundle and matching pins together, rerun checks
 and reload. Record the release reference for corrections without trip inputs.
 
 ## Moderated pilot checklist
@@ -76,9 +89,10 @@ and reload. Record the release reference for corrections without trip inputs.
 
 ## Fixture verification
 
-After copying all verified pairs, run `node scripts/pin.mjs` and review the
+After staging and verifying the complete handoff using the integration guide,
+copy its contents into fixtures, run `node scripts/pin.mjs` and review the
 generated manifest fingerprints in src/pins.mjs. The reader rejects swapped
-scenarios even if both files are internally consistent. Run `node --test`.
+scenarios even if all files are internally consistent. Run `node --test`.
 With the local server running and Playwright available to Node (optionally via
 NODE_PATH), run `node scripts/browser.cjs` using installed Chrome. This optional
 muted browser check requires no runtime dependency in the site.
