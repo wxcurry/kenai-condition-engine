@@ -297,12 +297,22 @@ def test_monitor_checks_the_site_and_scheduler_independently(monkeypatch):
             return 200, None, json.dumps({"workflow_runs": runs}).encode()
         if not auth:
             return anonymous, None, b""
+        if path == "/":
+            return 200, None, homepage
         body = json.dumps({"data": data, "planning": {"conditions": conditions}}).encode()
         return 200, hashlib.sha256(body).hexdigest(), body
 
+    homepage = b"./src/preview.mjs"
     problems = monitor["problems"]
     monkeypatch.setitem(problems.__globals__, "read", read)
     monkeypatch.setitem(problems.__globals__, "login", lambda: True)
+    assert problems(now) == []
+    homepage = b"unavailable"
+    assert problems(now) == ["Check private access and reading freshness"]
+    homepage = b"./src/preview.mjs"
+    runs.insert(0, dict(run, id=2, conclusion="failure"))
+    assert problems(now) == ["Check hourly publication on GitHub"]
+    runs[0]["conclusion"] = None
     assert problems(now) == []
     runs.clear()
     assert problems(now) == ["Check hourly publication on GitHub"]
@@ -320,3 +330,43 @@ def test_monitor_checks_the_site_and_scheduler_independently(monkeypatch):
     assert problems(now) == []
     anonymous = 200
     assert problems(now) == ["Check private access and reading freshness"]
+
+
+def test_private_monitor_requires_response_protections():
+    from pathlib import Path
+    from runpy import run_path
+
+    script = Path(__file__).resolve().parents[1] / ".github/scripts/monitor-planner.py"
+    check = run_path(str(script))["check_headers"]
+    headers = {
+        "Cache-Control": "private, no-store",
+        "X-Robots-Tag": "noindex, nofollow",
+        "Referrer-Policy": "no-referrer",
+    }
+    check(headers)
+    for name in headers:
+        with pytest.raises(RuntimeError):
+            check({**headers, name: "public"})
+
+
+def test_monitor_retries_failed_notifications_and_announces_recovery(tmp_path, monkeypatch):
+    from pathlib import Path
+    from runpy import run_path
+    from unittest.mock import Mock
+
+    script = Path(__file__).resolve().parents[1] / ".github/scripts/monitor-planner.py"
+    notify = run_path(str(script))["notify"]
+    send = Mock(side_effect=[OSError, None, None])
+    monkeypatch.setattr("subprocess.run", send)
+    state = tmp_path / "last-alert"
+    notify("", state)
+    with pytest.raises(OSError):
+        notify("Service unavailable", state)
+    assert not state.exists()
+    notify("Service unavailable", state)
+    notify("Service unavailable", state)
+    notify("", state)
+    notify("", state)
+    assert send.call_count == 3
+    assert send.call_args.args[0][-1] == "Kenai Scout check recovered"
+    assert state.read_text() == ""

@@ -64,11 +64,16 @@ def hourly_runs(history):
 
 def check_cloudflare(history, now):
     for run in hourly_runs(history):
+        # GitHub returns newest first. A pending run can rely on its predecessor,
+        # but a completed failure must never be masked by an earlier success.
+        if run["conclusion"] is None:
+            continue
         if run["conclusion"] == "success" and run["run_started_at"]:
             age = (now - datetime.fromisoformat(run["run_started_at"])).total_seconds()
             if 0 <= age <= 4500:
                 print(f"Latest successful hourly run: {run['id']}")
                 return
+        break
     raise RuntimeError("No successful Cloudflare planner publication in the last 75 minutes")
 
 

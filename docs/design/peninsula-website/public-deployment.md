@@ -231,6 +231,25 @@ directory dependencies from internal evidence and unlinked research.
    Missing schedules and mismatches are monitor failures. Verify recovery
    after corrections. These checks require an awake, logged-in Mac.
 
+## PL05 · Recovery rehearsal
+
+Run `PYTHONPATH=src python website/scripts/check_cloudflare.py` with port
+8788 free. The disposable local Worker starts empty, accepts a synthetic
+issue, loses it to a truncated write and restores a separate copy. Require
+503 on loss, identical readings and refresh bytes after restoration, and
+the same comparison from the same history. The test uses no live KV writes.
+
+For a live incident, check anonymous denial first. If access is exposed,
+restrict traffic before investigating. Separate a Worker regression from
+a bad publication by checking the deployed version, issue digest and latest
+hourly run. For code rollback, use only a reviewed private build compatible
+with the current catalog and API. For missing or damaged data, keep the
+unavailable response and use the approved publisher with a fresh replay.
+Never extend a deadline or promote `previous` directly. Verify the signed-in
+planner, release parity and catalog, then confirm a successful hourly run
+and receipt of recovery by the responder. Keep off-machine restore testing
+separate until a permitted backup and destination are available.
+
 ## Recovery and monitoring
 
 Follow the [source-specific cadence](12-operations.md#collection-and-publication)
@@ -250,8 +269,11 @@ That check can itself be delayed. Monitor both providers independently.
 
 For a separate Mac check, run [monitor-planner.py](../../../.github/scripts/monitor-planner.py)
 with Python 3.11 or later and `PLANNER_KEYCHAIN_SERVICE` set to the local
-planner Keychain item name. It checks anonymous denial, authenticated
-readings, digest, age and successful hourly runs. For a ten-minute user
+planner Keychain item name. It checks anonymous denial across the homepage,
+module and APIs, private response headers, signed-in homepage, readings
+digest, deadlines, catalog and hourly runs. The latest completed hourly
+dispatch must succeed within 75 minutes. A pending dispatch can rely on
+the preceding result. Manual refreshes and drills do not clear a failure. For a ten-minute user
 LaunchAgent, install the monitor and publish-planner.py together in a private
 Application Support directory and set `PLANNER_MAC_ALERTS=1`. Only changes
 in failure state and recovery trigger notifications. The Mac must be awake,

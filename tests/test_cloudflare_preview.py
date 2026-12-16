@@ -307,6 +307,20 @@ def test_private_site_requires_auth_and_valid_current_pair(tmp_path, monkeypatch
 
     install()
     assert request(route).json() == readings
+    valid = pair.copy()
+    for broken in (
+        {"series": {"40": {}}},
+        {"deadline": None},
+        {"deadline": now + 21600},
+        {"issued": now + 30},
+        {"issued": "unknown"},
+    ):
+        pair.update(broken)
+        install()
+        assert request(route).status_code == 503
+        pair.update(valid)
+    install()
+    assert request(route).json() == readings
     current.value += " "
     assert request(route).status_code == 503
     pair["release"] = "b" * 64
