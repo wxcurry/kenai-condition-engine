@@ -1,251 +1,5 @@
 [
   {
-    "at": "2026-12-15T17:43:56.511360+00:00",
-    "expires_at": "2026-12-15T23:43:56.511360Z",
-    "spots": {
-      "cooper_landing_upper_kenai": {
-        "nws_check": {
-          "checked_at": "2026-12-15T17:43:53.590663Z",
-          "point": "60.4890,-149.8340",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15258000",
-        "stage_ft": 6.65,
-        "observed_at": "2026-12-15T17:00:00+00:00",
-        "stage_observed_at": "2026-12-15T17:00:00+00:00"
-      },
-      "russian_river_confluence": {
-        "nws_check": {
-          "checked_at": "2026-12-15T17:43:53.731886Z",
-          "point": "60.4890,-149.9690",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266010",
-        "stage_ft": null,
-        "observed_at": null,
-        "stage_observed_at": null
-      },
-      "middle_kenai_skilak_outlet": {
-        "nws_check": {
-          "checked_at": "2026-12-15T17:43:53.853164Z",
-          "point": "60.4770,-150.4700",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 80,
-        "status": "good",
-        "station": "15266110",
-        "stage_ft": 6.93,
-        "observed_at": "2026-12-15T16:30:00+00:00",
-        "stage_observed_at": "2026-12-15T16:30:00+00:00"
-      },
-      "soldotna": {
-        "nws_check": {
-          "checked_at": "2026-12-15T17:43:53.964690Z",
-          "point": "60.4870,-151.0580",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 5.98,
-        "observed_at": "2026-12-15T17:00:00+00:00",
-        "stage_observed_at": "2026-12-15T17:00:00+00:00"
-      },
-      "lower_kenai_tidewater": {
-        "nws_check": {
-          "checked_at": "2026-12-15T17:43:54.079333Z",
-          "point": "60.5530,-151.2580",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 5.98,
-        "observed_at": "2026-12-15T17:00:00+00:00",
-        "stage_observed_at": "2026-12-15T17:00:00+00:00"
-      },
-      "kenai_river_mouth": {
-        "nws_check": {
-          "checked_at": "2026-12-15T17:43:54.195587Z",
-          "point": "60.5540,-151.2700",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 5.98,
-        "observed_at": "2026-12-15T17:00:00+00:00",
-        "stage_observed_at": "2026-12-15T17:00:00+00:00"
-      },
-      "izaak_walton": {
-        "nws_check": {
-          "checked_at": "2026-12-15T17:43:54.307849Z",
-          "point": "60.5358,-150.7509",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 5.98,
-        "observed_at": "2026-12-15T17:00:00+00:00",
-        "stage_observed_at": "2026-12-15T17:00:00+00:00"
-      },
-      "morgans_landing": {
-        "nws_check": {
-          "checked_at": "2026-12-15T17:43:54.419897Z",
-          "point": "60.5003,-150.8660",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 5.98,
-        "observed_at": "2026-12-15T17:00:00+00:00",
-        "stage_observed_at": "2026-12-15T17:00:00+00:00"
-      },
-      "funny_river_srs": {
-        "nws_check": {
-          "checked_at": "2026-12-15T17:43:54.568538Z",
-          "point": "60.4945,-150.8618",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 5.98,
-        "observed_at": "2026-12-15T17:00:00+00:00",
-        "stage_observed_at": "2026-12-15T17:00:00+00:00"
-      },
-      "gilman_river_center": {
-        "nws_check": {
-          "checked_at": "2026-12-15T17:43:54.673998Z",
-          "point": "60.4797,-151.0417",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 5.98,
-        "observed_at": "2026-12-15T17:00:00+00:00",
-        "stage_observed_at": "2026-12-15T17:00:00+00:00"
-      },
-      "soldotna_creek_park": {
-        "nws_check": {
-          "checked_at": "2026-12-15T17:43:54.779861Z",
-          "point": "60.4836,-151.0586",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 5.98,
-        "observed_at": "2026-12-15T17:00:00+00:00",
-        "stage_observed_at": "2026-12-15T17:00:00+00:00"
-      },
-      "visitor_center_boardwalk": {
-        "nws_check": {
-          "checked_at": "2026-12-15T17:43:54.923872Z",
-          "point": "60.4762,-151.0837",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 5.98,
-        "observed_at": "2026-12-15T17:00:00+00:00",
-        "stage_observed_at": "2026-12-15T17:00:00+00:00"
-      },
-      "centennial_park": {
-        "nws_check": {
-          "checked_at": "2026-12-15T17:43:55.043703Z",
-          "point": "60.4789,-151.0969",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 5.98,
-        "observed_at": "2026-12-15T17:00:00+00:00",
-        "stage_observed_at": "2026-12-15T17:00:00+00:00"
-      },
-      "big_eddy": {
-        "nws_check": {
-          "checked_at": "2026-12-15T17:43:55.217816Z",
-          "point": "60.5070,-151.1207",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 5.98,
-        "observed_at": "2026-12-15T17:00:00+00:00",
-        "stage_observed_at": "2026-12-15T17:00:00+00:00"
-      },
-      "pillars_launch": {
-        "nws_check": {
-          "checked_at": "2026-12-15T17:43:55.403893Z",
-          "point": "60.5343,-151.0961",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 5.98,
-        "observed_at": "2026-12-15T17:00:00+00:00",
-        "stage_observed_at": "2026-12-15T17:00:00+00:00"
-      },
-      "cunningham_park": {
-        "nws_check": {
-          "checked_at": "2026-12-15T17:43:55.559305Z",
-          "point": "60.5414,-151.1834",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 5.98,
-        "observed_at": "2026-12-15T17:00:00+00:00",
-        "stage_observed_at": "2026-12-15T17:00:00+00:00"
-      }
-    }
-  },
-  {
     "at": "2026-12-15T18:57:53.533327+00:00",
     "expires_at": "2026-12-16T00:57:53.533327Z",
     "spots": {
@@ -1472,6 +1226,252 @@
         "stage_ft": 5.97,
         "observed_at": "2026-12-15T22:00:00+00:00",
         "stage_observed_at": "2026-12-15T22:00:00+00:00"
+      }
+    }
+  },
+  {
+    "at": "2026-12-16T05:57:06.931187+00:00",
+    "expires_at": "2026-12-16T11:57:06.931187Z",
+    "spots": {
+      "cooper_landing_upper_kenai": {
+        "nws_check": {
+          "checked_at": "2026-12-16T05:56:57.939941Z",
+          "point": "60.4890,-149.8340",
+          "verified": true,
+          "reason": "",
+          "notices": []
+        },
+        "score": 68,
+        "status": "fair",
+        "station": "15258000",
+        "stage_ft": 6.59,
+        "observed_at": "2026-12-16T05:00:00+00:00",
+        "stage_observed_at": "2026-12-16T05:00:00+00:00"
+      },
+      "russian_river_confluence": {
+        "nws_check": {
+          "checked_at": "2026-12-16T05:56:58.520895Z",
+          "point": "60.4890,-149.9690",
+          "verified": true,
+          "reason": "",
+          "notices": []
+        },
+        "score": 68,
+        "status": "fair",
+        "station": "15266010",
+        "stage_ft": null,
+        "observed_at": null,
+        "stage_observed_at": null
+      },
+      "middle_kenai_skilak_outlet": {
+        "nws_check": {
+          "checked_at": "2026-12-16T05:56:58.724285Z",
+          "point": "60.4770,-150.4700",
+          "verified": true,
+          "reason": "",
+          "notices": []
+        },
+        "score": 76,
+        "status": "good",
+        "station": "15266110",
+        "stage_ft": 6.9,
+        "observed_at": "2026-12-16T05:30:00+00:00",
+        "stage_observed_at": "2026-12-16T05:30:00+00:00"
+      },
+      "soldotna": {
+        "nws_check": {
+          "checked_at": "2026-12-16T05:56:59.165969Z",
+          "point": "60.4870,-151.0580",
+          "verified": true,
+          "reason": "",
+          "notices": []
+        },
+        "score": 68,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.14,
+        "observed_at": "2026-12-16T05:00:00+00:00",
+        "stage_observed_at": "2026-12-16T05:00:00+00:00"
+      },
+      "lower_kenai_tidewater": {
+        "nws_check": {
+          "checked_at": "2026-12-16T05:56:59.769385Z",
+          "point": "60.5530,-151.2580",
+          "verified": true,
+          "reason": "",
+          "notices": []
+        },
+        "score": 68,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.14,
+        "observed_at": "2026-12-16T05:00:00+00:00",
+        "stage_observed_at": "2026-12-16T05:00:00+00:00"
+      },
+      "kenai_river_mouth": {
+        "nws_check": {
+          "checked_at": "2026-12-16T05:57:00.676591Z",
+          "point": "60.5540,-151.2700",
+          "verified": true,
+          "reason": "",
+          "notices": []
+        },
+        "score": 68,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.14,
+        "observed_at": "2026-12-16T05:00:00+00:00",
+        "stage_observed_at": "2026-12-16T05:00:00+00:00"
+      },
+      "izaak_walton": {
+        "nws_check": {
+          "checked_at": "2026-12-16T05:57:00.880650Z",
+          "point": "60.5358,-150.7509",
+          "verified": true,
+          "reason": "",
+          "notices": []
+        },
+        "score": 68,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.14,
+        "observed_at": "2026-12-16T05:00:00+00:00",
+        "stage_observed_at": "2026-12-16T05:00:00+00:00"
+      },
+      "morgans_landing": {
+        "nws_check": {
+          "checked_at": "2026-12-16T05:57:01.558948Z",
+          "point": "60.5003,-150.8660",
+          "verified": true,
+          "reason": "",
+          "notices": []
+        },
+        "score": 68,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.14,
+        "observed_at": "2026-12-16T05:00:00+00:00",
+        "stage_observed_at": "2026-12-16T05:00:00+00:00"
+      },
+      "funny_river_srs": {
+        "nws_check": {
+          "checked_at": "2026-12-16T05:57:02.124743Z",
+          "point": "60.4945,-150.8618",
+          "verified": true,
+          "reason": "",
+          "notices": []
+        },
+        "score": 68,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.14,
+        "observed_at": "2026-12-16T05:00:00+00:00",
+        "stage_observed_at": "2026-12-16T05:00:00+00:00"
+      },
+      "gilman_river_center": {
+        "nws_check": {
+          "checked_at": "2026-12-16T05:57:02.348917Z",
+          "point": "60.4797,-151.0417",
+          "verified": true,
+          "reason": "",
+          "notices": []
+        },
+        "score": 68,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.14,
+        "observed_at": "2026-12-16T05:00:00+00:00",
+        "stage_observed_at": "2026-12-16T05:00:00+00:00"
+      },
+      "soldotna_creek_park": {
+        "nws_check": {
+          "checked_at": "2026-12-16T05:57:03.207721Z",
+          "point": "60.4836,-151.0586",
+          "verified": true,
+          "reason": "",
+          "notices": []
+        },
+        "score": 68,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.14,
+        "observed_at": "2026-12-16T05:00:00+00:00",
+        "stage_observed_at": "2026-12-16T05:00:00+00:00"
+      },
+      "visitor_center_boardwalk": {
+        "nws_check": {
+          "checked_at": "2026-12-16T05:57:03.383287Z",
+          "point": "60.4762,-151.0837",
+          "verified": true,
+          "reason": "",
+          "notices": []
+        },
+        "score": 68,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.14,
+        "observed_at": "2026-12-16T05:00:00+00:00",
+        "stage_observed_at": "2026-12-16T05:00:00+00:00"
+      },
+      "centennial_park": {
+        "nws_check": {
+          "checked_at": "2026-12-16T05:57:03.918294Z",
+          "point": "60.4789,-151.0969",
+          "verified": true,
+          "reason": "",
+          "notices": []
+        },
+        "score": 68,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.14,
+        "observed_at": "2026-12-16T05:00:00+00:00",
+        "stage_observed_at": "2026-12-16T05:00:00+00:00"
+      },
+      "big_eddy": {
+        "nws_check": {
+          "checked_at": "2026-12-16T05:57:04.354229Z",
+          "point": "60.5070,-151.1207",
+          "verified": true,
+          "reason": "",
+          "notices": []
+        },
+        "score": 68,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.14,
+        "observed_at": "2026-12-16T05:00:00+00:00",
+        "stage_observed_at": "2026-12-16T05:00:00+00:00"
+      },
+      "pillars_launch": {
+        "nws_check": {
+          "checked_at": "2026-12-16T05:57:04.776397Z",
+          "point": "60.5343,-151.0961",
+          "verified": true,
+          "reason": "",
+          "notices": []
+        },
+        "score": 68,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.14,
+        "observed_at": "2026-12-16T05:00:00+00:00",
+        "stage_observed_at": "2026-12-16T05:00:00+00:00"
+      },
+      "cunningham_park": {
+        "nws_check": {
+          "checked_at": "2026-12-16T05:57:05.105138Z",
+          "point": "60.5414,-151.1834",
+          "verified": true,
+          "reason": "",
+          "notices": []
+        },
+        "score": 68,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.14,
+        "observed_at": "2026-12-16T05:00:00+00:00",
+        "stage_observed_at": "2026-12-16T05:00:00+00:00"
       }
     }
   }
