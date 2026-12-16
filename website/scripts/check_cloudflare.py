@@ -40,7 +40,10 @@ def check(folder: Path):
             env=env,
         )
 
-    publish("issue.json")
+    # Preserve the original bytes outside the runtime and its disposable KV.
+    backup = folder.parent / "backup.json"
+    backup.write_bytes((folder / "issue.json").read_bytes())
+    expected = digest(backup.read_bytes())
     password = secrets.token_urlsafe(32)
     (folder / ".dev.vars").write_text("PREVIEW_PASSWORD=" + password + "\n")
     with (
@@ -79,6 +82,8 @@ def check(folder: Path):
             client.headers["Origin"] = LOCAL
             assert client.get("/").status_code == 200
             assert client.get("/issue.json").status_code == 404
+            assert client.get("/api/v1/readings").status_code == 503
+            publish("issue.json")
             current = client.get("/api/v1/readings")
             assert current.status_code == 200
             assert current.json() == json.loads(issue["readings"])
@@ -95,11 +100,19 @@ def check(folder: Path):
                 (r["station_id"], r["matched_years"], r["complete_years"])
                 for r in result["vacation"]["windows"]
             ] == [("40", 0, 4), ("41", 1, 4)]
-            (folder / "invalid.json").write_text("{}")
+            # Simulate an interrupted write, then restore the original pair.
+            (folder / "invalid.json").write_bytes(backup.read_bytes()[:100])
             publish("invalid.json")
             assert client.get("/api/v1/readings").status_code == 503
-            publish("issue.json")
-            assert client.get("/api/v1/readings").content == current.content
+            assert client.post("/api/v1/refresh").status_code == 503
+            assert client.post("/api/v1/vacation", json=dates).status_code == 503
+            assert digest(backup.read_bytes()) == expected
+            assert issue["issued"] <= time.time() < issue["deadline"]
+            publish(str(backup))
+            restored = client.get("/api/v1/readings")
+            assert restored.status_code == 200 and restored.content == current.content
+            assert client.post("/api/v1/refresh").content == current.content
+            assert client.post("/api/v1/vacation", json=dates).json() == result
             print("Local Worker authentication, comparison, rejection and recovery passed")
         finally:
             if server.poll() is None:

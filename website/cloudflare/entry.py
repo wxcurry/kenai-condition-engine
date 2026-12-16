@@ -68,6 +68,8 @@ def unpack(raw, expected, mode):
         raise ValueError("Missing or changed release")
     pair = json.loads(raw)
     if mode == "public":
+        if set(pair["series"]) != {"40", "41"}:
+            raise ValueError("Incomplete station history")
         readings = pair["readings"]
         if readings["schema_version"] != "2.0.0" or "mode" in pair:
             raise ValueError
@@ -138,10 +140,14 @@ async def serve_api(request, env, origin, mode):
             pair = unpack(await env.RELEASES.get("current"), env.PAIR_SHA256, mode)
     except Exception:
         return reply(503)
-    if pair["mode"] != mode:
-        return reply(503)
-    now = datetime.now(UTC).timestamp()
-    if not pair["issued"] <= now < pair["deadline"]:
+    issued, deadline = pair.get("issued"), pair.get("deadline")
+    if (
+        pair["mode"] != mode
+        or type(issued) not in (int, float)
+        or type(deadline) not in (int, float)
+        or not issued <= datetime.now(UTC).timestamp() < deadline
+        or (mode == "public" and deadline - issued > 21600)
+    ):
         return reply(503)
     if url.path != COMPARE:
         return reply(200, pair["readings"])

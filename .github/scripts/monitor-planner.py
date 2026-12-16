@@ -16,6 +16,17 @@ RUNS = "/repos/wxcurry/kenai-condition-engine/actions/workflows/publish-planner.
 PUBLISHER = runpy.run_path(str(Path(__file__).with_name("publish-planner.py")))
 
 
+def check_headers(headers):
+    for name, directive in (
+        ("Cache-Control", "no-store"),
+        ("X-Robots-Tag", "noindex"),
+        ("Referrer-Policy", "no-referrer"),
+    ):
+        values = {part.strip().lower() for part in headers.get(name, "").split(",")}
+        if directive not in values:
+            raise RuntimeError("Private response policy missing")
+
+
 def read(host, path, auth=None):
     headers = {"User-Agent": "KenaiScoutMonitor"}
     if auth:
@@ -24,15 +35,22 @@ def read(host, path, auth=None):
     try:
         connection.request("GET", path, headers=headers)
         response = connection.getresponse()
+        if host == SITE:
+            check_headers(response.headers)
         return response.status, response.getheader("X-Kenai-SHA256"), response.read(2_000_001)
     finally:
         connection.close()
 
 
 def check_site(now, login):
-    if read(SITE, "/")[0] != 401 or read(SITE, "/api/v1/readings")[0] != 401:
+    paths = ("/", "/src/preview.mjs", "/api/v1/readings", "/api/v1/refresh", "/api/v1/vacation")
+    if any(read(SITE, path)[0] != 401 for path in paths):
         raise RuntimeError("Private access check failed")
-    status, digest, body = read(SITE, "/api/v1/readings", login())
+    auth = login()
+    status, _, page = read(SITE, "/", auth)
+    if status != 200 or b"./src/preview.mjs" not in page:
+        raise RuntimeError("Planner unavailable")
+    status, digest, body = read(SITE, "/api/v1/readings", auth)
     if status != 200 or hashlib.sha256(body).hexdigest() != digest:
         raise RuntimeError("Readings unavailable or damaged")
     record = json.loads(body)
