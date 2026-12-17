@@ -13,6 +13,7 @@ from kenai_engine.models import Report
 from kenai_engine.peninsula.context import Context, context
 from kenai_engine.peninsula.evidence import SOURCES, Contract, Evidence, Receipt, in_window, project
 from kenai_engine.peninsula.history import HistoricalExport
+from kenai_engine.peninsula.official import OfficialChecks
 from kenai_engine.peninsula.planning import Planning, planning
 from kenai_engine.peninsula_context import ALASKA
 
@@ -52,6 +53,7 @@ class FrozenInput(Contract):
     context_version: Literal["1.0.0"] | None = None
     planning_version: Literal["1.0.0"] | None = None
     history: list[HistoricalExport] | None = None
+    official: OfficialChecks | None = None
 
 
 def shadow(evidence: Evidence) -> dict:
@@ -191,6 +193,7 @@ def archive(
     *,
     synthetic: bool,
     history: list[HistoricalExport] | None = None,
+    official: OfficialChecks | None = None,
 ) -> Path:
     frozen = FrozenInput(
         producer=producer_digests(),
@@ -200,6 +203,7 @@ def archive(
         issued_at=report.generated_at,
         synthetic=synthetic,
         engine_version=report.engine_version,
+        official=official,
         receipts=sorted(attempts, key=lambda row: row.source),
         report=report.model_dump(mode="json"),
     )

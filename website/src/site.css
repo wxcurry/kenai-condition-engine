@@ -293,3 +293,10 @@ dialog::backdrop{background:#21120988}
   nav svg{display:none}
   nav a{min-height:44px}
 }
+
+#officialChecks{margin:18px 0;padding:16px;border:1px solid #dfd4cc;border-radius:12px;background:#fffcf8}
+#officialChecks h2{margin:8px 0}
+#weatherDays{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:10px}
+#weatherDays article{padding:12px;background:#f7f3ee;border-radius:8px;overflow-wrap:anywhere}
+#weatherDays article p{margin:5px 0}
+#orderLinks:empty{display:none}

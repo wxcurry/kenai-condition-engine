@@ -15,12 +15,57 @@ const content = find("#content")
 let revision = 0
 
 let active
+function renderOfficial(checks) {
+  const panel = find("#officialChecks")
+  if (!panel) return
+  panel.hidden = !checks
+  const days = find("#weatherDays"), links = find("#orderLinks")
+  days.replaceChildren()
+  links.replaceChildren()
+  if (!checks) return
+  const fresh = source => source.status === "ok" && Date.now()-Date.parse(source.checked_at)<3*3600000
+  const checked = source => new Intl.DateTimeFormat("en-US",{
+    timeZone:"America/Anchorage",dateStyle:"medium",timeStyle:"short"
+  }).format(new Date(source.checked_at))+" Alaska time"
+  const {weather,orders} = checks
+  if (fresh(weather)) {
+    find("#weatherStatus").textContent = "Checked "+checked(weather)+"."
+    for (const forecast of weather.days) {
+      const card = element("article")
+      const day = new Intl.DateTimeFormat("en-US",{
+        timeZone:"UTC",weekday:"short",month:"short",day:"numeric"
+      }).format(new Date(forecast.day))
+      const format = value => value === null ? "not available" : value+"°F"
+      card.append(element("b",day),element("p",forecast.summary),
+        element("small","High "+format(forecast.high_f)+" · Low "+format(forecast.low_f)))
+      days.append(card)
+    }
+  } else find("#weatherStatus").textContent = "No current forecast in the latest update. Check the NWS link below."
+  find("#ordersStatus").textContent = fresh(orders)
+    ? "Northern Kenai listing checked "+checked(orders)+". "+(orders.items.length
+      ? "These regional links are not a determination for your water, species or method."
+      : "No unexpired entries were returned by this check. That does not mean fishing is open.")
+    : "No current agency listing check. Use the official link below; rules are not verified."
+  if (fresh(orders)) for (const order of orders.items) {
+    const row = element("li"), link = element("a",order.title+" ↗")
+    link.href = order.url
+    row.append(link)
+    row.append(order.expires ? " · Listed expiration "+order.expires : " · No expiration shown in the index")
+    links.append(row)
+  }
+}
+
 function render(record) {
   const {data, trip, release} = record
   active = record
   find("#receipt").textContent = "Issued " + data.issued_at + " · Recheck by " + record.expires +
     " · Release " + release
-  record.cautions = notices(record.context)
+  const o = record.official
+  record.cautions = notices(o ? {
+    ...record.context, priority_notices:record.context.priority_notices.filter(n =>
+      !["Regulation source unavailable","Weather data unavailable"].includes(n.title))
+  } : record.context)
+  renderOfficial(o)
   record.routes = routeEstimates(trip,{...data,expires_at:record.expires})
   record.comparison = compareRoutes(trip,record.routes)
   renderPilot(record)
@@ -90,6 +135,7 @@ function clear(message) {
   find("#reopened").hidden = true
   find("#retry").hidden = true
   active = null
+  renderOfficial(null)
   setPier(null,0)
   find("#urgent").hidden = true
   find("#alerts").hidden = true

@@ -155,6 +155,46 @@ export function validateLive(record, now = Date.now()) {
   return validateCurrent(record,now)
 }
 
+export function validateOfficial(official, issuedAt) {
+  const keys = (value, expected) => check(Object.keys(value).sort().join(" ") === expected)
+  const date = value => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+    Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0,10) === value
+  const text = value => typeof value === "string" && value.trim() && value.length <= 160
+  const temperature = value => value === null || (Number.isInteger(value) && value >= -100 && value <= 150)
+  keys(official,"orders weather")
+  const {weather,orders} = official
+  keys(weather,"checked_at days status")
+  keys(orders,"checked_at items status")
+  for (const report of [weather,orders]) {
+    const when = Date.parse(report.checked_at)
+    const issued = Date.parse(issuedAt)
+    check(Number.isFinite(when) && when <= issued && when >= issued-3600000 &&
+      ["ok","unavailable"].includes(report.status))
+  }
+  check(Array.isArray(weather.days) && weather.days.length <= 5 &&
+    (weather.status === "ok" ? weather.days.length > 0 : weather.days.length === 0))
+  let previous = ""
+  for (const day of weather.days) {
+    keys(day,"day high_f low_f summary")
+    check(date(day.day) && day.day > previous && text(day.summary) &&
+      temperature(day.high_f) && temperature(day.low_f) &&
+      (day.high_f !== null || day.low_f !== null))
+    previous = day.day
+  }
+  check(Array.isArray(orders.items) && orders.items.length <= 40 &&
+    (orders.status === "ok" || !orders.items.length))
+  const seen = new Set()
+  for (const row of orders.items) {
+    keys(row,"expires title url")
+    const url = new URL(row.url)
+    check(text(row.title) && (row.expires === null || date(row.expires)) &&
+      row.url.length <= 500 && url.origin === "https://www.adfg.alaska.gov" &&
+      !url.username && !url.password && url.pathname.toLowerCase().startsWith("/sf/eonr/") &&
+      !seen.has(row.url))
+    seen.add(row.url)
+  }
+}
+
 export function validatePublished(record, now = Date.now()) {
   const {data,context,planning} = record
   check(record.schema_version==="2.0.0" && data.mode==="public" && record.delta===null &&
@@ -166,6 +206,7 @@ export function validatePublished(record, now = Date.now()) {
     context.sources.every(s=>["usgs","kasilof_usgs","noaa_tides","adfg_fish_counts",
       "kasilof_adfg_fish_counts"].includes(s.source)) &&
     planning.presets.every(p=>p.request.origin==="Soldotna" && p.request.access===null))
+  if (Object.hasOwn(record,"official")) validateOfficial(record.official,data.issued_at)
   return validateCurrent(record,now)
 }
 

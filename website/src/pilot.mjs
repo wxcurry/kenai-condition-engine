@@ -133,11 +133,13 @@ export function card(row, trip, planning) {
 
 export function renderPilot(record) {
   const {data,planning:p,context:c,trip} = record
+  const priority = record.official ? c.priority_notices.filter(n =>
+    !["Regulation source unavailable","Weather data unavailable"].includes(n.title)) : c.priority_notices
   record.stages = p.conditions.stages.map(gauge)
   const alerts = find("#alerts")
   alerts.hidden = !record.cautions.length
   find("#urgent").hidden = alerts.hidden
-  const important = c.priority_notices.length + (c.unresolved_orders?.length ?? 1)
+  const important = priority.length + (c.unresolved_orders?.length ?? 1)
   alerts.replaceChildren(element("b","Review before fishing"),
     ...record.cautions.slice(0,important).map(paragraph))
   if (record.cautions.length > important) {
@@ -146,7 +148,7 @@ export function renderPilot(record) {
       ...record.cautions.slice(important).map(paragraph))
     alerts.append(details)
   }
-  for (const n of c.priority_notices) if (n.official_url) {
+  for (const n of priority) if (n.official_url) {
     const source = link(n.label,n.official_url)
     if (n.title) source.setAttribute("aria-label",n.label+" · "+n.title)
     alerts.append(source," ")

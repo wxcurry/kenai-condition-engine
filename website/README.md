@@ -339,3 +339,14 @@ multi-water entrance, offline reopen and changed notice. Check comprehension
 of dates, uncertainty and alternatives with keyboard, screen reader, zoom and
 constrained connectivity. Resolve the [remaining gates](../docs/design/peninsula-website/phase-0.md)
 before relying on access, model results or external distribution.
+
+## Hosted source references
+
+The hosted planner release optionally includes a five-day NWS point forecast
+for Soldotna and ADF&G Northern Kenai notice links. The hourly builder checks
+each source independently and binds its bounded projection to the release.
+An unavailable or old check does not suppress other verified readings. The
+order list is not a clearance or an exhaustive water-specific check; follow
+the official region listing for your water, species, method and date.
+The publisher validator must accept both old and extended issues before the
+hourly exporter is promoted. No public or fishing-rehearsal scope changes.
