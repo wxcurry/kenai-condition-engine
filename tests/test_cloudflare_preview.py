@@ -252,6 +252,17 @@ def test_private_site_requires_auth_and_valid_current_pair(tmp_path, monkeypatch
             worker.fetch(SimpleNamespace(url=origin + path, headers=headers, method="GET"))
         )
 
+    monkeypatch.setattr(sys.modules["api"], "PUBLIC_ACCESS", True, raising=False)
+    del worker.env.PREVIEW_PASSWORD
+    assert request("/").status_code == 200
+    assert request("/src/preview.mjs").status_code == 200
+    assert request("/api/v1/activities").status_code == 200
+    assert request("/issue.json").status_code == 404
+    headers["Sec-Fetch-Site"] = "cross-site"
+    assert request("/api/v1/readings").status_code == 403
+    headers.clear()
+    fetch.reset_mock()
+    monkeypatch.setattr(sys.modules["api"], "PUBLIC_ACCESS", False)
     worker.env.PREVIEW_PASSWORD = token[:-1]
     assert request("/").status_code == 503
     worker.env.PREVIEW_PASSWORD = token
