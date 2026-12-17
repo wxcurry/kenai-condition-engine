@@ -4,10 +4,21 @@
   "generated_by": "kenai-condition-engine",
   "report_date": "2026-12-17",
   "generated_at": "12-17-2026",
-  "expires_at": "2026-12-17T06:04:56.102216Z",
+  "expires_at": "2026-12-17T07:32:08.773222Z",
   "report_status": "ok",
   "river": "Kenai River",
-  "priority_notices": [],
+  "priority_notices": [
+    {
+      "label": "Weather hazard",
+      "title": "Special Weather Statement",
+      "details": "Special Weather Statement issued December 16 at 4:14PM AKST by NWS Anchorage AK",
+      "area": "Anchorage; Anchorage Hillside / Eagle River; Lower Matanuska Valley; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+      "species": "Not species-specific",
+      "starts": "2026-12-16T16:14:00-09:00",
+      "ends": "2026-12-16T19:15:00-09:00",
+      "official_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.51507cd67d7df507634925c14da017443291886d.001.1"
+    }
+  ],
   "spot_rules": {
     "reviewed_regional_notices": [
       {
@@ -194,8 +205,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=10"
             ],
-            "orders_last_checked_at": "2026-12-17T00:04:37.968068Z",
-            "orders_last_attempt_at": "2026-12-17T00:04:37.968068Z",
+            "orders_last_checked_at": "2026-12-17T01:31:24.229422Z",
+            "orders_last_attempt_at": "2026-12-17T01:31:24.229422Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -229,8 +240,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=11"
             ],
-            "orders_last_checked_at": "2026-12-17T00:04:37.968068Z",
-            "orders_last_attempt_at": "2026-12-17T00:04:37.968068Z",
+            "orders_last_checked_at": "2026-12-17T01:31:24.229422Z",
+            "orders_last_attempt_at": "2026-12-17T01:31:24.229422Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -257,8 +268,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=11"
             ],
-            "orders_last_checked_at": "2026-12-17T00:04:37.968068Z",
-            "orders_last_attempt_at": "2026-12-17T00:04:37.968068Z",
+            "orders_last_checked_at": "2026-12-17T01:31:24.229422Z",
+            "orders_last_attempt_at": "2026-12-17T01:31:24.229422Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -285,8 +296,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=10"
             ],
-            "orders_last_checked_at": "2026-12-17T00:04:37.968068Z",
-            "orders_last_attempt_at": "2026-12-17T00:04:37.968068Z",
+            "orders_last_checked_at": "2026-12-17T01:31:24.229422Z",
+            "orders_last_attempt_at": "2026-12-17T01:31:24.229422Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -313,8 +324,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=15"
             ],
-            "orders_last_checked_at": "2026-12-17T00:04:37.968068Z",
-            "orders_last_attempt_at": "2026-12-17T00:04:37.968068Z",
+            "orders_last_checked_at": "2026-12-17T01:31:24.229422Z",
+            "orders_last_attempt_at": "2026-12-17T01:31:24.229422Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -348,8 +359,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-17T00:04:37.968068Z",
-            "orders_last_attempt_at": "2026-12-17T00:04:37.968068Z",
+            "orders_last_checked_at": "2026-12-17T01:31:24.229422Z",
+            "orders_last_attempt_at": "2026-12-17T01:31:24.229422Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -383,8 +394,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-17T00:04:37.968068Z",
-            "orders_last_attempt_at": "2026-12-17T00:04:37.968068Z",
+            "orders_last_checked_at": "2026-12-17T01:31:24.229422Z",
+            "orders_last_attempt_at": "2026-12-17T01:31:24.229422Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -418,8 +429,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-17T00:04:37.968068Z",
-            "orders_last_attempt_at": "2026-12-17T00:04:37.968068Z",
+            "orders_last_checked_at": "2026-12-17T01:31:24.229422Z",
+            "orders_last_attempt_at": "2026-12-17T01:31:24.229422Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -453,8 +464,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-17T00:04:37.968068Z",
-            "orders_last_attempt_at": "2026-12-17T00:04:37.968068Z",
+            "orders_last_checked_at": "2026-12-17T01:31:24.229422Z",
+            "orders_last_attempt_at": "2026-12-17T01:31:24.229422Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -492,8 +503,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-17T00:04:37.968068Z",
-            "orders_last_attempt_at": "2026-12-17T00:04:37.968068Z",
+            "orders_last_checked_at": "2026-12-17T01:31:24.229422Z",
+            "orders_last_attempt_at": "2026-12-17T01:31:24.229422Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -520,8 +531,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=16"
             ],
-            "orders_last_checked_at": "2026-12-17T00:04:37.968068Z",
-            "orders_last_attempt_at": "2026-12-17T00:04:37.968068Z",
+            "orders_last_checked_at": "2026-12-17T01:31:24.229422Z",
+            "orders_last_attempt_at": "2026-12-17T01:31:24.229422Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -559,8 +570,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-17T00:04:37.968068Z",
-            "orders_last_attempt_at": "2026-12-17T00:04:37.968068Z",
+            "orders_last_checked_at": "2026-12-17T01:31:24.229422Z",
+            "orders_last_attempt_at": "2026-12-17T01:31:24.229422Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -598,8 +609,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-17T00:04:37.968068Z",
-            "orders_last_attempt_at": "2026-12-17T00:04:37.968068Z",
+            "orders_last_checked_at": "2026-12-17T01:31:24.229422Z",
+            "orders_last_attempt_at": "2026-12-17T01:31:24.229422Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -637,8 +648,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-17T00:04:37.968068Z",
-            "orders_last_attempt_at": "2026-12-17T00:04:37.968068Z",
+            "orders_last_checked_at": "2026-12-17T01:31:24.229422Z",
+            "orders_last_attempt_at": "2026-12-17T01:31:24.229422Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -676,8 +687,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-17T00:04:37.968068Z",
-            "orders_last_attempt_at": "2026-12-17T00:04:37.968068Z",
+            "orders_last_checked_at": "2026-12-17T01:31:24.229422Z",
+            "orders_last_attempt_at": "2026-12-17T01:31:24.229422Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -715,8 +726,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-17T00:04:37.968068Z",
-            "orders_last_attempt_at": "2026-12-17T00:04:37.968068Z",
+            "orders_last_checked_at": "2026-12-17T01:31:24.229422Z",
+            "orders_last_attempt_at": "2026-12-17T01:31:24.229422Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -754,8 +765,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-17T00:04:37.968068Z",
-            "orders_last_attempt_at": "2026-12-17T00:04:37.968068Z",
+            "orders_last_checked_at": "2026-12-17T01:31:24.229422Z",
+            "orders_last_attempt_at": "2026-12-17T01:31:24.229422Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -793,8 +804,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-17T00:04:37.968068Z",
-            "orders_last_attempt_at": "2026-12-17T00:04:37.968068Z",
+            "orders_last_checked_at": "2026-12-17T01:31:24.229422Z",
+            "orders_last_attempt_at": "2026-12-17T01:31:24.229422Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -832,8 +843,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-17T00:04:37.968068Z",
-            "orders_last_attempt_at": "2026-12-17T00:04:37.968068Z",
+            "orders_last_checked_at": "2026-12-17T01:31:24.229422Z",
+            "orders_last_attempt_at": "2026-12-17T01:31:24.229422Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -871,8 +882,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-17T00:04:37.968068Z",
-            "orders_last_attempt_at": "2026-12-17T00:04:37.968068Z",
+            "orders_last_checked_at": "2026-12-17T01:31:24.229422Z",
+            "orders_last_attempt_at": "2026-12-17T01:31:24.229422Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -888,34 +899,34 @@
       }
     ]
   },
-  "overall_score": 58,
+  "overall_score": 66,
   "score_receipt": {
     "version": 1,
     "inputs": {
       "base_score": 72,
       "gauge_readings": {
         "00010": {
-          "site_id": "15258000",
-          "monitoring_location_id": "USGS-15258000",
+          "site_id": "15266300",
+          "monitoring_location_id": "USGS-15266300",
           "site_name": "",
           "parameter_code": "00010",
           "parameter_name": "water_temperature",
-          "value": 3.2,
+          "value": 0.0,
           "unit": "degC",
-          "observed_at": "2026-12-16T23:00:00Z",
+          "observed_at": "2026-12-17T01:00:00Z",
           "qualifiers": [
             "Provisional"
           ]
         },
         "00060": {
-          "site_id": "15266300",
-          "monitoring_location_id": "USGS-15266300",
+          "site_id": "15266110",
+          "monitoring_location_id": "USGS-15266110",
           "site_name": "",
           "parameter_code": "00060",
           "parameter_name": "discharge",
-          "value": 3030.0,
+          "value": 1900.0,
           "unit": "ft^3/s",
-          "observed_at": "2026-12-16T23:00:00Z",
+          "observed_at": "2026-12-17T00:30:00Z",
           "qualifiers": [
             "Provisional"
           ]
@@ -927,16 +938,16 @@
       "confidence": 0.35,
       "location": "soldotna",
       "species": null,
-      "water_temperature_f": 37.76,
-      "flow_percentile": 78.6,
+      "water_temperature_f": 32.0,
+      "flow_percentile": 50.6,
       "gage_height_trend_ft_24h": null,
       "recent_rain_inches_24h": 0.06,
-      "wind_mph": 13.8,
+      "wind_mph": 12.7,
       "air_temperature_f": 21.0,
       "precipitation_probability": 79,
       "barometric_pressure_inhg": null,
       "barometric_trend": null,
-      "tide_stage": "outgoing",
+      "tide_stage": "low",
       "fish_count_3day_avg": null,
       "fish_count_trend": "unknown",
       "fish_count_3day_avg_by_species": {},
@@ -945,13 +956,13 @@
       "flood_alert_active": false,
       "flood_alert_severity": "watch",
       "source_freshness_hours": {
-        "noaa_tides": 0.0001704297222222222,
-        "nws": 0.0021752044444444444,
-        "adfg_fishing_reports": 0.002502561388888889,
-        "adfg_fish_counts": 0.002611642222222222,
-        "adfg_emergency_orders": 0.005037799722222222,
-        "usgs_statistics": 0.0051749725,
-        "usgs": 0.005500101388888888
+        "noaa_tides": 0.00016177916666666666,
+        "nws": 0.008095386111111111,
+        "adfg_fishing_reports": 0.00960664611111111,
+        "adfg_fish_counts": 0.00974692638888889,
+        "adfg_emergency_orders": 0.012373773888888889,
+        "usgs_statistics": 0.012553313333333333,
+        "usgs": 0.01258082638888889
       },
       "missing_sources": []
     },
@@ -960,17 +971,18 @@
       "air_temperature_f": -6,
       "precipitation_probability": -4,
       "recent_rain_inches_24h": 3,
+      "flow_percentile": 8,
       "wind_mph": 1
     },
-    "environmental_score": 58,
+    "environmental_score": 66,
     "location_points": {},
     "species_points": {},
-    "location_score": 58,
-    "species_score": 58,
-    "weighted_total": 58.0,
-    "rounded_total": 58,
+    "location_score": 66,
+    "species_score": 66,
+    "weighted_total": 66.0,
+    "rounded_total": 66,
     "override": null,
-    "final_score": 58
+    "final_score": 66
   },
   "overall_status": "fair",
   "confidence": 0.72,
@@ -979,11 +991,20 @@
   "locations": [
     {
       "nws_check": {
-        "checked_at": "2026-12-17T00:04:48.278735Z",
+        "checked_at": "2026-12-17T01:31:39.637282Z",
         "point": "60.4890,-149.8340",
         "verified": true,
         "reason": "",
-        "notices": []
+        "notices": [
+          {
+            "title": "Special Weather Statement",
+            "area": "Anchorage; Anchorage Hillside / Eagle River; Lower Matanuska Valley; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+            "effective": "2026-12-16T16:14:00-09:00",
+            "expires": "2026-12-16T19:15:00-09:00",
+            "status": "active",
+            "reason": ""
+          }
+        ]
       },
       "id": "cooper_landing_upper_kenai",
       "name": "Cooper Landing / Upper Kenai",
@@ -1003,16 +1024,16 @@
         "flow_percentile": 52.1,
         "flow_percentile_status": "available",
         "gage_height_ft": 6.53,
-        "stage_observed_at": "2026-12-16T23:00:00+00:00",
-        "water_temp_c": 3.2,
-        "water_temp_f": 37.76,
+        "stage_observed_at": "2026-12-17T01:00:00+00:00",
+        "water_temp_c": 3.0,
+        "water_temp_f": 37.4,
         "turbidity_fnu": null,
         "specific_conductance_us_cm": null,
         "dissolved_oxygen_mg_l": null,
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-16T23:00:00+00:00",
+        "observed_at": "2026-12-17T01:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
         "tide_stage": null
@@ -1023,46 +1044,48 @@
         "stage_changes": [
           {
             "hours": 3,
-            "inches": null,
-            "start": null,
-            "end": null
+            "inches": -0.36,
+            "start": "2026-12-16T22:00:00Z",
+            "end": "2026-12-17T01:00:00Z"
           },
           {
             "hours": 6,
-            "inches": null,
-            "start": null,
-            "end": null
+            "inches": -0.36,
+            "start": "2026-12-16T19:00:00Z",
+            "end": "2026-12-17T01:00:00Z"
           }
         ]
       },
       "weather": {
         "recent_rain_inches_24h": 0.06,
-        "wind_mph": 13.8,
+        "wind_mph": 12.7,
         "wind_direction": "NE",
         "temperature_f": 21.0,
         "short_forecast": "Light Snow",
         "precipitation_probability": 79,
         "detailed_forecast": "",
         "weather_summary": "Light Snow",
-        "wind": "13.8 mph NE",
+        "wind": "12.7 mph NE",
         "rain_chance": "79%",
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
       "alerts": [
+        "Special Weather Statement",
         "Kenai River / Northern Kenai",
         "Homer / Southern Kenai"
       ],
       "notes": [
-        "USGS 00060 at : 1030 ft^3/s",
+        "USGS 00010 at : 3 degC",
         "USGS 00065 at : 6.53 ft",
-        "USGS 00010 at : 3.2 degC",
+        "USGS 00060 at : 1030 ft^3/s",
         "NWS forecast rain: 0.06 inches in 24h.",
-        "NWS wind: 13.8 mph.",
-        "NOAA tide stage: outgoing.",
+        "NWS wind: 12.7 mph.",
+        "NOAA tide stage: low.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality.",
         "High rain probability increases weather and clarity risk.",
+        "Flow is near the normal fishable range for the date.",
         "No active regulatory override found; using deterministic condition signals.",
         "USGS flow percentile: 52.1 for this date."
       ],
@@ -1096,14 +1119,14 @@
         {
           "source": "usgs",
           "source_id": "15258000",
-          "observed_at": "2026-12-16T23:00:00+00:00",
+          "observed_at": "2026-12-17T01:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-17T00:04:55.649815+00:00",
+          "observed_at": "2026-12-17T01:32:08.319148+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
@@ -1111,11 +1134,20 @@
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-17T00:04:48.727209Z",
+        "checked_at": "2026-12-17T01:31:43.231001Z",
         "point": "60.4890,-149.9690",
         "verified": true,
         "reason": "",
-        "notices": []
+        "notices": [
+          {
+            "title": "Special Weather Statement",
+            "area": "Anchorage; Anchorage Hillside / Eagle River; Lower Matanuska Valley; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+            "effective": "2026-12-16T16:14:00-09:00",
+            "expires": "2026-12-16T19:15:00-09:00",
+            "status": "active",
+            "reason": ""
+          }
+        ]
       },
       "id": "russian_river_confluence",
       "name": "Russian River Confluence",
@@ -1169,31 +1201,32 @@
       },
       "weather": {
         "recent_rain_inches_24h": 0.06,
-        "wind_mph": 13.8,
+        "wind_mph": 12.7,
         "wind_direction": "NE",
         "temperature_f": 21.0,
         "short_forecast": "Light Snow",
         "precipitation_probability": 79,
         "detailed_forecast": "",
         "weather_summary": "Light Snow",
-        "wind": "13.8 mph NE",
+        "wind": "12.7 mph NE",
         "rain_chance": "79%",
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
       "alerts": [
+        "Special Weather Statement",
         "Kenai River / Northern Kenai",
         "Homer / Southern Kenai"
       ],
       "notes": [
-        "USGS 00060 at : 1900 ft^3/s",
-        "USGS 00060 at : 1030 ft^3/s",
+        "USGS 00060 at : 2720 ft^3/s",
         "NWS forecast rain: 0.06 inches in 24h.",
-        "NWS wind: 13.8 mph.",
-        "NOAA tide stage: outgoing.",
+        "NWS wind: 12.7 mph.",
+        "NOAA tide stage: low.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality.",
         "High rain probability increases weather and clarity risk.",
+        "Flow is near the normal fishable range for the date.",
         "No active regulatory override found; using deterministic condition signals."
       ],
       "bank_fishing_score": 66,
@@ -1224,7 +1257,7 @@
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-17T00:04:55.649815+00:00",
+          "observed_at": "2026-12-17T01:32:08.319148+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
@@ -1232,11 +1265,20 @@
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-17T00:04:49.161927Z",
+        "checked_at": "2026-12-17T01:31:45.859996Z",
         "point": "60.4770,-150.4700",
         "verified": true,
         "reason": "",
-        "notices": []
+        "notices": [
+          {
+            "title": "Special Weather Statement",
+            "area": "Anchorage; Anchorage Hillside / Eagle River; Lower Matanuska Valley; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+            "effective": "2026-12-16T16:14:00-09:00",
+            "expires": "2026-12-16T19:15:00-09:00",
+            "status": "active",
+            "reason": ""
+          }
+        ]
       },
       "id": "middle_kenai_skilak_outlet",
       "name": "Skilak Lake Outlet / Middle Kenai",
@@ -1256,7 +1298,7 @@
         "flow_percentile": 50.6,
         "flow_percentile_status": "available",
         "gage_height_ft": 6.88,
-        "stage_observed_at": "2026-12-16T23:30:00+00:00",
+        "stage_observed_at": "2026-12-17T00:30:00+00:00",
         "water_temp_c": null,
         "water_temp_f": null,
         "turbidity_fnu": null,
@@ -1265,7 +1307,7 @@
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-16T23:30:00+00:00",
+        "observed_at": "2026-12-17T00:30:00+00:00",
         "source": "USGS",
         "data_status": "current",
         "tide_stage": null
@@ -1276,45 +1318,47 @@
         "stage_changes": [
           {
             "hours": 3,
-            "inches": -0.12,
-            "start": "2026-12-16T20:30:00Z",
-            "end": "2026-12-16T23:30:00Z"
+            "inches": null,
+            "start": null,
+            "end": null
           },
           {
             "hours": 6,
-            "inches": -0.12,
-            "start": "2026-12-16T17:30:00Z",
-            "end": "2026-12-16T23:30:00Z"
+            "inches": null,
+            "start": null,
+            "end": null
           }
         ]
       },
       "weather": {
         "recent_rain_inches_24h": 0.06,
-        "wind_mph": 13.8,
+        "wind_mph": 12.7,
         "wind_direction": "NE",
         "temperature_f": 21.0,
         "short_forecast": "Light Snow",
         "precipitation_probability": 79,
         "detailed_forecast": "",
         "weather_summary": "Light Snow",
-        "wind": "13.8 mph NE",
+        "wind": "12.7 mph NE",
         "rain_chance": "79%",
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
       "alerts": [
+        "Special Weather Statement",
         "Kenai River / Northern Kenai",
         "Homer / Southern Kenai"
       ],
       "notes": [
-        "USGS 00065 at : 6.88 ft",
         "USGS 00060 at : 1900 ft^3/s",
+        "USGS 00065 at : 6.88 ft",
         "NWS forecast rain: 0.06 inches in 24h.",
-        "NWS wind: 13.8 mph.",
-        "NOAA tide stage: outgoing.",
+        "NWS wind: 12.7 mph.",
+        "NOAA tide stage: low.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality.",
         "High rain probability increases weather and clarity risk.",
+        "Flow is near the normal fishable range for the date.",
         "No active regulatory override found; using deterministic condition signals.",
         "USGS flow percentile: 50.6 for this date."
       ],
@@ -1347,14 +1391,14 @@
         {
           "source": "usgs",
           "source_id": "15266110",
-          "observed_at": "2026-12-16T23:30:00+00:00",
+          "observed_at": "2026-12-17T00:30:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-17T00:04:55.649815+00:00",
+          "observed_at": "2026-12-17T01:32:08.319148+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
@@ -1362,11 +1406,20 @@
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-17T00:04:49.760030Z",
+        "checked_at": "2026-12-17T01:31:48.953390Z",
         "point": "60.4870,-151.0580",
         "verified": true,
         "reason": "",
-        "notices": []
+        "notices": [
+          {
+            "title": "Special Weather Statement",
+            "area": "Anchorage; Anchorage Hillside / Eagle River; Lower Matanuska Valley; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+            "effective": "2026-12-16T16:14:00-09:00",
+            "expires": "2026-12-16T19:15:00-09:00",
+            "status": "active",
+            "reason": ""
+          }
+        ]
       },
       "id": "soldotna",
       "name": "Soldotna",
@@ -1382,11 +1435,11 @@
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 3030.0,
-        "flow_percentile": 78.6,
+        "discharge_cfs": 2720.0,
+        "flow_percentile": 75.5,
         "flow_percentile_status": "available",
-        "gage_height_ft": 6.35,
-        "stage_observed_at": "2026-12-16T23:00:00+00:00",
+        "gage_height_ft": 6.21,
+        "stage_observed_at": "2026-12-17T01:00:00+00:00",
         "water_temp_c": 0.0,
         "water_temp_f": 32.0,
         "turbidity_fnu": null,
@@ -1395,7 +1448,7 @@
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-16T23:00:00+00:00",
+        "observed_at": "2026-12-17T01:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
         "tide_stage": null
@@ -1406,48 +1459,50 @@
         "stage_changes": [
           {
             "hours": 3,
-            "inches": null,
-            "start": null,
-            "end": null
+            "inches": -1.44,
+            "start": "2026-12-16T22:00:00Z",
+            "end": "2026-12-17T01:00:00Z"
           },
           {
             "hours": 6,
-            "inches": null,
-            "start": null,
-            "end": null
+            "inches": -0.24,
+            "start": "2026-12-16T19:00:00Z",
+            "end": "2026-12-17T01:00:00Z"
           }
         ]
       },
       "weather": {
         "recent_rain_inches_24h": 0.06,
-        "wind_mph": 13.8,
+        "wind_mph": 12.7,
         "wind_direction": "NE",
         "temperature_f": 21.0,
         "short_forecast": "Light Snow",
         "precipitation_probability": 79,
         "detailed_forecast": "",
         "weather_summary": "Light Snow",
-        "wind": "13.8 mph NE",
+        "wind": "12.7 mph NE",
         "rain_chance": "79%",
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
       "alerts": [
+        "Special Weather Statement",
         "Kenai River / Northern Kenai",
         "Homer / Southern Kenai"
       ],
       "notes": [
-        "USGS 00060 at : 3030 ft^3/s",
-        "USGS 00065 at : 6.35 ft",
+        "USGS 00060 at : 2720 ft^3/s",
         "USGS 00010 at : 0 degC",
+        "USGS 00065 at : 6.21 ft",
         "NWS forecast rain: 0.06 inches in 24h.",
-        "NWS wind: 13.8 mph.",
-        "NOAA tide stage: outgoing.",
+        "NWS wind: 12.7 mph.",
+        "NOAA tide stage: low.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality.",
         "High rain probability increases weather and clarity risk.",
+        "Flow is near the normal fishable range for the date.",
         "No active regulatory override found; using deterministic condition signals.",
-        "USGS flow percentile: 78.6 for this date."
+        "USGS flow percentile: 75.5 for this date."
       ],
       "bank_fishing_score": 58,
       "boat_fishing_score": 58,
@@ -1478,14 +1533,14 @@
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-16T23:00:00+00:00",
+          "observed_at": "2026-12-17T01:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-17T00:04:55.649815+00:00",
+          "observed_at": "2026-12-17T01:32:08.319148+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
@@ -1493,11 +1548,20 @@
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-17T00:04:50.175416Z",
+        "checked_at": "2026-12-17T01:31:50.925627Z",
         "point": "60.5530,-151.2580",
         "verified": true,
         "reason": "",
-        "notices": []
+        "notices": [
+          {
+            "title": "Special Weather Statement",
+            "area": "Anchorage; Anchorage Hillside / Eagle River; Lower Matanuska Valley; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+            "effective": "2026-12-16T16:14:00-09:00",
+            "expires": "2026-12-16T19:15:00-09:00",
+            "status": "active",
+            "reason": ""
+          }
+        ]
       },
       "id": "lower_kenai_tidewater",
       "name": "Lower Kenai / Tidewater",
@@ -1506,18 +1570,18 @@
       "lon": -151.258,
       "fishing_context": "Lower river salmon movement influenced by tide stage and boat access.",
       "access_pin": null,
-      "condition_score": 53,
+      "condition_score": 58,
       "status": "fair",
-      "score": 53,
+      "score": 58,
       "confidence": 0.72,
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 3030.0,
-        "flow_percentile": 78.6,
+        "discharge_cfs": 2720.0,
+        "flow_percentile": 75.5,
         "flow_percentile_status": "available",
-        "gage_height_ft": 6.35,
-        "stage_observed_at": "2026-12-16T23:00:00+00:00",
+        "gage_height_ft": 6.21,
+        "stage_observed_at": "2026-12-17T01:00:00+00:00",
         "water_temp_c": 0.0,
         "water_temp_f": 32.0,
         "turbidity_fnu": null,
@@ -1526,10 +1590,10 @@
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-16T23:00:00+00:00",
+        "observed_at": "2026-12-17T01:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
-        "tide_stage": "outgoing"
+        "tide_stage": "low"
       },
       "gauge_context": {
         "station_id": "15266300",
@@ -1537,51 +1601,53 @@
         "stage_changes": [
           {
             "hours": 3,
-            "inches": null,
-            "start": null,
-            "end": null
+            "inches": -1.44,
+            "start": "2026-12-16T22:00:00Z",
+            "end": "2026-12-17T01:00:00Z"
           },
           {
             "hours": 6,
-            "inches": null,
-            "start": null,
-            "end": null
+            "inches": -0.24,
+            "start": "2026-12-16T19:00:00Z",
+            "end": "2026-12-17T01:00:00Z"
           }
         ]
       },
       "weather": {
         "recent_rain_inches_24h": 0.06,
-        "wind_mph": 13.8,
+        "wind_mph": 12.7,
         "wind_direction": "NE",
         "temperature_f": 21.0,
         "short_forecast": "Light Snow",
         "precipitation_probability": 79,
         "detailed_forecast": "",
         "weather_summary": "Light Snow",
-        "wind": "13.8 mph NE",
+        "wind": "12.7 mph NE",
         "rain_chance": "79%",
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
       "alerts": [
+        "Special Weather Statement",
         "Kenai River / Northern Kenai",
         "Homer / Southern Kenai"
       ],
       "notes": [
-        "USGS 00060 at : 3030 ft^3/s",
-        "USGS 00065 at : 6.35 ft",
+        "USGS 00060 at : 2720 ft^3/s",
         "USGS 00010 at : 0 degC",
+        "USGS 00065 at : 6.21 ft",
         "NWS forecast rain: 0.06 inches in 24h.",
-        "NWS wind: 13.8 mph.",
-        "NOAA tide stage: outgoing.",
+        "NWS wind: 12.7 mph.",
+        "NOAA tide stage: low.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality.",
         "High rain probability increases weather and clarity risk.",
+        "Flow is near the normal fishable range for the date.",
         "No active regulatory override found; using deterministic condition signals.",
-        "USGS flow percentile: 78.6 for this date."
+        "USGS flow percentile: 75.5 for this date."
       ],
-      "bank_fishing_score": 53,
-      "boat_fishing_score": 53,
+      "bank_fishing_score": 58,
+      "boat_fishing_score": 58,
       "sockeye_score": null,
       "chinook_score": 58,
       "coho_score": 58,
@@ -1601,22 +1667,22 @@
       "recommended_user_action": "Check the limiting factors and choose conservative access or timing.",
       "component_scores": {
         "environmental": 58,
-        "location": 53,
+        "location": 58,
         "species": 58,
-        "overall": 57
+        "overall": 58
       },
       "source_provenance": [
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-16T23:00:00+00:00",
+          "observed_at": "2026-12-17T01:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-17T00:04:55.649815+00:00",
+          "observed_at": "2026-12-17T01:32:08.319148+00:00",
           "retrieved_at": null,
           "role": "weather"
         },
@@ -1624,18 +1690,27 @@
           "source": "noaa_tides",
           "source_id": "9455742",
           "observed_at": null,
-          "retrieved_at": "2026-12-17T00:04:56.102216+00:00",
+          "retrieved_at": "2026-12-17T01:32:08.773222+00:00",
           "role": "tide_stage"
         }
       ]
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-17T00:04:50.601194Z",
+        "checked_at": "2026-12-17T01:31:52.521107Z",
         "point": "60.5540,-151.2700",
         "verified": true,
         "reason": "",
-        "notices": []
+        "notices": [
+          {
+            "title": "Special Weather Statement",
+            "area": "Anchorage; Anchorage Hillside / Eagle River; Lower Matanuska Valley; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+            "effective": "2026-12-16T16:14:00-09:00",
+            "expires": "2026-12-16T19:15:00-09:00",
+            "status": "active",
+            "reason": ""
+          }
+        ]
       },
       "id": "kenai_river_mouth",
       "name": "Kenai River Mouth",
@@ -1644,18 +1719,18 @@
       "lon": -151.27,
       "fishing_context": "Mouth and dipnet-adjacent context; strongly tide and regulation sensitive.",
       "access_pin": null,
-      "condition_score": 53,
+      "condition_score": 58,
       "status": "fair",
-      "score": 53,
+      "score": 58,
       "confidence": 0.72,
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 3030.0,
-        "flow_percentile": 78.6,
+        "discharge_cfs": 2720.0,
+        "flow_percentile": 75.5,
         "flow_percentile_status": "available",
-        "gage_height_ft": 6.35,
-        "stage_observed_at": "2026-12-16T23:00:00+00:00",
+        "gage_height_ft": 6.21,
+        "stage_observed_at": "2026-12-17T01:00:00+00:00",
         "water_temp_c": 0.0,
         "water_temp_f": 32.0,
         "turbidity_fnu": null,
@@ -1664,10 +1739,10 @@
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-16T23:00:00+00:00",
+        "observed_at": "2026-12-17T01:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
-        "tide_stage": "outgoing"
+        "tide_stage": "low"
       },
       "gauge_context": {
         "station_id": "15266300",
@@ -1675,51 +1750,53 @@
         "stage_changes": [
           {
             "hours": 3,
-            "inches": null,
-            "start": null,
-            "end": null
+            "inches": -1.44,
+            "start": "2026-12-16T22:00:00Z",
+            "end": "2026-12-17T01:00:00Z"
           },
           {
             "hours": 6,
-            "inches": null,
-            "start": null,
-            "end": null
+            "inches": -0.24,
+            "start": "2026-12-16T19:00:00Z",
+            "end": "2026-12-17T01:00:00Z"
           }
         ]
       },
       "weather": {
         "recent_rain_inches_24h": 0.06,
-        "wind_mph": 13.8,
+        "wind_mph": 12.7,
         "wind_direction": "NE",
         "temperature_f": 21.0,
         "short_forecast": "Light Snow",
         "precipitation_probability": 79,
         "detailed_forecast": "",
         "weather_summary": "Light Snow",
-        "wind": "13.8 mph NE",
+        "wind": "12.7 mph NE",
         "rain_chance": "79%",
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
       "alerts": [
+        "Special Weather Statement",
         "Kenai River / Northern Kenai",
         "Homer / Southern Kenai"
       ],
       "notes": [
-        "USGS 00060 at : 3030 ft^3/s",
-        "USGS 00065 at : 6.35 ft",
+        "USGS 00060 at : 2720 ft^3/s",
         "USGS 00010 at : 0 degC",
+        "USGS 00065 at : 6.21 ft",
         "NWS forecast rain: 0.06 inches in 24h.",
-        "NWS wind: 13.8 mph.",
-        "NOAA tide stage: outgoing.",
+        "NWS wind: 12.7 mph.",
+        "NOAA tide stage: low.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality.",
         "High rain probability increases weather and clarity risk.",
+        "Flow is near the normal fishable range for the date.",
         "No active regulatory override found; using deterministic condition signals.",
-        "USGS flow percentile: 78.6 for this date."
+        "USGS flow percentile: 75.5 for this date."
       ],
-      "bank_fishing_score": 53,
-      "boat_fishing_score": 53,
+      "bank_fishing_score": 58,
+      "boat_fishing_score": 58,
       "sockeye_score": null,
       "chinook_score": 58,
       "coho_score": 58,
@@ -1739,22 +1816,22 @@
       "recommended_user_action": "Check the limiting factors and choose conservative access or timing.",
       "component_scores": {
         "environmental": 58,
-        "location": 53,
+        "location": 58,
         "species": 58,
-        "overall": 57
+        "overall": 58
       },
       "source_provenance": [
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-16T23:00:00+00:00",
+          "observed_at": "2026-12-17T01:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-17T00:04:55.649815+00:00",
+          "observed_at": "2026-12-17T01:32:08.319148+00:00",
           "retrieved_at": null,
           "role": "weather"
         },
@@ -1762,18 +1839,27 @@
           "source": "noaa_tides",
           "source_id": "9455742",
           "observed_at": null,
-          "retrieved_at": "2026-12-17T00:04:56.102216+00:00",
+          "retrieved_at": "2026-12-17T01:32:08.773222+00:00",
           "role": "tide_stage"
         }
       ]
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-17T00:04:51.028480Z",
+        "checked_at": "2026-12-17T01:31:54.115221Z",
         "point": "60.5358,-150.7509",
         "verified": true,
         "reason": "",
-        "notices": []
+        "notices": [
+          {
+            "title": "Special Weather Statement",
+            "area": "Anchorage; Anchorage Hillside / Eagle River; Lower Matanuska Valley; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+            "effective": "2026-12-16T16:14:00-09:00",
+            "expires": "2026-12-16T19:15:00-09:00",
+            "status": "active",
+            "reason": ""
+          }
+        ]
       },
       "id": "izaak_walton",
       "name": "Izaak Walton State Recreation Site",
@@ -1793,11 +1879,11 @@
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 3030.0,
-        "flow_percentile": 78.6,
+        "discharge_cfs": 2720.0,
+        "flow_percentile": 75.5,
         "flow_percentile_status": "available",
-        "gage_height_ft": 6.35,
-        "stage_observed_at": "2026-12-16T23:00:00+00:00",
+        "gage_height_ft": 6.21,
+        "stage_observed_at": "2026-12-17T01:00:00+00:00",
         "water_temp_c": 0.0,
         "water_temp_f": 32.0,
         "turbidity_fnu": null,
@@ -1806,7 +1892,7 @@
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-16T23:00:00+00:00",
+        "observed_at": "2026-12-17T01:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
         "tide_stage": null
@@ -1817,48 +1903,50 @@
         "stage_changes": [
           {
             "hours": 3,
-            "inches": null,
-            "start": null,
-            "end": null
+            "inches": -1.44,
+            "start": "2026-12-16T22:00:00Z",
+            "end": "2026-12-17T01:00:00Z"
           },
           {
             "hours": 6,
-            "inches": null,
-            "start": null,
-            "end": null
+            "inches": -0.24,
+            "start": "2026-12-16T19:00:00Z",
+            "end": "2026-12-17T01:00:00Z"
           }
         ]
       },
       "weather": {
         "recent_rain_inches_24h": 0.06,
-        "wind_mph": 13.8,
+        "wind_mph": 12.7,
         "wind_direction": "NE",
         "temperature_f": 21.0,
         "short_forecast": "Light Snow",
         "precipitation_probability": 79,
         "detailed_forecast": "",
         "weather_summary": "Light Snow",
-        "wind": "13.8 mph NE",
+        "wind": "12.7 mph NE",
         "rain_chance": "79%",
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
       "alerts": [
+        "Special Weather Statement",
         "Kenai River / Northern Kenai",
         "Homer / Southern Kenai"
       ],
       "notes": [
-        "USGS 00060 at : 3030 ft^3/s",
-        "USGS 00065 at : 6.35 ft",
+        "USGS 00060 at : 2720 ft^3/s",
         "USGS 00010 at : 0 degC",
+        "USGS 00065 at : 6.21 ft",
         "NWS forecast rain: 0.06 inches in 24h.",
-        "NWS wind: 13.8 mph.",
-        "NOAA tide stage: outgoing.",
+        "NWS wind: 12.7 mph.",
+        "NOAA tide stage: low.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality.",
         "High rain probability increases weather and clarity risk.",
+        "Flow is near the normal fishable range for the date.",
         "No active regulatory override found; using deterministic condition signals.",
-        "USGS flow percentile: 78.6 for this date."
+        "USGS flow percentile: 75.5 for this date."
       ],
       "bank_fishing_score": 58,
       "boat_fishing_score": 58,
@@ -1889,14 +1977,14 @@
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-16T23:00:00+00:00",
+          "observed_at": "2026-12-17T01:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-17T00:04:55.649815+00:00",
+          "observed_at": "2026-12-17T01:32:08.319148+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
@@ -1904,11 +1992,20 @@
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-17T00:04:51.485439Z",
+        "checked_at": "2026-12-17T01:31:55.401732Z",
         "point": "60.5003,-150.8660",
         "verified": true,
         "reason": "",
-        "notices": []
+        "notices": [
+          {
+            "title": "Special Weather Statement",
+            "area": "Anchorage; Anchorage Hillside / Eagle River; Lower Matanuska Valley; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+            "effective": "2026-12-16T16:14:00-09:00",
+            "expires": "2026-12-16T19:15:00-09:00",
+            "status": "active",
+            "reason": ""
+          }
+        ]
       },
       "id": "morgans_landing",
       "name": "Morgan's Landing State Recreation Area",
@@ -1928,11 +2025,11 @@
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 3030.0,
-        "flow_percentile": 78.6,
+        "discharge_cfs": 2720.0,
+        "flow_percentile": 75.5,
         "flow_percentile_status": "available",
-        "gage_height_ft": 6.35,
-        "stage_observed_at": "2026-12-16T23:00:00+00:00",
+        "gage_height_ft": 6.21,
+        "stage_observed_at": "2026-12-17T01:00:00+00:00",
         "water_temp_c": 0.0,
         "water_temp_f": 32.0,
         "turbidity_fnu": null,
@@ -1941,7 +2038,7 @@
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-16T23:00:00+00:00",
+        "observed_at": "2026-12-17T01:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
         "tide_stage": null
@@ -1952,48 +2049,50 @@
         "stage_changes": [
           {
             "hours": 3,
-            "inches": null,
-            "start": null,
-            "end": null
+            "inches": -1.44,
+            "start": "2026-12-16T22:00:00Z",
+            "end": "2026-12-17T01:00:00Z"
           },
           {
             "hours": 6,
-            "inches": null,
-            "start": null,
-            "end": null
+            "inches": -0.24,
+            "start": "2026-12-16T19:00:00Z",
+            "end": "2026-12-17T01:00:00Z"
           }
         ]
       },
       "weather": {
         "recent_rain_inches_24h": 0.06,
-        "wind_mph": 13.8,
+        "wind_mph": 12.7,
         "wind_direction": "NE",
         "temperature_f": 21.0,
         "short_forecast": "Light Snow",
         "precipitation_probability": 79,
         "detailed_forecast": "",
         "weather_summary": "Light Snow",
-        "wind": "13.8 mph NE",
+        "wind": "12.7 mph NE",
         "rain_chance": "79%",
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
       "alerts": [
+        "Special Weather Statement",
         "Kenai River / Northern Kenai",
         "Homer / Southern Kenai"
       ],
       "notes": [
-        "USGS 00060 at : 3030 ft^3/s",
-        "USGS 00065 at : 6.35 ft",
+        "USGS 00060 at : 2720 ft^3/s",
         "USGS 00010 at : 0 degC",
+        "USGS 00065 at : 6.21 ft",
         "NWS forecast rain: 0.06 inches in 24h.",
-        "NWS wind: 13.8 mph.",
-        "NOAA tide stage: outgoing.",
+        "NWS wind: 12.7 mph.",
+        "NOAA tide stage: low.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality.",
         "High rain probability increases weather and clarity risk.",
+        "Flow is near the normal fishable range for the date.",
         "No active regulatory override found; using deterministic condition signals.",
-        "USGS flow percentile: 78.6 for this date."
+        "USGS flow percentile: 75.5 for this date."
       ],
       "bank_fishing_score": 58,
       "boat_fishing_score": 58,
@@ -2024,14 +2123,14 @@
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-16T23:00:00+00:00",
+          "observed_at": "2026-12-17T01:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-17T00:04:55.649815+00:00",
+          "observed_at": "2026-12-17T01:32:08.319148+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
@@ -2039,11 +2138,20 @@
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-17T00:04:51.859204Z",
+        "checked_at": "2026-12-17T01:31:56.825184Z",
         "point": "60.4945,-150.8618",
         "verified": true,
         "reason": "",
-        "notices": []
+        "notices": [
+          {
+            "title": "Special Weather Statement",
+            "area": "Anchorage; Anchorage Hillside / Eagle River; Lower Matanuska Valley; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+            "effective": "2026-12-16T16:14:00-09:00",
+            "expires": "2026-12-16T19:15:00-09:00",
+            "status": "active",
+            "reason": ""
+          }
+        ]
       },
       "id": "funny_river_srs",
       "name": "Funny River State Recreation Site",
@@ -2063,11 +2171,11 @@
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 3030.0,
-        "flow_percentile": 78.6,
+        "discharge_cfs": 2720.0,
+        "flow_percentile": 75.5,
         "flow_percentile_status": "available",
-        "gage_height_ft": 6.35,
-        "stage_observed_at": "2026-12-16T23:00:00+00:00",
+        "gage_height_ft": 6.21,
+        "stage_observed_at": "2026-12-17T01:00:00+00:00",
         "water_temp_c": 0.0,
         "water_temp_f": 32.0,
         "turbidity_fnu": null,
@@ -2076,7 +2184,7 @@
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-16T23:00:00+00:00",
+        "observed_at": "2026-12-17T01:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
         "tide_stage": null
@@ -2087,48 +2195,50 @@
         "stage_changes": [
           {
             "hours": 3,
-            "inches": null,
-            "start": null,
-            "end": null
+            "inches": -1.44,
+            "start": "2026-12-16T22:00:00Z",
+            "end": "2026-12-17T01:00:00Z"
           },
           {
             "hours": 6,
-            "inches": null,
-            "start": null,
-            "end": null
+            "inches": -0.24,
+            "start": "2026-12-16T19:00:00Z",
+            "end": "2026-12-17T01:00:00Z"
           }
         ]
       },
       "weather": {
         "recent_rain_inches_24h": 0.06,
-        "wind_mph": 13.8,
+        "wind_mph": 12.7,
         "wind_direction": "NE",
         "temperature_f": 21.0,
         "short_forecast": "Light Snow",
         "precipitation_probability": 79,
         "detailed_forecast": "",
         "weather_summary": "Light Snow",
-        "wind": "13.8 mph NE",
+        "wind": "12.7 mph NE",
         "rain_chance": "79%",
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
       "alerts": [
+        "Special Weather Statement",
         "Kenai River / Northern Kenai",
         "Homer / Southern Kenai"
       ],
       "notes": [
-        "USGS 00060 at : 3030 ft^3/s",
-        "USGS 00065 at : 6.35 ft",
+        "USGS 00060 at : 2720 ft^3/s",
         "USGS 00010 at : 0 degC",
+        "USGS 00065 at : 6.21 ft",
         "NWS forecast rain: 0.06 inches in 24h.",
-        "NWS wind: 13.8 mph.",
-        "NOAA tide stage: outgoing.",
+        "NWS wind: 12.7 mph.",
+        "NOAA tide stage: low.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality.",
         "High rain probability increases weather and clarity risk.",
+        "Flow is near the normal fishable range for the date.",
         "No active regulatory override found; using deterministic condition signals.",
-        "USGS flow percentile: 78.6 for this date."
+        "USGS flow percentile: 75.5 for this date."
       ],
       "bank_fishing_score": 58,
       "boat_fishing_score": 58,
@@ -2159,14 +2269,14 @@
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-16T23:00:00+00:00",
+          "observed_at": "2026-12-17T01:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-17T00:04:55.649815+00:00",
+          "observed_at": "2026-12-17T01:32:08.319148+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
@@ -2174,11 +2284,20 @@
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-17T00:04:52.282759Z",
+        "checked_at": "2026-12-17T01:31:58.185615Z",
         "point": "60.4797,-151.0417",
         "verified": true,
         "reason": "",
-        "notices": []
+        "notices": [
+          {
+            "title": "Special Weather Statement",
+            "area": "Anchorage; Anchorage Hillside / Eagle River; Lower Matanuska Valley; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+            "effective": "2026-12-16T16:14:00-09:00",
+            "expires": "2026-12-16T19:15:00-09:00",
+            "status": "active",
+            "reason": ""
+          }
+        ]
       },
       "id": "gilman_river_center",
       "name": "Donald E. Gilman River Center",
@@ -2198,11 +2317,11 @@
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 3030.0,
-        "flow_percentile": 78.6,
+        "discharge_cfs": 2720.0,
+        "flow_percentile": 75.5,
         "flow_percentile_status": "available",
-        "gage_height_ft": 6.35,
-        "stage_observed_at": "2026-12-16T23:00:00+00:00",
+        "gage_height_ft": 6.21,
+        "stage_observed_at": "2026-12-17T01:00:00+00:00",
         "water_temp_c": 0.0,
         "water_temp_f": 32.0,
         "turbidity_fnu": null,
@@ -2211,7 +2330,7 @@
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-16T23:00:00+00:00",
+        "observed_at": "2026-12-17T01:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
         "tide_stage": null
@@ -2222,48 +2341,50 @@
         "stage_changes": [
           {
             "hours": 3,
-            "inches": null,
-            "start": null,
-            "end": null
+            "inches": -1.44,
+            "start": "2026-12-16T22:00:00Z",
+            "end": "2026-12-17T01:00:00Z"
           },
           {
             "hours": 6,
-            "inches": null,
-            "start": null,
-            "end": null
+            "inches": -0.24,
+            "start": "2026-12-16T19:00:00Z",
+            "end": "2026-12-17T01:00:00Z"
           }
         ]
       },
       "weather": {
         "recent_rain_inches_24h": 0.06,
-        "wind_mph": 13.8,
+        "wind_mph": 12.7,
         "wind_direction": "NE",
         "temperature_f": 21.0,
         "short_forecast": "Light Snow",
         "precipitation_probability": 79,
         "detailed_forecast": "",
         "weather_summary": "Light Snow",
-        "wind": "13.8 mph NE",
+        "wind": "12.7 mph NE",
         "rain_chance": "79%",
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
       "alerts": [
+        "Special Weather Statement",
         "Kenai River / Northern Kenai",
         "Homer / Southern Kenai"
       ],
       "notes": [
-        "USGS 00060 at : 3030 ft^3/s",
-        "USGS 00065 at : 6.35 ft",
+        "USGS 00060 at : 2720 ft^3/s",
         "USGS 00010 at : 0 degC",
+        "USGS 00065 at : 6.21 ft",
         "NWS forecast rain: 0.06 inches in 24h.",
-        "NWS wind: 13.8 mph.",
-        "NOAA tide stage: outgoing.",
+        "NWS wind: 12.7 mph.",
+        "NOAA tide stage: low.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality.",
         "High rain probability increases weather and clarity risk.",
+        "Flow is near the normal fishable range for the date.",
         "No active regulatory override found; using deterministic condition signals.",
-        "USGS flow percentile: 78.6 for this date."
+        "USGS flow percentile: 75.5 for this date."
       ],
       "bank_fishing_score": 58,
       "boat_fishing_score": 58,
@@ -2294,14 +2415,14 @@
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-16T23:00:00+00:00",
+          "observed_at": "2026-12-17T01:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-17T00:04:55.649815+00:00",
+          "observed_at": "2026-12-17T01:32:08.319148+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
@@ -2309,11 +2430,20 @@
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-17T00:04:52.687445Z",
+        "checked_at": "2026-12-17T01:32:00.149074Z",
         "point": "60.4836,-151.0586",
         "verified": true,
         "reason": "",
-        "notices": []
+        "notices": [
+          {
+            "title": "Special Weather Statement",
+            "area": "Anchorage; Anchorage Hillside / Eagle River; Lower Matanuska Valley; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+            "effective": "2026-12-16T16:14:00-09:00",
+            "expires": "2026-12-16T19:15:00-09:00",
+            "status": "active",
+            "reason": ""
+          }
+        ]
       },
       "id": "soldotna_creek_park",
       "name": "Soldotna Creek Park",
@@ -2333,11 +2463,11 @@
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 3030.0,
-        "flow_percentile": 78.6,
+        "discharge_cfs": 2720.0,
+        "flow_percentile": 75.5,
         "flow_percentile_status": "available",
-        "gage_height_ft": 6.35,
-        "stage_observed_at": "2026-12-16T23:00:00+00:00",
+        "gage_height_ft": 6.21,
+        "stage_observed_at": "2026-12-17T01:00:00+00:00",
         "water_temp_c": 0.0,
         "water_temp_f": 32.0,
         "turbidity_fnu": null,
@@ -2346,7 +2476,7 @@
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-16T23:00:00+00:00",
+        "observed_at": "2026-12-17T01:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
         "tide_stage": null
@@ -2357,48 +2487,50 @@
         "stage_changes": [
           {
             "hours": 3,
-            "inches": null,
-            "start": null,
-            "end": null
+            "inches": -1.44,
+            "start": "2026-12-16T22:00:00Z",
+            "end": "2026-12-17T01:00:00Z"
           },
           {
             "hours": 6,
-            "inches": null,
-            "start": null,
-            "end": null
+            "inches": -0.24,
+            "start": "2026-12-16T19:00:00Z",
+            "end": "2026-12-17T01:00:00Z"
           }
         ]
       },
       "weather": {
         "recent_rain_inches_24h": 0.06,
-        "wind_mph": 13.8,
+        "wind_mph": 12.7,
         "wind_direction": "NE",
         "temperature_f": 21.0,
         "short_forecast": "Light Snow",
         "precipitation_probability": 79,
         "detailed_forecast": "",
         "weather_summary": "Light Snow",
-        "wind": "13.8 mph NE",
+        "wind": "12.7 mph NE",
         "rain_chance": "79%",
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
       "alerts": [
+        "Special Weather Statement",
         "Kenai River / Northern Kenai",
         "Homer / Southern Kenai"
       ],
       "notes": [
-        "USGS 00060 at : 3030 ft^3/s",
-        "USGS 00065 at : 6.35 ft",
+        "USGS 00060 at : 2720 ft^3/s",
         "USGS 00010 at : 0 degC",
+        "USGS 00065 at : 6.21 ft",
         "NWS forecast rain: 0.06 inches in 24h.",
-        "NWS wind: 13.8 mph.",
-        "NOAA tide stage: outgoing.",
+        "NWS wind: 12.7 mph.",
+        "NOAA tide stage: low.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality.",
         "High rain probability increases weather and clarity risk.",
+        "Flow is near the normal fishable range for the date.",
         "No active regulatory override found; using deterministic condition signals.",
-        "USGS flow percentile: 78.6 for this date."
+        "USGS flow percentile: 75.5 for this date."
       ],
       "bank_fishing_score": 58,
       "boat_fishing_score": 58,
@@ -2429,14 +2561,14 @@
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-16T23:00:00+00:00",
+          "observed_at": "2026-12-17T01:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-17T00:04:55.649815+00:00",
+          "observed_at": "2026-12-17T01:32:08.319148+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
@@ -2444,11 +2576,20 @@
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-17T00:04:53.123198Z",
+        "checked_at": "2026-12-17T01:32:01.289209Z",
         "point": "60.4762,-151.0837",
         "verified": true,
         "reason": "",
-        "notices": []
+        "notices": [
+          {
+            "title": "Special Weather Statement",
+            "area": "Anchorage; Anchorage Hillside / Eagle River; Lower Matanuska Valley; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+            "effective": "2026-12-16T16:14:00-09:00",
+            "expires": "2026-12-16T19:15:00-09:00",
+            "status": "active",
+            "reason": ""
+          }
+        ]
       },
       "id": "visitor_center_boardwalk",
       "name": "Soldotna Visitor Center boardwalk",
@@ -2468,11 +2609,11 @@
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 3030.0,
-        "flow_percentile": 78.6,
+        "discharge_cfs": 2720.0,
+        "flow_percentile": 75.5,
         "flow_percentile_status": "available",
-        "gage_height_ft": 6.35,
-        "stage_observed_at": "2026-12-16T23:00:00+00:00",
+        "gage_height_ft": 6.21,
+        "stage_observed_at": "2026-12-17T01:00:00+00:00",
         "water_temp_c": 0.0,
         "water_temp_f": 32.0,
         "turbidity_fnu": null,
@@ -2481,7 +2622,7 @@
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-16T23:00:00+00:00",
+        "observed_at": "2026-12-17T01:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
         "tide_stage": null
@@ -2492,48 +2633,50 @@
         "stage_changes": [
           {
             "hours": 3,
-            "inches": null,
-            "start": null,
-            "end": null
+            "inches": -1.44,
+            "start": "2026-12-16T22:00:00Z",
+            "end": "2026-12-17T01:00:00Z"
           },
           {
             "hours": 6,
-            "inches": null,
-            "start": null,
-            "end": null
+            "inches": -0.24,
+            "start": "2026-12-16T19:00:00Z",
+            "end": "2026-12-17T01:00:00Z"
           }
         ]
       },
       "weather": {
         "recent_rain_inches_24h": 0.06,
-        "wind_mph": 13.8,
+        "wind_mph": 12.7,
         "wind_direction": "NE",
         "temperature_f": 21.0,
         "short_forecast": "Light Snow",
         "precipitation_probability": 79,
         "detailed_forecast": "",
         "weather_summary": "Light Snow",
-        "wind": "13.8 mph NE",
+        "wind": "12.7 mph NE",
         "rain_chance": "79%",
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
       "alerts": [
+        "Special Weather Statement",
         "Kenai River / Northern Kenai",
         "Homer / Southern Kenai"
       ],
       "notes": [
-        "USGS 00060 at : 3030 ft^3/s",
-        "USGS 00065 at : 6.35 ft",
+        "USGS 00060 at : 2720 ft^3/s",
         "USGS 00010 at : 0 degC",
+        "USGS 00065 at : 6.21 ft",
         "NWS forecast rain: 0.06 inches in 24h.",
-        "NWS wind: 13.8 mph.",
-        "NOAA tide stage: outgoing.",
+        "NWS wind: 12.7 mph.",
+        "NOAA tide stage: low.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality.",
         "High rain probability increases weather and clarity risk.",
+        "Flow is near the normal fishable range for the date.",
         "No active regulatory override found; using deterministic condition signals.",
-        "USGS flow percentile: 78.6 for this date."
+        "USGS flow percentile: 75.5 for this date."
       ],
       "bank_fishing_score": 58,
       "boat_fishing_score": 58,
@@ -2564,14 +2707,14 @@
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-16T23:00:00+00:00",
+          "observed_at": "2026-12-17T01:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-17T00:04:55.649815+00:00",
+          "observed_at": "2026-12-17T01:32:08.319148+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
@@ -2579,11 +2722,20 @@
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-17T00:04:53.498082Z",
+        "checked_at": "2026-12-17T01:32:02.798360Z",
         "point": "60.4789,-151.0969",
         "verified": true,
         "reason": "",
-        "notices": []
+        "notices": [
+          {
+            "title": "Special Weather Statement",
+            "area": "Anchorage; Anchorage Hillside / Eagle River; Lower Matanuska Valley; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+            "effective": "2026-12-16T16:14:00-09:00",
+            "expires": "2026-12-16T19:15:00-09:00",
+            "status": "active",
+            "reason": ""
+          }
+        ]
       },
       "id": "centennial_park",
       "name": "Centennial Park Campground",
@@ -2603,11 +2755,11 @@
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 3030.0,
-        "flow_percentile": 78.6,
+        "discharge_cfs": 2720.0,
+        "flow_percentile": 75.5,
         "flow_percentile_status": "available",
-        "gage_height_ft": 6.35,
-        "stage_observed_at": "2026-12-16T23:00:00+00:00",
+        "gage_height_ft": 6.21,
+        "stage_observed_at": "2026-12-17T01:00:00+00:00",
         "water_temp_c": 0.0,
         "water_temp_f": 32.0,
         "turbidity_fnu": null,
@@ -2616,7 +2768,7 @@
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-16T23:00:00+00:00",
+        "observed_at": "2026-12-17T01:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
         "tide_stage": null
@@ -2627,48 +2779,50 @@
         "stage_changes": [
           {
             "hours": 3,
-            "inches": null,
-            "start": null,
-            "end": null
+            "inches": -1.44,
+            "start": "2026-12-16T22:00:00Z",
+            "end": "2026-12-17T01:00:00Z"
           },
           {
             "hours": 6,
-            "inches": null,
-            "start": null,
-            "end": null
+            "inches": -0.24,
+            "start": "2026-12-16T19:00:00Z",
+            "end": "2026-12-17T01:00:00Z"
           }
         ]
       },
       "weather": {
         "recent_rain_inches_24h": 0.06,
-        "wind_mph": 13.8,
+        "wind_mph": 12.7,
         "wind_direction": "NE",
         "temperature_f": 21.0,
         "short_forecast": "Light Snow",
         "precipitation_probability": 79,
         "detailed_forecast": "",
         "weather_summary": "Light Snow",
-        "wind": "13.8 mph NE",
+        "wind": "12.7 mph NE",
         "rain_chance": "79%",
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
       "alerts": [
+        "Special Weather Statement",
         "Kenai River / Northern Kenai",
         "Homer / Southern Kenai"
       ],
       "notes": [
-        "USGS 00060 at : 3030 ft^3/s",
-        "USGS 00065 at : 6.35 ft",
+        "USGS 00060 at : 2720 ft^3/s",
         "USGS 00010 at : 0 degC",
+        "USGS 00065 at : 6.21 ft",
         "NWS forecast rain: 0.06 inches in 24h.",
-        "NWS wind: 13.8 mph.",
-        "NOAA tide stage: outgoing.",
+        "NWS wind: 12.7 mph.",
+        "NOAA tide stage: low.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality.",
         "High rain probability increases weather and clarity risk.",
+        "Flow is near the normal fishable range for the date.",
         "No active regulatory override found; using deterministic condition signals.",
-        "USGS flow percentile: 78.6 for this date."
+        "USGS flow percentile: 75.5 for this date."
       ],
       "bank_fishing_score": 58,
       "boat_fishing_score": 58,
@@ -2699,14 +2853,14 @@
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-16T23:00:00+00:00",
+          "observed_at": "2026-12-17T01:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-17T00:04:55.649815+00:00",
+          "observed_at": "2026-12-17T01:32:08.319148+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
@@ -2714,11 +2868,20 @@
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-17T00:04:53.881695Z",
+        "checked_at": "2026-12-17T01:32:03.162053Z",
         "point": "60.5070,-151.1207",
         "verified": true,
         "reason": "",
-        "notices": []
+        "notices": [
+          {
+            "title": "Special Weather Statement",
+            "area": "Anchorage; Anchorage Hillside / Eagle River; Lower Matanuska Valley; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+            "effective": "2026-12-16T16:14:00-09:00",
+            "expires": "2026-12-16T19:15:00-09:00",
+            "status": "active",
+            "reason": ""
+          }
+        ]
       },
       "id": "big_eddy",
       "name": "Big Eddy Day Use Area",
@@ -2738,11 +2901,11 @@
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 3030.0,
-        "flow_percentile": 78.6,
+        "discharge_cfs": 2720.0,
+        "flow_percentile": 75.5,
         "flow_percentile_status": "available",
-        "gage_height_ft": 6.35,
-        "stage_observed_at": "2026-12-16T23:00:00+00:00",
+        "gage_height_ft": 6.21,
+        "stage_observed_at": "2026-12-17T01:00:00+00:00",
         "water_temp_c": 0.0,
         "water_temp_f": 32.0,
         "turbidity_fnu": null,
@@ -2751,7 +2914,7 @@
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-16T23:00:00+00:00",
+        "observed_at": "2026-12-17T01:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
         "tide_stage": null
@@ -2762,48 +2925,50 @@
         "stage_changes": [
           {
             "hours": 3,
-            "inches": null,
-            "start": null,
-            "end": null
+            "inches": -1.44,
+            "start": "2026-12-16T22:00:00Z",
+            "end": "2026-12-17T01:00:00Z"
           },
           {
             "hours": 6,
-            "inches": null,
-            "start": null,
-            "end": null
+            "inches": -0.24,
+            "start": "2026-12-16T19:00:00Z",
+            "end": "2026-12-17T01:00:00Z"
           }
         ]
       },
       "weather": {
         "recent_rain_inches_24h": 0.06,
-        "wind_mph": 13.8,
+        "wind_mph": 12.7,
         "wind_direction": "NE",
         "temperature_f": 21.0,
         "short_forecast": "Light Snow",
         "precipitation_probability": 79,
         "detailed_forecast": "",
         "weather_summary": "Light Snow",
-        "wind": "13.8 mph NE",
+        "wind": "12.7 mph NE",
         "rain_chance": "79%",
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
       "alerts": [
+        "Special Weather Statement",
         "Kenai River / Northern Kenai",
         "Homer / Southern Kenai"
       ],
       "notes": [
-        "USGS 00060 at : 3030 ft^3/s",
-        "USGS 00065 at : 6.35 ft",
+        "USGS 00060 at : 2720 ft^3/s",
         "USGS 00010 at : 0 degC",
+        "USGS 00065 at : 6.21 ft",
         "NWS forecast rain: 0.06 inches in 24h.",
-        "NWS wind: 13.8 mph.",
-        "NOAA tide stage: outgoing.",
+        "NWS wind: 12.7 mph.",
+        "NOAA tide stage: low.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality.",
         "High rain probability increases weather and clarity risk.",
+        "Flow is near the normal fishable range for the date.",
         "No active regulatory override found; using deterministic condition signals.",
-        "USGS flow percentile: 78.6 for this date."
+        "USGS flow percentile: 75.5 for this date."
       ],
       "bank_fishing_score": 58,
       "boat_fishing_score": 58,
@@ -2834,14 +2999,14 @@
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-16T23:00:00+00:00",
+          "observed_at": "2026-12-17T01:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-17T00:04:55.649815+00:00",
+          "observed_at": "2026-12-17T01:32:08.319148+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
@@ -2849,11 +3014,20 @@
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-17T00:04:54.288892Z",
+        "checked_at": "2026-12-17T01:32:05.267759Z",
         "point": "60.5343,-151.0961",
         "verified": true,
         "reason": "",
-        "notices": []
+        "notices": [
+          {
+            "title": "Special Weather Statement",
+            "area": "Anchorage; Anchorage Hillside / Eagle River; Lower Matanuska Valley; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+            "effective": "2026-12-16T16:14:00-09:00",
+            "expires": "2026-12-16T19:15:00-09:00",
+            "status": "active",
+            "reason": ""
+          }
+        ]
       },
       "id": "pillars_launch",
       "name": "The Pillars Boat Launch",
@@ -2866,18 +3040,18 @@
         "lon": -151.0961,
         "purpose": "facility_navigation"
       },
-      "condition_score": 53,
+      "condition_score": 58,
       "status": "fair",
-      "score": 53,
+      "score": 58,
       "confidence": 0.72,
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 3030.0,
-        "flow_percentile": 78.6,
+        "discharge_cfs": 2720.0,
+        "flow_percentile": 75.5,
         "flow_percentile_status": "available",
-        "gage_height_ft": 6.35,
-        "stage_observed_at": "2026-12-16T23:00:00+00:00",
+        "gage_height_ft": 6.21,
+        "stage_observed_at": "2026-12-17T01:00:00+00:00",
         "water_temp_c": 0.0,
         "water_temp_f": 32.0,
         "turbidity_fnu": null,
@@ -2886,10 +3060,10 @@
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-16T23:00:00+00:00",
+        "observed_at": "2026-12-17T01:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
-        "tide_stage": "outgoing"
+        "tide_stage": "low"
       },
       "gauge_context": {
         "station_id": "15266300",
@@ -2897,51 +3071,53 @@
         "stage_changes": [
           {
             "hours": 3,
-            "inches": null,
-            "start": null,
-            "end": null
+            "inches": -1.44,
+            "start": "2026-12-16T22:00:00Z",
+            "end": "2026-12-17T01:00:00Z"
           },
           {
             "hours": 6,
-            "inches": null,
-            "start": null,
-            "end": null
+            "inches": -0.24,
+            "start": "2026-12-16T19:00:00Z",
+            "end": "2026-12-17T01:00:00Z"
           }
         ]
       },
       "weather": {
         "recent_rain_inches_24h": 0.06,
-        "wind_mph": 13.8,
+        "wind_mph": 12.7,
         "wind_direction": "NE",
         "temperature_f": 21.0,
         "short_forecast": "Light Snow",
         "precipitation_probability": 79,
         "detailed_forecast": "",
         "weather_summary": "Light Snow",
-        "wind": "13.8 mph NE",
+        "wind": "12.7 mph NE",
         "rain_chance": "79%",
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
       "alerts": [
+        "Special Weather Statement",
         "Kenai River / Northern Kenai",
         "Homer / Southern Kenai"
       ],
       "notes": [
-        "USGS 00060 at : 3030 ft^3/s",
-        "USGS 00065 at : 6.35 ft",
+        "USGS 00060 at : 2720 ft^3/s",
         "USGS 00010 at : 0 degC",
+        "USGS 00065 at : 6.21 ft",
         "NWS forecast rain: 0.06 inches in 24h.",
-        "NWS wind: 13.8 mph.",
-        "NOAA tide stage: outgoing.",
+        "NWS wind: 12.7 mph.",
+        "NOAA tide stage: low.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality.",
         "High rain probability increases weather and clarity risk.",
+        "Flow is near the normal fishable range for the date.",
         "No active regulatory override found; using deterministic condition signals.",
-        "USGS flow percentile: 78.6 for this date."
+        "USGS flow percentile: 75.5 for this date."
       ],
-      "bank_fishing_score": 53,
-      "boat_fishing_score": 53,
+      "bank_fishing_score": 58,
+      "boat_fishing_score": 58,
       "sockeye_score": null,
       "chinook_score": 58,
       "coho_score": 58,
@@ -2961,22 +3137,22 @@
       "recommended_user_action": "Check the limiting factors and choose conservative access or timing.",
       "component_scores": {
         "environmental": 58,
-        "location": 53,
+        "location": 58,
         "species": 58,
-        "overall": 57
+        "overall": 58
       },
       "source_provenance": [
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-16T23:00:00+00:00",
+          "observed_at": "2026-12-17T01:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-17T00:04:55.649815+00:00",
+          "observed_at": "2026-12-17T01:32:08.319148+00:00",
           "retrieved_at": null,
           "role": "weather"
         },
@@ -2984,18 +3160,27 @@
           "source": "noaa_tides",
           "source_id": "9455742",
           "observed_at": null,
-          "retrieved_at": "2026-12-17T00:04:56.102216+00:00",
+          "retrieved_at": "2026-12-17T01:32:08.773222+00:00",
           "role": "tide_stage"
         }
       ]
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-17T00:04:54.728133Z",
+        "checked_at": "2026-12-17T01:32:07.222723Z",
         "point": "60.5414,-151.1834",
         "verified": true,
         "reason": "",
-        "notices": []
+        "notices": [
+          {
+            "title": "Special Weather Statement",
+            "area": "Anchorage; Anchorage Hillside / Eagle River; Lower Matanuska Valley; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+            "effective": "2026-12-16T16:14:00-09:00",
+            "expires": "2026-12-16T19:15:00-09:00",
+            "status": "active",
+            "reason": ""
+          }
+        ]
       },
       "id": "cunningham_park",
       "name": "Cunningham Park",
@@ -3008,18 +3193,18 @@
         "lon": -151.1834,
         "purpose": "facility_navigation"
       },
-      "condition_score": 53,
+      "condition_score": 58,
       "status": "fair",
-      "score": 53,
+      "score": 58,
       "confidence": 0.72,
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 3030.0,
-        "flow_percentile": 78.6,
+        "discharge_cfs": 2720.0,
+        "flow_percentile": 75.5,
         "flow_percentile_status": "available",
-        "gage_height_ft": 6.35,
-        "stage_observed_at": "2026-12-16T23:00:00+00:00",
+        "gage_height_ft": 6.21,
+        "stage_observed_at": "2026-12-17T01:00:00+00:00",
         "water_temp_c": 0.0,
         "water_temp_f": 32.0,
         "turbidity_fnu": null,
@@ -3028,10 +3213,10 @@
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-16T23:00:00+00:00",
+        "observed_at": "2026-12-17T01:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
-        "tide_stage": "outgoing"
+        "tide_stage": "low"
       },
       "gauge_context": {
         "station_id": "15266300",
@@ -3039,51 +3224,53 @@
         "stage_changes": [
           {
             "hours": 3,
-            "inches": null,
-            "start": null,
-            "end": null
+            "inches": -1.44,
+            "start": "2026-12-16T22:00:00Z",
+            "end": "2026-12-17T01:00:00Z"
           },
           {
             "hours": 6,
-            "inches": null,
-            "start": null,
-            "end": null
+            "inches": -0.24,
+            "start": "2026-12-16T19:00:00Z",
+            "end": "2026-12-17T01:00:00Z"
           }
         ]
       },
       "weather": {
         "recent_rain_inches_24h": 0.06,
-        "wind_mph": 13.8,
+        "wind_mph": 12.7,
         "wind_direction": "NE",
         "temperature_f": 21.0,
         "short_forecast": "Light Snow",
         "precipitation_probability": 79,
         "detailed_forecast": "",
         "weather_summary": "Light Snow",
-        "wind": "13.8 mph NE",
+        "wind": "12.7 mph NE",
         "rain_chance": "79%",
         "clarity": "unknown",
         "clarity_source": "flow_rain_estimate"
       },
       "alerts": [
+        "Special Weather Statement",
         "Kenai River / Northern Kenai",
         "Homer / Southern Kenai"
       ],
       "notes": [
-        "USGS 00060 at : 3030 ft^3/s",
-        "USGS 00065 at : 6.35 ft",
+        "USGS 00060 at : 2720 ft^3/s",
         "USGS 00010 at : 0 degC",
+        "USGS 00065 at : 6.21 ft",
         "NWS forecast rain: 0.06 inches in 24h.",
-        "NWS wind: 13.8 mph.",
-        "NOAA tide stage: outgoing.",
+        "NWS wind: 12.7 mph.",
+        "NOAA tide stage: low.",
         "Cold water can slow fish movement and feeding.",
         "Very cold air reduces angler safety and practical fishing quality.",
         "High rain probability increases weather and clarity risk.",
+        "Flow is near the normal fishable range for the date.",
         "No active regulatory override found; using deterministic condition signals.",
-        "USGS flow percentile: 78.6 for this date."
+        "USGS flow percentile: 75.5 for this date."
       ],
-      "bank_fishing_score": 53,
-      "boat_fishing_score": 53,
+      "bank_fishing_score": 58,
+      "boat_fishing_score": 58,
       "sockeye_score": null,
       "chinook_score": 58,
       "coho_score": 58,
@@ -3103,22 +3290,22 @@
       "recommended_user_action": "Check the limiting factors and choose conservative access or timing.",
       "component_scores": {
         "environmental": 58,
-        "location": 53,
+        "location": 58,
         "species": 58,
-        "overall": 57
+        "overall": 58
       },
       "source_provenance": [
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-16T23:00:00+00:00",
+          "observed_at": "2026-12-17T01:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-17T00:04:55.649815+00:00",
+          "observed_at": "2026-12-17T01:32:08.319148+00:00",
           "retrieved_at": null,
           "role": "weather"
         },
@@ -3126,7 +3313,7 @@
           "source": "noaa_tides",
           "source_id": "9455742",
           "observed_at": null,
-          "retrieved_at": "2026-12-17T00:04:56.102216+00:00",
+          "retrieved_at": "2026-12-17T01:32:08.773222+00:00",
           "role": "tide_stage"
         }
       ]
@@ -3235,8 +3422,8 @@
     },
     "next_low": {
       "station_id": "9455742",
-      "predicted_at": "2026-12-17T01:11:00Z",
-      "height_ft": 6.126,
+      "predicted_at": "2026-12-17T13:13:00Z",
+      "height_ft": 4.138,
       "tide_type": "L",
       "source_url": null
     },
@@ -3337,6 +3524,19 @@
   },
   "alerts": [
     {
+      "title": "Special Weather Statement",
+      "severity": "watch",
+      "summary": "Special Weather Statement issued December 16 at 4:14PM AKST by NWS Anchorage AK",
+      "source": "NWS Anchorage AK",
+      "advisory_explanation": "Special Weather Statement is an advisory from NWS Anchorage AK that may affect current Kenai River fishing conditions.",
+      "fishing_impact": "Special Weather Statement issued December 16 at 4:14PM AKST by NWS Anchorage AK Consider how this advisory affects access, safety, fish behavior, and the practicality of fishing before heading out.",
+      "area": "Anchorage; Anchorage Hillside / Eagle River; Lower Matanuska Valley; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+      "effective": "2026-12-16T16:14:00-09:00",
+      "expires": "2026-12-16T19:15:00-09:00",
+      "notice_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.51507cd67d7df507634925c14da017443291886d.001.1",
+      "weather_hazard": true
+    },
+    {
       "title": "Kenai River / Northern Kenai",
       "severity": "info",
       "summary": "https://www.adfg.alaska.gov/sf/FishingReports/index.cfm?ADFG=R2.ReportDetail&area_key=5",
@@ -3371,8 +3571,8 @@
       "severity": "info",
       "user_title": "Tide data current",
       "user_message": "Fetched live source payload.",
-      "last_checked_at": "2026-12-17T00:04:55.488669Z",
-      "last_success_at": "2026-12-17T00:04:55.488669Z",
+      "last_checked_at": "2026-12-17T01:32:08.190817Z",
+      "last_success_at": "2026-12-17T01:32:08.190817Z",
       "freshness_minutes": 0,
       "freshness_status": "current",
       "last_error": null,
@@ -3386,8 +3586,8 @@
       "severity": "info",
       "user_title": "Weather data current",
       "user_message": "Fetched live source payload.",
-      "last_checked_at": "2026-12-17T00:04:48.271480Z",
-      "last_success_at": "2026-12-17T00:04:48.271480Z",
+      "last_checked_at": "2026-12-17T01:31:39.629832Z",
+      "last_success_at": "2026-12-17T01:31:39.629832Z",
       "freshness_minutes": 0,
       "freshness_status": "current",
       "last_error": null,
@@ -3401,9 +3601,9 @@
       "severity": "info",
       "user_title": "Fishing report data current",
       "user_message": "Fetched live source payload.",
-      "last_checked_at": "2026-12-17T00:04:47.092995Z",
-      "last_success_at": "2026-12-17T00:04:47.092995Z",
-      "freshness_minutes": 0,
+      "last_checked_at": "2026-12-17T01:31:34.189296Z",
+      "last_success_at": "2026-12-17T01:31:34.189296Z",
+      "freshness_minutes": 1,
       "freshness_status": "current",
       "last_error": null,
       "affects_score": false,
@@ -3416,9 +3616,9 @@
       "severity": "info",
       "user_title": "Fish count data current",
       "user_message": "Fetched live source payload.",
-      "last_checked_at": "2026-12-17T00:04:46.700304Z",
-      "last_success_at": "2026-12-17T00:04:46.700304Z",
-      "freshness_minutes": 0,
+      "last_checked_at": "2026-12-17T01:31:33.684287Z",
+      "last_success_at": "2026-12-17T01:31:33.684287Z",
+      "freshness_minutes": 1,
       "freshness_status": "current",
       "last_error": null,
       "affects_score": true,
@@ -3431,9 +3631,9 @@
       "severity": "info",
       "user_title": "Regulation source checked",
       "user_message": "ADF&G emergency orders checked.",
-      "last_checked_at": "2026-12-17T00:04:37.966137Z",
-      "last_success_at": "2026-12-17T00:04:37.966137Z",
-      "freshness_minutes": 0,
+      "last_checked_at": "2026-12-17T01:31:24.227636Z",
+      "last_success_at": "2026-12-17T01:31:24.227636Z",
+      "freshness_minutes": 1,
       "freshness_status": "current",
       "last_error": null,
       "affects_score": true,
@@ -3446,9 +3646,9 @@
       "severity": "info",
       "user_title": "Historical flow data current",
       "user_message": "Fetched live source payload.",
-      "last_checked_at": "2026-12-17T00:04:37.472315Z",
-      "last_success_at": "2026-12-17T00:04:37.472315Z",
-      "freshness_minutes": 0,
+      "last_checked_at": "2026-12-17T01:31:23.581294Z",
+      "last_success_at": "2026-12-17T01:31:23.581294Z",
+      "freshness_minutes": 1,
       "freshness_status": "current",
       "last_error": null,
       "affects_score": true,
@@ -3461,9 +3661,9 @@
       "severity": "info",
       "user_title": "Water data current",
       "user_message": "Fetched live source payload.",
-      "last_checked_at": "2026-12-17T00:04:36.301851Z",
-      "last_success_at": "2026-12-17T00:04:36.301851Z",
-      "freshness_minutes": 0,
+      "last_checked_at": "2026-12-17T01:31:23.482247Z",
+      "last_success_at": "2026-12-17T01:31:23.482247Z",
+      "freshness_minutes": 1,
       "freshness_status": "current",
       "last_error": null,
       "affects_score": true,

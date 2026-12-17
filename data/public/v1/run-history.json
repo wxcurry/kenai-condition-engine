@@ -1,251 +1,5 @@
 [
   {
-    "at": "2026-12-15T20:41:11.295157+00:00",
-    "expires_at": "2026-12-16T02:41:11.295157Z",
-    "spots": {
-      "cooper_landing_upper_kenai": {
-        "nws_check": {
-          "checked_at": "2026-12-15T20:40:45.488703Z",
-          "point": "60.4890,-149.8340",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15258000",
-        "stage_ft": 6.64,
-        "observed_at": "2026-12-15T20:00:00+00:00",
-        "stage_observed_at": "2026-12-15T20:00:00+00:00"
-      },
-      "russian_river_confluence": {
-        "nws_check": {
-          "checked_at": "2026-12-15T20:40:48.729829Z",
-          "point": "60.4890,-149.9690",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266010",
-        "stage_ft": null,
-        "observed_at": null,
-        "stage_observed_at": null
-      },
-      "middle_kenai_skilak_outlet": {
-        "nws_check": {
-          "checked_at": "2026-12-15T20:40:51.860445Z",
-          "point": "60.4770,-150.4700",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 80,
-        "status": "good",
-        "station": "15266110",
-        "stage_ft": 6.92,
-        "observed_at": "2026-12-15T19:30:00+00:00",
-        "stage_observed_at": "2026-12-15T19:30:00+00:00"
-      },
-      "soldotna": {
-        "nws_check": {
-          "checked_at": "2026-12-15T20:40:54.921321Z",
-          "point": "60.4870,-151.0580",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 5.97,
-        "observed_at": "2026-12-15T20:00:00+00:00",
-        "stage_observed_at": "2026-12-15T20:00:00+00:00"
-      },
-      "lower_kenai_tidewater": {
-        "nws_check": {
-          "checked_at": "2026-12-15T20:40:57.662304Z",
-          "point": "60.5530,-151.2580",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 67,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 5.97,
-        "observed_at": "2026-12-15T20:00:00+00:00",
-        "stage_observed_at": "2026-12-15T20:00:00+00:00"
-      },
-      "kenai_river_mouth": {
-        "nws_check": {
-          "checked_at": "2026-12-15T20:41:00.529702Z",
-          "point": "60.5540,-151.2700",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 67,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 5.97,
-        "observed_at": "2026-12-15T20:00:00+00:00",
-        "stage_observed_at": "2026-12-15T20:00:00+00:00"
-      },
-      "izaak_walton": {
-        "nws_check": {
-          "checked_at": "2026-12-15T20:41:00.939010Z",
-          "point": "60.5358,-150.7509",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 5.97,
-        "observed_at": "2026-12-15T20:00:00+00:00",
-        "stage_observed_at": "2026-12-15T20:00:00+00:00"
-      },
-      "morgans_landing": {
-        "nws_check": {
-          "checked_at": "2026-12-15T20:41:03.756572Z",
-          "point": "60.5003,-150.8660",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 5.97,
-        "observed_at": "2026-12-15T20:00:00+00:00",
-        "stage_observed_at": "2026-12-15T20:00:00+00:00"
-      },
-      "funny_river_srs": {
-        "nws_check": {
-          "checked_at": "2026-12-15T20:41:04.027324Z",
-          "point": "60.4945,-150.8618",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 5.97,
-        "observed_at": "2026-12-15T20:00:00+00:00",
-        "stage_observed_at": "2026-12-15T20:00:00+00:00"
-      },
-      "gilman_river_center": {
-        "nws_check": {
-          "checked_at": "2026-12-15T20:41:04.347416Z",
-          "point": "60.4797,-151.0417",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 5.97,
-        "observed_at": "2026-12-15T20:00:00+00:00",
-        "stage_observed_at": "2026-12-15T20:00:00+00:00"
-      },
-      "soldotna_creek_park": {
-        "nws_check": {
-          "checked_at": "2026-12-15T20:41:06.575263Z",
-          "point": "60.4836,-151.0586",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 5.97,
-        "observed_at": "2026-12-15T20:00:00+00:00",
-        "stage_observed_at": "2026-12-15T20:00:00+00:00"
-      },
-      "visitor_center_boardwalk": {
-        "nws_check": {
-          "checked_at": "2026-12-15T20:41:06.770112Z",
-          "point": "60.4762,-151.0837",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 5.97,
-        "observed_at": "2026-12-15T20:00:00+00:00",
-        "stage_observed_at": "2026-12-15T20:00:00+00:00"
-      },
-      "centennial_park": {
-        "nws_check": {
-          "checked_at": "2026-12-15T20:41:08.622327Z",
-          "point": "60.4789,-151.0969",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 5.97,
-        "observed_at": "2026-12-15T20:00:00+00:00",
-        "stage_observed_at": "2026-12-15T20:00:00+00:00"
-      },
-      "big_eddy": {
-        "nws_check": {
-          "checked_at": "2026-12-15T20:41:08.814044Z",
-          "point": "60.5070,-151.1207",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 72,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 5.97,
-        "observed_at": "2026-12-15T20:00:00+00:00",
-        "stage_observed_at": "2026-12-15T20:00:00+00:00"
-      },
-      "pillars_launch": {
-        "nws_check": {
-          "checked_at": "2026-12-15T20:41:08.987802Z",
-          "point": "60.5343,-151.0961",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 67,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 5.97,
-        "observed_at": "2026-12-15T20:00:00+00:00",
-        "stage_observed_at": "2026-12-15T20:00:00+00:00"
-      },
-      "cunningham_park": {
-        "nws_check": {
-          "checked_at": "2026-12-15T20:41:09.164614Z",
-          "point": "60.5414,-151.1834",
-          "verified": true,
-          "reason": "",
-          "notices": []
-        },
-        "score": 67,
-        "status": "good",
-        "station": "15266300",
-        "stage_ft": 5.97,
-        "observed_at": "2026-12-15T20:00:00+00:00",
-        "stage_observed_at": "2026-12-15T20:00:00+00:00"
-      }
-    }
-  },
-  {
     "at": "2026-12-15T22:01:54.218356+00:00",
     "expires_at": "2026-12-16T04:01:54.218356Z",
     "spots": {
@@ -1472,6 +1226,396 @@
         "stage_ft": 6.35,
         "observed_at": "2026-12-16T23:00:00+00:00",
         "stage_observed_at": "2026-12-16T23:00:00+00:00"
+      }
+    }
+  },
+  {
+    "at": "2026-12-17T01:32:08.773222+00:00",
+    "expires_at": "2026-12-17T07:32:08.773222Z",
+    "spots": {
+      "cooper_landing_upper_kenai": {
+        "nws_check": {
+          "checked_at": "2026-12-17T01:31:39.637282Z",
+          "point": "60.4890,-149.8340",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Special Weather Statement",
+              "area": "Anchorage; Anchorage Hillside / Eagle River; Lower Matanuska Valley; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-16T16:14:00-09:00",
+              "expires": "2026-12-16T19:15:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 66,
+        "status": "fair",
+        "station": "15258000",
+        "stage_ft": 6.53,
+        "observed_at": "2026-12-17T01:00:00+00:00",
+        "stage_observed_at": "2026-12-17T01:00:00+00:00"
+      },
+      "russian_river_confluence": {
+        "nws_check": {
+          "checked_at": "2026-12-17T01:31:43.231001Z",
+          "point": "60.4890,-149.9690",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Special Weather Statement",
+              "area": "Anchorage; Anchorage Hillside / Eagle River; Lower Matanuska Valley; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-16T16:14:00-09:00",
+              "expires": "2026-12-16T19:15:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 66,
+        "status": "fair",
+        "station": "15266010",
+        "stage_ft": null,
+        "observed_at": null,
+        "stage_observed_at": null
+      },
+      "middle_kenai_skilak_outlet": {
+        "nws_check": {
+          "checked_at": "2026-12-17T01:31:45.859996Z",
+          "point": "60.4770,-150.4700",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Special Weather Statement",
+              "area": "Anchorage; Anchorage Hillside / Eagle River; Lower Matanuska Valley; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-16T16:14:00-09:00",
+              "expires": "2026-12-16T19:15:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 74,
+        "status": "good",
+        "station": "15266110",
+        "stage_ft": 6.88,
+        "observed_at": "2026-12-17T00:30:00+00:00",
+        "stage_observed_at": "2026-12-17T00:30:00+00:00"
+      },
+      "soldotna": {
+        "nws_check": {
+          "checked_at": "2026-12-17T01:31:48.953390Z",
+          "point": "60.4870,-151.0580",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Special Weather Statement",
+              "area": "Anchorage; Anchorage Hillside / Eagle River; Lower Matanuska Valley; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-16T16:14:00-09:00",
+              "expires": "2026-12-16T19:15:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 58,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.21,
+        "observed_at": "2026-12-17T01:00:00+00:00",
+        "stage_observed_at": "2026-12-17T01:00:00+00:00"
+      },
+      "lower_kenai_tidewater": {
+        "nws_check": {
+          "checked_at": "2026-12-17T01:31:50.925627Z",
+          "point": "60.5530,-151.2580",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Special Weather Statement",
+              "area": "Anchorage; Anchorage Hillside / Eagle River; Lower Matanuska Valley; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-16T16:14:00-09:00",
+              "expires": "2026-12-16T19:15:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 58,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.21,
+        "observed_at": "2026-12-17T01:00:00+00:00",
+        "stage_observed_at": "2026-12-17T01:00:00+00:00"
+      },
+      "kenai_river_mouth": {
+        "nws_check": {
+          "checked_at": "2026-12-17T01:31:52.521107Z",
+          "point": "60.5540,-151.2700",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Special Weather Statement",
+              "area": "Anchorage; Anchorage Hillside / Eagle River; Lower Matanuska Valley; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-16T16:14:00-09:00",
+              "expires": "2026-12-16T19:15:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 58,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.21,
+        "observed_at": "2026-12-17T01:00:00+00:00",
+        "stage_observed_at": "2026-12-17T01:00:00+00:00"
+      },
+      "izaak_walton": {
+        "nws_check": {
+          "checked_at": "2026-12-17T01:31:54.115221Z",
+          "point": "60.5358,-150.7509",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Special Weather Statement",
+              "area": "Anchorage; Anchorage Hillside / Eagle River; Lower Matanuska Valley; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-16T16:14:00-09:00",
+              "expires": "2026-12-16T19:15:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 58,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.21,
+        "observed_at": "2026-12-17T01:00:00+00:00",
+        "stage_observed_at": "2026-12-17T01:00:00+00:00"
+      },
+      "morgans_landing": {
+        "nws_check": {
+          "checked_at": "2026-12-17T01:31:55.401732Z",
+          "point": "60.5003,-150.8660",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Special Weather Statement",
+              "area": "Anchorage; Anchorage Hillside / Eagle River; Lower Matanuska Valley; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-16T16:14:00-09:00",
+              "expires": "2026-12-16T19:15:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 58,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.21,
+        "observed_at": "2026-12-17T01:00:00+00:00",
+        "stage_observed_at": "2026-12-17T01:00:00+00:00"
+      },
+      "funny_river_srs": {
+        "nws_check": {
+          "checked_at": "2026-12-17T01:31:56.825184Z",
+          "point": "60.4945,-150.8618",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Special Weather Statement",
+              "area": "Anchorage; Anchorage Hillside / Eagle River; Lower Matanuska Valley; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-16T16:14:00-09:00",
+              "expires": "2026-12-16T19:15:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 58,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.21,
+        "observed_at": "2026-12-17T01:00:00+00:00",
+        "stage_observed_at": "2026-12-17T01:00:00+00:00"
+      },
+      "gilman_river_center": {
+        "nws_check": {
+          "checked_at": "2026-12-17T01:31:58.185615Z",
+          "point": "60.4797,-151.0417",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Special Weather Statement",
+              "area": "Anchorage; Anchorage Hillside / Eagle River; Lower Matanuska Valley; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-16T16:14:00-09:00",
+              "expires": "2026-12-16T19:15:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 58,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.21,
+        "observed_at": "2026-12-17T01:00:00+00:00",
+        "stage_observed_at": "2026-12-17T01:00:00+00:00"
+      },
+      "soldotna_creek_park": {
+        "nws_check": {
+          "checked_at": "2026-12-17T01:32:00.149074Z",
+          "point": "60.4836,-151.0586",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Special Weather Statement",
+              "area": "Anchorage; Anchorage Hillside / Eagle River; Lower Matanuska Valley; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-16T16:14:00-09:00",
+              "expires": "2026-12-16T19:15:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 58,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.21,
+        "observed_at": "2026-12-17T01:00:00+00:00",
+        "stage_observed_at": "2026-12-17T01:00:00+00:00"
+      },
+      "visitor_center_boardwalk": {
+        "nws_check": {
+          "checked_at": "2026-12-17T01:32:01.289209Z",
+          "point": "60.4762,-151.0837",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Special Weather Statement",
+              "area": "Anchorage; Anchorage Hillside / Eagle River; Lower Matanuska Valley; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-16T16:14:00-09:00",
+              "expires": "2026-12-16T19:15:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 58,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.21,
+        "observed_at": "2026-12-17T01:00:00+00:00",
+        "stage_observed_at": "2026-12-17T01:00:00+00:00"
+      },
+      "centennial_park": {
+        "nws_check": {
+          "checked_at": "2026-12-17T01:32:02.798360Z",
+          "point": "60.4789,-151.0969",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Special Weather Statement",
+              "area": "Anchorage; Anchorage Hillside / Eagle River; Lower Matanuska Valley; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-16T16:14:00-09:00",
+              "expires": "2026-12-16T19:15:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 58,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.21,
+        "observed_at": "2026-12-17T01:00:00+00:00",
+        "stage_observed_at": "2026-12-17T01:00:00+00:00"
+      },
+      "big_eddy": {
+        "nws_check": {
+          "checked_at": "2026-12-17T01:32:03.162053Z",
+          "point": "60.5070,-151.1207",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Special Weather Statement",
+              "area": "Anchorage; Anchorage Hillside / Eagle River; Lower Matanuska Valley; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-16T16:14:00-09:00",
+              "expires": "2026-12-16T19:15:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 58,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.21,
+        "observed_at": "2026-12-17T01:00:00+00:00",
+        "stage_observed_at": "2026-12-17T01:00:00+00:00"
+      },
+      "pillars_launch": {
+        "nws_check": {
+          "checked_at": "2026-12-17T01:32:05.267759Z",
+          "point": "60.5343,-151.0961",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Special Weather Statement",
+              "area": "Anchorage; Anchorage Hillside / Eagle River; Lower Matanuska Valley; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-16T16:14:00-09:00",
+              "expires": "2026-12-16T19:15:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 58,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.21,
+        "observed_at": "2026-12-17T01:00:00+00:00",
+        "stage_observed_at": "2026-12-17T01:00:00+00:00"
+      },
+      "cunningham_park": {
+        "nws_check": {
+          "checked_at": "2026-12-17T01:32:07.222723Z",
+          "point": "60.5414,-151.1834",
+          "verified": true,
+          "reason": "",
+          "notices": [
+            {
+              "title": "Special Weather Statement",
+              "area": "Anchorage; Anchorage Hillside / Eagle River; Lower Matanuska Valley; SW Kenai Peninsula; NW Kenai Peninsula; Skilak Lake",
+              "effective": "2026-12-16T16:14:00-09:00",
+              "expires": "2026-12-16T19:15:00-09:00",
+              "status": "active",
+              "reason": ""
+            }
+          ]
+        },
+        "score": 58,
+        "status": "fair",
+        "station": "15266300",
+        "stage_ft": 6.21,
+        "observed_at": "2026-12-17T01:00:00+00:00",
+        "stage_observed_at": "2026-12-17T01:00:00+00:00"
       }
     }
   }
