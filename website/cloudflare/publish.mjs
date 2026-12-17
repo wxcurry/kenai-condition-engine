@@ -8,7 +8,8 @@ function fields(value, keys) {
 export function validatePair(pair, now) {
   fields(pair,"release issued deadline readings series")
   const body = validatePublished(pair.readings,now)
-  fields(body,"release schema_version data planning context delta")
+  fields(body,"release schema_version data planning context delta" +
+    (Object.hasOwn(body,"official") ? " official" : ""))
   fields(body.data,"schema_version mode issued_at expires_at alaska_date stations places notice_count unresolved_orders rule_check decision ranking catch_prediction")
   fields(body.context,"schema_version mode issued_at expires_at release_id priority_notices alerts warnings emergency_orders unresolved_orders reviewed_notices orders_url waters point_checks sources access_references decision")
   fields(body.planning,"schema_version mode issued_at expires_at release_id alaska_date history_checks methods decision conditions calendar presets vacation_example")

@@ -6,12 +6,14 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from kenai_engine.config import Settings
 from kenai_engine.models import PierTides, TidePrediction
 from kenai_engine.peninsula.archive import digest, planning_inputs
 from kenai_engine.peninsula.calendar import historical_series
 from kenai_engine.peninsula.evidence import SOURCES
 from kenai_engine.peninsula.history import station_series
 from kenai_engine.peninsula.local_conditions import LocalConditions, Stage
+from kenai_engine.peninsula.official import fetch_official
 from kenai_engine.peninsula.trips import presets
 from kenai_engine.utils.time import utc_now
 
@@ -116,6 +118,11 @@ def export(path: Path) -> bytes:
         "schema_version": VERSION,
         "release": release,
         "delta": None,
+        **(
+            {"official": frozen.official.model_dump(mode="json")}
+            if frozen.official is not None
+            else {}
+        ),
         "data": {
             **common,
             **select(
@@ -192,7 +199,7 @@ def main():
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     with TemporaryDirectory() as tmp:
-        path = collect(Path(tmp), only=ALLOWED)
+        path = collect(Path(tmp), only=ALLOWED, official=fetch_official(Settings.from_env()))
         raw = export(path)
         validate(path, raw, utc_now())
         with args.output.open("xb") as output:
