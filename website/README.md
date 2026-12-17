@@ -5,6 +5,12 @@ research releases. The Python engine owns collection, station identity, coverage
 notices, trend classification and historical comparisons. The local server
 and the private hosted planner use separate contracts. Ranking and catch forecasts remain unavailable.
 
+## Browse Peninsula activities
+The main **Explore** navigation and **Browse all Peninsula activities** link
+open a dedicated page with photo categories, search and evidence filters.
+Both pages read the same reviewed activity catalog. Photos illustrate
+categories, not current conditions, and the dedicated page stays private.
+
 ## P25 · Operator worksheet
 
 Open `/economics` directly for a temporary peak and winter cost comparison.

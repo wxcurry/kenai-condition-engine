@@ -262,6 +262,9 @@ def test_private_site_requires_auth_and_valid_current_pair(tmp_path, monkeypatch
     headers.clear()
     for path in (
         "/",
+        "/activities.html",
+        "/src/activity-browser.css",
+        "/src/images/activity-fishing.webp",
         "/offline.js",
         "/src/images/sockeye.webp",
         "/api/v1/readings",
@@ -283,6 +286,7 @@ def test_private_site_requires_auth_and_valid_current_pair(tmp_path, monkeypatch
         {"Sec-Fetch-Site": "cross-site", "Sec-Fetch-Mode": "navigate", "Sec-Fetch-Dest": "document"}
     )
     assert request("/?destination=both").status_code == 200
+    assert request("/activities.html").status_code == 200
     assert request("/api/v1/readings").status_code == 403
     headers["Sec-Fetch-Dest"] = "iframe"
     assert request("/").status_code == 403

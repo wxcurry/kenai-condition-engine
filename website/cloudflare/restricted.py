@@ -19,7 +19,7 @@ class Default(WorkerEntrypoint):
         # can reach the login there. Subresources and API calls stay same-origin.
         landing = (
             site
-            and url.path == "/"
+            and url.path in ("/", "/activities.html")
             and request.method == "GET"
             and request.headers.get("Sec-Fetch-Mode") == "navigate"
             and request.headers.get("Sec-Fetch-Dest") == "document"

@@ -22,6 +22,7 @@ SITE = Path(__file__).resolve().parents[1]
 ASSETS = {
     "/": "index.html",
     "/index.html": "index.html",
+    "/activities.html": "activities.html",
     "/economics": "economics.html",
     "/offline.js": "offline.js",
     **{
@@ -31,6 +32,13 @@ ASSETS = {
             "icons.svg",
             "images/sockeye.webp",
             "images/outdoors.webp",
+            "activity-browser.css",
+            "images/activity-fishing.webp",
+            "images/activity-exit-trail.webp",
+            "images/activity-bear.webp",
+            "images/activity-kayak.webp",
+            "images/activity-tent.webp",
+            "images/activity-aquarium.webp",
             "preview.mjs",
             "scout.mjs",
             "pilot.mjs",

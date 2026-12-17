@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Activities · Kenai Scout</title>
+<link rel="icon" href="./src/icons.svg">
+<link rel="stylesheet" href="./src/site.css">
+<link rel="stylesheet" href="./src/activity-browser.css">
+<body class="activity-browser">
+  <div class="activity-header"><a href="./">← Back to Kenai Scout</a><span>Private pilot</span></div>
+  <main>
+    <noscript><p>Enable JavaScript to browse the activity directory.</p></noscript>
+    <section id="explore" aria-labelledby="directory-title">
+      <small>Kenai Scout · Field guide</small>
+      <h1 id="directory-title">Explore the Peninsula</h1>
+      <p>Listed activities are ideas to explore. Verified means the linked source confirms the detail shown. Check hours and access before leaving. Indoor ideas can help on rainy days. Confirm the route, holiday hours, prices and reservations directly. Personalized backup checks are available on the local engine only.</p>
+      <div class="activity-pockets" role="group" aria-label="Browse by category" hidden>
+        <button type="button" data-pocket="Fishing" aria-pressed="false"><img src="./src/images/activity-fishing.webp" alt="" width="400" height="220"><span>Fishing</span></button>
+        <button type="button" data-pocket="Hiking" aria-pressed="false"><img src="./src/images/activity-exit-trail.webp" alt="" width="400" height="220"><span>Hiking</span></button>
+        <button type="button" data-pocket="Wildlife" aria-pressed="false"><img src="./src/images/activity-bear.webp" alt="" width="400" height="220"><span>Wildlife</span></button>
+        <button type="button" data-pocket="water" aria-pressed="false"><img src="./src/images/activity-kayak.webp" alt="" width="400" height="220"><span>On the water</span></button>
+        <button type="button" data-pocket="Camping" aria-pressed="false"><img src="./src/images/activity-tent.webp" alt="" width="400" height="220"><span>Camping</span></button>
+        <button type="button" data-pocket="indoor" aria-pressed="false"><img src="./src/images/activity-aquarium.webp" alt="" width="400" height="220"><span>Rainy days</span></button>
+      </div>
+      <div class="fields" hidden>
+        <label>Search<input type="search" placeholder="Trail, museum, town…" id="activity-search"></label>
+        <label>Destination<select id="activity-hub"><option value="">All areas</option></select></label>
+        <label>Activity type<select id="activity-type"><option value="">All types</option></select></label>
+        <label>Setting<select id="activity-setting"><option value="">All settings</option><option value="indoor">Indoor ideas</option></select></label>
+        <label>Evidence<select id="activity-level"><option value="">All listings</option><option>Verified</option><option value="Listed">Listed only</option></select></label>
+      </div>
+      <p id="activity-count" role="status">Checking the activity catalog…</p>
+      <button type="button" hidden id="activity-reset">Clear filters</button>
+      <div id="activity-results"></div>
+      <button type="button" hidden id="activity-more">Show more activities</button>
+      <button type="button" hidden id="activity-retry">Retry activities</button>
+    </section>
+
+    <details class="activity-credits">
+      <summary>Photo credits</summary>
+      <ul>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Flyfishing_(31668637225).jpg">Kenai refuge fly fishing</a> · Berkely Bedell / USFWS · Public domain · WebP copy, displayed cropped.</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Exit_Glacier_Trail_(54055071220).jpg">Exit Glacier Trail</a> · Alex Ennes / National Park Service · <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a> · WebP copy, displayed cropped.</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Ursus_arctos_Kenai_Peninsula_(181073915).jpg">Brown bear on the Kenai Peninsula</a> · Daniel Aufgang · <a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a> · WebP copy, displayed cropped.</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Kayaking_on_Resurrection_Bay.jpg">Kayaking on Resurrection Bay</a> · Ronald Laubenstein · Public domain · WebP copy, displayed cropped.</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Camping_09_(8577059163).jpg">Chugach National Forest campsite</a> · Forest Service Alaska Region, USDA · <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a> · WebP copy, displayed cropped.</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Alaska_SeaLife_Center_ENBLA01.jpg">Alaska SeaLife Center exhibits</a> · Enrico Blasutto · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · WebP copy, displayed cropped.</li>
+      </ul>
+    </details>
+  </main>
+  <script type="module" src="./src/directory.mjs"></script>
+</body>
+</html>
