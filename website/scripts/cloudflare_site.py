@@ -57,6 +57,7 @@ FISHING_FILES = {
 # Local-only assets are never added to the hosted package implicitly.
 PRIVATE_FILES = {
     "index.html",
+    "activities.html",
     "offline.js",
     "economics.html",
     *(
@@ -64,6 +65,13 @@ PRIVATE_FILES = {
         for name in (
             "images/sockeye.webp",
             "images/outdoors.webp",
+            "activity-browser.css",
+            "images/activity-fishing.webp",
+            "images/activity-exit-trail.webp",
+            "images/activity-bear.webp",
+            "images/activity-kayak.webp",
+            "images/activity-tent.webp",
+            "images/activity-aquarium.webp",
             "icons.svg",
             "site.css",
             "preview.mjs",

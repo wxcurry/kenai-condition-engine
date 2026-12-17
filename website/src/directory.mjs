@@ -1,5 +1,4 @@
 import {localDay} from "./day-plan.mjs"
-import {setCatalog} from "./today.mjs"
 import {readDirectory} from "./contract.mjs"
 import {element} from "./pilot.mjs"
 
@@ -10,6 +9,12 @@ const filters = document.querySelector("#explore .fields")
 const reset = get("reset"), retry = get("retry")
 const setting = get("setting")
 const title = document.querySelector("#directory-title")
+const pockets = document.querySelector(".activity-pockets")
+const pocketButtons = [...(pockets?.querySelectorAll("button") ?? [])]
+const wildlife = document.querySelector("#wildlife")
+const setCatalog = wildlife ? (await import("./today.mjs")).setCatalog : () => {}
+const waterCategories = new Set(["Boating","Marine","Paddling","Rafting"])
+let pocket = ""
 const alaska = new Intl.DateTimeFormat("en-US",{timeZone:"America/Anchorage"})
 let items = [], limit = 12, day, revision = 0
 
@@ -49,11 +54,17 @@ function card(item) {
 }
 
 function render(expand = false) {
+  for (const button of pocketButtons) {
+    const selected = button.dataset.pocket === pocket || !pocket && button.dataset.pocket === type.value
+    button.setAttribute("aria-pressed", String(selected))
+  }
   title.textContent = hub.value ? "Explore " + hub.value : "Explore the Peninsula"
   const query = search.value.trim().toLowerCase()
   const matches = items.filter(item =>
     (!hub.value || hub.value === item.hub) && (!type.value || type.value === item.category) &&
     (!setting.value || item.indoor) && (!level.value || level.value === item.level) &&
+    (pocket !== "water" || waterCategories.has(item.category)) &&
+    (pocket !== "indoor" || item.indoor) &&
     [item.name,item.place,item.hub,item.category,item.detail].join(" ").toLowerCase().includes(query))
   if (!expand) {
     limit = 12
@@ -62,7 +73,7 @@ function render(expand = false) {
   const start = results.childElementCount
   results.append(...matches.slice(start,limit).map(card))
   more.hidden = matches.length <= limit
-  reset.hidden = !(query || type.value || level.value || setting.value || hub.value)
+  reset.hidden = !(query || type.value || level.value || setting.value || hub.value || pocket)
   count.textContent = matches.length ?
     "Showing " + results.childElementCount + " of " + matches.length + " activities" :
     "No activities match. Try another area or clear the filters."
@@ -91,6 +102,7 @@ async function load() {
       select.value = previous
     }
     filters.hidden = false
+    if (pockets) pockets.hidden = false
     render()
     openTown()
   } catch {
@@ -100,20 +112,21 @@ async function load() {
     setCatalog(items)
     results.replaceChildren()
     filters.hidden = more.hidden = reset.hidden = true
+    if (pockets) pockets.hidden = true
     count.textContent = "Activity catalog unavailable. Check your connection and retry."
     retry.hidden = false
   }
 }
 
 function updateTown() {
-  history.replaceState(history.state,"",hub.value ? townHash(hub.value) : "#explore")
+  history.replaceState(history.state,"",hub.value ? townHash(hub.value) : pockets ? location.pathname : "#explore")
 }
-const wildlife = document.querySelector("#wildlife")
 const season = document.querySelector("#wildSeason")
 const topic = document.querySelector("#wildTopic")
 const browse = document.querySelector("#wildListings")
 let guides = []
 function showGuide(rows) {
+  if (!wildlife) return
   guides = rows
   const available = new Set(items.filter(item=>item.category==="Wildlife").map(item=>item.id))
   browse.disabled = !available.size
@@ -146,30 +159,44 @@ function showGuide(rows) {
     "Showing "+matches.length+" regional guides. Check opening and access separately." :
     "No reviewed guide for this selection. Try all seasons or another interest."
 }
-wildlife.hidden = false
-wildlife.open = location.hash==="#wildlife"
-season.onchange = topic.onchange = ()=>showGuide(guides)
-document.querySelector("#openWildlife").onclick = ()=>{
-  wildlife.open = true
-  history.replaceState(history.state,"","#wildlife")
-  wildlife.querySelector("summary").focus()
-  wildlife.scrollIntoView()
+if (wildlife) {
+  wildlife.hidden = false
+  wildlife.open = location.hash==="#wildlife"
+  season.onchange = topic.onchange = ()=>showGuide(guides)
+  document.querySelector("#openWildlife").onclick = ()=>{
+    wildlife.open = true
+    history.replaceState(history.state,"","#wildlife")
+    wildlife.querySelector("summary").focus()
+    wildlife.scrollIntoView()
+  }
+  browse.onclick = ()=>{
+    search.value = hub.value = level.value = setting.value = ""
+    type.value = "Wildlife"
+    updateTown()
+    render()
+    type.focus()
+    document.querySelector("#explore").scrollIntoView()
+  }
 }
-browse.onclick = ()=>{
-  search.value = hub.value = level.value = setting.value = ""
-  type.value = "Wildlife"
-  updateTown()
+
+for (const button of pocketButtons) button.onclick = () => {
+  const choice = button.dataset.pocket
+  const active = button.getAttribute("aria-pressed") === "true"
+  type.value = ""
+  setting.value = ""
+  pocket = !active && ["water","indoor"].includes(choice) ? choice : ""
+  if (!active && !pocket && [...type.options].some(option => option.value === choice)) type.value = choice
   render()
-  type.focus()
-  document.querySelector("#explore").scrollIntoView()
 }
 
 filters.addEventListener("input", event => {
   if (event.target === hub) updateTown()
+  if (event.target === type || event.target === setting) pocket = ""
   render()
 })
 more.onclick = () => { limit += 12; render(true) }
 reset.onclick = () => {
+  pocket = ""
   for (const field of [search,hub,type,level,setting]) field.value = ""
   updateTown()
   render()
