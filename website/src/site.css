@@ -321,3 +321,9 @@ dialog::backdrop{background:#21120988}
 #weatherDays [data-weather=partly]{--sky:#f5ecd6}
 #weatherDays :is([data-weather=sun],[data-weather=partly]) svg{color:#ca7900;opacity:.23}
 @media(forced-colors:active){#weatherDays article svg{display:none}}
+
+.winter-check{overflow-wrap:anywhere}
+.winter-check select{display:block;width:100%;min-width:0;margin:6px 0 12px}
+.winter-check ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(5rem,100%),1fr));gap:5px;padding:0;list-style:none}
+.winter-check li{background:#ecf4f3;color:#24443e;text-align:center;padding:8px 2px;border-radius:6px;font-size:.9rem}
+.winter-check li strong{display:block}

@@ -28,7 +28,130 @@ copies it into the new library. A later edit to a stale version creates a separa
 copy. Trips do not sync between devices. Clearing site data removes them.
 Print a copy to keep outside the browser. Reopening the planner needs a connection.
 
-The live activity directory controls which ideas can be added. The display catalog
+### Snow stations and road projects
+
+Scout and the itinerary use the same dated regional snapshot. The itinerary
+sorts the ten NRCS stations by approximate straight-line distance to the
+selected day's mapped stops and stays. It checks whether any mapped point
+or road vertex is within two miles of either DOT project endpoint. This
+can miss intervening road sections. Keep the regional notice visible even
+without a match. No routing, avalanche, access or travel-time decisions use
+these references. Current reports require the external agency links.
+
+To rebuild the display archive, save these JSON exports outside Git. Use
+the study window `-151.95,59.57,-149.30,60.95` in WGS84.
+
+- `snow` contains the in-window rows from NRCS AWDB REST v1
+  `stations?stationTriplets=*:AK:SNTL`.
+- `depth` comes from the same service at
+  `https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data` with the ten
+  comma-separated station triplets, elements=SNWD, duration=DAILY and
+  inclusive beginDate and endDate for the previous seven completed days.
+- `roads` contains the ArcGIS JSON intersecting envelope query for
+  `https://services.arcgis.com/r4A0V7UzH9fcLVvv/ArcGIS/rest/services/TRAFFIC_IMPACT_EVENTS_ALASKA_511/FeatureServer/0/query`
+  using all fields, where=1=1, inSR=4326 and outSR=4326.
+
+From the repository root run
+`PYTHONPATH=src python -m kenai_engine.peninsula.winter "$EXPORT_DIR" 2026-12-22`
+with the capture date. Review changed project text, publication flags,
+dates, station coverage and reuse permissions before distributing updates.
+The snapshot does not refresh automatically.
+
+### Fishing waters
+
+Open the fishing link from Scout, Activities or the itinerary. Search by water,
+identifier or management unit and filter by type, salmon species or counter.
+The generalized December 22, 2026 snapshot covers 654 stream records, 125 catalog
+lakes and four surveyed lakes in the study window. Habitat stages describe
+documented use. Survey contours omit depth values because units were unclear.
+Boundary overlaps are computed before display simplification. Verify exact
+reach, access, regulations and emergency orders separately.
+
+The reviewed water IDs in `peninsula/fishing_geography.py` associate ten counter
+references and nine stream gauges. Two conflicting counter positions have no pin.
+Only Kenai 40 and Kasilof 41 use Scout's expiring sockeye and stage readings.
+Other stations provide agency links. No predictions change. Road timing uses
+a separate meeting point and stays incomplete when one is missing. Forecast
+links use the road point and tide links identify the reference port.
+
+Keep raw exports outside Git and review redistribution rights before release.
+For refresh, save intersecting WGS84 GeoJSON for bbox
+`-151.95,59.57,-149.30,60.95` with all fields and six decimal places from
+`https://gis.adfg.alaska.gov/ags/rest/services/sf_public/` using these filenames.
+
+| File | Map service and layer |
+| --- | --- |
+| habitat | AWC_2026/MapServer/10 |
+| lakes | AWC_2026/MapServer/7 |
+| counts | ADF_G_Fish_Counters/MapServer/0 |
+| rules | SF_Reg_Boundaries/MapServer/0 |
+| survey | Lake_Bathymetry/MapServer/0 |
+| depth | Lake_Bathymetry/MapServer/1 |
+
+Save `usgs` from `https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items`
+with the same bbox, limit 10000 and f=json. Check for truncation and review
+station IDs, survey IDs and road matches before replacing the snapshot.
+From the repository root with Shapely 2.2 in the offline preparation environment,
+run the following with EXPORT_DIR pointing at the exports.
+
+```sh
+PYTHONPATH=src python - "$EXPORT_DIR" <<'PYTHON'
+import sys
+from pathlib import Path
+from kenai_engine.peninsula.fishing_geography import build
+Path("website/itinerary/fishing-data.mjs").write_text(build(Path(sys.argv[1])))
+PYTHON
+```
+
+### State parks, trails and cabins
+
+Open **State parks, trails & cabins** on the itinerary or follow the park link
+from Explore. Filter by area and feature type or search by name. Adding a
+feature shows its approximate geometry on the trip map. Green outlines are
+park boundaries, dashed lines are trail or access-road segments and gold points
+are cabins. The numbered pins show where driving ends. The map is for planning
+only. Check current access, trail conditions and reservations with
+[Alaska State Parks](https://dnr.alaska.gov/parks/aspunits/kenai/kenaiindex.htm).
+
+The December 2026 [DNR recreation layer snapshot](https://arcgis.dnr.alaska.gov/arcgis/rest/services/OpenData/Recreational_ParkBoundary/MapServer)
+covers the peninsula and Resurrection Bay. It includes 31 areas, 11 cabins,
+48 distinct trails or trail segments and 95 road segments grouped into 57
+facility entries. The wider query used a WGS84 rectangle from (−152.5, 59.1)
+to (−148.3, 61.05), excluding Chugach State Park and centroids east of 149°W.
+The two identical Johnson Lake campground trail geometries share one entry.
+Trail distances are DNR segment lengths. Keep DNR GlobalID save keys stable
+and retain grouped road keys when refreshing names or geometry.
+
+The planner connects 51 road groups to nearby road nodes within 0.1 mile.
+Six Johnson Lake groups use the park access point. Check the selected
+meeting point in the stop editor. Unassigned access leaves route totals
+incomplete. For remote destinations the planner requires an explicit visit
+length including transfers. Kachemak Bay uses Homer harbor, Caines Head uses
+Lowell Point and marine sites near Seward use the harbor as planning points.
+Cabins do not replace overnight lodging or reserve a stay. Review data reuse
+and attribution before distribution.
+
+### Roadside stops
+
+Use **Roadside stops & amenities** in Explore or the itinerary to filter by road,
+amenity or proximity to the selected day's drive. The optional ¼-mile filter
+measures straight-line proximity to mapped road segments, including the return
+to lodging. It suggests a position on the first matching leg. Choose another
+position or day in the editor. A break defaults to 15 minutes. The drive,
+fuel, day budget and printed plan include added stops.
+
+The separate [Alaska DOT&PF Official Waysides inventory](https://services.arcgis.com/r4A0V7UzH9fcLVvv/ArcGIS/rest/services/Official_Waysides/FeatureServer/0)
+snapshot from December 22, 2026 contains 149 Kenai Peninsula Borough points.
+Keep GlobalID-based save IDs stable. Only positive amenity flags are listed.
+The Sterling 152 record has a conflicting title, so its milepost needs checking.
+The editor links to the original DOT coordinates. Each map pin uses the nearest
+connected road node in the planner network (within 0.075 mile). Two pairs share
+road nodes. Roadside facilities, access and seasonal openings need confirmation
+before travel. Review reuse and attribution before distribution.
+
+### Activities and routing
+
+The live activity directory controls which activity ideas can be added. The display catalog
 in `src/activities.mjs` provides photos, credits and routing references. Keep its
 IDs synchronized with the directory. Source links and image terms appear in the
 stop editor. No booking service, live rates or availability requests are enabled.

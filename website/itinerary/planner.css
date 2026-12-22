@@ -171,3 +171,33 @@ main>.row>.trip-tools{flex-wrap:wrap}
 .trip-card .trip-difference{background:#e4f2ed;color:#125549;padding:8px;border-radius:6px;font-weight:650}
 .trip-card .trip-hubs{font-weight:600;margin:4px 0;color:#43372e}
 #tripLibrary>.row{position:sticky;top:0;background:white;padding-bottom:6px;z-index:1}
+
+details.stop-browser{margin:18px 0;padding:14px;background:#f6f1eb;border-radius:12px}
+.stop-browser summary{cursor:pointer;font-weight:700;color:#823118;padding:8px 0}
+.stop-browser .row label{flex:1 1 175px;min-width:0}
+.stop-browser select, #parkSearch{width:100%;display:block;margin:6px 0 12px}
+#roadside input{width:18px;height:18px;vertical-align:middle}
+.stop-list{max-height:420px;overflow:auto;padding:3px}
+.stop-list button{display:flex;align-items:center;text-align:left;color:inherit;background:white;width:100%;margin-bottom:8px;padding:12px;line-height:1.35}
+.stop-list button:hover{background:#fce5d9}
+.stop-list small{font-weight:500}
+#stop label[hidden]{display:none}
+
+#parkList small{display:block}
+#parkList small:last-child{margin-top:4px;text-transform:none;letter-spacing:normal}
+#parkList button strong{font-size:1rem}
+#terrain .park-layer{stroke:#126044;stroke-width:2;vector-effect:non-scaling-stroke;fill:#26865b26;fill-rule:evenodd}
+#terrain .park-line{stroke:#582683;stroke-dasharray:5 3;stroke-width:3;fill:none}
+#terrain .park-cabin{fill:#ffca52;stroke:#492910;stroke-width:2;vector-effect:non-scaling-stroke}
+#parkLegend{margin-bottom:0}
+#waterQuery{width:100%;margin:6px 0 12px}
+#counterOnly,#showAreas{width:18px;height:18px;vertical-align:middle}
+#waterDetails{background:#edf5f6;border-radius:10px;padding:12px;font-size:14px;line-height:1.5}
+#waterDetails p{white-space:pre-line;margin:8px 0}
+#waterList button strong{font-size:1rem}
+#terrain .water-layer{fill:none;stroke:#005b91;stroke-width:3;vector-effect:non-scaling-stroke}
+#terrain .fish-area{stroke:#6e4521;stroke-dasharray:6 4;stroke-width:2}
+#terrain .lake{fill:#5dbcec66;fill-rule:evenodd}
+#terrain .contours{stroke-width:1}
+#terrain .counter,#terrain .gauge{stroke:white;stroke-width:2;fill:#c14800}
+#terrain .gauge{fill:#6134a5}

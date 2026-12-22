@@ -1,5 +1,6 @@
 import {streets} from "./access.mjs"
 import {land,edges,hubs} from "./region.mjs"
+import {areas} from "./fishing-data.mjs"
 import {duration} from "./route.mjs"
 
 const map = document.querySelector("#tripMap")
@@ -20,6 +21,7 @@ draw(streets.map(path).join(""),"street")
 let x,y,scale,locations,pan
 function paint() {
   svg.classList.toggle("local",scale>6)
+  for (const marker of svg.querySelectorAll("circle")) marker.setAttribute("r",6/scale)
   const w = map.clientWidth/scale
   const h = map.clientHeight/scale
   svg.setAttribute("viewBox",[x-w/2,y-h/2,w,h].join(" "))
@@ -89,12 +91,34 @@ export function updateMap(plans,current,select) {
     stops.unshift({site:stops[0].from,index:plans.slice(0,current).findLastIndex(p => p.route.length)})
   }
   locations = []
-  svg.querySelectorAll(".drive").forEach(line => line.remove())
+  svg.querySelectorAll(".drive,.park-layer,.water-layer").forEach(line => line.remove())
+  const waters = new Set(stops.map(s=>s.water).filter(Boolean))
+  document.querySelector("#waterLegend").hidden = !waters.size
+  const boundaries = document.querySelector("#showAreas")
+  boundaries.onchange = () => updateMap(plans,current,select)
+  if (boundaries.checked) {
+    const units = new Set([...waters].flatMap(w=>w.units))
+    for (const key of units) draw(areas[key].lines.map(path).join(""),"water-layer fish-area")
+  }
+  const features = new Set(stops.map(s=>s.park).filter(Boolean))
+  document.querySelector("#parkLegend").hidden = !features.size
+  for (const {lines,category} of features) {
+    for (const line of lines) locations.push(...line)
+    if (category==="Cabin") {
+      const marker = document.createElementNS(svg.namespaceURI,"circle")
+      marker.setAttribute("class","park-layer park-cabin")
+      marker.setAttribute("cx",lines[0][0][0])
+      marker.setAttribute("cy",lines[0][0][1])
+      svg.append(marker)
+    } else {
+      draw(lines.map(path).join(""),category==="Park" ? "park-layer" : "park-layer park-line")
+    }
+  }
   pins.replaceChildren()
   legs.replaceChildren()
   const numbers = new Map()
   let miles = 0
-  for (const {site,index,leg} of stops) {
+  for (const {site,index,leg,park,water} of stops) {
     if (leg?.points.length) {
       draw(path(leg.points),"drive")
       locations.push(...leg.points)
@@ -112,11 +136,31 @@ export function updateMap(plans,current,select) {
       pins.append(pin)
     }
     const button = document.createElement("button")
-    button.textContent = site ? numbers.get(site.node)+" · "+site.name : "Access unknown"
+    const access = site ? numbers.get(site.node)+" · "+site.name : "Access unknown"
+    const feature = park || water
+    button.textContent = feature ? feature.name+" · "+access : access
     button.classList.toggle("active",index === current)
     button.onclick = () => select(index)
-    if (leg !== undefined) legs.append(leg ? " → "+leg.miles.toFixed(1)+" mi · "+duration(leg.minutes)+" → " : " · Drive unknown · ")
+    if (feature && leg?.miles===0) legs.append(" → Same road access → ")
+    else if (leg !== undefined) legs.append(leg ? " → "+leg.miles.toFixed(1)+" mi · "+duration(leg.minutes)+" → " : " · Drive unknown · ")
     legs.append(button)
+  }
+  for (const water of waters) {
+    for (const line of water.lines) locations.push(...line)
+    draw(water.lines.map(path).join(""),"water-layer "+water.category.toLowerCase())
+    if (water.contours) draw(water.contours.map(path).join(""),"water-layer contours")
+    for (const station of [...(water.gauges || []),...(water.counters || [])]) {
+      if (!station.point) continue
+      const dot = document.createElementNS(svg.namespaceURI,"circle")
+      const title = document.createElementNS(svg.namespaceURI,"title")
+      title.textContent = station.id+" · "+(station.name || station.species)
+      dot.append(title)
+      dot.setAttribute("class","water-layer "+(station.species ? "counter" : "gauge"))
+      dot.setAttribute("cx",station.point[0])
+      dot.setAttribute("cy",station.point[1])
+      svg.append(dot)
+      locations.push(station.point)
+    }
   }
   document.querySelector("#miles").textContent = miles ? "≈ "+miles.toFixed(1)+" mi mapped" : "Area overview"
   fit()

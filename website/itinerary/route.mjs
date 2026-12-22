@@ -1,9 +1,17 @@
 import {sites,roads,stays} from "./access.mjs"
 import {activities} from "../src/activities.mjs"
+import {parks,parkRoads} from "./parks.mjs"
+import {fishingWaters,waterFor} from "./waters.mjs"
+import {waysides} from "./waysides.mjs"
 
-const catalog = new Map(activities.map(a => [a.id,a]))
+const catalog = new Map([...activities,...waysides,...parks,...fishingWaters].map(a => [a.id,a]))
+export const item = id => catalog.get(id)
 export function location(stop) {
-  const activity = catalog.get(stop.id)
+  const activity = item(stop.id)
+  if (activity?.park || activity?.code) {
+    return stop.access ? parkRoads.get(stop.access) ?? sites[stop.access] : activity.accessPoint
+  }
+  if (activity?.amenities) return activity
   return sites[stop.access || activity.id] ?? sites[activity.place]
 }
 
@@ -74,6 +82,13 @@ export function schedule(days,firstStay) {
     }
     const stops = day.activities.map((stop,i) => {
       const segment = travel(location(stop))
+      const feature = item(stop.id)
+      segment.water = waterFor(feature)
+      if (segment.water && !segment.site) incomplete = true
+      if (feature.park) {
+        segment.park = feature
+        if (!segment.site) incomplete = true
+      }
       const requested = stop.startTime ? clock(stop.startTime) : cursor
       const late = Math.max(0,cursor-requested)
       const visit = stop.visit ?? 60
@@ -186,4 +201,35 @@ export function tripTotals(trip) {
     conflicts:sum(p=>Number(p.over>0 || p.stops.some(s=>s.late))),
     lodging,fuel,total:routed && overnight && trip.firstStay ? lodging+fuel : null
   }
+}
+
+// Use the same local projection as access.mjs (600 units per degree latitude).
+// Proximity suggests an insertion slot. Actual drive estimates use the road graph.
+export function nearbyStops(plan) {
+  const matches = new Map()
+  let order = 0
+  const segments = plan.home ? [...plan.stops,plan.home] : plan.stops
+  segments.forEach(({leg},slot) => {
+    if (!leg) return
+    for (let i=1;i<leg.points.length;i++) {
+      const [x,y] = leg.points[i-1]
+      const dx = leg.points[i][0]-x
+      const dy = leg.points[i][1]-y
+      const length = dx*dx+dy*dy
+      if (!length) continue
+      for (const stop of waysides) {
+        const a = (stop.lon+152)*300-x
+        const b = (61-stop.lat)*600-y
+        const t = Math.max(0,Math.min(1,(a*dx+b*dy)/length))
+        const miles = Math.hypot(a-t*dx,b-t*dy)*69.17/600
+        if (miles > .25) continue
+        const prior = matches.get(stop.id)
+        if (!prior || (prior.slot === slot && prior.miles > miles)) {
+          matches.set(stop.id,{slot,miles,order:order+t})
+        }
+      }
+      order++
+    }
+  })
+  return matches
 }
