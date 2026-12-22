@@ -7,17 +7,18 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from kenai_engine.config import Settings
-from kenai_engine.models import PierTides, TidePrediction
+from kenai_engine.models import PierTides, PriorityNotice, TidePrediction
 from kenai_engine.peninsula.archive import digest, planning_inputs
 from kenai_engine.peninsula.calendar import historical_series
 from kenai_engine.peninsula.evidence import SOURCES
 from kenai_engine.peninsula.history import station_series
 from kenai_engine.peninsula.local_conditions import LocalConditions, Stage
-from kenai_engine.peninsula.official import fetch_official
+from kenai_engine.peninsula.official import fetch_official, trusted_url
 from kenai_engine.peninsula.trips import presets
 from kenai_engine.utils.time import utc_now
 
-ALLOWED = frozenset({"usgs", "kasilof_usgs", "noaa_tides", *SOURCES.values()})
+CHECKS = {"adfg_emergency_orders", "adfg_regional_order_check", "nws", "usgs_statistics"}
+ALLOWED = frozenset({*CHECKS, "usgs", "kasilof_usgs", "noaa_tides", *SOURCES.values()})
 VERSION = "2.0.0"
 COVERAGE_MINUTES = 75
 
@@ -64,31 +65,85 @@ def publication_conditions(
     return conditions.model_copy(update={"stages": stages, "lower_kenai_pier": pier}), min(ends)
 
 
+def order_url(url: str | None) -> str:
+    if url and trusted_url(url, "www.adfg.alaska.gov", "/sf/eonr/"):
+        return url
+    return "https://www.adfg.alaska.gov/sf/EONR/"
+
+
+def order_links(rows: list) -> list[dict]:
+    return [
+        {"title": f"ADF&G notice {i}", "source_url": order_url(row["source_url"])}
+        for i, row in enumerate(rows, 1)
+    ]
+
+
 def export(path: Path) -> bytes:
     data, context, plan, frozen = planning_inputs(path)
     if frozen.synthetic or any(item.mode != "local_research" for item in (data, context, plan)):
         raise ValueError("Only real source checks can be published")
     if not {r.source for r in frozen.receipts} <= ALLOWED or not frozen.receipts:
         raise ValueError("Use a dedicated collection with only approved sources")
-    if (
-        context.alerts
-        or context.emergency_orders
-        or context.unresolved_orders
-        or context.reviewed_notices
-        or any(context.point_checks.values())
-        or any(n.label != "Source needs review" for n in context.priority_notices)
-    ):
+    if any(context.point_checks.values()):
         raise ValueError("Unreviewed notice material cannot be published")
     if data.notice_count != len(context.priority_notices):
         raise ValueError("Notice mismatch")
 
-    # A collection without an order source must never imply zero restrictions.
-    facts = data.model_copy(update={"rule_check": "unavailable", "unresolved_orders": None})
+    # Export agency links and check results only, never bulletin or regulation bodies.
+    notices = []
+    for notice in context.priority_notices:
+        weather = notice.label == "Weather hazard"
+        source = notice.label == "Source needs review"
+        if weather or (source and notice.official_url == "https://alerts.weather.gov/"):
+            url = (
+                notice.official_url
+                if trusted_url(notice.official_url, "api.weather.gov", "/alerts/")
+                else "https://alerts.weather.gov/"
+            )
+        else:
+            url = order_url(notice.official_url)
+        notices.append(
+            PriorityNotice(
+                label=notice.label if weather or source else "Order needs review",
+                title=notice.title
+                if source
+                else ("Check NWS alert" if weather else "Check ADF&G order"),
+                details="",
+                official_url=url,
+                starts=notice.starts,
+                ends=notice.ends,
+            )
+        )
+    receipts = {s.source: s for s in context.sources}
+    regional = receipts.get("adfg_regional_order_check")
+    primary = receipts.get("adfg_emergency_orders")
+    current = (
+        data.rule_check == "review_required"
+        and regional
+        and regional.status == "ok"
+        and primary
+        and primary.status == "ok"
+        and primary.report_status == "ok"
+        and primary.freshness == "current"
+        and context.waters
+        and all(
+            w.orders_check_status == "current" and w.checked_at == regional.fetched_at
+            for w in context.waters
+        )
+    )
+    facts = (
+        data
+        if current
+        else data.model_copy(update={"rule_check": "unavailable", "unresolved_orders": None})
+    )
     checks = context.model_copy(
         update={
+            "priority_notices": notices,
+            "alerts": [],
+            "emergency_orders": [],
             "access_references": [],
-            "waters": [],
-            "unresolved_orders": None,
+            "waters": context.waters if current else [],
+            "unresolved_orders": context.unresolved_orders if current else None,
             "reviewed_notices": None,
             "orders_url": None,
         }
@@ -163,6 +218,14 @@ def export(path: Path) -> bytes:
             "vacation_example": None,
         },
     }
+    public = readings["context"]
+    if current:
+        public["unresolved_orders"] = order_links(public["unresolved_orders"])
+        for water in public["waters"]:
+            water["orders"] = order_links(water["orders"])
+    for warning in public["warnings"]:
+        if warning["source"] in CHECKS:
+            warning["user_message"] = "Check the agency source for current information."
     return encode(
         {
             "release": release,

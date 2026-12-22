@@ -369,3 +369,62 @@ def test_monitor_retries_failed_notifications_and_announces_recovery(tmp_path, m
     assert send.call_count == 3
     assert send.call_args.args[0][-1] == "Kenai Scout check recovered"
     assert state.read_text() == ""
+
+
+@pytest.mark.parametrize("failed", [False, True])
+def test_public_water_check_requires_both_feeds_and_excludes_bodies(tmp_path, failed):
+    from kenai_engine.models import RegionalOrderCheck, Regulation, SourceHealth
+    from kenai_engine.peninsula.evidence import Receipt
+
+    now = datetime(2026, 12, 17, 18, tzinfo=UTC)
+    main = "adfg_emergency_orders"
+    regional = "adfg_regional_order_check"
+    health = SourceHealth(
+        source=main,
+        status="ok",
+        last_checked_at=now,
+        last_success_at=now,
+        freshness_status="current",
+        message="Fetched",
+    )
+    order = Regulation(
+        title="Unpublished title",
+        summary="Unpublished details",
+        status="unknown",
+        manual_review_required=True,
+        source_url="https://www.adfg.alaska.gov/sf/EONR/",
+    )
+    report = build_condition_report(
+        now,
+        fish_counts=[],
+        alerts=[],
+        regulations=[],
+        source_health=[health],
+        regional_check=RegionalOrderCheck(
+            attempted_at=now, checked_at=None if failed else now, notices=[] if failed else [order]
+        ),
+    )
+    receipts = [
+        Receipt(
+            source=name,
+            fetched_at=now,
+            sha256="a" * 64,
+            status="error" if failed and name == regional else "ok",
+        )
+        for name in (main, regional)
+    ]
+    path = archive(tmp_path, report, receipts, synthetic=False)
+    raw = export(path)
+    assert b"Unpublished" not in raw
+    body = json.loads(raw)["readings"]
+    context = body["context"]
+    if failed:
+        assert body["data"]["rule_check"] == "unavailable"
+        assert context["unresolved_orders"] is None and context["waters"] == []
+    else:
+        assert body["data"]["rule_check"] == "review_required"
+        assert len(context["waters"]) == sum(len(p["waters"]) for p in body["data"]["places"])
+        assert all(
+            w["unmatched"] == 1 and w["permission"] == "not_verified" for w in context["waters"]
+        )
+        assert context["unresolved_orders"][0]["source_url"] == order.source_url

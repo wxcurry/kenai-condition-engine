@@ -23,22 +23,81 @@ export function link(label, href) {
 const label = value => value?.replaceAll("_"," ") || "unknown"
 const paragraph = text => element("p",text)
 
-export function notices(c) {
-  return [...new Set([
-    ...c.priority_notices.map(n => [n.label,n.title,n.details,n.starts,n.ends].filter(Boolean).join(" · ")),
-    ...(c.unresolved_orders ?? []).map(o => "Unresolved notice · " + o.title),
-    ...(c.unresolved_orders===null ? ["Water-specific order checks unavailable. Review current ADF&G notices."] : []),
-    ...c.alerts.filter(a => !c.priority_notices.some(n => n.title === a.title))
-      .map(a => [a.title,a.summary,a.effective,a.expires].filter(Boolean).join(" · ")),
-    ...c.warnings.map(w => w.user_message),
-    ...c.emergency_orders.filter(o=>!c.priority_notices.some(n=>n.title===o.title))
-      .map(o=>[o.title,o.summary,o.effective_date,o.expires_date].filter(Boolean).join(" · ")),
-    ...c.sources.filter(s=>s.status !== "ok" || (s.freshness && s.freshness !== "current") ||
-      (s.report_status && s.report_status !== "ok")).map(s=>
-        [label(s.source),s.status,s.report_status,s.freshness].filter(Boolean).join(" · ")),
-    ...Object.entries(c.point_checks).filter(([,p]) => p && !p.verified)
-      .map(([key,p]) => label(key) + " · " + (p.reason || "Incomplete point check"))
-  ].filter(Boolean))]
+const names = {
+  adfg_emergency_orders:"ADF&G emergency orders", adfg_regional_order_check:"ADF&G Northern Kenai notices",
+  nws:"NWS weather and alerts", usgs_statistics:"USGS historical river flow",
+  usgs:"USGS Kenai gauge", kasilof_usgs:"USGS Kasilof gauge", noaa_tides:"NOAA tides",
+  adfg_fish_counts:"ADF&G Kenai fish counts", kasilof_adfg_fish_counts:"ADF&G Kasilof fish counts",
+  weather:"NWS Soldotna forecast", orders:"ADF&G regional index"
+}
+const sourceName = id => names[id] ?? label(id)
+const legal = id => ["adfg_emergency_orders","adfg_regional_order_check","orders"].includes(id)
+
+export function lastSuccess(s, browser = globalThis.window) {
+  const success = s.last_success_at ?? (s.status==="ok" && (!s.report_status || s.report_status==="ok")
+    ? s.fetched_at ?? s.checked_at : null)
+  const key = "scout.lastSuccess."+s.source
+  try {
+    const previous = browser?.localStorage.getItem(key)
+    if (success && !(Date.parse(previous)>=Date.parse(success))) browser?.localStorage.setItem(key,success)
+    if (!success && Date.parse(previous)<=Date.parse(s.fetched_at ?? s.checked_at))
+      return savedTime(previous)+" (last seen on this browser)"
+  } catch { /* Storage can be disabled. The current receipt still works. */ }
+  return savedTime(success)
+}
+
+const orderTitle = (order,official) =>
+  official?.orders.items.find(row=>row.url===order.source_url)?.title ?? order.title
+const regulationNotice = n => n.label!=="Weather hazard" && n.title!=="Weather data unavailable"
+
+export function noticeGroups(c,official) {
+  const rules = new Set(), conditions = new Set()
+  const add = (isRule,text) => (isRule ? rules : conditions).add(text)
+  for (const n of c.priority_notices) {
+    if (n.label==="Source needs review" && c.warnings.some(w=>w.user_title===n.title)) continue
+    add(regulationNotice(n),
+      [n.label,n.title,n.details,n.starts,n.ends].filter(Boolean).join(" · "))
+  }
+  if (c.unresolved_orders===null) rules.add("Water-specific order checks unavailable. Review current ADF&G notices.")
+  else for (const o of c.unresolved_orders) rules.add("Unresolved notice · "+orderTitle(o,official))
+  for (const a of c.alerts) if (!c.priority_notices.some(n=>n.title===a.title))
+    conditions.add([a.title,a.summary,a.effective,a.expires].filter(Boolean).join(" · "))
+  for (const o of c.emergency_orders) if (!c.priority_notices.some(n=>n.title===o.title))
+    rules.add([o.title,o.summary,o.effective_date,o.expires_date].filter(Boolean).join(" · "))
+  for (const w of c.warnings) {
+    if (w.user_message==="Required source data is missing from the latest report." &&
+      c.warnings.some(other=>other.source===w.source && other.user_message!==w.user_message)) continue
+    const receipt = c.sources.find(s=>s.source===w.source)
+    add(w.affects_legal_status || legal(w.source),[sourceName(w.source),w.user_title,w.user_message,
+      "Last success "+(receipt ? lastSuccess(receipt) : "unknown")].filter(Boolean).join(" · "))
+  }
+  for (const s of c.sources) if ((s.status!=="ok" || (s.freshness && s.freshness!=="current") ||
+    (s.report_status && s.report_status!=="ok")) && !c.warnings.some(w=>w.source===s.source))
+    add(legal(s.source),[sourceName(s.source),s.status,s.report_status,s.freshness,
+      "Last success "+lastSuccess(s)].filter(Boolean).join(" · "))
+  for (const [key,p] of Object.entries(c.point_checks)) if (p && !p.verified)
+    conditions.add(label(key)+" · "+(p.reason || "Incomplete point check"))
+  for (const [source,s] of Object.entries(official ?? {})) if (s.status!=="ok")
+    add(legal(source),sourceName(source)+" unavailable · Last success "+lastSuccess({...s,source}))
+  return [["Fishing regulations and orders",[...rules]],["Weather and river conditions",[...conditions]]]
+}
+
+export function notices(c,official) {
+  return noticeGroups(c,official).flatMap(([,lines])=>lines)
+}
+
+export function renderNotices(panel,c,official) {
+  panel.replaceChildren()
+  for (const [title,lines] of noticeGroups(c,official)) {
+    if (!lines.length) continue
+    panel.append(element("b",title),...lines.map(paragraph))
+    const rules = title.startsWith("Fishing")
+    for (const n of c.priority_notices) if (n.official_url &&
+      regulationNotice(n)===rules)
+      panel.append(link(n.title+" ↗",n.official_url)," ")
+    if (rules) for (const order of c.unresolved_orders ?? []) if (order.source_url)
+      panel.append(link("Review ADF&G notice ↗",order.source_url)," ")
+  }
 }
 
 export function gauge(g) {
@@ -133,29 +192,11 @@ export function card(row, trip, planning) {
 
 export function renderPilot(record) {
   const {data,planning:p,context:c,trip} = record
-  const priority = record.official ? c.priority_notices.filter(n =>
-    !["Regulation source unavailable","Weather data unavailable"].includes(n.title)) : c.priority_notices
   record.stages = p.conditions.stages.map(gauge)
   const alerts = find("#alerts")
   alerts.hidden = !record.cautions.length
   find("#urgent").hidden = alerts.hidden
-  const important = priority.length + (c.unresolved_orders?.length ?? 1)
-  alerts.replaceChildren(element("b","Review before fishing"),
-    ...record.cautions.slice(0,important).map(paragraph))
-  if (record.cautions.length > important) {
-    const details = element("details")
-    details.append(element("summary","Source warnings and unresolved checks"),
-      ...record.cautions.slice(important).map(paragraph))
-    alerts.append(details)
-  }
-  for (const n of priority) if (n.official_url) {
-    const source = link(n.label,n.official_url)
-    if (n.title) source.setAttribute("aria-label",n.label+" · "+n.title)
-    alerts.append(source," ")
-  }
-  for (const order of c.unresolved_orders ?? []) {
-    if (order.source_url) alerts.append(link("Review ADF&G notice ↗",order.source_url)," ")
-  }
+  renderNotices(alerts,c,record.official)
   const estimate = find("#estimate")
   estimate.replaceChildren(element("b","Worth the drive"),
     paragraph("Use your own time and cost estimates. Check each route and water before leaving."))
@@ -189,8 +230,10 @@ export function renderPilot(record) {
   const methods = find("#sources")
   methods.replaceChildren(paragraph(p.calendar.methods),paragraph(p.calendar.limitation))
   for (const o of c.reviewed_notices ?? []) methods.append(paragraph("Reviewed regional notice · " + o.title))
-  for (const s of c.sources) methods.append(paragraph([s.source, "Fetch " + s.status, s.fetched_at,
-    "Last success " + (s.last_success_at ?? "unknown"), "Freshness " + label(s.freshness),
+  for (const [source,s] of Object.entries(record.official ?? {}))
+    methods.append(paragraph(sourceName(source)+" · "+s.status+" · Last success "+lastSuccess({...s,source})))
+  for (const s of c.sources) methods.append(paragraph([sourceName(s.source), "Fetch " + s.status, s.fetched_at,
+    "Last success " + lastSuccess(s), "Freshness " + label(s.freshness),
     "Count audit " + label(s.count_audit), "Explicit gaps " + (s.explicit_gaps ?? "unknown")].join(" · ")))
   for (const h of p.history_checks) methods.append(paragraph("Station " + h.station_id +
     " history · " + h.state + " · " + h.days + " days · " + (h.checked_at ?? "No check")))
@@ -400,9 +443,9 @@ export function scope(record, place, water) {
     "Point weather · " + (point?.verified ? "Checked" : "Unverified") +
       " · " + (point?.checked_at ? savedTime(point.checked_at) : "No check time"),
     ...weather,
-    ...(w ? ["Orders · " + label(w.orders_check_status) + " · Checked " +
+    ...(w ? ["Order check · " + label(w.orders_check_status) + " · Checked " +
       (savedTime(w.checked_at)) + " · Unmatched notices " + w.unmatched,
-      ...w.orders.map(o=>o.title + " · " + o.summary)] :
+      ...w.orders.map(o=>[orderTitle(o,record.official),o.summary].filter(Boolean).join(" · "))] :
       [water ? "Order check unavailable for this water." : "No exact water check selected."]),
     ...(ref ? [ref.guide_year + " guide · " + ref.documented.join(", ") +
       ". Recheck " + ref.needs_field_check.join(", ")] : [])

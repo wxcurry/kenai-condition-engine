@@ -95,7 +95,12 @@ Payments, signups and partner access remain disabled.
 [Kenai Scout](https://kenai-scout.wxcurry.workers.dev/) opens without a login. It reads the latest approved export. Refresh checks
 that release again without initiating a collection. Weather, rules and
 access need independent checks. Local saves stay with the original browser
-and origin. Keep using the local server for earlier local briefs.
+and origin. The planner groups fishing orders separately from weather and river
+warnings. Source details show the last successful check in Alaska time. When the
+current release has no successful timestamp, the browser can show an earlier
+success it saw on this origin. A failed attempt never updates that timestamp.
+Transient source GET failures get up to two retries during collection.
+Keep using the local server for earlier local briefs.
 
 Open [Compare ports](https://kenai-scout.wxcurry.workers.dev/#coastal) for official
 Seward, Homer and Kenai marine and tide links. The [private source review](../docs/design/peninsula-website/09-coast.md#official-port-references)

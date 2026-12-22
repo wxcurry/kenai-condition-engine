@@ -5,7 +5,7 @@ import test from "node:test"
 
 import {readEvidence,readPilot,scenarios} from "../scripts/fixtures.mjs"
 import {validate,validateEvents,validateLive,validateWindows,validUntil} from "../src/contract.mjs"
-import {notices,vacationPeriods} from "../src/pilot.mjs"
+import {lastSuccess,noticeGroups,notices,vacationPeriods} from "../src/pilot.mjs"
 import {knownSelection,passageComparison,readings,savedDifference,savedTime} from "../src/brief.mjs"
 
 async function fixture(name) {
@@ -268,4 +268,27 @@ test("history rejects shifted, duplicated and unsupported date results", async (
     mutate(v)
     assert.throws(()=>validateWindows(v,data.stations))
   }
+})
+
+test("identical missing-feed messages retain each agency and stay in the right group",()=>{
+  const c = {priority_notices:[],unresolved_orders:null,alerts:[],emergency_orders:[],
+    sources:[],point_checks:{},warnings:["adfg_emergency_orders","nws","usgs_statistics"]
+      .map(source=>({source,user_message:"Required source data is missing from the latest report."}))}
+  const [[,rules],[,weather]] = noticeGroups(c,{weather:{status:"ok"}})
+  assert.match(rules.join(),/ADF&G emergency orders/)
+  assert.equal(weather.length,2)
+  assert.match(weather.join(),/NWS weather and alerts/)
+  assert.match(weather.join(),/USGS historical river flow/)
+  assert.doesNotMatch(weather.join(),/ADF&G/)
+})
+
+test("a failed fetch never replaces the last successful timestamp",()=>{
+  const storage = new Map()
+  const browser = {localStorage:{getItem:key=>storage.get(key),setItem:(key,value)=>storage.set(key,value)}}
+  const receipt = {source:"nws",status:"ok",fetched_at:"2026-12-22T18:00:00Z"}
+  const first = lastSuccess(receipt,browser)
+  assert.notEqual(first,"unknown")
+  const failed = {...receipt,status:"error",fetched_at:"2026-12-22T19:00:00Z"}
+  assert.ok(lastSuccess(failed,browser).startsWith(first))
+  assert.equal(lastSuccess({...failed,source:"usgs"},browser),"unknown")
 })
