@@ -1,5 +1,6 @@
 import {readDirectory} from "../src/contract.mjs"
-import {tripTotals,sampleCosts,compareStays,schedule,duration,location} from "./route.mjs"
+import {tripTotals,sampleCosts,compareStays,schedule,duration,location,item,nearbyStops} from "./route.mjs"
+import {waysides} from "./waysides.mjs"
 import {sites,stays} from "./access.mjs"
 import {updateMap} from "./map.mjs"
 import {activities,photos} from "/src/activities.mjs"
@@ -7,7 +8,7 @@ import {moveStop,generateDaysFromDates,readLibrary,activeTrip,manageTrip,copyTri
 
 const $ = selector => document.querySelector(selector)
 const node = (tag,text) => Object.assign(document.createElement(tag),{textContent:text})
-const item = id => activities.find(a => a.id === id)
+
 const label = (date,format="short") => new Date(date).toLocaleDateString("en-US",{
   weekday:format,month:format,day:"numeric",timeZone:"UTC"
 })
@@ -201,14 +202,19 @@ window.addEventListener("beforeunload",event=>{
 
 function card(activity,stop) {
   const button = node("button","")
-  const image = new Image()
-  image.loading = "lazy"
-  image.alt = ""
-  image.src = "/src/images/activities/"+activity.photo+".webp"
+  if (activity.photo) {
+    const image = new Image()
+    image.draggable = false
+    image.loading = "lazy"
+    image.alt = ""
+    image.src = "/src/images/activities/"+activity.photo+".webp"
+    button.append(image)
+  }
   const body = node("span","")
   body.append(node("small",activity.hub+" · "+activity.category),node("strong",activity.name))
+  if (activity.amenities) body.append(node("span",activity.amenities.join(" · ")))
   if (stop?.notes) body.append(node("span",stop.notes))
-  button.append(image,body,node("b",stop ? "›" : "＋"))
+  button.append(body,node("b",stop ? "›" : "＋"))
   button.onclick = () => openStop(activity,stop)
   return button
 }
@@ -407,6 +413,32 @@ function commute(plan) {
   return parts.join(" · ")
 }
 
+const roadside = $("#roadside")
+for (const [id,values] of [["road",waysides.map(s=>s.hub)],["amenity",waysides.flatMap(s=>s.amenities)]]) {
+  for (const value of [...new Set(values)].sort()) $("#"+id).add(new Option(value,value))
+}
+let mappedDay
+function browseStops() {
+  if (!roadside.open) return
+  const along = $("#nearRoute").checked
+  const nearby = along && nearbyStops(mappedDay)
+  const matches = waysides.filter(s => (!along || nearby.has(s.id)) &&
+    (!$("#road").value || s.hub === $("#road").value) &&
+    (!$("#amenity").value || s.amenities.includes($("#amenity").value)))
+  matches.sort((a,b) => along ? nearby.get(a.id).order-nearby.get(b.id).order :
+    a.hub.localeCompare(b.hub) || a.name.localeCompare(b.name,"en",{numeric:true}))
+  $("#stopCount").textContent = matches.length ?
+    matches.length+" of "+waysides.length+" stops · "+(along ? "In drive order. Detours may be longer." : "By road and name") :
+    "No matches. Change filters or show all roads and uncheck the drive filter."
+  $("#waysideList").replaceChildren(...matches.map(s => {
+    const button = card(s)
+    if (day().activities.some(a=>a.id===s.id)) button.querySelector("small").append(" · Added today")
+    return button
+  }))
+}
+roadside.ontoggle = browseStops
+roadside.onchange = browseStops
+
 function render() {
   const plans = schedule(trip.days,trip.firstStay)
   const plan = plans[current]
@@ -416,6 +448,8 @@ function render() {
   $("#everyNight").hidden = !day().stay && !trip.firstStay && !trip.days.some(d => d.stay)
   $("#commute").textContent = commute(plan)
   budget(plan)
+  mappedDay = plan
+  browseStops()
   $("#title").textContent = trip.name
   $("#days").replaceChildren(...trip.days.map((d,i) => {
     const button = node("button",label(d.date))
@@ -448,7 +482,6 @@ function render() {
     const drive = leg === null ? "Drive unknown" : leg ? (transfer ? "Transfer " : "Drive ")+duration(leg.minutes) : "Start"
     info.append(node("span",drive+" · "+duration(visit)+" visit"),node("span",site?.name || "Choose road access"))
     if (late) info.append(node("small","Starts at least "+duration(late)+" late"))
-    button.querySelector("img").draggable = false
     row.append(handle,node("time",stop.startTime || "Anytime"),button)
     return row
   }))
@@ -523,19 +556,40 @@ function openStop(activity,stop) {
   const form = dialog.querySelector("form")
   const fields = form.elements
   dialog.querySelector("h3").textContent = activity.name
-  const photo = photos[activity.photo]
-  const source = node("a",activity.place+" ↗")
-  const credit = node("a",photo.title)
-  const terms = node(photo.terms ? "a" : "span",photo.license)
-  source.href = activity.source
-  credit.href = photo.source
-  if (photo.terms) terms.href = photo.terms
-  $("#credit").replaceChildren(source,node("br",""),activity.scope+" · "+photo.caption+" · ",credit," by "+photo.author+" · ",terms," · WebP, cropped to fit")
+  const wayside = activity.amenities
+  fields.position.parentElement.hidden = !wayside
+  fields.access.parentElement.hidden = !!wayside
+  if (wayside) {
+    const map = node("a","View DOT point on OpenStreetMap ↗")
+    map.href = "https://www.openstreetmap.org/?mlat="+activity.lat+"&mlon="+activity.lon+"#map=17/"+activity.lat+"/"+activity.lon
+    $("#credit").replaceChildren(activity.hub,node("br",""),wayside.join(" · "),node("br",""),map,
+      node("p","Estimated road access only. Check entrances, seasonal closures and facilities before leaving."))
+  } else {
+    const photo = photos[activity.photo]
+    const source = node("a",activity.place+" ↗")
+    const credit = node("a",photo.title)
+    const terms = node(photo.terms ? "a" : "span",photo.license)
+    source.href = activity.source
+    credit.href = photo.source
+    if (photo.terms) terms.href = photo.terms
+    $("#credit").replaceChildren(source,node("br",""),activity.scope+" · "+photo.caption+" · ",credit," by "+photo.author+" · ",terms," · WebP, cropped to fit")
+  }
   for (const link of $("#credit").querySelectorAll("a")) link.target = "_blank"
   fields.day.replaceChildren(...trip.days.map((d,i) => new Option(label(d.date),i)))
   fields.day.value = current
+  fields.day.onchange = () => {
+    if (!wayside) return
+    const index = Number(fields.day.value)
+    const entries = trip.days[index].activities.filter(s=>s!==stop)
+    const slot = index === current && stop ? day().activities.indexOf(stop) :
+      nearbyStops(index === current ? mappedDay : schedule(trip.days,trip.firstStay)[index]).get(activity.id)?.slot
+    fields.position.replaceChildren(...entries.map((s,i)=>new Option("Before "+item(s.id).name,i)),
+      new Option("After all activities",entries.length))
+    fields.position.value = Math.min(slot ?? entries.length,entries.length)
+  }
+  fields.day.onchange()
   fields.time.value = stop?.startTime || ""
-  fields.visit.value = stop?.visit ?? 60
+  fields.visit.value = stop?.visit ?? (wayside ? 15 : 60)
   const defaultSite = location(activity)
   fields.access.replaceChildren(new Option(defaultSite?.name || "Unknown — choose a meeting point",""))
   for (const [key,site] of Object.entries(sites).sort((a,b) => a[1].name.localeCompare(b[1].name))) {
@@ -558,7 +612,11 @@ function openStop(activity,stop) {
       id:activity.id,startTime:fields.time.value,notes:fields.notes.value,
       visit:Number(fields.visit.value),access:fields.access.value
     }
-    if (stop && target === current && stop.startTime === changes.startTime) {
+    if (wayside) {
+      if (stop) detach()
+      current = target
+      day().activities.splice(Number(fields.position.value),0,changes)
+    } else if (stop && target === current && stop.startTime === changes.startTime) {
       Object.assign(stop,changes)
     } else {
       if (stop) detach()
@@ -648,7 +706,7 @@ $("#print").onclick = () => {
     node("h3",d.date+" · "+places(d)),
     node("p",[plans[i].departure?.name,plans[i].home?.site.name,commute(plans[i])].filter(Boolean).join(" · ")),
     node("p",summary(plans[i])+" · "+duration(plans[i].remaining)+" unscheduled"),
-    ...d.activities.map(a => node("p",[a.startTime,duration(a.visit ?? 60),item(a.id).name,item(a.id).place,a.notes].filter(Boolean).join(" — ")))
+    ...d.activities.map(a => node("p",[a.startTime,duration(a.visit ?? 60),item(a.id).name,item(a.id).place,item(a.id).amenities?.join(", "),a.notes].filter(Boolean).join(" — ")))
   ]))
   window.print()
 }
@@ -657,6 +715,10 @@ window.addEventListener("pageshow",event => {
   if (event.persisted) window.location.reload()
 })
 render()
+if (window.location.hash==="#roadside") {
+  roadside.open = true
+  roadside.scrollIntoView()
+}
 if (window.location.hash==="#trips") {
   history.replaceState(null,"",window.location.pathname)
   showLibrary()

@@ -30,6 +30,17 @@
 <div id="breakdown" aria-live="polite"></div><div id="bar"></div><p id="balance"></p></div>
 <p class="hint">Drag a stop to another time slot or day. Tap to edit.</p><div id="timeline"></div>
 <button id="add">＋ Add activity</button>
+<details id="roadside">
+  <summary>Roadside stops &amp; amenities</summary>
+  <p>Choose a stop to add to your day. <a href="https://services.arcgis.com/r4A0V7UzH9fcLVvv/ArcGIS/rest/services/Official_Waysides/FeatureServer/0" target="_blank" rel="noopener">Alaska DOT&amp;PF inventory ↗</a> · Check access and seasonal availability.</p>
+  <div class="row">
+    <label>Road<select id="road"><option value="">All roads</option></select></label>
+    <label>Amenity<select id="amenity"><option value="">All amenities</option></select></label>
+  </div>
+  <label><input type="checkbox" id="nearRoute"> Within ¼ mile of this day’s mapped drive</label>
+  <p id="stopCount" role="status"></p>
+  <div id="waysideList"></div>
+</details>
 <p>Alaska times · Check access, opening times and travel between stops.</p>
 </section>
 <aside><div id="mapPanel"><div class="row"><h3>Driving route</h3><strong id="miles"></strong></div>
@@ -83,6 +94,7 @@
 <button>Save trip</button> <button type="button" class="cancel">Cancel</button></form></dialog>
 <dialog id="stop"><form><h3></h3><div id="credit"></div>
 <label>Day<select name="day"></select></label>
+<label hidden>Route position<select name="position"></select></label>
 <label>Start time (optional)<input name="time" type="time"></label>
 <label>Activity length (minutes)<input name="visit" type="number" min="1" max="1440" required></label>
 <label>Road access<select name="access"></select></label>

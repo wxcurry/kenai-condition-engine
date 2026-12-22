@@ -28,7 +28,27 @@ copies it into the new library. A later edit to a stale version creates a separa
 copy. Trips do not sync between devices. Clearing site data removes them.
 Print a copy to keep outside the browser. Reopening the planner needs a connection.
 
-The live activity directory controls which ideas can be added. The display catalog
+### Roadside stops
+
+Use **Roadside stops & amenities** in Explore or the itinerary to filter by road,
+amenity or proximity to the selected day's drive. The optional ¼-mile filter
+measures straight-line proximity to mapped road segments, including the return
+to lodging. It suggests a position on the first matching leg. Choose another
+position or day in the editor. A break defaults to 15 minutes. The drive,
+fuel, day budget and printed plan include added stops.
+
+The separate [Alaska DOT&PF Official Waysides inventory](https://services.arcgis.com/r4A0V7UzH9fcLVvv/ArcGIS/rest/services/Official_Waysides/FeatureServer/0)
+snapshot from December 22, 2026 contains 149 Kenai Peninsula Borough points.
+Keep GlobalID-based save IDs stable. Only positive amenity flags are listed.
+The Sterling 152 record has a conflicting title, so its milepost needs checking.
+The editor links to the original DOT coordinates. Each map pin uses the nearest
+connected road node in the planner network (within 0.075 mile). Two pairs share
+road nodes. Roadside facilities, access and seasonal openings need confirmation
+before travel. Review reuse and attribution before distribution.
+
+### Activities and routing
+
+The live activity directory controls which activity ideas can be added. The display catalog
 in `src/activities.mjs` provides photos, credits and routing references. Keep its
 IDs synchronized with the directory. Source links and image terms appear in the
 stop editor. No booking service, live rates or availability requests are enabled.

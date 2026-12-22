@@ -1,5 +1,6 @@
 import test from "node:test"
-import {tripTotals,sampleCosts,dailyCost,compareStays,drive,duration,schedule} from "../itinerary/route.mjs"
+import {nearbyStops,item,location,tripTotals,sampleCosts,dailyCost,compareStays,drive,duration,schedule} from "../itinerary/route.mjs"
+import {waysides} from "../itinerary/waysides.mjs"
 import {sites,stays} from "../itinerary/access.mjs"
 import assert from "node:assert/strict"
 import {key,readLibrary,activeTrip,copyTrip,saveTrip,manageTrip,generateDaysFromDates,sortActivitiesByTime,moveStop} from "../itinerary/model.mjs"
@@ -221,4 +222,44 @@ test("library totals use daily costs and withhold incomplete comparisons",()=>{
   assert.equal(tripTotals({...trip,firstStay:""}).total,null)
   delete trip.days[0].stay
   assert.equal(tripTotals(trip).total,null)
+})
+
+test("borough waysides have stable IDs, positive flags and connected road access", () => {
+  assert.equal(waysides.length,149)
+  assert.equal(new Set(waysides.map(s=>s.id)).size,149)
+  assert.equal(new Set(waysides.map(s=>s.hub)).size,10)
+  for (const [amenity,count] of [["Restrooms",24],["Parking",131],["Trail access",44],
+    ["Scenic view",41],["Boat launch",10],["Drinking water",3],["Picnic area",7]]) {
+    assert.equal(waysides.filter(s=>s.amenities.includes(amenity)).length,count,amenity)
+  }
+  const start = sites["Alaska SeaLife Center"]
+  for (const s of waysides) {
+    assert.match(s.id,/^wayside-[a-f0-9-]{36}$/)
+    assert.equal(location({id:s.id}),s)
+    assert.ok(drive(start,s) && drive(s,start),s.name)
+    assert.ok(Math.hypot(s.point[0]-(s.lon+152)*300,s.point[1]-(61-s.lat)*600)*69.17/600 < .075,s.name)
+  }
+})
+
+test("nearby breaks include lodging drives and use their own route position and time", () => {
+  const day = {activities:[],stay:"n1724835729"}
+  const start = "w353963597"
+  const [before] = schedule([day],start)
+  const matches = nearbyStops(before)
+  assert.ok(matches.size > 0 && matches.size < waysides.length)
+  assert.equal(nearbyStops(schedule([day])[0]).size,0)
+  const [id,match] = matches.entries().next().value
+  assert.equal(match.slot,0)
+  assert.ok(match.miles <= .25)
+  const stop = {id,visit:15,startTime:""}
+  day.activities.push(stop)
+  const [after] = schedule([day],start)
+  assert.equal(after.planned,15)
+  assert.equal(after.remaining,after.window-after.driving-15)
+  assert.equal(after.stops[0].site,item(id))
+  assert.equal(after.home.from,item(id))
+  assert.equal(after.incomplete,false)
+  const order = [{id:"later",startTime:"12:00"},stop,{id:"first",startTime:"10:00"}]
+  sortActivitiesByTime(order)
+  assert.deepEqual(order.map(s=>s.id),["first",id,"later"])
 })

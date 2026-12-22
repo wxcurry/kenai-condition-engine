@@ -32,6 +32,7 @@ ITINERARY_FILES = {
             "planner.css",
             "planner.mjs",
             "route.mjs",
+            "waysides.mjs",
             "access.mjs",
             "map.mjs",
             "model.mjs",

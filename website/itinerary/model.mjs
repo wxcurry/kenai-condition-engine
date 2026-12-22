@@ -63,15 +63,22 @@ export function generateDaysFromDates(trip) {
     return byDate.get(date) ?? {date, activities:[]}
   })
 }
+const isOuting = stop => !String(stop.id).startsWith("wayside-")
 export function sortActivitiesByTime(activities) {
-    activities.sort((a, b) => {
+    // Roadside breaks have an explicit route position, even between timed outings.
+    const movable = activities.filter(isOuting)
+    movable.sort((a, b) => {
         // Activities with start time come first, sorted by time
         // Activities without start time keep their relative order at the end
         if (a.startTime && b.startTime) return a.startTime.localeCompare(b.startTime);
         if (a.startTime && !b.startTime) return -1;
         if (!a.startTime && b.startTime) return 1;
         return 0;
-    });
+    })
+    let next = 0
+    activities.forEach((stop,i) => {
+      if (isOuting(stop)) activities[i] = movable[next++]
+    })
 }
 
 // A row represents a time slot. Carry the notes with the outing.

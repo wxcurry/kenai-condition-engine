@@ -171,3 +171,14 @@ main>.row>.trip-tools{flex-wrap:wrap}
 .trip-card .trip-difference{background:#e4f2ed;color:#125549;padding:8px;border-radius:6px;font-weight:650}
 .trip-card .trip-hubs{font-weight:600;margin:4px 0;color:#43372e}
 #tripLibrary>.row{position:sticky;top:0;background:white;padding-bottom:6px;z-index:1}
+
+#roadside{margin:18px 0;padding:14px;background:#f6f1eb;border-radius:12px}
+#roadside summary{cursor:pointer;font-weight:700;color:#823118;padding:8px 0}
+#roadside .row label{flex:1 1 175px;min-width:0}
+#roadside select{width:100%;display:block;margin:6px 0 12px}
+#roadside input{width:18px;height:18px;vertical-align:middle}
+#waysideList{max-height:420px;overflow:auto;padding:3px}
+#waysideList button{display:flex;align-items:center;text-align:left;color:inherit;background:white;width:100%;margin-bottom:8px;padding:12px;line-height:1.35}
+#waysideList button:hover{background:#fce5d9}
+#waysideList small{font-weight:500}
+#stop label[hidden]{display:none}
