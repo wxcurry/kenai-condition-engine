@@ -292,3 +292,13 @@ test("a failed fetch never replaces the last successful timestamp",()=>{
   assert.ok(lastSuccess(failed,browser).startsWith(first))
   assert.equal(lastSuccess({...failed,source:"usgs"},browser),"unknown")
 })
+
+test("only pending species advisories are filtered, including for general fishing",async()=>{
+  const {relevantNotices} = await import("../src/pilot.mjs")
+  const others = ["active","unresolved","information","reviewed"].map(classification=>({classification,species:[]}))
+  const c = {reviewed_notices:[...others,{classification:"pending",species:["king","lingcod","rockfish"]}]}
+  for (const species of ["general","king","lingcod","rockfish"])
+    assert.deepEqual(relevantNotices(c,species),c.reviewed_notices)
+  for (const species of ["sockeye","silver","trout"])
+    assert.deepEqual(relevantNotices(c,species),others)
+})

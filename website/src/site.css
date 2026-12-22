@@ -327,3 +327,15 @@ dialog::backdrop{background:#21120988}
 .winter-check ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(5rem,100%),1fr));gap:5px;padding:0;list-style:none}
 .winter-check li{background:#ecf4f3;color:#24443e;text-align:center;padding:8px 2px;border-radius:6px;font-size:.9rem}
 .winter-check li strong{display:block}
+
+#ruleFilter{margin:16px 0}
+#ruleFilter select{max-width:100%;min-height:44px;margin:4px 0}
+#ruleFilter small,#ruleFilter label{display:block}
+#pendingRule:not(:empty){margin-top:12px;padding:14px;background:#fff4cf;border-left:4px solid #946200;color:#563b07}
+#pendingRule p{margin:6px 0}
+#orderLinks li[data-kind]{padding:6px 0;overflow-wrap:anywhere}
+#orderLinks [data-kind=active] strong{color:#a32426}
+#orderLinks [data-kind=unresolved] strong{color:#9c410b}
+#orderLinks [data-kind=pending] strong{color:#775600}
+#orderLinks [data-kind=information] strong{color:#225885}
+#orderLinks [data-kind=reviewed] strong{color:#24623c}

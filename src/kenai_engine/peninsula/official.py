@@ -9,6 +9,7 @@ from pydantic import AwareDatetime, Field
 
 from kenai_engine.config import Settings
 from kenai_engine.peninsula.evidence import Contract
+from kenai_engine.peninsula.regulatory_monitor import check_proposal
 from kenai_engine.peninsula_context import ALASKA
 from kenai_engine.sources.regional_orders import BASE, parse_listing
 from kenai_engine.utils.http import SourceClient
@@ -48,6 +49,7 @@ class Orders(Contract):
 
 
 class OfficialChecks(Contract):
+    proposal: Literal["pending", "review", "unavailable"] | None = None
     weather: Forecast
     orders: Orders
 
@@ -122,4 +124,5 @@ def fetch_official(settings: Settings) -> OfficialChecks:
             orders = Orders(checked_at=utc_now(), status="ok", items=list(items.values()))
         except (httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError):
             orders = Orders(checked_at=utc_now(), status="unavailable", items=[])
-    return OfficialChecks(weather=weather, orders=orders)
+        proposal = check_proposal(client)
+    return OfficialChecks(weather=weather, orders=orders, proposal=proposal)

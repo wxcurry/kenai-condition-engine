@@ -50,6 +50,18 @@ const orderTitle = (order,official) =>
   official?.orders.items.find(row=>row.url===order.source_url)?.title ?? order.title
 const regulationNotice = n => n.label!=="Weather hazard" && n.title!=="Weather data unavailable"
 
+export const noticeLabels = {
+  active:"Active regional closure or limit", unresolved:"Unresolved order or notice",
+  pending:"Pending regulatory change", information:"Informational announcement",
+  reviewed:"Reviewed · No change for monitored Kenai waters"
+}
+export const advisoryText = "Proposed rules cover species identification for retained king salmon, lingcod and rockfish, plus measurable length for king salmon and lingcod where size limits apply. The effective date is unconfirmed. Check current ADF&G rules before processing your catch."
+
+export function relevantNotices(c,species) {
+  return (c.reviewed_notices ?? []).filter(n=>n.classification &&
+    (n.classification!=="pending" || species==="general" || n.species.includes(species)))
+}
+
 export function noticeGroups(c,official) {
   const rules = new Set(), conditions = new Set()
   const add = (isRule,text) => (isRule ? rules : conditions).add(text)
@@ -58,8 +70,12 @@ export function noticeGroups(c,official) {
     add(regulationNotice(n),
       [n.label,n.title,n.details,n.starts,n.ends].filter(Boolean).join(" · "))
   }
+  for (const n of relevantNotices(c,"general")) {
+    if (n.classification==="active" || (n.classification==="unresolved" && !c.unresolved_orders))
+      rules.add(noticeLabels[n.classification]+" · "+n.title)
+  }
   if (c.unresolved_orders===null) rules.add("Water-specific order checks unavailable. Review current ADF&G notices.")
-  else for (const o of c.unresolved_orders) rules.add("Unresolved notice · "+orderTitle(o,official))
+  else for (const o of c.unresolved_orders) rules.add(noticeLabels.unresolved+" · "+orderTitle(o,official))
   for (const a of c.alerts) if (!c.priority_notices.some(n=>n.title===a.title))
     conditions.add([a.title,a.summary,a.effective,a.expires].filter(Boolean).join(" · "))
   for (const o of c.emergency_orders) if (!c.priority_notices.some(n=>n.title===o.title))
@@ -90,11 +106,25 @@ export function renderNotices(panel,c,official) {
   panel.replaceChildren()
   for (const [title,lines] of noticeGroups(c,official)) {
     if (!lines.length) continue
-    panel.append(element("b",title),...lines.map(paragraph))
+    panel.append(element("b",title))
+    const regional = relevantNotices(c,"general")
+    for (const line of lines) {
+      const row = regional.find(n=>n.classification==="active" &&
+        line===noticeLabels.active+" · "+n.title)
+      if (row) {
+        const item = paragraph(noticeLabels.active+" · ")
+        item.append(link(row.title+" ↗",row.source_url))
+        panel.append(item)
+      } else panel.append(paragraph(line))
+    }
     const rules = title.startsWith("Fishing")
     for (const n of c.priority_notices) if (n.official_url &&
       regulationNotice(n)===rules)
       panel.append(link(n.title+" ↗",n.official_url)," ")
+    if (rules) for (const n of regional) {
+      if (n.classification==="unresolved" && !c.unresolved_orders)
+        panel.append(link(n.title+" ↗",n.source_url)," ")
+    }
     if (rules) for (const order of c.unresolved_orders ?? []) if (order.source_url)
       panel.append(link("Review ADF&G notice ↗",order.source_url)," ")
   }
@@ -199,13 +229,13 @@ export function renderPilot(record) {
   const {data,planning:p,context:c,trip} = record
   record.stages = p.conditions.stages.map(gauge)
   const alerts = find("#alerts")
-  alerts.hidden = !record.cautions.length
+  alerts.hidden = !notices(c,record.official).length
   find("#urgent").hidden = alerts.hidden
   renderNotices(alerts,c,record.official)
   const estimate = find("#estimate")
   estimate.replaceChildren(element("b","Worth the drive"),
     paragraph("Use your own time and cost estimates. Check each route and water before leaving."))
-  if (record.cautions.length) {
+  if (!alerts.hidden) {
     const warning = element("a","Review fishing notices before comparing")
     warning.href = "#alerts"
     estimate.append(warning,element("br"))
@@ -234,7 +264,7 @@ export function renderPilot(record) {
   }
   const methods = find("#sources")
   methods.replaceChildren(paragraph(p.calendar.methods),paragraph(p.calendar.limitation))
-  for (const o of c.reviewed_notices ?? []) methods.append(paragraph("Reviewed regional notice · " + o.title))
+  for (const o of c.reviewed_notices ?? []) if (!o.classification) methods.append(paragraph("Reviewed regional notice · " + o.title))
   for (const [source,s] of Object.entries(record.official ?? {}))
     methods.append(paragraph(sourceName(source)+" · "+s.status+" · Last success "+lastSuccess({...s,source})))
   for (const s of c.sources) methods.append(paragraph([sourceName(s.source), "Fetch " + s.status, s.fetched_at,

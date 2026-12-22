@@ -183,6 +183,17 @@ they would shorten coverage within 75 minutes of issue. Keep later events
 and the original report deadline. The first included gauge, pier, report or Alaska midnight
 deadline withdraws the comparison.
 
+The hosted `reviewed_notices` collection carries references classified as
+`active`, `unresolved`, `pending`, `information` or `reviewed`. Older issues can
+omit the classification list. Only pending advisories support species filtering.
+The hourly collector checks the reviewed ADF&G release, state proposal,
+draft regulation, adoption meeting materials and Kenai rulebook. A changed
+or unavailable reference, a new unreviewed order, or the January 19, 2027
+meeting deadline requires review. Verify the filed text, effective date and
+scope before revising fingerprints or dispositions. An expired listing does
+not establish adoption. Android and private research retain their original
+conservative review state.
+
 The hourly publisher runs on main with read-only repository permission
 and one dedicated upload credential. Set the repository variable
 `KENAI_PLANNER_ENABLED` to `false` to pause. The separate upload Worker
