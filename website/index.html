@@ -109,6 +109,20 @@
         </div>
       </div>
       <a class="browse" href="./itinerary.html#fishingWaters">Map salmon habitat, counters &amp; fishery areas →</a>
+      <section id="ruleFilter" hidden aria-label="Fishing advisories">
+        <label for="ruleSpecies">Show fishing advisories for</label>
+        <select id="ruleSpecies">
+          <option value="general">All species</option>
+          <option value="sockeye">Sockeye salmon</option>
+          <option value="silver">Silver salmon (coho)</option>
+          <option value="trout">Trout</option>
+          <option value="king">King salmon (Chinook)</option>
+          <option value="lingcod">Lingcod</option>
+          <option value="rockfish">Rockfish</option>
+        </select>
+        <small>Only species advisories are filtered. Restrictions and unresolved orders stay visible.</small>
+        <div id="pendingRule" role="status"></div>
+      </section>
       <aside hidden id="alerts"></aside>
       <section id="officialChecks" aria-labelledby="weatherTitle" hidden>
         <h2 id="weatherTitle">5-day weather forecast · Soldotna</h2>

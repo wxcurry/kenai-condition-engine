@@ -5,7 +5,7 @@ import {readLive,validUntil} from "./contract.mjs"
 import {clearBrief, updateBrief} from "./library.mjs"
 import {changes, knownSelection, passageComparison, readings, reviewChanges, savedTime, shareURL} from "./brief.mjs"
 import {describeTrip, routeEstimates, compareRoutes} from "./trip.mjs"
-import {addWeatherArt, element, notices, drawPins, card, renderPilot, scope} from "./pilot.mjs"
+import {advisoryText, noticeLabels, relevantNotices, link, addWeatherArt, element, notices, drawPins, card, renderPilot, scope} from "./pilot.mjs"
 
 const find = selector => document.querySelector(selector)
 const form = find("form")
@@ -15,7 +15,9 @@ const content = find("#content")
 let revision = 0
 
 let active
-function renderOfficial(checks) {
+function renderOfficial(checks,rows=null) {
+  find("#ruleFilter").hidden = !rows
+  find("#pendingRule").replaceChildren()
   const panel = find("#officialChecks")
   if (!panel) return
   panel.hidden = !checks
@@ -47,12 +49,32 @@ function renderOfficial(checks) {
       ? "These regional links are not a determination for your water, species or method."
       : "No unexpired entries were returned by this check. That does not mean fishing is open.")
     : "No current agency listing check. Use the official link below; rules are not verified."
+  const byURL = new Map((rows ?? []).map(n=>[n.source_url,n]))
   if (fresh(orders)) for (const order of orders.items) {
+    const notice = byURL.get(order.url)
+    if (!notice && rows) continue
     const row = element("li"), link = element("a",order.title+" ↗")
     link.href = order.url
+    if (notice) {
+      row.dataset.kind = notice.classification
+      row.append(element("strong",noticeLabels[notice.classification])," · ")
+    }
     row.append(link)
     row.append(order.expires ? " · Listed expiration "+order.expires : " · No expiration shown in the index")
     links.append(row)
+  }
+}
+
+function showAdvisories(record) {
+  const rows = relevantNotices(record.context,find("#ruleSpecies").value)
+  renderOfficial(record.official,record.data.mode==="public" && record.context.reviewed_notices ? rows : null)
+  record.cautions = notices(record.context,record.official)
+  const pending = rows.find(n=>n.classification==="pending")
+  if (pending) {
+    const title = "Statewide advisory · "+noticeLabels.pending
+    find("#pendingRule").append(element("strong",title),element("p",advisoryText),
+      link("View official regulation update ↗",pending.source_url))
+    record.cautions.push(title+" · "+advisoryText+" "+pending.source_url)
   }
 }
 
@@ -61,9 +83,14 @@ function render(record) {
   active = record
   find("#receipt").textContent = "Issued " + data.issued_at + " · Recheck by " + record.expires +
     " · Release " + release
-  const o = record.official
-  record.cautions = notices(record.context,o)
-  renderOfficial(o)
+  const species = find("#ruleSpecies")
+  species.value = trip.activity==="bank" ? "sockeye" : "general"
+  species.onchange = () => {
+    if (active!==record) return
+    showAdvisories(record)
+    updateBrief(record,reopen)
+  }
+  showAdvisories(record)
   record.routes = routeEstimates(trip,{...data,expires_at:record.expires})
   record.comparison = compareRoutes(trip,record.routes)
   renderPilot(record)

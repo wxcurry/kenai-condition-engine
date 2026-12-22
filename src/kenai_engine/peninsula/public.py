@@ -14,6 +14,7 @@ from kenai_engine.peninsula.evidence import SOURCES
 from kenai_engine.peninsula.history import station_series
 from kenai_engine.peninsula.local_conditions import LocalConditions, Stage
 from kenai_engine.peninsula.official import fetch_official, trusted_url
+from kenai_engine.peninsula.regulatory import classify_notices
 from kenai_engine.peninsula.trips import presets
 from kenai_engine.utils.time import utc_now
 
@@ -104,7 +105,14 @@ def export(path: Path) -> bytes:
             url = order_url(notice.official_url)
         notices.append(
             PriorityNotice(
-                label=notice.label if weather or source else "Order needs review",
+                label=notice.label
+                if weather or source
+                else (
+                    "Active closure or restriction"
+                    if notice.label
+                    in {"Closure identified in order", "Restriction identified in order"}
+                    else "Order needs review"
+                ),
                 title=notice.title
                 if source
                 else ("Check NWS alert" if weather else "Check ADF&G order"),
@@ -131,10 +139,17 @@ def export(path: Path) -> bytes:
             for w in context.waters
         )
     )
-    facts = (
-        data
-        if current
-        else data.model_copy(update={"rule_check": "unavailable", "unresolved_orders": None})
+    classified = None
+    unresolved = context.unresolved_orders
+    if frozen.official and frozen.official.proposal:
+        classified, unresolved = classify_notices(
+            context, frozen.official, data.alaska_date, bool(current)
+        )
+    facts = data.model_copy(
+        update={
+            "rule_check": data.rule_check if current else "unavailable",
+            "unresolved_orders": len(unresolved or []) if current else None,
+        }
     )
     checks = context.model_copy(
         update={
@@ -142,8 +157,12 @@ def export(path: Path) -> bytes:
             "alerts": [],
             "emergency_orders": [],
             "access_references": [],
-            "waters": context.waters if current else [],
-            "unresolved_orders": context.unresolved_orders if current else None,
+            "waters": [
+                w.model_copy(update={"unmatched": len(unresolved or [])}) for w in context.waters
+            ]
+            if current
+            else [],
+            "unresolved_orders": unresolved if current else None,
             "reviewed_notices": None,
             "orders_url": None,
         }
@@ -174,7 +193,7 @@ def export(path: Path) -> bytes:
         "release": release,
         "delta": None,
         **(
-            {"official": frozen.official.model_dump(mode="json")}
+            {"official": frozen.official.model_dump(mode="json", exclude={"proposal"})}
             if frozen.official is not None
             else {}
         ),
@@ -219,6 +238,7 @@ def export(path: Path) -> bytes:
         },
     }
     public = readings["context"]
+    public["reviewed_notices"] = classified
     if current:
         public["unresolved_orders"] = order_links(public["unresolved_orders"])
         for water in public["waters"]:

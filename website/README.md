@@ -223,6 +223,13 @@ warnings. Source details show the last successful check in Alaska time. When the
 current release has no successful timestamp, the browser can show an earlier
 success it saw on this origin. A failed attempt never updates that timestamp.
 Transient source GET failures get up to two retries during collection.
+
+The hosted Fishing Outlook defaults to sockeye advisories for Sockeye from shore
+and all species for other activities. The advisory selector changes only the
+species notices and the current brief, leaving passage data and trip dates alone.
+Regional restrictions and unresolved notices stay visible. A reviewed item
+has no identified change for the monitored Kenai waters. Always check the
+official rule for the exact place, date and method.
 Keep using the local server for earlier local briefs.
 
 Open [Compare ports](https://kenai-scout.wxcurry.workers.dev/#coastal) for official

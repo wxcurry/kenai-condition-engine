@@ -226,6 +226,32 @@ function validateOrderChecks(data,c) {
   }
 }
 
+function validateClassifications(context,official) {
+  if (context.reviewed_notices==null) return
+  const rows = context.reviewed_notices
+  const pendingURL = "https://www.adfg.alaska.gov/sf/EONR/index.cfm?ADFG=region.NR&Year=2026&NRID=4044"
+  check(Array.isArray(rows) && rows.length<=41 && official?.orders)
+  const remaining = new Map(official.orders.items.map(item=>[item.url,item.title]))
+  const seen = new Set()
+  for (const n of rows) {
+    check(Object.keys(n).sort().join(" ")==="classification source_url species title" &&
+      !seen.has(n.source_url) && Array.isArray(n.species) &&
+      ["active","unresolved","pending","information","reviewed"].includes(n.classification))
+    check(remaining.has(n.source_url) ? remaining.get(n.source_url)===n.title :
+      n.source_url===pendingURL && n.title==="Statewide fish identification and length rules")
+    if (n.source_url===pendingURL) check(["unresolved","pending"].includes(n.classification))
+    if (n.classification==="pending") {
+      check(n.source_url===pendingURL && JSON.stringify(n.species)==='["king","lingcod","rockfish"]' &&
+        !context.unresolved_orders?.some(o=>o.source_url===n.source_url))
+    } else check(!n.species.length)
+    if (n.classification==="unresolved" && context.unresolved_orders)
+      check(context.unresolved_orders.some(o=>o.source_url===n.source_url))
+    seen.add(n.source_url)
+    remaining.delete(n.source_url)
+  }
+  check(!remaining.size && seen.has(pendingURL))
+}
+
 export function validatePublished(record, now = Date.now()) {
   const {data,context,planning} = record
   check(record.schema_version==="2.0.0" && data.mode==="public" && record.delta===null &&
@@ -234,7 +260,7 @@ export function validatePublished(record, now = Date.now()) {
     context.priority_notices.every(n=>n.label==="Source needs review" ||
       (n.details==="" && ((n.label==="Weather hazard" && n.title==="Check NWS alert" &&
         /^https:\/\/(api|alerts)\.weather\.gov\//.test(n.official_url)) ||
-        (n.label==="Order needs review" && n.title==="Check ADF&G order" &&
+        (["Order needs review","Active closure or restriction"].includes(n.label) && n.title==="Check ADF&G order" &&
           n.official_url.startsWith("https://www.adfg.alaska.gov/"))))) &&
     context.sources.every(s=>["usgs","kasilof_usgs","noaa_tides","adfg_fish_counts",
       "kasilof_adfg_fish_counts","usgs_statistics","nws","adfg_emergency_orders",
@@ -242,6 +268,7 @@ export function validatePublished(record, now = Date.now()) {
     planning.presets.every(p=>p.request.origin==="Soldotna" && p.request.access===null))
   validateOrderChecks(data,context)
   if (Object.hasOwn(record,"official")) validateOfficial(record.official,data.issued_at)
+  validateClassifications(context,record.official)
   return validateCurrent(record,now)
 }
 
