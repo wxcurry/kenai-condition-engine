@@ -1,6 +1,7 @@
 import test from "node:test"
 import {nearbyStops,item,location,tripTotals,sampleCosts,dailyCost,compareStays,drive,duration,schedule} from "../itinerary/route.mjs"
 import {waysides} from "../itinerary/waysides.mjs"
+import {parks,parkMatches} from "../itinerary/parks.mjs"
 import {sites,stays} from "../itinerary/access.mjs"
 import assert from "node:assert/strict"
 import {key,readLibrary,activeTrip,copyTrip,saveTrip,manageTrip,generateDaysFromDates,sortActivitiesByTime,moveStop} from "../itinerary/model.mjs"
@@ -262,4 +263,47 @@ test("nearby breaks include lodging drives and use their own route position and 
   const order = [{id:"later",startTime:"12:00"},stop,{id:"first",startTime:"10:00"}]
   sortActivitiesByTime(order)
   assert.deepEqual(order.map(s=>s.id),["first",id,"later"])
+})
+
+test("DNR park features have unique IDs, valid map data and grouped roads", () => {
+  assert.equal(new Set(parks.map(p=>p.id)).size,147)
+  assert.equal(parks.length,147)
+  assert.equal(parkMatches("","Park","").length,31)
+  assert.equal(parkMatches("","Trail","").length,48)
+  assert.equal(parkMatches("","Cabin","").length,11)
+  const roads = parkMatches("","Access road","")
+  assert.equal(roads.length,57)
+  assert.equal(roads.reduce((n,r)=>n+r.segments,0),95)
+  assert.equal(parkMatches("Johnson Lake State Recreation Area","Trail","campground").length,1)
+  const start = sites["Alaska SeaLife Center"]
+  for (const feature of parks) {
+    assert.equal(item(feature.id),feature)
+    assert.ok(feature.lines.length)
+    for (const line of feature.lines) {
+      assert.ok(line.length)
+      assert.ok(line.every(([x,y])=>Number.isFinite(x)&&Number.isFinite(y)))
+    }
+    const site = location({id:feature.id})
+    if (!site) continue
+    assert.ok(drive(start,site) && drive(site,start),feature.name)
+  }
+})
+
+test("remote trips stop at a gateway and unmapped areas need explicit road access", () => {
+  const [ridge] = parkMatches("Kachemak Bay State Park","Trail","RIDGE Grace")
+  assert.equal(location(ridge),sites["Kachemak Bay State Park"])
+  assert.match(ridge.warning,/boat/)
+  const [cabin] = parkMatches("Caines Head State Recreation Area","Cabin","Tonsina")
+  assert.equal(location(cabin),sites["Lowell Point State Recreation Site"])
+  assert.match(cabin.warning,/tides/)
+  const [area] = parkMatches("","Park","Kenai River Special")
+  const [landing] = parkMatches(area.park,"Access road","bings")
+  const day = {activities:[{id:area.id}]}
+  assert.equal(schedule([day])[0].incomplete,true)
+  day.activities[0].access = landing.id
+  const [plan] = schedule([day],"w353963597")
+  assert.equal(plan.incomplete,false)
+  assert.equal(plan.stops[0].site.node,landing.node)
+  assert.equal(plan.stops[0].park,area)
+  assert.ok(plan.driving>0)
 })

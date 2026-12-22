@@ -28,6 +28,34 @@ copies it into the new library. A later edit to a stale version creates a separa
 copy. Trips do not sync between devices. Clearing site data removes them.
 Print a copy to keep outside the browser. Reopening the planner needs a connection.
 
+### State parks, trails and cabins
+
+Open **State parks, trails & cabins** on the itinerary or follow the park link
+from Explore. Filter by area and feature type or search by name. Adding a
+feature shows its approximate geometry on the trip map. Green outlines are
+park boundaries, dashed lines are trail or access-road segments and gold points
+are cabins. The numbered pins show where driving ends. The map is for planning
+only. Check current access, trail conditions and reservations with
+[Alaska State Parks](https://dnr.alaska.gov/parks/aspunits/kenai/kenaiindex.htm).
+
+The December 2026 [DNR recreation layer snapshot](https://arcgis.dnr.alaska.gov/arcgis/rest/services/OpenData/Recreational_ParkBoundary/MapServer)
+covers the peninsula and Resurrection Bay. It includes 31 areas, 11 cabins,
+48 distinct trails or trail segments and 95 road segments grouped into 57
+facility entries. The wider query used a WGS84 rectangle from (−152.5, 59.1)
+to (−148.3, 61.05), excluding Chugach State Park and centroids east of 149°W.
+The two identical Johnson Lake campground trail geometries share one entry.
+Trail distances are DNR segment lengths. Keep DNR GlobalID save keys stable
+and retain grouped road keys when refreshing names or geometry.
+
+The planner connects 51 road groups to nearby road nodes within 0.1 mile.
+Six Johnson Lake groups use the park access point. Check the selected
+meeting point in the stop editor. Unassigned access leaves route totals
+incomplete. For remote destinations the planner requires an explicit visit
+length including transfers. Kachemak Bay uses Homer harbor, Caines Head uses
+Lowell Point and marine sites near Seward use the harbor as planning points.
+Cabins do not replace overnight lodging or reserve a stay. Review data reuse
+and attribution before distribution.
+
 ### Roadside stops
 
 Use **Roadside stops & amenities** in Explore or the itinerary to filter by road,

@@ -33,6 +33,8 @@ ITINERARY_FILES = {
             "planner.mjs",
             "route.mjs",
             "waysides.mjs",
+            "parks.mjs",
+            "park-data.mjs",
             "access.mjs",
             "map.mjs",
             "model.mjs",

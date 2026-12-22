@@ -20,6 +20,7 @@ draw(streets.map(path).join(""),"street")
 let x,y,scale,locations,pan
 function paint() {
   svg.classList.toggle("local",scale>6)
+  for (const cabin of svg.querySelectorAll(".park-cabin")) cabin.setAttribute("r",6/scale)
   const w = map.clientWidth/scale
   const h = map.clientHeight/scale
   svg.setAttribute("viewBox",[x-w/2,y-h/2,w,h].join(" "))
@@ -89,12 +90,26 @@ export function updateMap(plans,current,select) {
     stops.unshift({site:stops[0].from,index:plans.slice(0,current).findLastIndex(p => p.route.length)})
   }
   locations = []
-  svg.querySelectorAll(".drive").forEach(line => line.remove())
+  svg.querySelectorAll(".drive,.park-layer").forEach(line => line.remove())
+  const features = new Set(stops.map(s=>s.park).filter(Boolean))
+  document.querySelector("#parkLegend").hidden = !features.size
+  for (const {lines,category} of features) {
+    for (const line of lines) locations.push(...line)
+    if (category==="Cabin") {
+      const marker = document.createElementNS(svg.namespaceURI,"circle")
+      marker.setAttribute("class","park-layer park-cabin")
+      marker.setAttribute("cx",lines[0][0][0])
+      marker.setAttribute("cy",lines[0][0][1])
+      svg.append(marker)
+    } else {
+      draw(lines.map(path).join(""),category==="Park" ? "park-layer" : "park-layer park-line")
+    }
+  }
   pins.replaceChildren()
   legs.replaceChildren()
   const numbers = new Map()
   let miles = 0
-  for (const {site,index,leg} of stops) {
+  for (const {site,index,leg,park} of stops) {
     if (leg?.points.length) {
       draw(path(leg.points),"drive")
       locations.push(...leg.points)
@@ -112,10 +127,12 @@ export function updateMap(plans,current,select) {
       pins.append(pin)
     }
     const button = document.createElement("button")
-    button.textContent = site ? numbers.get(site.node)+" · "+site.name : "Access unknown"
+    const access = site ? numbers.get(site.node)+" · "+site.name : "Access unknown"
+    button.textContent = park ? park.name+" · "+access : access
     button.classList.toggle("active",index === current)
     button.onclick = () => select(index)
-    if (leg !== undefined) legs.append(leg ? " → "+leg.miles.toFixed(1)+" mi · "+duration(leg.minutes)+" → " : " · Drive unknown · ")
+    if (park && leg?.miles===0) legs.append(" → Same road access → ")
+    else if (leg !== undefined) legs.append(leg ? " → "+leg.miles.toFixed(1)+" mi · "+duration(leg.minutes)+" → " : " · Drive unknown · ")
     legs.append(button)
   }
   document.querySelector("#miles").textContent = miles ? "≈ "+miles.toFixed(1)+" mi mapped" : "Area overview"

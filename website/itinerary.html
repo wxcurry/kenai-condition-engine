@@ -30,7 +30,21 @@
 <div id="breakdown" aria-live="polite"></div><div id="bar"></div><p id="balance"></p></div>
 <p class="hint">Drag a stop to another time slot or day. Tap to edit.</p><div id="timeline"></div>
 <button id="add">＋ Add activity</button>
-<details id="roadside">
+<details id="parks" class="stop-browser">
+  <summary>State parks, trails &amp; cabins</summary>
+  <p>Add a park, trail, cabin or access road to see it on your trip map. Check conditions and reservations with <a href="https://dnr.alaska.gov/parks/aspunits/kenai/kenaiindex.htm" target="_blank" rel="noopener">Alaska State Parks ↗</a>.</p>
+  <label>Search parks and facilities<input type="search" id="parkSearch" placeholder="Grace Ridge, boat launch, cabin…"></label>
+  <div class="row">
+    <label>Park or area<select id="parkArea"><option value="">All areas</option></select></label>
+    <label>Show<select id="parkKind"><option value="">All features</option>
+      <option value="Park">Park areas</option><option value="Trail">Trails</option>
+      <option value="Cabin">Cabins</option><option value="Access road">Access roads</option>
+    </select></label>
+  </div>
+  <p id="parkCount" role="status"></p>
+  <div id="parkList" class="stop-list"></div>
+</details>
+<details id="roadside" class="stop-browser">
   <summary>Roadside stops &amp; amenities</summary>
   <p>Choose a stop to add to your day. <a href="https://services.arcgis.com/r4A0V7UzH9fcLVvv/ArcGIS/rest/services/Official_Waysides/FeatureServer/0" target="_blank" rel="noopener">Alaska DOT&amp;PF inventory ↗</a> · Check access and seasonal availability.</p>
   <div class="row">
@@ -39,7 +53,7 @@
   </div>
   <label><input type="checkbox" id="nearRoute"> Within ¼ mile of this day’s mapped drive</label>
   <p id="stopCount" role="status"></p>
-  <div id="waysideList"></div>
+  <div id="waysideList" class="stop-list"></div>
 </details>
 <p>Alaska times · Check access, opening times and travel between stops.</p>
 </section>
@@ -47,6 +61,7 @@
 <label><input id="allDays" type="checkbox"> Show whole trip</label>
 <div id="tripMap"><svg id="terrain" aria-label="Kenai Peninsula trip map"></svg><div id="pins"></div>
 <div id="zoom"><button aria-label="Zoom in">+</button><button aria-label="Zoom out">−</button><button aria-label="Fit trip">⤢</button></div></div>
+<p id="parkLegend" hidden>Green outlines show park areas, dashed lines show trails or access roads, and gold dots mark cabins. Numbered pins show road access. Boat and hiking times are excluded.</p>
 <div id="legs"></div><p>Road estimates use assumed speeds of 8–48 mph. Visits default to 60 minutes. Tap a + pin to zoom. Without lodging, transfers count on arrival day. No traffic, parking or boat travel. <a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap contributors</a></p></div><h3>Explore activities</h3>
 <div class="row"><select aria-label="Destination" id="hub"><option value="">All destinations</option></select>
 <select aria-label="Category" id="category"><option value="">All categories</option></select></div>

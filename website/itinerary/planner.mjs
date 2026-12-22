@@ -1,5 +1,6 @@
 import {readDirectory} from "../src/contract.mjs"
 import {tripTotals,sampleCosts,compareStays,schedule,duration,location,item,nearbyStops} from "./route.mjs"
+import {parks,parkMatches} from "./parks.mjs"
 import {waysides} from "./waysides.mjs"
 import {sites,stays} from "./access.mjs"
 import {updateMap} from "./map.mjs"
@@ -211,7 +212,13 @@ function card(activity,stop) {
     button.append(image)
   }
   const body = node("span","")
-  body.append(node("small",activity.hub+" · "+activity.category),node("strong",activity.name))
+  const caption = activity.category==="Park" ? "State park area" : activity.hub+" · "+activity.category
+  body.append(node("small",caption),node("strong",activity.name))
+  if (activity.park) {
+    body.append(node("span",activity.detail))
+    if (activity.warning) body.append(node("small",stop ? activity.warning : "Separate transfer or hike"))
+    else if (!activity.accessPoint && !stop?.access) body.append(node("small","Choose a road meeting point"))
+  }
   if (activity.amenities) body.append(node("span",activity.amenities.join(" · ")))
   if (stop?.notes) body.append(node("span",stop.notes))
   button.append(body,node("b",stop ? "›" : "＋"))
@@ -413,6 +420,21 @@ function commute(plan) {
   return parts.join(" · ")
 }
 
+const parkPanel = $("#parks")
+for (const park of [...new Set(parks.map(p=>p.park))].sort()) {
+  $("#parkArea").add(new Option(park,park))
+}
+function browseParks() {
+  if (!parkPanel.open) return
+  const matches = parkMatches($("#parkArea").value,$("#parkKind").value,$("#parkSearch").value)
+  $("#parkCount").textContent = matches.length ?
+    matches.length+(matches.length===1 ? " match" : " matches")+" · Select a feature to plan a visit" : "No matches. Try another area or clear the search."
+  $("#parkList").replaceChildren(...matches.map(a=>card(a)))
+  $("#parkList").scrollTop = 0
+}
+parkPanel.ontoggle = browseParks
+parkPanel.oninput = browseParks
+
 const roadside = $("#roadside")
 for (const [id,values] of [["road",waysides.map(s=>s.hub)],["amenity",waysides.flatMap(s=>s.amenities)]]) {
   for (const value of [...new Set(values)].sort()) $("#"+id).add(new Option(value,value))
@@ -559,7 +581,14 @@ function openStop(activity,stop) {
   const wayside = activity.amenities
   fields.position.parentElement.hidden = !wayside
   fields.access.parentElement.hidden = !!wayside
-  if (wayside) {
+  if (activity.park) {
+    const link = node("a","Alaska State Parks ↗")
+    link.href = activity.source
+    const context = activity.category==="Park" ? activity.detail : activity.park+" · "+activity.detail
+    $("#credit").replaceChildren(context,node("br",""),link,
+      node("p",activity.warning || "Road endpoints are estimates. Confirm entrances, parking and seasonal restrictions."),
+      node("p","Set the visit length to cover your outing and any transfers. Cabins require separate arrangements."))
+  } else if (wayside) {
     const map = node("a","View DOT point on OpenStreetMap ↗")
     map.href = "https://www.openstreetmap.org/?mlat="+activity.lat+"&mlon="+activity.lon+"#map=17/"+activity.lat+"/"+activity.lon
     $("#credit").replaceChildren(activity.hub,node("br",""),wayside.join(" · "),node("br",""),map,
@@ -589,9 +618,14 @@ function openStop(activity,stop) {
   }
   fields.day.onchange()
   fields.time.value = stop?.startTime || ""
-  fields.visit.value = stop?.visit ?? (wayside ? 15 : 60)
+  fields.visit.value = stop?.visit ?? (wayside ? 15 : activity.warning ? "" : 60)
   const defaultSite = location(activity)
   fields.access.replaceChildren(new Option(defaultSite?.name || "Unknown — choose a meeting point",""))
+  if (activity.park) {
+    for (const road of parks.filter(p=>p.park===activity.park && p.node!=null && p!==activity)) {
+      fields.access.add(new Option("Park road · "+road.name,road.id))
+    }
+  }
   for (const [key,site] of Object.entries(sites).sort((a,b) => a[1].name.localeCompare(b[1].name))) {
     if (site !== defaultSite || key === stop?.access) fields.access.add(new Option(site.name,key))
   }
@@ -706,7 +740,13 @@ $("#print").onclick = () => {
     node("h3",d.date+" · "+places(d)),
     node("p",[plans[i].departure?.name,plans[i].home?.site.name,commute(plans[i])].filter(Boolean).join(" · ")),
     node("p",summary(plans[i])+" · "+duration(plans[i].remaining)+" unscheduled"),
-    ...d.activities.map(a => node("p",[a.startTime,duration(a.visit ?? 60),item(a.id).name,item(a.id).place,item(a.id).amenities?.join(", "),a.notes].filter(Boolean).join(" — ")))
+    ...d.activities.map((stop,j) => {
+      const activity = item(stop.id)
+      const access = activity.park && (plans[i].stops[j].site?.name || "Road access unknown")
+      return node("p",[stop.startTime,duration(stop.visit ?? 60),activity.name,
+        activity.name !== activity.place && activity.place,activity.amenities?.join(", "),
+        activity.detail,access,activity.warning,stop.notes].filter(Boolean).join(" — "))
+    })
   ]))
   window.print()
 }
@@ -715,9 +755,10 @@ window.addEventListener("pageshow",event => {
   if (event.persisted) window.location.reload()
 })
 render()
-if (window.location.hash==="#roadside") {
-  roadside.open = true
-  roadside.scrollIntoView()
+if (["#roadside","#parks"].includes(window.location.hash)) {
+  const panel = $(window.location.hash)
+  panel.open = true
+  panel.scrollIntoView()
 }
 if (window.location.hash==="#trips") {
   history.replaceState(null,"",window.location.pathname)

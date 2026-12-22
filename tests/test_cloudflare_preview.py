@@ -274,6 +274,8 @@ def test_private_site_requires_auth_and_valid_current_pair(tmp_path, monkeypatch
         "/itinerary.html",
         "/itinerary/planner.mjs",
         "/itinerary/waysides.mjs",
+        "/itinerary/parks.mjs",
+        "/itinerary/park-data.mjs",
         "/src/activities.mjs",
         "/src/preview.mjs",
         "/api/v1/activities",
