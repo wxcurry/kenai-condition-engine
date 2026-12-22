@@ -602,7 +602,10 @@ async function check(page) {
   }
   assert.equal(await page.locator("#cards a[href^='https://www.adfg.alaska.gov/']").count(),2)
   for (const order of record.context.unresolved_orders ?? []) {
-    assert.ok((await page.locator("#alerts").textContent()).includes(order.title))
+    const listed = record.official?.orders.items.find(item=>item.url===order.source_url)
+    assert.ok((await page.locator("#alerts").textContent()).includes(listed?.title ?? order.title))
+    if (listed) assert.ok((await page.locator("#alerts a").evaluateAll(links=>links.map(a=>a.href)))
+      .includes(listed.url))
   }
   if (await page.locator("#urgent").isVisible()) {
     await page.locator("#urgent").click()
