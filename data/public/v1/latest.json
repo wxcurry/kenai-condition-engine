@@ -4,19 +4,19 @@
   "generated_by": "kenai-condition-engine",
   "report_date": "2026-12-22",
   "generated_at": "12-22-2026",
-  "expires_at": "2026-12-23T00:47:19.402099Z",
+  "expires_at": "2026-12-23T01:19:38.067903Z",
   "report_status": "ok",
   "river": "Kenai River",
   "priority_notices": [
     {
       "label": "Weather hazard",
       "title": "Winter Weather Advisory",
-      "details": "Winter Weather Advisory issued December 22 at 7:59AM AKST until December 22 at 3:00PM AKST by NWS Anchorage AK",
+      "details": "Winter Weather Advisory issued December 22 at 10:16AM AKST until December 22 at 3:00PM AKST by NWS Anchorage AK",
       "area": "NW Kenai Peninsula",
       "species": "Not species-specific",
-      "starts": "2026-12-22T07:59:00-09:00",
+      "starts": "2026-12-22T10:16:00-09:00",
       "ends": "2026-12-22T15:00:00-09:00",
-      "official_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.404debcf8d8f29051cc8358741e84fc571eece4d.004.1"
+      "official_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2afaaff9275662c3722d27bb9b6c84d585f53586.003.1"
     }
   ],
   "spot_rules": {
@@ -205,8 +205,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=10"
             ],
-            "orders_last_checked_at": "2026-12-22T18:46:50.233218Z",
-            "orders_last_attempt_at": "2026-12-22T18:46:50.233218Z",
+            "orders_last_checked_at": "2026-12-22T19:19:15.538558Z",
+            "orders_last_attempt_at": "2026-12-22T19:19:15.538558Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -240,8 +240,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=11"
             ],
-            "orders_last_checked_at": "2026-12-22T18:46:50.233218Z",
-            "orders_last_attempt_at": "2026-12-22T18:46:50.233218Z",
+            "orders_last_checked_at": "2026-12-22T19:19:15.538558Z",
+            "orders_last_attempt_at": "2026-12-22T19:19:15.538558Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -268,8 +268,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=11"
             ],
-            "orders_last_checked_at": "2026-12-22T18:46:50.233218Z",
-            "orders_last_attempt_at": "2026-12-22T18:46:50.233218Z",
+            "orders_last_checked_at": "2026-12-22T19:19:15.538558Z",
+            "orders_last_attempt_at": "2026-12-22T19:19:15.538558Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -296,8 +296,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=10"
             ],
-            "orders_last_checked_at": "2026-12-22T18:46:50.233218Z",
-            "orders_last_attempt_at": "2026-12-22T18:46:50.233218Z",
+            "orders_last_checked_at": "2026-12-22T19:19:15.538558Z",
+            "orders_last_attempt_at": "2026-12-22T19:19:15.538558Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -324,8 +324,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=15"
             ],
-            "orders_last_checked_at": "2026-12-22T18:46:50.233218Z",
-            "orders_last_attempt_at": "2026-12-22T18:46:50.233218Z",
+            "orders_last_checked_at": "2026-12-22T19:19:15.538558Z",
+            "orders_last_attempt_at": "2026-12-22T19:19:15.538558Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -359,8 +359,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-22T18:46:50.233218Z",
-            "orders_last_attempt_at": "2026-12-22T18:46:50.233218Z",
+            "orders_last_checked_at": "2026-12-22T19:19:15.538558Z",
+            "orders_last_attempt_at": "2026-12-22T19:19:15.538558Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -394,8 +394,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-22T18:46:50.233218Z",
-            "orders_last_attempt_at": "2026-12-22T18:46:50.233218Z",
+            "orders_last_checked_at": "2026-12-22T19:19:15.538558Z",
+            "orders_last_attempt_at": "2026-12-22T19:19:15.538558Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -429,8 +429,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-22T18:46:50.233218Z",
-            "orders_last_attempt_at": "2026-12-22T18:46:50.233218Z",
+            "orders_last_checked_at": "2026-12-22T19:19:15.538558Z",
+            "orders_last_attempt_at": "2026-12-22T19:19:15.538558Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -464,8 +464,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-22T18:46:50.233218Z",
-            "orders_last_attempt_at": "2026-12-22T18:46:50.233218Z",
+            "orders_last_checked_at": "2026-12-22T19:19:15.538558Z",
+            "orders_last_attempt_at": "2026-12-22T19:19:15.538558Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -503,8 +503,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-22T18:46:50.233218Z",
-            "orders_last_attempt_at": "2026-12-22T18:46:50.233218Z",
+            "orders_last_checked_at": "2026-12-22T19:19:15.538558Z",
+            "orders_last_attempt_at": "2026-12-22T19:19:15.538558Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -531,8 +531,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=16"
             ],
-            "orders_last_checked_at": "2026-12-22T18:46:50.233218Z",
-            "orders_last_attempt_at": "2026-12-22T18:46:50.233218Z",
+            "orders_last_checked_at": "2026-12-22T19:19:15.538558Z",
+            "orders_last_attempt_at": "2026-12-22T19:19:15.538558Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -570,8 +570,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-22T18:46:50.233218Z",
-            "orders_last_attempt_at": "2026-12-22T18:46:50.233218Z",
+            "orders_last_checked_at": "2026-12-22T19:19:15.538558Z",
+            "orders_last_attempt_at": "2026-12-22T19:19:15.538558Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -609,8 +609,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-22T18:46:50.233218Z",
-            "orders_last_attempt_at": "2026-12-22T18:46:50.233218Z",
+            "orders_last_checked_at": "2026-12-22T19:19:15.538558Z",
+            "orders_last_attempt_at": "2026-12-22T19:19:15.538558Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -648,8 +648,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-22T18:46:50.233218Z",
-            "orders_last_attempt_at": "2026-12-22T18:46:50.233218Z",
+            "orders_last_checked_at": "2026-12-22T19:19:15.538558Z",
+            "orders_last_attempt_at": "2026-12-22T19:19:15.538558Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -687,8 +687,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-22T18:46:50.233218Z",
-            "orders_last_attempt_at": "2026-12-22T18:46:50.233218Z",
+            "orders_last_checked_at": "2026-12-22T19:19:15.538558Z",
+            "orders_last_attempt_at": "2026-12-22T19:19:15.538558Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -726,8 +726,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-22T18:46:50.233218Z",
-            "orders_last_attempt_at": "2026-12-22T18:46:50.233218Z",
+            "orders_last_checked_at": "2026-12-22T19:19:15.538558Z",
+            "orders_last_attempt_at": "2026-12-22T19:19:15.538558Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -765,8 +765,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-22T18:46:50.233218Z",
-            "orders_last_attempt_at": "2026-12-22T18:46:50.233218Z",
+            "orders_last_checked_at": "2026-12-22T19:19:15.538558Z",
+            "orders_last_attempt_at": "2026-12-22T19:19:15.538558Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -804,8 +804,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-22T18:46:50.233218Z",
-            "orders_last_attempt_at": "2026-12-22T18:46:50.233218Z",
+            "orders_last_checked_at": "2026-12-22T19:19:15.538558Z",
+            "orders_last_attempt_at": "2026-12-22T19:19:15.538558Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -843,8 +843,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-22T18:46:50.233218Z",
-            "orders_last_attempt_at": "2026-12-22T18:46:50.233218Z",
+            "orders_last_checked_at": "2026-12-22T19:19:15.538558Z",
+            "orders_last_attempt_at": "2026-12-22T19:19:15.538558Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -882,8 +882,8 @@
               "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=225842",
               "https://www.adfg.alaska.gov/static/regulations/fishregulations/PDFs/southcentral/2026sc_sfregs_kenai_river.pdf#page=1"
             ],
-            "orders_last_checked_at": "2026-12-22T18:46:50.233218Z",
-            "orders_last_attempt_at": "2026-12-22T18:46:50.233218Z",
+            "orders_last_checked_at": "2026-12-22T19:19:15.538558Z",
+            "orders_last_attempt_at": "2026-12-22T19:19:15.538558Z",
             "orders_check_status": "current",
             "unmatched_notice_count": 1,
             "order_review_note": null,
@@ -913,20 +913,20 @@
           "parameter_name": "water_temperature",
           "value": 2.3,
           "unit": "degC",
-          "observed_at": "2026-12-22T18:00:00Z",
+          "observed_at": "2026-12-22T19:00:00Z",
           "qualifiers": [
             "Provisional"
           ]
         },
         "00060": {
-          "site_id": "15266300",
-          "monitoring_location_id": "USGS-15266300",
+          "site_id": "15266110",
+          "monitoring_location_id": "USGS-15266110",
           "site_name": "",
           "parameter_code": "00060",
           "parameter_name": "discharge",
-          "value": 2490.0,
+          "value": 1680.0,
           "unit": "ft^3/s",
-          "observed_at": "2026-12-22T18:00:00Z",
+          "observed_at": "2026-12-22T18:30:00Z",
           "qualifiers": [
             "Provisional"
           ]
@@ -939,7 +939,7 @@
       "location": "soldotna",
       "species": null,
       "water_temperature_f": 36.14,
-      "flow_percentile": 70.6,
+      "flow_percentile": 42.6,
       "gage_height_trend_ft_24h": null,
       "recent_rain_inches_24h": 0.2,
       "wind_mph": 27.6,
@@ -947,7 +947,7 @@
       "precipitation_probability": 87,
       "barometric_pressure_inhg": null,
       "barometric_trend": null,
-      "tide_stage": "low",
+      "tide_stage": "incoming",
       "fish_count_3day_avg": null,
       "fish_count_trend": "unknown",
       "fish_count_3day_avg_by_species": {},
@@ -956,13 +956,13 @@
       "flood_alert_active": false,
       "flood_alert_severity": "watch",
       "source_freshness_hours": {
-        "noaa_tides": 0.0006429152777777778,
-        "nws": 0.005206595277777777,
-        "adfg_fishing_reports": 0.00563543,
-        "adfg_fish_counts": 0.005797941388888889,
-        "adfg_emergency_orders": 0.008103485555555555,
-        "usgs_statistics": 0.008255755,
-        "usgs": 0.008317715277777778
+        "noaa_tides": 0.0003472336111111111,
+        "nws": 0.0037006488888888887,
+        "adfg_fishing_reports": 0.0037805208333333336,
+        "adfg_fish_counts": 0.003904632777777778,
+        "adfg_emergency_orders": 0.006258884166666667,
+        "usgs_statistics": 0.00645888,
+        "usgs": 0.006777548888888889
       },
       "missing_sources": []
     },
@@ -991,7 +991,7 @@
   "locations": [
     {
       "nws_check": {
-        "checked_at": "2026-12-22T18:47:00.666440Z",
+        "checked_at": "2026-12-22T19:19:24.755540Z",
         "point": "60.4890,-149.8340",
         "verified": true,
         "reason": "",
@@ -1011,11 +1011,11 @@
       "water": {
         "monitoring_location_id": "USGS-15258000",
         "nwis_site_id": "15258000",
-        "discharge_cfs": 922.0,
-        "flow_percentile": 48.8,
+        "discharge_cfs": 940.0,
+        "flow_percentile": 51.2,
         "flow_percentile_status": "available",
-        "gage_height_ft": 6.29,
-        "stage_observed_at": "2026-12-22T18:00:00+00:00",
+        "gage_height_ft": 6.33,
+        "stage_observed_at": "2026-12-22T19:00:00+00:00",
         "water_temp_c": 2.3,
         "water_temp_f": 36.14,
         "turbidity_fnu": null,
@@ -1024,7 +1024,7 @@
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-22T18:00:00+00:00",
+        "observed_at": "2026-12-22T19:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
         "tide_stage": null
@@ -1035,15 +1035,15 @@
         "stage_changes": [
           {
             "hours": 3,
-            "inches": 0.36,
-            "start": "2026-12-22T15:00:00Z",
-            "end": "2026-12-22T18:00:00Z"
+            "inches": 0.48,
+            "start": "2026-12-22T16:00:00Z",
+            "end": "2026-12-22T19:00:00Z"
           },
           {
             "hours": 6,
-            "inches": 0.36,
-            "start": "2026-12-22T12:00:00Z",
-            "end": "2026-12-22T18:00:00Z"
+            "inches": -0.6,
+            "start": "2026-12-22T13:00:00Z",
+            "end": "2026-12-22T19:00:00Z"
           }
         ]
       },
@@ -1067,19 +1067,19 @@
         "Homer / Southern Kenai"
       ],
       "notes": [
-        "USGS 00060 at : 922 ft^3/s",
-        "USGS 00065 at : 6.29 ft",
+        "USGS 00060 at : 940 ft^3/s",
         "USGS 00010 at : 2.3 degC",
+        "USGS 00065 at : 6.33 ft",
         "NWS forecast rain: 0.2 inches in 24h.",
         "NWS wind: 27.6 mph.",
-        "NOAA tide stage: low.",
+        "NOAA tide stage: incoming.",
         "Cold water can slow fish movement and feeding.",
         "Cold air reduces angler comfort and practical fishing quality.",
         "High rain probability increases weather and clarity risk.",
         "Flow is near the normal fishable range for the date.",
         "High wind lowers boating and casting quality.",
         "No active regulatory override found; using deterministic condition signals.",
-        "USGS flow percentile: 48.8 for this date."
+        "USGS flow percentile: 51.2 for this date."
       ],
       "bank_fishing_score": 57,
       "boat_fishing_score": 49,
@@ -1113,14 +1113,14 @@
         {
           "source": "usgs",
           "source_id": "15258000",
-          "observed_at": "2026-12-22T18:00:00+00:00",
+          "observed_at": "2026-12-22T19:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-22T18:47:17.316821+00:00",
+          "observed_at": "2026-12-22T19:19:37.031528+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
@@ -1128,7 +1128,7 @@
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-22T18:47:01.046099Z",
+        "checked_at": "2026-12-22T19:19:28.089583Z",
         "point": "60.4890,-149.9690",
         "verified": true,
         "reason": "",
@@ -1204,11 +1204,11 @@
         "Homer / Southern Kenai"
       ],
       "notes": [
-        "USGS 00060 at : 1680 ft^3/s",
-        "USGS 00060 at : 922 ft^3/s",
+        "USGS 00060 at : 2510 ft^3/s",
+        "USGS 00060 at : 940 ft^3/s",
         "NWS forecast rain: 0.2 inches in 24h.",
         "NWS wind: 27.6 mph.",
-        "NOAA tide stage: low.",
+        "NOAA tide stage: incoming.",
         "Cold water can slow fish movement and feeding.",
         "Cold air reduces angler comfort and practical fishing quality.",
         "High rain probability increases weather and clarity risk.",
@@ -1246,7 +1246,7 @@
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-22T18:47:17.316821+00:00",
+          "observed_at": "2026-12-22T19:19:37.031528+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
@@ -1254,7 +1254,7 @@
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-22T18:47:01.899102Z",
+        "checked_at": "2026-12-22T19:19:29.094271Z",
         "point": "60.4770,-150.4700",
         "verified": true,
         "reason": "",
@@ -1334,7 +1334,7 @@
         "USGS 00060 at : 1680 ft^3/s",
         "NWS forecast rain: 0.2 inches in 24h.",
         "NWS wind: 27.6 mph.",
-        "NOAA tide stage: low.",
+        "NOAA tide stage: incoming.",
         "Cold water can slow fish movement and feeding.",
         "Cold air reduces angler comfort and practical fishing quality.",
         "High rain probability increases weather and clarity risk.",
@@ -1381,7 +1381,7 @@
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-22T18:47:17.316821+00:00",
+          "observed_at": "2026-12-22T19:19:37.031528+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
@@ -1389,7 +1389,7 @@
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-22T18:47:02.142694Z",
+        "checked_at": "2026-12-22T19:19:29.896696Z",
         "point": "60.4870,-151.0580",
         "verified": true,
         "reason": "",
@@ -1397,7 +1397,7 @@
           {
             "title": "Winter Weather Advisory",
             "area": "NW Kenai Peninsula",
-            "effective": "2026-12-22T07:59:00-09:00",
+            "effective": "2026-12-22T10:16:00-09:00",
             "expires": "2026-12-22T15:00:00-09:00",
             "status": "active",
             "reason": ""
@@ -1418,11 +1418,11 @@
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 2490.0,
-        "flow_percentile": 70.6,
+        "discharge_cfs": 2510.0,
+        "flow_percentile": 71.3,
         "flow_percentile_status": "available",
-        "gage_height_ft": 6.1,
-        "stage_observed_at": "2026-12-22T18:00:00+00:00",
+        "gage_height_ft": 6.11,
+        "stage_observed_at": "2026-12-22T19:00:00+00:00",
         "water_temp_c": 0.0,
         "water_temp_f": 32.0,
         "turbidity_fnu": null,
@@ -1431,7 +1431,7 @@
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-22T18:00:00+00:00",
+        "observed_at": "2026-12-22T19:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
         "tide_stage": null
@@ -1442,15 +1442,15 @@
         "stage_changes": [
           {
             "hours": 3,
-            "inches": -0.36,
-            "start": "2026-12-22T15:00:00Z",
-            "end": "2026-12-22T18:00:00Z"
+            "inches": 0.0,
+            "start": "2026-12-22T16:00:00Z",
+            "end": "2026-12-22T19:00:00Z"
           },
           {
             "hours": 6,
-            "inches": -1.44,
-            "start": "2026-12-22T12:00:00Z",
-            "end": "2026-12-22T18:00:00Z"
+            "inches": -0.84,
+            "start": "2026-12-22T13:00:00Z",
+            "end": "2026-12-22T19:00:00Z"
           }
         ]
       },
@@ -1475,18 +1475,18 @@
       ],
       "notes": [
         "USGS 00010 at : 0 degC",
-        "USGS 00060 at : 2490 ft^3/s",
-        "USGS 00065 at : 6.1 ft",
+        "USGS 00060 at : 2510 ft^3/s",
+        "USGS 00065 at : 6.11 ft",
         "NWS forecast rain: 0.2 inches in 24h.",
         "NWS wind: 27.6 mph.",
-        "NOAA tide stage: low.",
+        "NOAA tide stage: incoming.",
         "Cold water can slow fish movement and feeding.",
         "Cold air reduces angler comfort and practical fishing quality.",
         "High rain probability increases weather and clarity risk.",
         "Flow is near the normal fishable range for the date.",
         "High wind lowers boating and casting quality.",
         "No active regulatory override found; using deterministic condition signals.",
-        "USGS flow percentile: 70.6 for this date."
+        "USGS flow percentile: 71.3 for this date."
       ],
       "bank_fishing_score": 57,
       "boat_fishing_score": 49,
@@ -1520,14 +1520,14 @@
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-22T18:00:00+00:00",
+          "observed_at": "2026-12-22T19:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-22T18:47:17.316821+00:00",
+          "observed_at": "2026-12-22T19:19:37.031528+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
@@ -1535,7 +1535,7 @@
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-22T18:47:03.137503Z",
+        "checked_at": "2026-12-22T19:19:30.796375Z",
         "point": "60.5530,-151.2580",
         "verified": true,
         "reason": "",
@@ -1543,7 +1543,7 @@
           {
             "title": "Winter Weather Advisory",
             "area": "NW Kenai Peninsula",
-            "effective": "2026-12-22T07:59:00-09:00",
+            "effective": "2026-12-22T10:16:00-09:00",
             "expires": "2026-12-22T15:00:00-09:00",
             "status": "active",
             "reason": ""
@@ -1557,18 +1557,18 @@
       "lon": -151.258,
       "fishing_context": "Lower river salmon movement influenced by tide stage and boat access.",
       "access_pin": null,
-      "condition_score": 57,
+      "condition_score": 65,
       "status": "fair",
-      "score": 57,
+      "score": 65,
       "confidence": 0.72,
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 2490.0,
-        "flow_percentile": 70.6,
+        "discharge_cfs": 2510.0,
+        "flow_percentile": 71.3,
         "flow_percentile_status": "available",
-        "gage_height_ft": 6.1,
-        "stage_observed_at": "2026-12-22T18:00:00+00:00",
+        "gage_height_ft": 6.11,
+        "stage_observed_at": "2026-12-22T19:00:00+00:00",
         "water_temp_c": 0.0,
         "water_temp_f": 32.0,
         "turbidity_fnu": null,
@@ -1577,10 +1577,10 @@
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-22T18:00:00+00:00",
+        "observed_at": "2026-12-22T19:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
-        "tide_stage": "low"
+        "tide_stage": "incoming"
       },
       "gauge_context": {
         "station_id": "15266300",
@@ -1588,15 +1588,15 @@
         "stage_changes": [
           {
             "hours": 3,
-            "inches": -0.36,
-            "start": "2026-12-22T15:00:00Z",
-            "end": "2026-12-22T18:00:00Z"
+            "inches": 0.0,
+            "start": "2026-12-22T16:00:00Z",
+            "end": "2026-12-22T19:00:00Z"
           },
           {
             "hours": 6,
-            "inches": -1.44,
-            "start": "2026-12-22T12:00:00Z",
-            "end": "2026-12-22T18:00:00Z"
+            "inches": -0.84,
+            "start": "2026-12-22T13:00:00Z",
+            "end": "2026-12-22T19:00:00Z"
           }
         ]
       },
@@ -1621,24 +1621,24 @@
       ],
       "notes": [
         "USGS 00010 at : 0 degC",
-        "USGS 00060 at : 2490 ft^3/s",
-        "USGS 00065 at : 6.1 ft",
+        "USGS 00060 at : 2510 ft^3/s",
+        "USGS 00065 at : 6.11 ft",
         "NWS forecast rain: 0.2 inches in 24h.",
         "NWS wind: 27.6 mph.",
-        "NOAA tide stage: low.",
+        "NOAA tide stage: incoming.",
         "Cold water can slow fish movement and feeding.",
         "Cold air reduces angler comfort and practical fishing quality.",
         "High rain probability increases weather and clarity risk.",
         "Flow is near the normal fishable range for the date.",
         "High wind lowers boating and casting quality.",
         "No active regulatory override found; using deterministic condition signals.",
-        "USGS flow percentile: 70.6 for this date."
+        "USGS flow percentile: 71.3 for this date."
       ],
-      "bank_fishing_score": 57,
-      "boat_fishing_score": 49,
+      "bank_fishing_score": 65,
+      "boat_fishing_score": 57,
       "sockeye_score": null,
-      "chinook_score": 57,
-      "coho_score": 57,
+      "chinook_score": 61,
+      "coho_score": 63,
       "rainbow_trout_score": 57,
       "dolly_varden_score": 57,
       "score_delta_reason": "Mixed or incomplete signals keep the score in a fair range.",
@@ -1658,22 +1658,22 @@
       "recommended_user_action": "Check the limiting factors and choose conservative access or timing.",
       "component_scores": {
         "environmental": 57,
-        "location": 57,
+        "location": 65,
         "species": 57,
-        "overall": 57
+        "overall": 59
       },
       "source_provenance": [
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-22T18:00:00+00:00",
+          "observed_at": "2026-12-22T19:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-22T18:47:17.316821+00:00",
+          "observed_at": "2026-12-22T19:19:37.031528+00:00",
           "retrieved_at": null,
           "role": "weather"
         },
@@ -1681,14 +1681,14 @@
           "source": "noaa_tides",
           "source_id": "9455742",
           "observed_at": null,
-          "retrieved_at": "2026-12-22T18:47:19.402099+00:00",
+          "retrieved_at": "2026-12-22T19:19:38.067903+00:00",
           "role": "tide_stage"
         }
       ]
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-22T18:47:04.553351Z",
+        "checked_at": "2026-12-22T19:19:31.178043Z",
         "point": "60.5540,-151.2700",
         "verified": true,
         "reason": "",
@@ -1696,7 +1696,7 @@
           {
             "title": "Winter Weather Advisory",
             "area": "NW Kenai Peninsula",
-            "effective": "2026-12-22T07:59:00-09:00",
+            "effective": "2026-12-22T10:16:00-09:00",
             "expires": "2026-12-22T15:00:00-09:00",
             "status": "active",
             "reason": ""
@@ -1710,18 +1710,18 @@
       "lon": -151.27,
       "fishing_context": "Mouth and dipnet-adjacent context; strongly tide and regulation sensitive.",
       "access_pin": null,
-      "condition_score": 57,
+      "condition_score": 65,
       "status": "fair",
-      "score": 57,
+      "score": 65,
       "confidence": 0.72,
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 2490.0,
-        "flow_percentile": 70.6,
+        "discharge_cfs": 2510.0,
+        "flow_percentile": 71.3,
         "flow_percentile_status": "available",
-        "gage_height_ft": 6.1,
-        "stage_observed_at": "2026-12-22T18:00:00+00:00",
+        "gage_height_ft": 6.11,
+        "stage_observed_at": "2026-12-22T19:00:00+00:00",
         "water_temp_c": 0.0,
         "water_temp_f": 32.0,
         "turbidity_fnu": null,
@@ -1730,10 +1730,10 @@
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-22T18:00:00+00:00",
+        "observed_at": "2026-12-22T19:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
-        "tide_stage": "low"
+        "tide_stage": "incoming"
       },
       "gauge_context": {
         "station_id": "15266300",
@@ -1741,15 +1741,15 @@
         "stage_changes": [
           {
             "hours": 3,
-            "inches": -0.36,
-            "start": "2026-12-22T15:00:00Z",
-            "end": "2026-12-22T18:00:00Z"
+            "inches": 0.0,
+            "start": "2026-12-22T16:00:00Z",
+            "end": "2026-12-22T19:00:00Z"
           },
           {
             "hours": 6,
-            "inches": -1.44,
-            "start": "2026-12-22T12:00:00Z",
-            "end": "2026-12-22T18:00:00Z"
+            "inches": -0.84,
+            "start": "2026-12-22T13:00:00Z",
+            "end": "2026-12-22T19:00:00Z"
           }
         ]
       },
@@ -1774,24 +1774,24 @@
       ],
       "notes": [
         "USGS 00010 at : 0 degC",
-        "USGS 00060 at : 2490 ft^3/s",
-        "USGS 00065 at : 6.1 ft",
+        "USGS 00060 at : 2510 ft^3/s",
+        "USGS 00065 at : 6.11 ft",
         "NWS forecast rain: 0.2 inches in 24h.",
         "NWS wind: 27.6 mph.",
-        "NOAA tide stage: low.",
+        "NOAA tide stage: incoming.",
         "Cold water can slow fish movement and feeding.",
         "Cold air reduces angler comfort and practical fishing quality.",
         "High rain probability increases weather and clarity risk.",
         "Flow is near the normal fishable range for the date.",
         "High wind lowers boating and casting quality.",
         "No active regulatory override found; using deterministic condition signals.",
-        "USGS flow percentile: 70.6 for this date."
+        "USGS flow percentile: 71.3 for this date."
       ],
-      "bank_fishing_score": 57,
-      "boat_fishing_score": 49,
+      "bank_fishing_score": 65,
+      "boat_fishing_score": 57,
       "sockeye_score": null,
-      "chinook_score": 57,
-      "coho_score": 57,
+      "chinook_score": 61,
+      "coho_score": 63,
       "rainbow_trout_score": 57,
       "dolly_varden_score": 57,
       "score_delta_reason": "Mixed or incomplete signals keep the score in a fair range.",
@@ -1811,22 +1811,22 @@
       "recommended_user_action": "Check the limiting factors and choose conservative access or timing.",
       "component_scores": {
         "environmental": 57,
-        "location": 57,
+        "location": 65,
         "species": 57,
-        "overall": 57
+        "overall": 59
       },
       "source_provenance": [
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-22T18:00:00+00:00",
+          "observed_at": "2026-12-22T19:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-22T18:47:17.316821+00:00",
+          "observed_at": "2026-12-22T19:19:37.031528+00:00",
           "retrieved_at": null,
           "role": "weather"
         },
@@ -1834,14 +1834,14 @@
           "source": "noaa_tides",
           "source_id": "9455742",
           "observed_at": null,
-          "retrieved_at": "2026-12-22T18:47:19.402099+00:00",
+          "retrieved_at": "2026-12-22T19:19:38.067903+00:00",
           "role": "tide_stage"
         }
       ]
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-22T18:47:08.109642Z",
+        "checked_at": "2026-12-22T19:19:31.723317Z",
         "point": "60.5358,-150.7509",
         "verified": true,
         "reason": "",
@@ -1849,7 +1849,7 @@
           {
             "title": "Winter Weather Advisory",
             "area": "NW Kenai Peninsula",
-            "effective": "2026-12-22T07:59:00-09:00",
+            "effective": "2026-12-22T10:16:00-09:00",
             "expires": "2026-12-22T15:00:00-09:00",
             "status": "active",
             "reason": ""
@@ -1874,11 +1874,11 @@
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 2490.0,
-        "flow_percentile": 70.6,
+        "discharge_cfs": 2510.0,
+        "flow_percentile": 71.3,
         "flow_percentile_status": "available",
-        "gage_height_ft": 6.1,
-        "stage_observed_at": "2026-12-22T18:00:00+00:00",
+        "gage_height_ft": 6.11,
+        "stage_observed_at": "2026-12-22T19:00:00+00:00",
         "water_temp_c": 0.0,
         "water_temp_f": 32.0,
         "turbidity_fnu": null,
@@ -1887,7 +1887,7 @@
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-22T18:00:00+00:00",
+        "observed_at": "2026-12-22T19:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
         "tide_stage": null
@@ -1898,15 +1898,15 @@
         "stage_changes": [
           {
             "hours": 3,
-            "inches": -0.36,
-            "start": "2026-12-22T15:00:00Z",
-            "end": "2026-12-22T18:00:00Z"
+            "inches": 0.0,
+            "start": "2026-12-22T16:00:00Z",
+            "end": "2026-12-22T19:00:00Z"
           },
           {
             "hours": 6,
-            "inches": -1.44,
-            "start": "2026-12-22T12:00:00Z",
-            "end": "2026-12-22T18:00:00Z"
+            "inches": -0.84,
+            "start": "2026-12-22T13:00:00Z",
+            "end": "2026-12-22T19:00:00Z"
           }
         ]
       },
@@ -1931,18 +1931,18 @@
       ],
       "notes": [
         "USGS 00010 at : 0 degC",
-        "USGS 00060 at : 2490 ft^3/s",
-        "USGS 00065 at : 6.1 ft",
+        "USGS 00060 at : 2510 ft^3/s",
+        "USGS 00065 at : 6.11 ft",
         "NWS forecast rain: 0.2 inches in 24h.",
         "NWS wind: 27.6 mph.",
-        "NOAA tide stage: low.",
+        "NOAA tide stage: incoming.",
         "Cold water can slow fish movement and feeding.",
         "Cold air reduces angler comfort and practical fishing quality.",
         "High rain probability increases weather and clarity risk.",
         "Flow is near the normal fishable range for the date.",
         "High wind lowers boating and casting quality.",
         "No active regulatory override found; using deterministic condition signals.",
-        "USGS flow percentile: 70.6 for this date."
+        "USGS flow percentile: 71.3 for this date."
       ],
       "bank_fishing_score": 57,
       "boat_fishing_score": 49,
@@ -1976,14 +1976,14 @@
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-22T18:00:00+00:00",
+          "observed_at": "2026-12-22T19:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-22T18:47:17.316821+00:00",
+          "observed_at": "2026-12-22T19:19:37.031528+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
@@ -1991,7 +1991,7 @@
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-22T18:47:08.380823Z",
+        "checked_at": "2026-12-22T19:19:32.131948Z",
         "point": "60.5003,-150.8660",
         "verified": true,
         "reason": "",
@@ -1999,7 +1999,7 @@
           {
             "title": "Winter Weather Advisory",
             "area": "NW Kenai Peninsula",
-            "effective": "2026-12-22T07:59:00-09:00",
+            "effective": "2026-12-22T10:16:00-09:00",
             "expires": "2026-12-22T15:00:00-09:00",
             "status": "active",
             "reason": ""
@@ -2024,11 +2024,11 @@
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 2490.0,
-        "flow_percentile": 70.6,
+        "discharge_cfs": 2510.0,
+        "flow_percentile": 71.3,
         "flow_percentile_status": "available",
-        "gage_height_ft": 6.1,
-        "stage_observed_at": "2026-12-22T18:00:00+00:00",
+        "gage_height_ft": 6.11,
+        "stage_observed_at": "2026-12-22T19:00:00+00:00",
         "water_temp_c": 0.0,
         "water_temp_f": 32.0,
         "turbidity_fnu": null,
@@ -2037,7 +2037,7 @@
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-22T18:00:00+00:00",
+        "observed_at": "2026-12-22T19:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
         "tide_stage": null
@@ -2048,15 +2048,15 @@
         "stage_changes": [
           {
             "hours": 3,
-            "inches": -0.36,
-            "start": "2026-12-22T15:00:00Z",
-            "end": "2026-12-22T18:00:00Z"
+            "inches": 0.0,
+            "start": "2026-12-22T16:00:00Z",
+            "end": "2026-12-22T19:00:00Z"
           },
           {
             "hours": 6,
-            "inches": -1.44,
-            "start": "2026-12-22T12:00:00Z",
-            "end": "2026-12-22T18:00:00Z"
+            "inches": -0.84,
+            "start": "2026-12-22T13:00:00Z",
+            "end": "2026-12-22T19:00:00Z"
           }
         ]
       },
@@ -2081,18 +2081,18 @@
       ],
       "notes": [
         "USGS 00010 at : 0 degC",
-        "USGS 00060 at : 2490 ft^3/s",
-        "USGS 00065 at : 6.1 ft",
+        "USGS 00060 at : 2510 ft^3/s",
+        "USGS 00065 at : 6.11 ft",
         "NWS forecast rain: 0.2 inches in 24h.",
         "NWS wind: 27.6 mph.",
-        "NOAA tide stage: low.",
+        "NOAA tide stage: incoming.",
         "Cold water can slow fish movement and feeding.",
         "Cold air reduces angler comfort and practical fishing quality.",
         "High rain probability increases weather and clarity risk.",
         "Flow is near the normal fishable range for the date.",
         "High wind lowers boating and casting quality.",
         "No active regulatory override found; using deterministic condition signals.",
-        "USGS flow percentile: 70.6 for this date."
+        "USGS flow percentile: 71.3 for this date."
       ],
       "bank_fishing_score": 57,
       "boat_fishing_score": 49,
@@ -2126,14 +2126,14 @@
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-22T18:00:00+00:00",
+          "observed_at": "2026-12-22T19:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-22T18:47:17.316821+00:00",
+          "observed_at": "2026-12-22T19:19:37.031528+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
@@ -2141,7 +2141,7 @@
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-22T18:47:09.021343Z",
+        "checked_at": "2026-12-22T19:19:32.676529Z",
         "point": "60.4945,-150.8618",
         "verified": true,
         "reason": "",
@@ -2149,7 +2149,7 @@
           {
             "title": "Winter Weather Advisory",
             "area": "NW Kenai Peninsula",
-            "effective": "2026-12-22T07:59:00-09:00",
+            "effective": "2026-12-22T10:16:00-09:00",
             "expires": "2026-12-22T15:00:00-09:00",
             "status": "active",
             "reason": ""
@@ -2174,11 +2174,11 @@
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 2490.0,
-        "flow_percentile": 70.6,
+        "discharge_cfs": 2510.0,
+        "flow_percentile": 71.3,
         "flow_percentile_status": "available",
-        "gage_height_ft": 6.1,
-        "stage_observed_at": "2026-12-22T18:00:00+00:00",
+        "gage_height_ft": 6.11,
+        "stage_observed_at": "2026-12-22T19:00:00+00:00",
         "water_temp_c": 0.0,
         "water_temp_f": 32.0,
         "turbidity_fnu": null,
@@ -2187,7 +2187,7 @@
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-22T18:00:00+00:00",
+        "observed_at": "2026-12-22T19:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
         "tide_stage": null
@@ -2198,15 +2198,15 @@
         "stage_changes": [
           {
             "hours": 3,
-            "inches": -0.36,
-            "start": "2026-12-22T15:00:00Z",
-            "end": "2026-12-22T18:00:00Z"
+            "inches": 0.0,
+            "start": "2026-12-22T16:00:00Z",
+            "end": "2026-12-22T19:00:00Z"
           },
           {
             "hours": 6,
-            "inches": -1.44,
-            "start": "2026-12-22T12:00:00Z",
-            "end": "2026-12-22T18:00:00Z"
+            "inches": -0.84,
+            "start": "2026-12-22T13:00:00Z",
+            "end": "2026-12-22T19:00:00Z"
           }
         ]
       },
@@ -2231,18 +2231,18 @@
       ],
       "notes": [
         "USGS 00010 at : 0 degC",
-        "USGS 00060 at : 2490 ft^3/s",
-        "USGS 00065 at : 6.1 ft",
+        "USGS 00060 at : 2510 ft^3/s",
+        "USGS 00065 at : 6.11 ft",
         "NWS forecast rain: 0.2 inches in 24h.",
         "NWS wind: 27.6 mph.",
-        "NOAA tide stage: low.",
+        "NOAA tide stage: incoming.",
         "Cold water can slow fish movement and feeding.",
         "Cold air reduces angler comfort and practical fishing quality.",
         "High rain probability increases weather and clarity risk.",
         "Flow is near the normal fishable range for the date.",
         "High wind lowers boating and casting quality.",
         "No active regulatory override found; using deterministic condition signals.",
-        "USGS flow percentile: 70.6 for this date."
+        "USGS flow percentile: 71.3 for this date."
       ],
       "bank_fishing_score": 57,
       "boat_fishing_score": 49,
@@ -2276,14 +2276,14 @@
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-22T18:00:00+00:00",
+          "observed_at": "2026-12-22T19:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-22T18:47:17.316821+00:00",
+          "observed_at": "2026-12-22T19:19:37.031528+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
@@ -2291,7 +2291,7 @@
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-22T18:47:10.138767Z",
+        "checked_at": "2026-12-22T19:19:33.388189Z",
         "point": "60.4797,-151.0417",
         "verified": true,
         "reason": "",
@@ -2299,7 +2299,7 @@
           {
             "title": "Winter Weather Advisory",
             "area": "NW Kenai Peninsula",
-            "effective": "2026-12-22T07:59:00-09:00",
+            "effective": "2026-12-22T10:16:00-09:00",
             "expires": "2026-12-22T15:00:00-09:00",
             "status": "active",
             "reason": ""
@@ -2324,11 +2324,11 @@
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 2490.0,
-        "flow_percentile": 70.6,
+        "discharge_cfs": 2510.0,
+        "flow_percentile": 71.3,
         "flow_percentile_status": "available",
-        "gage_height_ft": 6.1,
-        "stage_observed_at": "2026-12-22T18:00:00+00:00",
+        "gage_height_ft": 6.11,
+        "stage_observed_at": "2026-12-22T19:00:00+00:00",
         "water_temp_c": 0.0,
         "water_temp_f": 32.0,
         "turbidity_fnu": null,
@@ -2337,7 +2337,7 @@
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-22T18:00:00+00:00",
+        "observed_at": "2026-12-22T19:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
         "tide_stage": null
@@ -2348,15 +2348,15 @@
         "stage_changes": [
           {
             "hours": 3,
-            "inches": -0.36,
-            "start": "2026-12-22T15:00:00Z",
-            "end": "2026-12-22T18:00:00Z"
+            "inches": 0.0,
+            "start": "2026-12-22T16:00:00Z",
+            "end": "2026-12-22T19:00:00Z"
           },
           {
             "hours": 6,
-            "inches": -1.44,
-            "start": "2026-12-22T12:00:00Z",
-            "end": "2026-12-22T18:00:00Z"
+            "inches": -0.84,
+            "start": "2026-12-22T13:00:00Z",
+            "end": "2026-12-22T19:00:00Z"
           }
         ]
       },
@@ -2381,18 +2381,18 @@
       ],
       "notes": [
         "USGS 00010 at : 0 degC",
-        "USGS 00060 at : 2490 ft^3/s",
-        "USGS 00065 at : 6.1 ft",
+        "USGS 00060 at : 2510 ft^3/s",
+        "USGS 00065 at : 6.11 ft",
         "NWS forecast rain: 0.2 inches in 24h.",
         "NWS wind: 27.6 mph.",
-        "NOAA tide stage: low.",
+        "NOAA tide stage: incoming.",
         "Cold water can slow fish movement and feeding.",
         "Cold air reduces angler comfort and practical fishing quality.",
         "High rain probability increases weather and clarity risk.",
         "Flow is near the normal fishable range for the date.",
         "High wind lowers boating and casting quality.",
         "No active regulatory override found; using deterministic condition signals.",
-        "USGS flow percentile: 70.6 for this date."
+        "USGS flow percentile: 71.3 for this date."
       ],
       "bank_fishing_score": 57,
       "boat_fishing_score": 49,
@@ -2426,14 +2426,14 @@
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-22T18:00:00+00:00",
+          "observed_at": "2026-12-22T19:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-22T18:47:17.316821+00:00",
+          "observed_at": "2026-12-22T19:19:37.031528+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
@@ -2441,7 +2441,7 @@
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-22T18:47:10.850019Z",
+        "checked_at": "2026-12-22T19:19:33.692877Z",
         "point": "60.4836,-151.0586",
         "verified": true,
         "reason": "",
@@ -2449,7 +2449,7 @@
           {
             "title": "Winter Weather Advisory",
             "area": "NW Kenai Peninsula",
-            "effective": "2026-12-22T07:59:00-09:00",
+            "effective": "2026-12-22T10:16:00-09:00",
             "expires": "2026-12-22T15:00:00-09:00",
             "status": "active",
             "reason": ""
@@ -2474,11 +2474,11 @@
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 2490.0,
-        "flow_percentile": 70.6,
+        "discharge_cfs": 2510.0,
+        "flow_percentile": 71.3,
         "flow_percentile_status": "available",
-        "gage_height_ft": 6.1,
-        "stage_observed_at": "2026-12-22T18:00:00+00:00",
+        "gage_height_ft": 6.11,
+        "stage_observed_at": "2026-12-22T19:00:00+00:00",
         "water_temp_c": 0.0,
         "water_temp_f": 32.0,
         "turbidity_fnu": null,
@@ -2487,7 +2487,7 @@
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-22T18:00:00+00:00",
+        "observed_at": "2026-12-22T19:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
         "tide_stage": null
@@ -2498,15 +2498,15 @@
         "stage_changes": [
           {
             "hours": 3,
-            "inches": -0.36,
-            "start": "2026-12-22T15:00:00Z",
-            "end": "2026-12-22T18:00:00Z"
+            "inches": 0.0,
+            "start": "2026-12-22T16:00:00Z",
+            "end": "2026-12-22T19:00:00Z"
           },
           {
             "hours": 6,
-            "inches": -1.44,
-            "start": "2026-12-22T12:00:00Z",
-            "end": "2026-12-22T18:00:00Z"
+            "inches": -0.84,
+            "start": "2026-12-22T13:00:00Z",
+            "end": "2026-12-22T19:00:00Z"
           }
         ]
       },
@@ -2531,18 +2531,18 @@
       ],
       "notes": [
         "USGS 00010 at : 0 degC",
-        "USGS 00060 at : 2490 ft^3/s",
-        "USGS 00065 at : 6.1 ft",
+        "USGS 00060 at : 2510 ft^3/s",
+        "USGS 00065 at : 6.11 ft",
         "NWS forecast rain: 0.2 inches in 24h.",
         "NWS wind: 27.6 mph.",
-        "NOAA tide stage: low.",
+        "NOAA tide stage: incoming.",
         "Cold water can slow fish movement and feeding.",
         "Cold air reduces angler comfort and practical fishing quality.",
         "High rain probability increases weather and clarity risk.",
         "Flow is near the normal fishable range for the date.",
         "High wind lowers boating and casting quality.",
         "No active regulatory override found; using deterministic condition signals.",
-        "USGS flow percentile: 70.6 for this date."
+        "USGS flow percentile: 71.3 for this date."
       ],
       "bank_fishing_score": 57,
       "boat_fishing_score": 49,
@@ -2576,14 +2576,14 @@
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-22T18:00:00+00:00",
+          "observed_at": "2026-12-22T19:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-22T18:47:17.316821+00:00",
+          "observed_at": "2026-12-22T19:19:37.031528+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
@@ -2591,7 +2591,7 @@
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-22T18:47:12.090996Z",
+        "checked_at": "2026-12-22T19:19:34.042114Z",
         "point": "60.4762,-151.0837",
         "verified": true,
         "reason": "",
@@ -2599,7 +2599,7 @@
           {
             "title": "Winter Weather Advisory",
             "area": "NW Kenai Peninsula",
-            "effective": "2026-12-22T07:59:00-09:00",
+            "effective": "2026-12-22T10:16:00-09:00",
             "expires": "2026-12-22T15:00:00-09:00",
             "status": "active",
             "reason": ""
@@ -2624,11 +2624,11 @@
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 2490.0,
-        "flow_percentile": 70.6,
+        "discharge_cfs": 2510.0,
+        "flow_percentile": 71.3,
         "flow_percentile_status": "available",
-        "gage_height_ft": 6.1,
-        "stage_observed_at": "2026-12-22T18:00:00+00:00",
+        "gage_height_ft": 6.11,
+        "stage_observed_at": "2026-12-22T19:00:00+00:00",
         "water_temp_c": 0.0,
         "water_temp_f": 32.0,
         "turbidity_fnu": null,
@@ -2637,7 +2637,7 @@
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-22T18:00:00+00:00",
+        "observed_at": "2026-12-22T19:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
         "tide_stage": null
@@ -2648,15 +2648,15 @@
         "stage_changes": [
           {
             "hours": 3,
-            "inches": -0.36,
-            "start": "2026-12-22T15:00:00Z",
-            "end": "2026-12-22T18:00:00Z"
+            "inches": 0.0,
+            "start": "2026-12-22T16:00:00Z",
+            "end": "2026-12-22T19:00:00Z"
           },
           {
             "hours": 6,
-            "inches": -1.44,
-            "start": "2026-12-22T12:00:00Z",
-            "end": "2026-12-22T18:00:00Z"
+            "inches": -0.84,
+            "start": "2026-12-22T13:00:00Z",
+            "end": "2026-12-22T19:00:00Z"
           }
         ]
       },
@@ -2681,18 +2681,18 @@
       ],
       "notes": [
         "USGS 00010 at : 0 degC",
-        "USGS 00060 at : 2490 ft^3/s",
-        "USGS 00065 at : 6.1 ft",
+        "USGS 00060 at : 2510 ft^3/s",
+        "USGS 00065 at : 6.11 ft",
         "NWS forecast rain: 0.2 inches in 24h.",
         "NWS wind: 27.6 mph.",
-        "NOAA tide stage: low.",
+        "NOAA tide stage: incoming.",
         "Cold water can slow fish movement and feeding.",
         "Cold air reduces angler comfort and practical fishing quality.",
         "High rain probability increases weather and clarity risk.",
         "Flow is near the normal fishable range for the date.",
         "High wind lowers boating and casting quality.",
         "No active regulatory override found; using deterministic condition signals.",
-        "USGS flow percentile: 70.6 for this date."
+        "USGS flow percentile: 71.3 for this date."
       ],
       "bank_fishing_score": 57,
       "boat_fishing_score": 49,
@@ -2726,14 +2726,14 @@
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-22T18:00:00+00:00",
+          "observed_at": "2026-12-22T19:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-22T18:47:17.316821+00:00",
+          "observed_at": "2026-12-22T19:19:37.031528+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
@@ -2741,7 +2741,7 @@
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-22T18:47:12.977077Z",
+        "checked_at": "2026-12-22T19:19:34.693347Z",
         "point": "60.4789,-151.0969",
         "verified": true,
         "reason": "",
@@ -2749,7 +2749,7 @@
           {
             "title": "Winter Weather Advisory",
             "area": "NW Kenai Peninsula",
-            "effective": "2026-12-22T07:59:00-09:00",
+            "effective": "2026-12-22T10:16:00-09:00",
             "expires": "2026-12-22T15:00:00-09:00",
             "status": "active",
             "reason": ""
@@ -2774,11 +2774,11 @@
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 2490.0,
-        "flow_percentile": 70.6,
+        "discharge_cfs": 2510.0,
+        "flow_percentile": 71.3,
         "flow_percentile_status": "available",
-        "gage_height_ft": 6.1,
-        "stage_observed_at": "2026-12-22T18:00:00+00:00",
+        "gage_height_ft": 6.11,
+        "stage_observed_at": "2026-12-22T19:00:00+00:00",
         "water_temp_c": 0.0,
         "water_temp_f": 32.0,
         "turbidity_fnu": null,
@@ -2787,7 +2787,7 @@
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-22T18:00:00+00:00",
+        "observed_at": "2026-12-22T19:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
         "tide_stage": null
@@ -2798,15 +2798,15 @@
         "stage_changes": [
           {
             "hours": 3,
-            "inches": -0.36,
-            "start": "2026-12-22T15:00:00Z",
-            "end": "2026-12-22T18:00:00Z"
+            "inches": 0.0,
+            "start": "2026-12-22T16:00:00Z",
+            "end": "2026-12-22T19:00:00Z"
           },
           {
             "hours": 6,
-            "inches": -1.44,
-            "start": "2026-12-22T12:00:00Z",
-            "end": "2026-12-22T18:00:00Z"
+            "inches": -0.84,
+            "start": "2026-12-22T13:00:00Z",
+            "end": "2026-12-22T19:00:00Z"
           }
         ]
       },
@@ -2831,18 +2831,18 @@
       ],
       "notes": [
         "USGS 00010 at : 0 degC",
-        "USGS 00060 at : 2490 ft^3/s",
-        "USGS 00065 at : 6.1 ft",
+        "USGS 00060 at : 2510 ft^3/s",
+        "USGS 00065 at : 6.11 ft",
         "NWS forecast rain: 0.2 inches in 24h.",
         "NWS wind: 27.6 mph.",
-        "NOAA tide stage: low.",
+        "NOAA tide stage: incoming.",
         "Cold water can slow fish movement and feeding.",
         "Cold air reduces angler comfort and practical fishing quality.",
         "High rain probability increases weather and clarity risk.",
         "Flow is near the normal fishable range for the date.",
         "High wind lowers boating and casting quality.",
         "No active regulatory override found; using deterministic condition signals.",
-        "USGS flow percentile: 70.6 for this date."
+        "USGS flow percentile: 71.3 for this date."
       ],
       "bank_fishing_score": 57,
       "boat_fishing_score": 49,
@@ -2876,14 +2876,14 @@
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-22T18:00:00+00:00",
+          "observed_at": "2026-12-22T19:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-22T18:47:17.316821+00:00",
+          "observed_at": "2026-12-22T19:19:37.031528+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
@@ -2891,7 +2891,7 @@
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-22T18:47:13.759568Z",
+        "checked_at": "2026-12-22T19:19:34.983145Z",
         "point": "60.5070,-151.1207",
         "verified": true,
         "reason": "",
@@ -2899,7 +2899,7 @@
           {
             "title": "Winter Weather Advisory",
             "area": "NW Kenai Peninsula",
-            "effective": "2026-12-22T07:59:00-09:00",
+            "effective": "2026-12-22T10:16:00-09:00",
             "expires": "2026-12-22T15:00:00-09:00",
             "status": "active",
             "reason": ""
@@ -2924,11 +2924,11 @@
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 2490.0,
-        "flow_percentile": 70.6,
+        "discharge_cfs": 2510.0,
+        "flow_percentile": 71.3,
         "flow_percentile_status": "available",
-        "gage_height_ft": 6.1,
-        "stage_observed_at": "2026-12-22T18:00:00+00:00",
+        "gage_height_ft": 6.11,
+        "stage_observed_at": "2026-12-22T19:00:00+00:00",
         "water_temp_c": 0.0,
         "water_temp_f": 32.0,
         "turbidity_fnu": null,
@@ -2937,7 +2937,7 @@
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-22T18:00:00+00:00",
+        "observed_at": "2026-12-22T19:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
         "tide_stage": null
@@ -2948,15 +2948,15 @@
         "stage_changes": [
           {
             "hours": 3,
-            "inches": -0.36,
-            "start": "2026-12-22T15:00:00Z",
-            "end": "2026-12-22T18:00:00Z"
+            "inches": 0.0,
+            "start": "2026-12-22T16:00:00Z",
+            "end": "2026-12-22T19:00:00Z"
           },
           {
             "hours": 6,
-            "inches": -1.44,
-            "start": "2026-12-22T12:00:00Z",
-            "end": "2026-12-22T18:00:00Z"
+            "inches": -0.84,
+            "start": "2026-12-22T13:00:00Z",
+            "end": "2026-12-22T19:00:00Z"
           }
         ]
       },
@@ -2981,18 +2981,18 @@
       ],
       "notes": [
         "USGS 00010 at : 0 degC",
-        "USGS 00060 at : 2490 ft^3/s",
-        "USGS 00065 at : 6.1 ft",
+        "USGS 00060 at : 2510 ft^3/s",
+        "USGS 00065 at : 6.11 ft",
         "NWS forecast rain: 0.2 inches in 24h.",
         "NWS wind: 27.6 mph.",
-        "NOAA tide stage: low.",
+        "NOAA tide stage: incoming.",
         "Cold water can slow fish movement and feeding.",
         "Cold air reduces angler comfort and practical fishing quality.",
         "High rain probability increases weather and clarity risk.",
         "Flow is near the normal fishable range for the date.",
         "High wind lowers boating and casting quality.",
         "No active regulatory override found; using deterministic condition signals.",
-        "USGS flow percentile: 70.6 for this date."
+        "USGS flow percentile: 71.3 for this date."
       ],
       "bank_fishing_score": 57,
       "boat_fishing_score": 49,
@@ -3026,14 +3026,14 @@
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-22T18:00:00+00:00",
+          "observed_at": "2026-12-22T19:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-22T18:47:17.316821+00:00",
+          "observed_at": "2026-12-22T19:19:37.031528+00:00",
           "retrieved_at": null,
           "role": "weather"
         }
@@ -3041,7 +3041,7 @@
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-22T18:47:14.941005Z",
+        "checked_at": "2026-12-22T19:19:35.850110Z",
         "point": "60.5343,-151.0961",
         "verified": true,
         "reason": "",
@@ -3049,7 +3049,7 @@
           {
             "title": "Winter Weather Advisory",
             "area": "NW Kenai Peninsula",
-            "effective": "2026-12-22T07:59:00-09:00",
+            "effective": "2026-12-22T10:16:00-09:00",
             "expires": "2026-12-22T15:00:00-09:00",
             "status": "active",
             "reason": ""
@@ -3067,18 +3067,18 @@
         "lon": -151.0961,
         "purpose": "facility_navigation"
       },
-      "condition_score": 57,
+      "condition_score": 65,
       "status": "fair",
-      "score": 57,
+      "score": 65,
       "confidence": 0.72,
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 2490.0,
-        "flow_percentile": 70.6,
+        "discharge_cfs": 2510.0,
+        "flow_percentile": 71.3,
         "flow_percentile_status": "available",
-        "gage_height_ft": 6.1,
-        "stage_observed_at": "2026-12-22T18:00:00+00:00",
+        "gage_height_ft": 6.11,
+        "stage_observed_at": "2026-12-22T19:00:00+00:00",
         "water_temp_c": 0.0,
         "water_temp_f": 32.0,
         "turbidity_fnu": null,
@@ -3087,10 +3087,10 @@
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-22T18:00:00+00:00",
+        "observed_at": "2026-12-22T19:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
-        "tide_stage": "low"
+        "tide_stage": "incoming"
       },
       "gauge_context": {
         "station_id": "15266300",
@@ -3098,15 +3098,15 @@
         "stage_changes": [
           {
             "hours": 3,
-            "inches": -0.36,
-            "start": "2026-12-22T15:00:00Z",
-            "end": "2026-12-22T18:00:00Z"
+            "inches": 0.0,
+            "start": "2026-12-22T16:00:00Z",
+            "end": "2026-12-22T19:00:00Z"
           },
           {
             "hours": 6,
-            "inches": -1.44,
-            "start": "2026-12-22T12:00:00Z",
-            "end": "2026-12-22T18:00:00Z"
+            "inches": -0.84,
+            "start": "2026-12-22T13:00:00Z",
+            "end": "2026-12-22T19:00:00Z"
           }
         ]
       },
@@ -3131,24 +3131,24 @@
       ],
       "notes": [
         "USGS 00010 at : 0 degC",
-        "USGS 00060 at : 2490 ft^3/s",
-        "USGS 00065 at : 6.1 ft",
+        "USGS 00060 at : 2510 ft^3/s",
+        "USGS 00065 at : 6.11 ft",
         "NWS forecast rain: 0.2 inches in 24h.",
         "NWS wind: 27.6 mph.",
-        "NOAA tide stage: low.",
+        "NOAA tide stage: incoming.",
         "Cold water can slow fish movement and feeding.",
         "Cold air reduces angler comfort and practical fishing quality.",
         "High rain probability increases weather and clarity risk.",
         "Flow is near the normal fishable range for the date.",
         "High wind lowers boating and casting quality.",
         "No active regulatory override found; using deterministic condition signals.",
-        "USGS flow percentile: 70.6 for this date."
+        "USGS flow percentile: 71.3 for this date."
       ],
-      "bank_fishing_score": 57,
-      "boat_fishing_score": 49,
+      "bank_fishing_score": 65,
+      "boat_fishing_score": 57,
       "sockeye_score": null,
-      "chinook_score": 57,
-      "coho_score": 57,
+      "chinook_score": 61,
+      "coho_score": 63,
       "rainbow_trout_score": 57,
       "dolly_varden_score": 57,
       "score_delta_reason": "Mixed or incomplete signals keep the score in a fair range.",
@@ -3168,22 +3168,22 @@
       "recommended_user_action": "Check the limiting factors and choose conservative access or timing.",
       "component_scores": {
         "environmental": 57,
-        "location": 57,
+        "location": 65,
         "species": 57,
-        "overall": 57
+        "overall": 59
       },
       "source_provenance": [
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-22T18:00:00+00:00",
+          "observed_at": "2026-12-22T19:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-22T18:47:17.316821+00:00",
+          "observed_at": "2026-12-22T19:19:37.031528+00:00",
           "retrieved_at": null,
           "role": "weather"
         },
@@ -3191,14 +3191,14 @@
           "source": "noaa_tides",
           "source_id": "9455742",
           "observed_at": null,
-          "retrieved_at": "2026-12-22T18:47:19.402099+00:00",
+          "retrieved_at": "2026-12-22T19:19:38.067903+00:00",
           "role": "tide_stage"
         }
       ]
     },
     {
       "nws_check": {
-        "checked_at": "2026-12-22T18:47:15.171404Z",
+        "checked_at": "2026-12-22T19:19:36.247505Z",
         "point": "60.5414,-151.1834",
         "verified": true,
         "reason": "",
@@ -3206,7 +3206,7 @@
           {
             "title": "Winter Weather Advisory",
             "area": "NW Kenai Peninsula",
-            "effective": "2026-12-22T07:59:00-09:00",
+            "effective": "2026-12-22T10:16:00-09:00",
             "expires": "2026-12-22T15:00:00-09:00",
             "status": "active",
             "reason": ""
@@ -3224,18 +3224,18 @@
         "lon": -151.1834,
         "purpose": "facility_navigation"
       },
-      "condition_score": 57,
+      "condition_score": 65,
       "status": "fair",
-      "score": 57,
+      "score": 65,
       "confidence": 0.72,
       "water": {
         "monitoring_location_id": "USGS-15266300",
         "nwis_site_id": "15266300",
-        "discharge_cfs": 2490.0,
-        "flow_percentile": 70.6,
+        "discharge_cfs": 2510.0,
+        "flow_percentile": 71.3,
         "flow_percentile_status": "available",
-        "gage_height_ft": 6.1,
-        "stage_observed_at": "2026-12-22T18:00:00+00:00",
+        "gage_height_ft": 6.11,
+        "stage_observed_at": "2026-12-22T19:00:00+00:00",
         "water_temp_c": 0.0,
         "water_temp_f": 32.0,
         "turbidity_fnu": null,
@@ -3244,10 +3244,10 @@
         "ph": null,
         "trend": "unknown",
         "trend_window_minutes": 0,
-        "observed_at": "2026-12-22T18:00:00+00:00",
+        "observed_at": "2026-12-22T19:00:00+00:00",
         "source": "USGS",
         "data_status": "current",
-        "tide_stage": "low"
+        "tide_stage": "incoming"
       },
       "gauge_context": {
         "station_id": "15266300",
@@ -3255,15 +3255,15 @@
         "stage_changes": [
           {
             "hours": 3,
-            "inches": -0.36,
-            "start": "2026-12-22T15:00:00Z",
-            "end": "2026-12-22T18:00:00Z"
+            "inches": 0.0,
+            "start": "2026-12-22T16:00:00Z",
+            "end": "2026-12-22T19:00:00Z"
           },
           {
             "hours": 6,
-            "inches": -1.44,
-            "start": "2026-12-22T12:00:00Z",
-            "end": "2026-12-22T18:00:00Z"
+            "inches": -0.84,
+            "start": "2026-12-22T13:00:00Z",
+            "end": "2026-12-22T19:00:00Z"
           }
         ]
       },
@@ -3288,24 +3288,24 @@
       ],
       "notes": [
         "USGS 00010 at : 0 degC",
-        "USGS 00060 at : 2490 ft^3/s",
-        "USGS 00065 at : 6.1 ft",
+        "USGS 00060 at : 2510 ft^3/s",
+        "USGS 00065 at : 6.11 ft",
         "NWS forecast rain: 0.2 inches in 24h.",
         "NWS wind: 27.6 mph.",
-        "NOAA tide stage: low.",
+        "NOAA tide stage: incoming.",
         "Cold water can slow fish movement and feeding.",
         "Cold air reduces angler comfort and practical fishing quality.",
         "High rain probability increases weather and clarity risk.",
         "Flow is near the normal fishable range for the date.",
         "High wind lowers boating and casting quality.",
         "No active regulatory override found; using deterministic condition signals.",
-        "USGS flow percentile: 70.6 for this date."
+        "USGS flow percentile: 71.3 for this date."
       ],
-      "bank_fishing_score": 57,
-      "boat_fishing_score": 49,
+      "bank_fishing_score": 65,
+      "boat_fishing_score": 57,
       "sockeye_score": null,
-      "chinook_score": 57,
-      "coho_score": 57,
+      "chinook_score": 61,
+      "coho_score": 63,
       "rainbow_trout_score": 57,
       "dolly_varden_score": 57,
       "score_delta_reason": "Mixed or incomplete signals keep the score in a fair range.",
@@ -3325,22 +3325,22 @@
       "recommended_user_action": "Check the limiting factors and choose conservative access or timing.",
       "component_scores": {
         "environmental": 57,
-        "location": 57,
+        "location": 65,
         "species": 57,
-        "overall": 57
+        "overall": 59
       },
       "source_provenance": [
         {
           "source": "usgs",
           "source_id": "15266300",
-          "observed_at": "2026-12-22T18:00:00+00:00",
+          "observed_at": "2026-12-22T19:00:00+00:00",
           "retrieved_at": null,
           "role": "local_water"
         },
         {
           "source": "nws",
           "source_id": "nws",
-          "observed_at": "2026-12-22T18:47:17.316821+00:00",
+          "observed_at": "2026-12-22T19:19:37.031528+00:00",
           "retrieved_at": null,
           "role": "weather"
         },
@@ -3348,7 +3348,7 @@
           "source": "noaa_tides",
           "source_id": "9455742",
           "observed_at": null,
-          "retrieved_at": "2026-12-22T18:47:19.402099+00:00",
+          "retrieved_at": "2026-12-22T19:19:38.067903+00:00",
           "role": "tide_stage"
         }
       ]
@@ -3561,14 +3561,14 @@
     {
       "title": "Winter Weather Advisory",
       "severity": "watch",
-      "summary": "Winter Weather Advisory issued December 22 at 7:59AM AKST until December 22 at 3:00PM AKST by NWS Anchorage AK",
+      "summary": "Winter Weather Advisory issued December 22 at 10:16AM AKST until December 22 at 3:00PM AKST by NWS Anchorage AK",
       "source": "NWS Anchorage AK",
       "advisory_explanation": "Winter Weather Advisory is an advisory from NWS Anchorage AK that may affect current Kenai River fishing conditions.",
-      "fishing_impact": "Winter Weather Advisory issued December 22 at 7:59AM AKST until December 22 at 3:00PM AKST by NWS Anchorage AK Consider how this advisory affects access, safety, fish behavior, and the practicality of fishing before heading out.",
+      "fishing_impact": "Winter Weather Advisory issued December 22 at 10:16AM AKST until December 22 at 3:00PM AKST by NWS Anchorage AK Consider how this advisory affects access, safety, fish behavior, and the practicality of fishing before heading out.",
       "area": "NW Kenai Peninsula",
-      "effective": "2026-12-22T07:59:00-09:00",
+      "effective": "2026-12-22T10:16:00-09:00",
       "expires": "2026-12-22T15:00:00-09:00",
-      "notice_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.404debcf8d8f29051cc8358741e84fc571eece4d.004.1",
+      "notice_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2afaaff9275662c3722d27bb9b6c84d585f53586.003.1",
       "weather_hazard": true
     },
     {
@@ -3606,8 +3606,8 @@
       "severity": "info",
       "user_title": "Tide data current",
       "user_message": "Fetched live source payload.",
-      "last_checked_at": "2026-12-22T18:47:17.087604Z",
-      "last_success_at": "2026-12-22T18:47:17.087604Z",
+      "last_checked_at": "2026-12-22T19:19:36.817862Z",
+      "last_success_at": "2026-12-22T19:19:36.817862Z",
       "freshness_minutes": 0,
       "freshness_status": "current",
       "last_error": null,
@@ -3621,8 +3621,8 @@
       "severity": "info",
       "user_title": "Weather data current",
       "user_message": "Fetched live source payload.",
-      "last_checked_at": "2026-12-22T18:47:00.658356Z",
-      "last_success_at": "2026-12-22T18:47:00.658356Z",
+      "last_checked_at": "2026-12-22T19:19:24.745567Z",
+      "last_success_at": "2026-12-22T19:19:24.745567Z",
       "freshness_minutes": 0,
       "freshness_status": "current",
       "last_error": null,
@@ -3636,8 +3636,8 @@
       "severity": "info",
       "user_title": "Fishing report data current",
       "user_message": "Fetched live source payload.",
-      "last_checked_at": "2026-12-22T18:46:59.114551Z",
-      "last_success_at": "2026-12-22T18:46:59.114551Z",
+      "last_checked_at": "2026-12-22T19:19:24.458028Z",
+      "last_success_at": "2026-12-22T19:19:24.458028Z",
       "freshness_minutes": 0,
       "freshness_status": "current",
       "last_error": null,
@@ -3651,8 +3651,8 @@
       "severity": "info",
       "user_title": "Fish count data current",
       "user_message": "Fetched live source payload.",
-      "last_checked_at": "2026-12-22T18:46:58.529510Z",
-      "last_success_at": "2026-12-22T18:46:58.529510Z",
+      "last_checked_at": "2026-12-22T19:19:24.011225Z",
+      "last_success_at": "2026-12-22T19:19:24.011225Z",
       "freshness_minutes": 0,
       "freshness_status": "current",
       "last_error": null,
@@ -3666,8 +3666,8 @@
       "severity": "info",
       "user_title": "Regulation source checked",
       "user_message": "ADF&G emergency orders checked.",
-      "last_checked_at": "2026-12-22T18:46:50.229551Z",
-      "last_success_at": "2026-12-22T18:46:50.229551Z",
+      "last_checked_at": "2026-12-22T19:19:15.535920Z",
+      "last_success_at": "2026-12-22T19:19:15.535920Z",
       "freshness_minutes": 0,
       "freshness_status": "current",
       "last_error": null,
@@ -3681,8 +3681,8 @@
       "severity": "info",
       "user_title": "Historical flow data current",
       "user_message": "Fetched live source payload.",
-      "last_checked_at": "2026-12-22T18:46:49.681381Z",
-      "last_success_at": "2026-12-22T18:46:49.681381Z",
+      "last_checked_at": "2026-12-22T19:19:14.815935Z",
+      "last_success_at": "2026-12-22T19:19:14.815935Z",
       "freshness_minutes": 0,
       "freshness_status": "current",
       "last_error": null,
@@ -3696,8 +3696,8 @@
       "severity": "info",
       "user_title": "Water data current",
       "user_message": "Fetched live source payload.",
-      "last_checked_at": "2026-12-22T18:46:49.458324Z",
-      "last_success_at": "2026-12-22T18:46:49.458324Z",
+      "last_checked_at": "2026-12-22T19:19:13.668727Z",
+      "last_success_at": "2026-12-22T19:19:13.668727Z",
       "freshness_minutes": 0,
       "freshness_status": "current",
       "last_error": null,
