@@ -36,6 +36,8 @@ ITINERARY_FILES = {
             "parks.mjs",
             "park-data.mjs",
             "fishing-data.mjs",
+            "winter-data.mjs",
+            "winter.mjs",
             "waters.mjs",
             "water-view.mjs",
             "access.mjs",

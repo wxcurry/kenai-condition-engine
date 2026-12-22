@@ -28,6 +28,35 @@ copies it into the new library. A later edit to a stale version creates a separa
 copy. Trips do not sync between devices. Clearing site data removes them.
 Print a copy to keep outside the browser. Reopening the planner needs a connection.
 
+### Snow stations and road projects
+
+Scout and the itinerary use the same dated regional snapshot. The itinerary
+sorts the ten NRCS stations by approximate straight-line distance to the
+selected day's mapped stops and stays. It checks whether any mapped point
+or road vertex is within two miles of either DOT project endpoint. This
+can miss intervening road sections. Keep the regional notice visible even
+without a match. No routing, avalanche, access or travel-time decisions use
+these references. Current reports require the external agency links.
+
+To rebuild the private archive, save these JSON exports outside Git. Use
+the study window `-151.95,59.57,-149.30,60.95` in WGS84.
+
+- `snow` contains the in-window rows from NRCS AWDB REST v1
+  `stations?stationTriplets=*:AK:SNTL`.
+- `depth` comes from the same service at
+  `https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data` with the ten
+  comma-separated station triplets, elements=SNWD, duration=DAILY and
+  inclusive beginDate and endDate for the previous seven completed days.
+- `roads` contains the ArcGIS JSON intersecting envelope query for
+  `https://services.arcgis.com/r4A0V7UzH9fcLVvv/ArcGIS/rest/services/TRAFFIC_IMPACT_EVENTS_ALASKA_511/FeatureServer/0/query`
+  using all fields, where=1=1, inSR=4326 and outSR=4326.
+
+From the repository root run
+`PYTHONPATH=src python -m kenai_engine.peninsula.winter "$EXPORT_DIR" 2026-12-22`
+with the capture date. Review changed project text, publication flags,
+dates, station coverage and reuse permissions before distributing updates.
+The snapshot does not refresh automatically.
+
 ### Fishing waters
 
 Open the fishing link from Scout, Activities or the itinerary. Search by water,

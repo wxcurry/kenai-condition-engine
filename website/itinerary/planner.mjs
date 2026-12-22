@@ -1,5 +1,6 @@
 import {readDirectory} from "../src/contract.mjs"
 import {tripTotals,sampleCosts,compareStays,schedule,duration,location,item,nearbyStops} from "./route.mjs"
+import {showWinter} from "./winter.mjs"
 import {waterBrowser,waterDetails} from "./water-view.mjs"
 import {waterFor,unitNames} from "./waters.mjs"
 import {parks,parkMatches} from "./parks.mjs"
@@ -479,6 +480,7 @@ function render() {
   $("#commute").textContent = commute(plan)
   budget(plan)
   mappedDay = plan
+  showWinter($("#winter"),plan,day().date)
   browseStops()
   $("#title").textContent = trip.name
   $("#days").replaceChildren(...trip.days.map((d,i) => {
@@ -789,7 +791,7 @@ window.addEventListener("pageshow",event => {
   if (event.persisted) window.location.reload()
 })
 render()
-if (["#roadside","#parks","#fishingWaters"].includes(window.location.hash)) {
+if (["#winter","#roadside","#parks","#fishingWaters"].includes(window.location.hash)) {
   const panel = $(window.location.hash)
   panel.open = true
   panel.scrollIntoView()
