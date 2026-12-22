@@ -5,7 +5,7 @@ import {readLive,validUntil} from "./contract.mjs"
 import {clearBrief, updateBrief} from "./library.mjs"
 import {changes, knownSelection, passageComparison, readings, reviewChanges, savedTime, shareURL} from "./brief.mjs"
 import {describeTrip, routeEstimates, compareRoutes} from "./trip.mjs"
-import {element, notices, drawPins, card, renderPilot, scope} from "./pilot.mjs"
+import {addWeatherArt, element, notices, drawPins, card, renderPilot, scope} from "./pilot.mjs"
 
 const find = selector => document.querySelector(selector)
 const form = find("form")
@@ -32,6 +32,7 @@ function renderOfficial(checks) {
     find("#weatherStatus").textContent = "Checked "+checked(weather)+"."
     for (const forecast of weather.days) {
       const card = element("article")
+      addWeatherArt(card,forecast.summary)
       const day = new Intl.DateTimeFormat("en-US",{
         timeZone:"UTC",weekday:"short",month:"short",day:"numeric"
       }).format(new Date(forecast.day))

@@ -307,3 +307,17 @@ dialog::backdrop{background:#21120988}
 .planner-heading a,.trip-dates{display:block;padding:10px 0;font-size:1rem}
 .trip-dates{text-align:center}
 .itinerary-add{display:block;margin-top:12px}
+
+#weatherDays article[data-weather]{
+  position:relative;isolation:isolate;
+  background:linear-gradient(110deg,#f7f3ee 15%,var(--sky,#e0e9ed))
+}
+#weatherDays article svg{
+  position:absolute;z-index:-1;right:2px;bottom:3px;width:84px;height:84px;
+  color:#315e79;opacity:.14;pointer-events:none
+}
+#weatherDays [data-weather=snow]{--sky:#e6f2fa}
+#weatherDays [data-weather=sun]{--sky:#ffedbe}
+#weatherDays [data-weather=partly]{--sky:#f5ecd6}
+#weatherDays :is([data-weather=sun],[data-weather=partly]) svg{color:#ca7900;opacity:.23}
+@media(forced-colors:active){#weatherDays article svg{display:none}}
