@@ -1222,7 +1222,11 @@ async function checkRoadTrip(browser,width) {
   await page.click("#remove")
   assert.equal(await page.locator("#terrain .park-line").count(),0)
   const station = width===320 ? "40" : "41"
-  await page.goto(new URL("itinerary.html#station="+station,base).href)
+  await page.goto(base.href)
+  const stationLink = page.locator('#cards a[href="./itinerary.html#station='+station+'"]')
+  await stationLink.waitFor({state:"attached",timeout:30000})
+  await stationLink.evaluate(link=>link.closest("details").open=true)
+  await stationLink.click()
   await page.waitForSelector("#fishingWaters[open] #waterList button")
   assert.match(await page.innerText("#waterList"),station==="40" ? /Kenai River/ : /Kasilof River/)
   await page.goto(new URL("activities.html",base).href)
