@@ -1,8 +1,8 @@
 import test from "node:test"
-import {sampleCosts,dailyCost,compareStays,drive,duration,schedule} from "../itinerary/route.mjs"
+import {tripTotals,sampleCosts,dailyCost,compareStays,drive,duration,schedule} from "../itinerary/route.mjs"
 import {sites,stays} from "../itinerary/access.mjs"
 import assert from "node:assert/strict"
-import {generateDaysFromDates,sortActivitiesByTime,moveStop} from "../itinerary/model.mjs"
+import {key,readLibrary,activeTrip,copyTrip,saveTrip,manageTrip,generateDaysFromDates,sortActivitiesByTime,moveStop} from "../itinerary/model.mjs"
 
 test("date edits preserve shared days across clock changes", () => {
   const day = {date:"2027-03-14",activities:[{id:"outing"}]}
@@ -167,4 +167,58 @@ test("zero-cost inputs are retained and changing stays needs two charged nights"
   assert.equal(result.baseline.cents,0)
   assert.equal(result.ranked[0].cents,0)
   assert.equal(result.mixed,null)
+})
+
+function legacyStorage() {
+  const trip = {id:"itinerary",name:"Original",firstStay:"n4204636007",
+    days:[{stay:"n4204636007",date:"2028-06-01",activities:[{id:"alaska_sealife_aquarium",notes:"Bring lunch"}]}]}
+  const legacy = JSON.stringify({activeTripId:trip.id,trips:[trip]})
+  const store = new Map([["kenai-scout.easyItinerary.v1",legacy]])
+  const storage = {getItem:k=>store.get(k) ?? null,setItem:(k,v)=>store.set(k,v)}
+  return {trip,storage,legacy}
+}
+
+test("adding and editing a copy preserves the old save and all sibling trips",()=>{
+  const {trip,storage,legacy} = legacyStorage()
+  const source = activeTrip(readLibrary(storage))
+  const copy = copyTrip(source,"Alternate")
+  copy.days[0].activities[0].notes = "Bring snacks"
+  saveTrip(copy,undefined,storage)
+  assert.equal(storage.getItem("kenai-scout.easyItinerary.v1"),legacy)
+  assert.deepEqual(readLibrary(storage).trips,[trip,copy])
+  assert.deepEqual(activeTrip(manageTrip(trip.id,"open",storage)),trip)
+  assert.deepEqual(activeTrip(manageTrip(trip.id,"archive",storage)),copy)
+  assert.equal(activeTrip(manageTrip(copy.id,"archive",storage)),undefined)
+  assert.equal(activeTrip(manageTrip(trip.id,"restore",storage)).name,"Original")
+  assert.equal(readLibrary(storage).trips.length,2)
+})
+
+test("stale tabs fork edits and cannot erase another tab's changes",()=>{
+  const {trip,storage} = legacyStorage()
+  saveTrip({...trip,name:"First tab"},trip,storage)
+  const {conflict,saved} = saveTrip({...trip,name:"Second tab"},trip,storage)
+  assert.ok(conflict)
+  assert.notEqual(saved.id,trip.id)
+  assert.deepEqual(readLibrary(storage).trips.map(t=>t.name),["First tab","Second tab (tab copy)"])
+})
+
+test("failed writes and damaged libraries preserve the last stored data",()=>{
+  const {trip,storage} = legacyStorage()
+  assert.throws(()=>saveTrip(trip,trip,{...storage,setItem(){throw Error("quota")}}))
+  assert.deepEqual(activeTrip(readLibrary(storage)),trip)
+  storage.setItem(key,"broken")
+  assert.throws(()=>saveTrip(trip,trip,storage))
+  assert.equal(storage.getItem(key),"broken")
+})
+
+test("library totals use daily costs and withhold incomplete comparisons",()=>{
+  const {trip} = legacyStorage()
+  const totals = tripTotals(trip)
+  const [day] = schedule(trip.days,trip.firstStay)
+  assert.equal(totals.total,dailyCost(day,trip.days[0].stay,sampleCosts).cents)
+  assert.equal(totals.free,day.remaining)
+  assert.equal(totals.driving,day.driving)
+  assert.equal(tripTotals({...trip,firstStay:""}).total,null)
+  delete trip.days[0].stay
+  assert.equal(tripTotals(trip).total,null)
 })

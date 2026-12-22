@@ -1,12 +1,57 @@
 // Adapted from Dobidop/easyItinerary storage.js and itinerary.js. See LICENSE.txt.
-export const key = 'kenai-scout.easyItinerary.v1'
-export function getActiveTrip() {
-  const data = JSON.parse(localStorage.getItem(key))
-  return data?.trips.find(t => t.id === data.activeTripId)
+const legacyKey = "kenai-scout.easyItinerary.v1"
+export const key = "kenai-scout.easyItinerary.v2"
+
+// Read the original single-trip save until the first successful library write.
+// Never edit it: a failed migration or an old tab must not destroy a library.
+export function readLibrary(storage = localStorage) {
+  const raw = storage.getItem(key) ?? storage.getItem(legacyKey)
+  if (raw === null) return {trips:[],activeTripId:null}
+  const data = JSON.parse(raw)
+  if (!Array.isArray(data?.trips) || data.trips.some(t => !t?.id || !t.days?.length) ||
+      new Set(data.trips.map(t => t.id)).size !== data.trips.length) {
+    throw Error("Could not read saved trips")
+  }
+  return data
 }
 
-export function saveTrip(trip) {
-  localStorage.setItem(key, JSON.stringify({trips:[trip], activeTripId:trip.id}))
+export function activeTrip(data) {
+  return data.trips.find(t => !t.archived && t.id === data.activeTripId)
+}
+
+export function copyTrip(trip, name) {
+  return {...structuredClone(trip),id:crypto.randomUUID(),name,archived:false}
+}
+
+export function saveTrip(trip, previous, storage = localStorage) {
+  const data = readLibrary(storage)
+  const index = data.trips.findIndex(t => t.id === trip.id)
+  const existing = data.trips[index]
+  // If another tab edited or archived this trip, keep both versions.
+  const conflict = JSON.stringify(existing) !== JSON.stringify(previous)
+  const saved = conflict ? copyTrip(trip,trip.name.slice(0,51)+" (tab copy)") : trip
+  if (conflict || index < 0) data.trips.push(saved)
+  else data.trips[index] = saved
+  data.activeTripId = saved.id
+  storage.setItem(key,JSON.stringify(data))
+  return {saved,conflict}
+}
+
+export function manageTrip(id,action,storage = localStorage) {
+  const data = readLibrary(storage)
+  const target = data.trips.find(t => t.id === id)
+  if (!target) throw Error("Missing trip")
+  if (action === "archive") {
+    target.archived = true
+    if (data.activeTripId === id) data.activeTripId = data.trips.find(t=>!t.archived)?.id ?? null
+  } else if (action === "restore") {
+    target.archived = false
+    if (!activeTrip(data)) data.activeTripId = id
+  } else if (action === "open" && !target.archived) {
+    data.activeTripId = id
+  } else throw Error("Invalid trip action")
+  storage.setItem(key,JSON.stringify(data))
+  return data
 }
 
 export function generateDaysFromDates(trip) {

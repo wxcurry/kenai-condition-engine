@@ -16,9 +16,17 @@ categories, not current conditions, and the dedicated page is available without 
 Open **My itinerary** from the planner, Explore, or Saved trips. The first visit
 shows an editable four-day example. Start a new itinerary with the planner dates
 or use **Add to itinerary** on a directory card. The activity ID or dates travel
-in a URL fragment that is cleared on arrival. The page saves one itinerary per
-browser origin, separately from fishing briefs. Print to keep another copy before
-replacing it. Reopening the interactive planner requires a connection.
+in a URL fragment that is cleared on arrival. **My trips & compare** lists saved itineraries on this browser and origin, separately
+from fishing briefs. Use **Duplicate** before changing a plan, **Edit trip** to
+rename, or **New trip** for a blank schedule. **Archive** hides a trip until
+restored. The library compares each plan with the open trip using its own
+estimated prices and driving times. Missing routes, first departure or overnight
+stays prevent a complete cost total.
+
+The original single-trip record remains untouched. The first successful write
+copies it into the new library. A later edit to a stale version creates a separate
+copy. Trips do not sync between devices. Clearing site data removes them.
+Print a copy to keep outside the browser. Reopening the planner needs a connection.
 
 The live activity directory controls which ideas can be added. The display catalog
 in `src/activities.mjs` provides photos, credits and routing references. Keep its

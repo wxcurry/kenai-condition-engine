@@ -147,3 +147,26 @@ header .row{padding:10px 0;border-bottom:1px solid #eaded6}
 #catalogStatus{color:#923017}
 #credits{border-top:1px solid #eaded6;padding-top:1rem}
 @media print{#credits,#catalogStatus{display:none}}
+
+main>.row>.trip-tools{flex-wrap:wrap}
+#myTrips{background:#17685c}
+#copyTrip,#edit,.trip-card .secondary{background:#f5eee8;color:#823318}
+#tripLibrary{width:min(96vw,1020px);max-height:90vh;overflow:auto}
+#tripLibrary button{margin:0;width:auto}
+#tripList,#archivedTrips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.trip-card{padding:16px;border:1px solid #e5d9cb;background:#fffcf8;overflow-wrap:anywhere}
+.trip-card.current{border:2px solid #17685c;background:#f4faf7;padding:15px}
+.trip-card h4{font:normal 24px/1.15 Georgia;text-transform:none;margin:5px 0}
+.trip-card dl{margin:10px 0}
+.trip-card dl div{display:flex;justify-content:space-between;gap:6px;border-bottom:1px solid #e5d9cb;padding:5px 0;font-size:15px}
+.trip-card dd{margin:0;font-weight:bold;text-align:right}
+.trip-card dl div:last-child{color:#17685c;font-size:17px}
+.trip-card .row{justify-content:flex-start;gap:6px}
+.trip-card button{padding:0 11px;font-size:15px}
+#archive summary{cursor:pointer}
+#libraryNotice:empty{display:none}
+@media(max-width:520px){#tripLibrary{padding:12px}.trip-card{padding:12px}.trip-tools button{padding:0 12px}}
+
+.trip-card .trip-difference{background:#e4f2ed;color:#125549;padding:8px;border-radius:6px;font-weight:650}
+.trip-card .trip-hubs{font-weight:600;margin:4px 0;color:#43372e}
+#tripLibrary>.row{position:sticky;top:0;background:white;padding-bottom:6px;z-index:1}

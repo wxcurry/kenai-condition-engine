@@ -169,3 +169,21 @@ export function compareStays(trip,byCost=false) {
   const mixed = winner?.changes ? option(winner.nights,"Change stays") : null
   return {baseline,ranked,mixed}
 }
+
+// Use the same daily rounding and trip endpoints as the itinerary editor.
+export function tripTotals(trip) {
+  const plans = schedule(trip.days,trip.firstStay)
+  const prices = trip.costs ?? sampleCosts
+  const sum = fn => plans.reduce((n,p,i)=>n+fn(p,i),0)
+  const routed = plans.every(p=>!p.incomplete)
+  const overnight = trip.days.every(d=>stays[d.stay])
+  const fuel = routed ? sum(p=>fuelCost(p,prices).fuel) : null
+  const lodging = overnight ? sum((p,i)=>Math.round(prices.rates[trip.days[i].stay]*100)) : null
+  return {
+    stops:sum(p=>p.stops.length),
+    driving:routed ? sum(p=>p.driving) : null,
+    free:routed ? sum(p=>p.remaining) : null,
+    conflicts:sum(p=>Number(p.over>0 || p.stops.some(s=>s.late))),
+    lodging,fuel,total:routed && overnight && trip.firstStay ? lodging+fuel : null
+  }
+}

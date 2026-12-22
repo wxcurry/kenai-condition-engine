@@ -1,9 +1,9 @@
 import {readDirectory} from "../src/contract.mjs"
-import {sampleCosts,compareStays,schedule,duration,location} from "./route.mjs"
+import {tripTotals,sampleCosts,compareStays,schedule,duration,location} from "./route.mjs"
 import {sites,stays} from "./access.mjs"
 import {updateMap} from "./map.mjs"
 import {activities,photos} from "/src/activities.mjs"
-import {moveStop,generateDaysFromDates,getActiveTrip,saveTrip,sortActivitiesByTime} from "./model.mjs"
+import {moveStop,generateDaysFromDates,readLibrary,activeTrip,manageTrip,copyTrip,saveTrip,sortActivitiesByTime} from "./model.mjs"
 
 const $ = selector => document.querySelector(selector)
 const node = (tag,text) => Object.assign(document.createElement(tag),{textContent:text})
@@ -12,7 +12,7 @@ const label = (date,format="short") => new Date(date).toLocaleDateString("en-US"
   weekday:format,month:format,day:"numeric",timeZone:"UTC"
 })
 function example() {
-  const trip = {id:"itinerary",name:"My Kenai Peninsula Adventure",startDate:"2027-07-12",endDate:"2027-07-15",days:[]}
+  const trip = {id:crypto.randomUUID(),name:"My Kenai Peninsula Adventure",startDate:"2027-07-12",endDate:"2027-07-15",days:[]}
   trip.days = generateDaysFromDates(trip)
   const stops = [
     ["resurrection_bay_wildlife","alaska_sealife_aquarium","seward_waterfront_picnic"],
@@ -29,31 +29,175 @@ function example() {
   return trip
 }
 
-let trip
-try {
-  trip = getActiveTrip()
-  if (!trip?.days?.length || trip.days.some(d => d.activities.some(stop => !item(stop.id)))) trip = null
-} catch {
-  trip = null
-  $("#status").textContent = "Example itinerary · Could not open local storage"
+let trip, previous, hasTrip, dirty = false
+const library = $("#tripLibrary")
+function useTrip(saved) {
+  previous = saved
+  trip = saved ? structuredClone(saved) : example()
+  hasTrip = Boolean(saved)
+  dirty = false
+  $("#copyTrip").textContent = saved ? "Duplicate" : "Save example"
+  $("#status").textContent = saved ? "Saved in this browser" : "Example itinerary · Edit or start a new trip"
 }
-let hasTrip = Boolean(trip)
-if (trip) $("#status").textContent = "Saved in this browser"
-trip ??= example()
+try {
+  const saved = activeTrip(readLibrary())
+  if (saved && !usable(saved)) throw Error("Missing activity")
+  useTrip(saved)
+} catch {
+  useTrip()
+  $("#status").textContent = "Example · Could not open your saved trip"
+}
 let available = []
 let current = 0
 const day = () => trip.days[current]
 const places = d => d.activities.map(a => item(a.id).hub).filter((h,i,list) => h !== list[i-1]).join(" → ")
-function save() {
-  hasTrip = true
+
+function usable(plan) {
+  return plan.days.every(d=>Array.isArray(d.activities) && d.activities.every(stop=>item(stop.id)))
+}
+function persist(plan,base) {
   try {
-    saveTrip(trip)
-    $("#status").textContent = "Saved in this browser"
+    const {saved,conflict} = saveTrip(plan,base)
+    useTrip(saved)
+    if (conflict) $("#status").textContent = "Changed in another tab · Saved your version as a separate copy"
+    return true
   } catch {
-    $("#status").textContent = "Save failed · Changes only in this tab"
+    $("#status").textContent = "Could not save · Check browser storage. Earlier saves are unchanged."
+    return false
   }
+}
+function save() {
+  dirty = !persist(trip,previous)
+  if (dirty) $("#status").textContent = "Save failed · Changes only in this tab"
   render()
 }
+function canLeave() {
+  if (dirty) dirty = !persist(trip,previous)
+  return !dirty
+}
+function duplicate(plan) {
+  if (!canLeave()) return
+  const name = prompt("Name this copy",plan.name.slice(0,58)+" (copy)")?.trim()
+  if (!name) return
+  if (name.length>65) return alert("Use up to 65 characters.")
+  if (!persist(copyTrip(plan,name))) return alert("Could not save a copy. Check browser storage.")
+  library.close()
+  current = 0
+  render()
+}
+$("#copyTrip").onclick = () => {
+  if (hasTrip) return duplicate(trip)
+  save()
+}
+
+function showLibrary() {
+  if (!library.open) library.showModal()
+  $("#libraryNotice").textContent = ""
+  $("#tripList").replaceChildren()
+  $("#archivedTrips").replaceChildren()
+  $("#archive").hidden = true
+  try {
+    const {trips} = readLibrary()
+    const visible = trips.filter(t=>!t.archived)
+    const archived = trips.filter(t=>t.archived)
+    visible.sort((a,b)=>Number(b.id===trip.id)-Number(a.id===trip.id))
+    if (!visible.length) $("#libraryNotice").textContent = "No saved trips yet. Save the example or create a new trip."
+    const reference = visible.find(t=>t.id===trip.id)
+    const base = reference && usable(reference) ? tripTotals(reference) : null
+    for (const t of visible) $("#tripList").append(tripCard(t,base))
+    $("#archive").hidden = !archived.length
+    $("#archive summary").textContent = "Archived trips ("+archived.length+")"
+    for (const t of archived) $("#archivedTrips").append(tripCard(t))
+  } catch {
+    $("#libraryNotice").textContent = "Could not read the trip library. Check browser storage."
+  }
+}
+function manage(plan,action) {
+  if (!canLeave()) {
+    $("#libraryNotice").textContent = "Save failed. Your unsaved changes are still open."
+    return
+  }
+  try {
+    const data = manageTrip(plan.id,action)
+    if (action==="open" || (action==="archive" && plan.id===trip.id) || !hasTrip) {
+      useTrip(activeTrip(data))
+      current = 0
+      render()
+    }
+    if (action==="open") library.close()
+    else showLibrary()
+  } catch {
+    $("#libraryNotice").textContent = "Could not update your library. Check storage and reopen My trips."
+  }
+}
+function tripCard(plan,base) {
+  const card = node("article","")
+  const currentPlan = plan.id===trip.id
+  card.className = "trip-card"+(currentPlan ? " current" : "")
+  card.append(node("small",plan.archived ? "Archived" : currentPlan ? "Current trip" : "Saved trip"),
+    node("h4",plan.name),node("p",plan.startDate+" – "+plan.endDate))
+  const actions = node("div","")
+  actions.className = "row"
+  function action(text,run) {
+    const button = node("button",text)
+    button.onclick = run
+    if (actions.childElementCount) button.className = "secondary"
+    actions.append(button)
+  }
+  if (plan.archived) {
+    action("Restore",()=>manage(plan,"restore"))
+  } else if (usable(plan)) {
+    const totals = tripTotals(plan)
+    const cost = value => value===null ? "Incomplete" : money(value)
+    const metrics = node("dl","")
+    for (const [name,value] of [
+      ["Days",plan.days.length],["Activities",totals.stops],
+      ["Driving",duration(totals.driving)],["Unscheduled",duration(totals.free)],
+      ["Days with conflicts",totals.conflicts],["Lodging",cost(totals.lodging)],
+      ["Fuel",cost(totals.fuel)],["Estimated total",cost(totals.total)]
+    ]) {
+      const row = node("div","")
+      row.append(node("dt",name),node("dd",value))
+      metrics.append(row)
+    }
+    const towns = plan.days.map(d=>stays[d.stay]?.town || "No stay")
+    const hubs = [...new Set(plan.days.flatMap(d=>d.activities.map(a=>item(a.id).hub)))]
+    const summary = node("p",hubs.join(" · ") || "No activities scheduled")
+    summary.className = "trip-hubs"
+    card.append(summary)
+    card.append(metrics,node("p",(plan.costs ? "Edited estimates" : "Sample prices")+" · "+
+      towns.filter((town,i)=>town!==towns[i-1]).join(" → ")))
+    if (base && !currentPlan) {
+      const changes = []
+      if (base.driving!==null && totals.driving!==null) {
+        const delta = totals.driving-base.driving
+        changes.push(delta ? duration(Math.abs(delta))+(delta<0 ? " less driving" : " more driving") : "Same driving time")
+      }
+      if (base.total!==null && totals.total!==null) {
+        const delta = totals.total-base.total
+        changes.push(delta ? money(Math.abs(delta))+(delta<0 ? " cheaper" : " more expensive") : "Same cost")
+      }
+      if (changes.length) {
+        const comparison = node("p",changes.join(" · ")+" vs. current trip")
+        comparison.className = "trip-difference"
+        card.append(comparison)
+      }
+    }
+    if (!plan.firstStay) card.append(node("p","Choose a first departure to include the initial drive and total."))
+    action("Open",()=>manage(plan,"open"))
+    action("Duplicate",()=>duplicate(plan))
+    action("Archive",()=>manage(plan,"archive"))
+  } else card.append(node("p","A saved activity is unavailable. The original trip has been kept."))
+  card.append(actions)
+  return card
+}
+$("#myTrips").onclick = showLibrary
+window.addEventListener("beforeunload",event=>{
+  if (dirty) {
+    event.preventDefault()
+    event.returnValue = true
+  }
+})
 
 function card(activity,stop) {
   const button = node("button","")
@@ -434,7 +578,7 @@ function settings(fresh,start,end) {
   creating = fresh
   const form = $("#settings form").elements
   $("#settings h3").textContent = fresh ? "New trip" : "Edit trip"
-  $("#settings p").textContent = fresh ? "Up to 31 days. Saving replaces the itinerary in this browser." : "Up to 31 days. Stops stay on their original dates."
+  $("#settings p").textContent = fresh ? "Up to 31 days. Your other trips stay saved." : "Up to 31 days. Stops stay on their original dates."
   form.title.value = fresh ? "My Kenai Peninsula Trip" : trip.name
   form.start.value = start
   form.end.value = end
@@ -445,11 +589,11 @@ $("#newTrip").onclick = () => settings(true,"","")
 $("#settings form").onsubmit = event => {
   event.preventDefault()
   const {title,start,end} = event.target.elements
-  const base = creating ? {id:"itinerary",days:[]} : trip
+  if (creating && !canLeave()) return alert("Could not save your current changes. Check browser storage.")
+  const base = creating ? {id:crypto.randomUUID(),days:[]} : trip
   const next = {...base,name:title.value.trim() || trip.name,startDate:start.value,endDate:end.value}
   try { next.days = generateDaysFromDates(next) } catch (error) { return alert(error.message) }
   const removed = creating ? [] : trip.days.filter(d => !next.days.includes(d))
-  if (creating && hasTrip && !confirm("Replace this itinerary with a new trip?")) return
   const first = trip.days.indexOf(next.days[0])
   if (first > 0) next.firstStay = trip.days[first-1].stay
   if (first === -1 && next.days.includes(trip.days[0])) {
@@ -458,10 +602,11 @@ $("#settings form").onsubmit = event => {
   }
   if (removed.some(d => d.activities.length || d.stay) &&
       !confirm("Remove the stops and lodging outside these dates?")) return
-  current = Math.max(0,next.days.indexOf(day()))
-  trip = next
+  const selectedDay = Math.max(0,next.days.indexOf(day()))
+  if (!persist(next,creating ? undefined : previous)) return alert("Could not save the trip. Your earlier trips are unchanged.")
+  current = selectedDay
   $("#settings").close()
-  save()
+  render()
 }
 for (const button of document.querySelectorAll(".cancel")) button.onclick = () => button.closest("dialog").close()
 async function loadIdeas(activityId) {
@@ -512,6 +657,10 @@ window.addEventListener("pageshow",event => {
   if (event.persisted) window.location.reload()
 })
 render()
+if (window.location.hash==="#trips") {
+  history.replaceState(null,"",window.location.pathname)
+  showLibrary()
+}
 const intent = new URLSearchParams(window.location.hash.slice(1))
 if (intent.has("activity") || intent.has("start")) history.replaceState(null,"",window.location.pathname)
 if (intent.has("start")) settings(true,intent.get("start"),intent.get("end") || intent.get("start"))

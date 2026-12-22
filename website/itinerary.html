@@ -12,7 +12,8 @@
 <div class="row"><a href="./#plan">← Kenai Scout</a><a href="./activities.html">Explore activities →</a></div></header>
 <main>
 <div class="row"><div><small id="status" role="status">Example itinerary · Edit or start a new trip</small><h2 id="title"></h2></div>
-<div><button id="newTrip">New trip</button> <button id="edit">Edit trip</button> <button id="print">Print</button></div></div>
+<div class="trip-tools"><button id="myTrips">My trips &amp; compare</button>
+<button id="copyTrip">Duplicate</button> <button id="newTrip">New trip</button> <button id="edit">Edit trip</button> <button id="print">Print</button></div></div>
 <div id="days"></div>
 <div class="columns">
 <section><small id="date"></small><h3 id="route"></h3>
@@ -41,7 +42,7 @@
 <input type="search" aria-label="Search activities" id="query" placeholder="Search by activity or place">
 <p id="catalogStatus" role="status">Loading activities…</p><div id="results"></div></aside>
 </div>
-<p id="credits">One itinerary is saved in this browser. <a href="./itinerary/LICENSE.txt">easyItinerary license</a> · Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="./itinerary/access.mjs" download>Download road data</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>) · U.S. Census Bureau</p>
+<p id="credits">Trips save in this browser only. Clearing site data removes them. <a href="./itinerary/LICENSE.txt">easyItinerary license</a> · Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="./itinerary/access.mjs" download>Download road data</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>) · U.S. Census Bureau</p>
 <div id="paper"></div>
 </main>
 <dialog id="comparison" aria-labelledby="compareHeading">
@@ -65,6 +66,14 @@
 <p id="conflicts"></p>
 <button id="usePlan">Apply these stays</button>
 </div>
+</dialog>
+<dialog id="tripLibrary" aria-labelledby="libraryTitle">
+<div class="row"><h3 id="libraryTitle">My trips</h3><button class="cancel">Close</button></div>
+<p>Compare your saved itineraries below. Duplicate a trip to try changes separately. Edit trip lets you rename it.</p>
+<p id="libraryNotice" role="status"></p>
+<div id="tripList"></div>
+<p>Estimates cover lodging and fuel only. Each day includes one night. Missing lodging or routes leave the total unavailable. Check prices and access before traveling.</p>
+<details id="archive"><summary>Archived trips</summary><div id="archivedTrips"></div></details>
 </dialog>
 <dialog id="settings"><form><h3>Edit trip</h3>
 <label>Trip name<input name="title" maxlength="65" required></label>
