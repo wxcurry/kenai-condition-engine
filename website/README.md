@@ -19,8 +19,7 @@ Payments, signups and partner access remain disabled.
 
 ## Public hosted planner
 
-[Kenai Scout](https://kenai-scout.wxcurry.workers.dev/) requires the pilot
-login on every route. It reads the latest approved export. Refresh checks
+[Kenai Scout](https://kenai-scout.wxcurry.workers.dev/) opens without a login. It reads the latest approved export. Refresh checks
 that release again without initiating a collection. Weather, rules and
 access need independent checks. Local saves stay with the original browser
 and origin. Keep using the local server for earlier local briefs.
@@ -195,7 +194,7 @@ The Wildlife tile and `#wildlife` open a seasonal guide with agency sources.
 Review the copy and links in `peninsula/wildlife.py` before its review deadline.
 Expired cards disappear at Alaska midnight. For manager holds follow
 [T3](../docs/design/peninsula-website/09-coast.md#t3--wildlife-and-seasonal-discovery)
-and rebuild the private deployment. Do not enter encounter locations.
+and rebuild the hosted deployment. Do not enter encounter locations.
 
 The catalog is independent of fishing readings. Verified covers the displayed
 source detail. A recommendation requires a successful private trip check.
@@ -206,9 +205,9 @@ review dates retire details and indoor labels even between deployments.
 Personalized backup and fishing checks remain unavailable on the hosted planner.
 
 Follow the [inventory setup](../docs/design/peninsula-website/10-itineraries.md#running-the-pilot)
-before local directory use or private deployment. The private research files
+before local directory use or hosted deployment. The private research files
 are excluded from Git. A fresh checkout runs the fixture suite without them.
-Rebuild and verify the catalog after editing, then rebuild the private package.
+Rebuild and verify the catalog after editing, then rebuild the hosted package.
 The hourly fishing publication does not update directory content.
 Use the [private catalog maintenance procedure](../docs/design/peninsula-website/public-deployment.md#catalog-maintenance)
 to inspect upcoming deadlines, closures, event checks and directory changes.

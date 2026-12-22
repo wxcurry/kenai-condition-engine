@@ -101,7 +101,7 @@ HTTP route, storage or access to the planner login or upload secret.
    SHA-256 digest. KV propagation is eventual. A browser can see an earlier
    valid pair during propagation. Reject a stale ID on comparison. Keep
    `previous` for operator review only, with its original deadline.
-4. **Private app.** Serve only approved UI assets and the three operations
+4. **Public planner.** Serve only approved UI assets and the four operations
    below. Reuse the engine's pure comparisons. Keep the local
    [preview server](../../../website/scripts/live.py) and its loopback
    restrictions intact. The handler only reads KV. The binding itself allows writes.
@@ -109,6 +109,7 @@ HTTP route, storage or access to the planner login or upload secret.
 
 | Existing planner operation | Hosted behavior |
 |---|---|
+| GET `/api/v1/activities` | Return dated directory copy without private review records. |
 | GET `/api/v1/readings` | Return the current approved projection with issue ID, original timestamps and digest. Check publication provenance separately from byte integrity. |
 | POST `/api/v1/refresh` | Recheck the published pointer with an empty request. An unchanged issue keeps its original expiry. |
 | POST `/api/v1/vacation` | Require the current `X-Kenai-Release` and at most 8 KiB of validated date criteria. Compute in memory against that issue's history. Reject a changed issue and prompt a reload. |

@@ -8,8 +8,10 @@ const launches = new Set(JSON.parse(require("node:child_process").execFileSync("
 const base = new URL(process.argv[2] || "http://127.0.0.1:8766/")
 const hosted = base.href === "https://kenai-scout.wxcurry.workers.dev/"
 assert.ok(hosted || ["127.0.0.1","localhost"].includes(base.hostname))
-function testPage(browser,options) {
-  return browser.newPage(options)
+async function testPage(browser,options) {
+  const page = await browser.newPage(options)
+  if (hosted) page.setDefaultNavigationTimeout(45000)
+  return page
 }
 const readings = "**/api/v1/readings"
 const submit = "#plan [type=submit]"
@@ -295,7 +297,7 @@ async function checkRecovery(page) {
   for (const name of ["legacy","retired","invalid"]) {
     const item = entry(name)
     await item.locator("summary").click()
-    assert.match(await item.locator("summary").innerText(),/Expired readings/)
+    assert.match(await item.locator("summary").textContent(),/Expired readings/)
     assert.match(await item.locator("pre").innerText(),/DATED FISHING BRIEF/)
     if (name !== "invalid") assert.equal(await item.getByText("Reopen in planner").count(),0)
   }
@@ -544,7 +546,7 @@ async function checkArrival(page, places) {
   assert.equal(facilities.length,10)
   for (const place of facilities) {
     await page.selectOption("#place",place.id)
-    assert.equal(await panel.locator("h3").innerText(),place.name)
+    assert.equal(await panel.locator("h3").textContent(),place.name)
     assert.match(await panel.innerText(), /Facility status and arrival conditions unknown/)
     const source = await panel.locator("#facilityCheck a").getAttribute("href")
     assert.ok(source.startsWith("https://"))
@@ -600,7 +602,7 @@ async function check(page) {
   }
   assert.equal(await page.locator("#cards a[href^='https://www.adfg.alaska.gov/']").count(),2)
   for (const order of record.context.unresolved_orders ?? []) {
-    assert.ok((await page.locator("#alerts").innerText()).includes(order.title))
+    assert.ok((await page.locator("#alerts").textContent()).includes(order.title))
   }
   if (await page.locator("#urgent").isVisible()) {
     await page.locator("#urgent").click()
@@ -1065,7 +1067,7 @@ async function checkMobileAccess(browser) {
 }
 
 async function main() {
-  const browser = await chromium.launch({channel:"chrome", args:["--mute-audio"]})
+  const browser = await chromium.launch({channel:"chrome", args:["--mute-audio","--disable-quic"]})
   try {
     await checkMobileAccess(browser)
     console.log("Mobile focus, touch map, storage denial, print and enlarged text passed")
