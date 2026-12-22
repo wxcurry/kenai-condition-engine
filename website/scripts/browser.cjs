@@ -982,8 +982,22 @@ async function checkDirectory(browser) {
   await page.click("#wildListings")
   assert.equal(await page.inputValue("#activity-type"),"Wildlife")
   await page.click("#activity-reset")
+  // The category stylesheet can arrive before the shared [hidden] rule.
+  let resume
+  const pending = new Promise(resolve=>{resume=resolve})
+  await page.route("**/api/v1/activities",async route=>{await pending; await route.continue()},{times:1})
   await page.getByRole("navigation").getByRole("link",{name:"Explore",exact:true}).click()
   assert.equal(new URL(page.url()).pathname,"/activities.html")
+  await page.waitForLoadState("domcontentloaded")
+  try {
+    const display = await page.locator(".activity-pockets[hidden]").evaluate(group=>{
+      const shared = document.querySelector('link[href="./src/site.css"]')
+      shared.disabled = true
+      try { return getComputedStyle(group).display }
+      finally { shared.disabled = false }
+    })
+    assert.equal(display,"none")
+  } finally { resume() }
   await page.locator(".activity-pockets").waitFor()
   const hiking = page.getByRole("button",{name:"Hiking",exact:true})
   await hiking.press("Enter")

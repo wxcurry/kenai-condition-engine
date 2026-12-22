@@ -6,7 +6,7 @@
 .activity-browser #explore{margin:0;padding:32px 0 16px;border:0}
 .activity-browser h1{font:normal clamp(36px,6vw,62px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:6px 0 12px}
 .activity-browser #explore>p:first-of-type{max-width:68ch}
-.activity-pockets{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:24px 0}
+.activity-pockets:not([hidden]){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:24px 0}
 .activity-pockets button{border:1px solid #dfd4cc;border-radius:12px;overflow:hidden;padding:0;background:#fff;color:#222;min-width:0;font:inherit;font-weight:700;cursor:pointer}
 .activity-pockets button[aria-pressed=true]{box-shadow:0 0 0 3px #2d6353}
 .activity-pockets img{display:block;width:100%;height:auto;aspect-ratio:1.8;object-fit:cover}
