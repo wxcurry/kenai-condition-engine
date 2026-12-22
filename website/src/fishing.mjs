@@ -1,5 +1,5 @@
 import {readPublished,validUntil} from "./contract.mjs"
-import {card,element,notices} from "./pilot.mjs"
+import {card,element,renderNotices} from "./pilot.mjs"
 import {passageComparison,savedTime} from "./brief.mjs"
 import {routeEstimates} from "./trip.mjs"
 
@@ -58,7 +58,7 @@ async function load(refreshing) {
     if (token!==revision) return
     const {data,planning,context} = record
     const trip = {destination:"both",start:data.alaska_date}
-    find("alerts").replaceChildren(...notices(context).map(text=>element("p",text)))
+    renderNotices(find("alerts"),context,record.official)
     find("paired").replaceChildren(...passageComparison(data,planning.calendar).map(text=>element("p",text)))
     find("cards").replaceChildren(...data.stations.map(row=>card(row,trip,planning)))
     if (!find("routes").childElementCount) find("routes").append(...data.stations.map(fields))

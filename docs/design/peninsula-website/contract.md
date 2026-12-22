@@ -172,7 +172,12 @@ workspace. It verifies the archive twice and builds a field-limited release.
 The single KV value contains browser readings, issue and deadline timestamps
 in epoch seconds, and server-only historical counts indexed by station and
 date. The browser receives the readings alone. A null order check means
-unavailable. A missing day stays missing. No private saved inputs enter
+unavailable. A current emergency-order receipt and a successful Northern Kenai
+regional review are both required for water checks. Expose the reviewed water IDs,
+timestamps, unresolved counts and agency links. Keep fishing permission unverified.
+NWS alerts and USGS historical discharge are collected for checks. The export
+includes source health and alert references without bulletin bodies, regulation
+text or historical discharge values. A missing day stays missing. No private saved inputs enter
 the publication job. Omit optional pier events and remove gauge values when
 they would shorten coverage within 75 minutes of issue. Keep later events
 and the original report deadline. The first included gauge, pier, report or Alaska midnight

@@ -11,6 +11,7 @@ from kenai_engine.config import Settings
 from kenai_engine.peninsula.evidence import Contract
 from kenai_engine.peninsula_context import ALASKA
 from kenai_engine.sources.regional_orders import BASE, parse_listing
+from kenai_engine.utils.http import SourceClient
 from kenai_engine.utils.time import utc_now
 
 NWS = "https://api.weather.gov"
@@ -87,7 +88,7 @@ def project_weather(payload: dict, now: datetime) -> list[ForecastDay]:
 
 
 def fetch_official(settings: Settings) -> OfficialChecks:
-    with httpx.Client(
+    with SourceClient(
         timeout=min(12, settings.fetch_timeout_seconds),
         headers={"User-Agent": settings.user_agent, "Accept": "application/geo+json"},
         follow_redirects=False,

@@ -195,17 +195,52 @@ export function validateOfficial(official, issuedAt) {
   }
 }
 
+function validateOrderChecks(data,c) {
+  if (data.rule_check==="unavailable") {
+    check(data.unresolved_orders===null && c.unresolved_orders===null && !c.waters.length)
+    return
+  }
+  const regional = c.sources.find(s=>s.source==="adfg_regional_order_check")
+  const primary = c.sources.find(s=>s.source==="adfg_emergency_orders")
+  check(data.rule_check==="review_required" && c.waters.length && Array.isArray(c.unresolved_orders) &&
+    regional?.status==="ok" && primary?.status==="ok" && primary.report_status==="ok" &&
+    primary.freshness==="current")
+  for (const source of [regional,primary]) {
+    const age = Date.parse(data.issued_at)-Date.parse(source.fetched_at)
+    check(age>=0 && age<=86400000)
+  }
+  const links = rows => {
+    check(Array.isArray(rows))
+    for (const [i,row] of rows.entries()) {
+      check(Object.keys(row).length===2 && row.title==="ADF&G notice "+(i+1) &&
+        /^https:\/\/www\.adfg\.alaska\.gov\/sf\/eonr\//i.test(row.source_url) &&
+        new URL(row.source_url).pathname.toLowerCase().startsWith("/sf/eonr/"))
+    }
+  }
+  links(c.unresolved_orders)
+  for (const w of c.waters) {
+    check(w.orders_check_status==="current" && w.checked_at===regional.fetched_at &&
+      w.attempted_at===w.checked_at && w.unmatched===c.unresolved_orders.length &&
+      w.source.startsWith("https://www.adfg.alaska.gov/"))
+    links(w.orders)
+  }
+}
+
 export function validatePublished(record, now = Date.now()) {
   const {data,context,planning} = record
   check(record.schema_version==="2.0.0" && data.mode==="public" && record.delta===null &&
-    data.rule_check==="unavailable" && data.unresolved_orders===null &&
-    context.unresolved_orders===null && !context.waters.length &&
     !context.access_references.length && !context.emergency_orders.length &&
     !context.alerts.length && Object.values(context.point_checks).every(v=>v===null) &&
-    context.priority_notices.every(n=>n.label==="Source needs review") &&
+    context.priority_notices.every(n=>n.label==="Source needs review" ||
+      (n.details==="" && ((n.label==="Weather hazard" && n.title==="Check NWS alert" &&
+        /^https:\/\/(api|alerts)\.weather\.gov\//.test(n.official_url)) ||
+        (n.label==="Order needs review" && n.title==="Check ADF&G order" &&
+          n.official_url.startsWith("https://www.adfg.alaska.gov/"))))) &&
     context.sources.every(s=>["usgs","kasilof_usgs","noaa_tides","adfg_fish_counts",
-      "kasilof_adfg_fish_counts"].includes(s.source)) &&
+      "kasilof_adfg_fish_counts","usgs_statistics","nws","adfg_emergency_orders",
+      "adfg_regional_order_check"].includes(s.source)) &&
     planning.presets.every(p=>p.request.origin==="Soldotna" && p.request.access===null))
+  validateOrderChecks(data,context)
   if (Object.hasOwn(record,"official")) validateOfficial(record.official,data.issued_at)
   return validateCurrent(record,now)
 }

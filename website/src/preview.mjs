@@ -62,10 +62,7 @@ function render(record) {
   find("#receipt").textContent = "Issued " + data.issued_at + " · Recheck by " + record.expires +
     " · Release " + release
   const o = record.official
-  record.cautions = notices(o ? {
-    ...record.context, priority_notices:record.context.priority_notices.filter(n =>
-      !["Regulation source unavailable","Weather data unavailable"].includes(n.title))
-  } : record.context)
+  record.cautions = notices(record.context,o)
   renderOfficial(o)
   record.routes = routeEstimates(trip,{...data,expires_at:record.expires})
   record.comparison = compareRoutes(trip,record.routes)
