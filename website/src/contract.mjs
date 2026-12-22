@@ -413,5 +413,14 @@ export async function readDirectory() {
       && !url.username && !url.password && Array.isArray(card.seasons) && card.seasons.length>0 &&
       card.seasons.every(s=>["Spring","Summer","Fall","Winter"].includes(s)))
   }
-  return {items:result.items,guide}
+  const history = result.wildlife_history ?? []
+  check(Array.isArray(history))
+  for (const group of history) {
+    check(typeof group.area==="string" && /^\d{4}-\d{2}-\d{2}$/.test(group.review_by) &&
+      Array.isArray(group.activities) && group.activities.every(id=>typeof id==="string") &&
+      Array.isArray(group.species) && group.species.every(s=>typeof s.name==="string" &&
+        ["GBIF","iNaturalist","OBIS"].includes(s.provider) && Array.isArray(s.seasons) &&
+        s.seasons.every(season=>["Spring","Summer","Fall","Winter"].includes(season))))
+  }
+  return {items:result.items,guide,history}
 }

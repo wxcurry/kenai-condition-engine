@@ -28,6 +28,33 @@ copies it into the new library. A later edit to a stale version creates a separa
 copy. Trips do not sync between devices. Clearing site data removes them.
 Print a copy to keep outside the browser. Reopening the planner needs a connection.
 
+### Wildlife history
+
+Open Wildlife in Scout or Birding & marine wildlife in the itinerary. The
+selected day sets the season using March–May, June–August, September–November
+and December–February. Region and interest narrow the historical records.
+Activities use the normal stop editor, road estimates and local trip library.
+
+Run `PYTHONPATH=src python website/scripts/check_wildlife.py` to compare
+the reviewed 2015–2024 snapshot against seven regional aggregate queries.
+Inspect changed totals, attribution, license filters and closures before
+editing `HISTORY` in `peninsula/wildlife.py`. Keep raw encounters, observers
+and exact locations out of Scout. Review historical data alongside the agency
+guide before its Alaska review deadline. Rebuild dated directory projections
+after review. Refresh is manual.
+
+- Mallards and western sandpipers use Imani et al., Cornell Lab of Ornithology,
+  [eBird Observation Dataset via GBIF](https://doi.org/10.15468/aomfnb),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Human observation
+  facets were grouped into seasons and thresholded.
+- Horned puffins and glaucous-winged gulls use [iNaturalist](https://www.inaturalist.org/)
+  research-grade, openly georeferenced CC0 histogram bins.
+- Humpbacks use the CC0 subset of [Happywhale v1.5.0 via OBIS-SEAMAP](https://doi.org/10.82144/4991ec34).
+
+Each species has one provider. No cross-source totals, species rankings or
+encounter probabilities are calculated. Only region and season summaries
+meeting the ten-report minimum appear. Confirm closures and access separately.
+
 ### Snow stations and road projects
 
 Scout and the itinerary use the same dated regional snapshot. The itinerary

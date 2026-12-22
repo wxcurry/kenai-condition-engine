@@ -339,3 +339,11 @@ dialog::backdrop{background:#21120988}
 #orderLinks [data-kind=pending] strong{color:#775600}
 #orderLinks [data-kind=information] strong{color:#225885}
 #orderLinks [data-kind=reviewed] strong{color:#24623c}
+
+.wild-history{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:12px;margin:14px 0}
+.wild-history article{min-width:0;overflow-wrap:anywhere;background:#fff;border:1px solid #d9d7cd;border-radius:12px;padding:16px}
+.wild-history h3{margin:0 0 10px;font-size:1.25rem}
+.wild-history p{margin:6px 0}
+.wild-history small,.wild-history a{display:block;margin:8px 0}
+.wild-history small{border-top:1px solid #ddd;padding-top:12px;color:#405850}
+.wild-history button{width:100%;white-space:normal;margin:4px 0;text-align:left}

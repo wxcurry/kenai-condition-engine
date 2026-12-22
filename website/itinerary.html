@@ -30,6 +30,18 @@
 <div id="breakdown" aria-live="polite"></div><div id="bar"></div><p id="balance"></p></div>
 <p class="hint">Drag a stop to another time slot or day. Tap to edit.</p><div id="timeline"></div>
 <button id="add">＋ Add activity</button>
+<details id="wildlife" class="stop-browser">
+  <summary>Birding &amp; marine wildlife</summary>
+  <p id="wildDay"></p>
+  <div class="row">
+    <label>Region<select id="wildArea"><option value="">All regions</option></select></label>
+    <label>Interest<select id="wildTopic"><option value="">Birds and marine life</option><option>Birds</option><option>Marine life</option></select></label>
+  </div>
+  <label><input type="checkbox" id="wildAll"> Include other seasons</label>
+  <p>2015–2024 · Each season shown has at least 10 reports across a broad area. Repeat observations and uneven survey effort affect coverage. These records cannot predict sightings at a stop.</p>
+  <p>Check access, closures and tour dates. Give animals space and follow <a href="https://www.fisheries.noaa.gov/alaska/marine-life-viewing-guidelines/alaska-marine-mammal-viewing-guidelines-and-regulations">NOAA viewing guidance ↗</a>.</p>
+  <div id="wildHistory" class="wild-history" aria-live="polite">Loading regional records…</div>
+</details>
 <details class="winter-check stop-browser" id="winter">
   <summary>Snow stations &amp; road projects</summary>
   <p>Check <a href="https://511.alaska.gov/">Alaska 511 ↗</a> for travel reports and the <a href="https://www.cnfaic.org/">Chugach Avalanche Center ↗</a> for forecast coverage.</p>

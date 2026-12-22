@@ -23,7 +23,7 @@ from kenai_engine.peninsula.backup import (
 )
 from kenai_engine.peninsula.evidence import Contract
 from kenai_engine.peninsula.trips import Cents, Clock, Minutes, TripRequest
-from kenai_engine.peninsula.wildlife import seasonal_guide
+from kenai_engine.peninsula.wildlife import seasonal_guide, wildlife_history
 from kenai_engine.peninsula_context import ALASKA
 from kenai_engine.utils.time import utc_now
 
@@ -729,6 +729,7 @@ def directory(catalog: Catalog, now: datetime) -> dict:
     return {
         "schema_version": "1.0.0",
         "items": sorted(items, key=lambda i: (i["hub"], i["name"])),
+        "wildlife_history": wildlife_history(today, suppressed, items),
         "wildlife": seasonal_guide(today, suppressed)
         if any(a.category == "wildlife" for a in catalog.activities)
         else [],

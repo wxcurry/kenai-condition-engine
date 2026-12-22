@@ -90,7 +90,16 @@ For M11 record outing duration, route family, observer effort, visibility, date 
 
 Do not accept precise den, nest or sensitive animal locations. Delay and aggregate reports, consult resource managers, allow suppression by area and provide official viewing guidance. Avoid directing crowds to active encounters. On a manager closure remove the recommendation even if reports are frequent.
 
-P34 uses reviewed editorial cards only. A dated catalog closure with scope `wildlife_hubs` targets an existing hub ID. It removes wildlife listings for that hub and overlapping regional cards through the final Alaska day. Use one record per affected hub. Venue and entrance closures also withhold affected listings. Rebuild, verify and redeploy the private catalog for new notices. This is not a live closure feed.
+Keep the reviewed editorial cards separate from historical records. A dated catalog closure with scope `wildlife_hubs` targets an existing hub ID. It removes wildlife listings for that hub and overlapping regional cards through the final Alaska day. Use one record per affected hub. Venue and entrance closures also withhold affected listings. Rebuild, verify and redeploy the private catalog for new notices. This is not a live closure feed.
+
+Phase 5 adds seasonal records from 2015–2024 to Scout and the itinerary.
+One provider supplies each species. Only broad area and season labels reach
+the browser. Ten reports per area, species and season is a display threshold.
+Reports can repeat an animal or outing and have uneven observer effort.
+A region can link only to verified Wildlife directory entries on its reviewed
+list. A matching area hold suppresses the entire regional group. Dates
+select a season and never certify a future opening. See the
+[refresh procedure](../../../website/README.md#wildlife-history).
 
 Manager consultation, observation coverage and baseline validation remain open before any encounter modeling.
 

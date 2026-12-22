@@ -88,6 +88,7 @@ ASSETS = {
             "trip.mjs",
             "backup.mjs",
             "directory.mjs",
+            "wildlife.mjs",
         )
     },
 }
