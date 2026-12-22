@@ -2,6 +2,8 @@
 body{margin:0;color:#191512;background:#fffcfb;font:16px/1.55 system-ui}
 .wrap{width:min(1100px,90%);margin:auto}
 a,summary{color:#923017;font-weight:650;text-underline-offset:4px}
+h1,h2,h3,h4,h5,h6,[role="heading"],legend,summary,th,label,.backup>span:first-of-type,#rules>b:first-child{text-transform:capitalize}
+label :is(input,textarea,select,.unit,#quietHelp),summary .control,summary time{text-transform:none}
 h1,h2,h3{font:normal clamp(36px,5vw,60px)/1.1 Georgia;margin:24px 0}
 h2{font-size:36px;margin:36px 0 10px}
 h3{font-size:28px;margin:8px 0}

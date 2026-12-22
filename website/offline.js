@@ -10,7 +10,7 @@ self.addEventListener("fetch", event => {
 <title>Saved trips · Kenai Peninsula</title>
 <style>body{max-width:46rem;margin:auto;padding:5%;font:17px/1.5 system-ui;color:#123c39}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}button,summary{padding:12px;font:inherit}</style>
-<main><h1>Saved trips · Offline</h1>
+<main><h1>Saved Trips · Offline</h1>
 <p>Saved itineraries and dated fishing briefs only. No live weather, access or fishing checks. Reconnect and refresh before planning.</p>
 <a href="">Retry online</a>
 <p id="status" role="status">No saved copies available.</p><div id="list"></div></main>
