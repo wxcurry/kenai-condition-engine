@@ -8,11 +8,10 @@ const launches = new Set(JSON.parse(require("node:child_process").execFileSync("
 const base = new URL(process.argv[2] || "http://127.0.0.1:8766/")
 const hosted = base.href === "https://kenai-scout.wxcurry.workers.dev/"
 assert.ok(hosted || ["127.0.0.1","localhost"].includes(base.hostname))
-const password = hosted ? require("node:fs").readFileSync(0,"utf8").trim() : ""
-if (hosted) assert.ok(password.length>=8)
-function testPage(browser,options) {
-  if (hosted) options.httpCredentials = {origin:base.origin,username:"scout",password}
-  return browser.newPage(options)
+async function testPage(browser,options) {
+  const page = await browser.newPage(options)
+  if (hosted) page.setDefaultNavigationTimeout(45000)
+  return page
 }
 const readings = "**/api/v1/readings"
 const submit = "#plan [type=submit]"
@@ -98,6 +97,10 @@ async function checkRoutes(page) {
   const requests = []
   page.on("request", request=>requests.push(request.url()+" "+(request.postData() || "")))
   await page.goto(base.href)
+  assert.equal(await page.locator(".planner h2").innerText(),"Trip Planner")
+  assert.equal(await page.locator("#focus").evaluate(el=>el.labels[0].firstChild.textContent.trim()),"Help Me Choose")
+  assert.ok(await page.locator("h1,h2,h3,legend,summary,label").evaluateAll(nodes=>
+    nodes.every(node=>getComputedStyle(node).textTransform==="capitalize")))
   await page.locator("#estimate a[href='#drive']").click()
   await page.locator("[name=routes]").selectOption("separate")
   const field = name=>page.locator("#drive [name="+name+"]")
@@ -294,7 +297,7 @@ async function checkRecovery(page) {
   for (const name of ["legacy","retired","invalid"]) {
     const item = entry(name)
     await item.locator("summary").click()
-    assert.match(await item.locator("summary").innerText(),/Expired readings/)
+    assert.match(await item.locator("summary").textContent(),/Expired readings/)
     assert.match(await item.locator("pre").innerText(),/DATED FISHING BRIEF/)
     if (name !== "invalid") assert.equal(await item.getByText("Reopen in planner").count(),0)
   }
@@ -501,7 +504,7 @@ async function checkJourney(browser) {
   await page.reload()
   await page.context().setOffline(true)
   await page.reload()
-  await page.getByText(/Saved trips · Offline/).first().waitFor()
+  await page.getByText(/Saved Trips · Offline/).first().waitFor()
   assert.match(await page.locator("pre").first().textContent(),/Charter canceled/)
   await page.locator("summary").first().click()
   await page.locator("button").first().click()
@@ -543,7 +546,7 @@ async function checkArrival(page, places) {
   assert.equal(facilities.length,10)
   for (const place of facilities) {
     await page.selectOption("#place",place.id)
-    assert.equal(await panel.locator("h3").innerText(),place.name)
+    assert.equal(await panel.locator("h3").textContent(),place.name)
     assert.match(await panel.innerText(), /Facility status and arrival conditions unknown/)
     const source = await panel.locator("#facilityCheck a").getAttribute("href")
     assert.ok(source.startsWith("https://"))
@@ -599,7 +602,7 @@ async function check(page) {
   }
   assert.equal(await page.locator("#cards a[href^='https://www.adfg.alaska.gov/']").count(),2)
   for (const order of record.context.unresolved_orders ?? []) {
-    assert.ok((await page.locator("#alerts").innerText()).includes(order.title))
+    assert.ok((await page.locator("#alerts").textContent()).includes(order.title))
   }
   if (await page.locator("#urgent").isVisible()) {
     await page.locator("#urgent").click()
@@ -748,7 +751,7 @@ async function check(page) {
   await page.reload()
   await page.context().setOffline(true)
   await page.reload()
-  await page.getByText(/Saved trips · Offline/).first().waitFor()
+  await page.getByText(/Saved Trips · Offline/).first().waitFor()
   await page.locator("summary").first().click()
   assert.match(await page.locator("pre").first().textContent(), /DATED FISHING BRIEF/)
   await page.locator("button").first().click()
@@ -948,7 +951,7 @@ async function checkBackup(browser) {
   await page.reload()
   await page.context().setOffline(true)
   await page.reload()
-  await page.getByText(/Saved trips · Offline/).first().waitFor()
+  await page.getByText(/Saved Trips · Offline/).first().waitFor()
   assert.match(await page.locator("summary").innerText(),/Backup saved .*min ago.*check closures/)
   assert.match(await page.locator("pre").textContent(),/Museum tour/)
   await page.close()
@@ -1031,7 +1034,7 @@ async function checkMobileAccess(browser) {
   await page.locator("#applyDates").press("Escape")
   assert.equal(await page.evaluate(()=>document.activeElement===document.querySelector("#dates summary") &&
     !document.querySelector("#dates").open),true)
-  await page.getByRole("combobox",{name:"Help me choose"}).selectOption("seward")
+  await page.getByRole("combobox",{name:"Help Me Choose"}).selectOption("seward")
   assert.equal(await page.locator("#focus + .picked").textContent(),"Seward train connections")
   await page.locator("#save").tap()
   assert.match(await page.locator("#message").textContent(),/Save failed/)
@@ -1063,9 +1066,122 @@ async function checkMobileAccess(browser) {
   await page.close()
 }
 
+async function checkRoadTrip(browser,width) {
+  const page = await testPage(browser,{viewport:{width,height:850}})
+  page.setDefaultTimeout(hosted ? 20000 : 6000)
+  const errors = []
+  page.on("pageerror",error => errors.push(error.message))
+  page.on("dialog",dialog => dialog.accept(dialog.type()==="prompt" ? "Second route" : undefined))
+  await page.goto(base.href)
+  if (width === 320) {
+    await page.click('nav a[href="./activities.html"]')
+    await page.locator(".itinerary-add").first().click()
+    await page.waitForSelector("#settings[open]")
+    assert.equal(await page.locator("#settings h3").innerText(),"New Trip")
+    await page.fill("#settings [name=start]","2028-07-01")
+    await page.fill("#settings [name=end]","2028-07-02")
+    await page.click("#settings button:not(.cancel)")
+    await page.waitForSelector("#stop[open]")
+    await page.click("#submitStop")
+    assert.equal(await page.locator("#timeline button").count(),1)
+    assert.equal(await page.locator("#days button").count(),2)
+    await page.evaluate(() => localStorage.removeItem("kenai-scout.easyItinerary.v2"))
+    await page.goto(base.href)
+  }
+  await page.click(".planner-heading a")
+  await page.waitForSelector("#results button")
+  assert.equal(await page.locator("#days button").count(),4)
+  assert.ok(await page.locator("#terrain .drive").count())
+  assert.ok(await page.locator("#pins button").count())
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width)
+  if (width === 1280) {
+    const rows = page.locator("#timeline > div")
+    const original = await rows.locator("button strong").allTextContents()
+    await rows.first().locator(".grip").dragTo(rows.nth(1))
+    assert.deepEqual(await rows.locator("button strong").allTextContents(),[original[1],original[0],original[2]])
+  }
+  await page.click("#compareStays")
+  await page.waitForSelector("#ranking button")
+  await page.selectOption("#metric","time")
+  assert.ok(await page.locator("#ranking button").count()>1)
+  await page.click("#comparison .cancel")
+  await page.goto(base.href)
+  await page.click("#dates summary")
+  await page.fill("#plan [name=start]","2028-06-12")
+  await page.fill("#plan [name=end]","2028-06-14")
+  await page.click("#applyDates")
+  await page.click("#tripDates")
+  await page.waitForSelector("#settings[open]")
+  assert.equal(await page.inputValue("#settings [name=start]"),"2028-06-12")
+  await page.click("#settings button:not(.cancel)")
+  assert.equal(await page.locator("#days button").count(),3)
+  assert.equal(await page.locator("#timeline button").count(),0)
+  await page.click('header a[href="./activities.html"]')
+  await page.locator(".itinerary-add").first().click()
+  await page.waitForSelector("#stop[open]")
+  await page.fill("#stop textarea","Meet at the trailhead")
+  await page.click("#submitStop")
+  await page.reload()
+  await page.waitForSelector("#timeline button")
+  assert.match(await page.innerText("#timeline"),/Meet at the trailhead/)
+  assert.equal(await page.locator("#days button").count(),3)
+  // Exercise migration in an isolated browser profile with the original storage format.
+  const oldSave = await page.evaluate(()=>{
+    const data = JSON.parse(localStorage.getItem("kenai-scout.easyItinerary.v2"))
+    const trip = data.trips.find(t=>t.id===data.activeTripId)
+    trip.id = "itinerary"
+    trip.name = "Original route"
+    const legacy = JSON.stringify({trips:[trip],activeTripId:trip.id})
+    localStorage.setItem("kenai-scout.easyItinerary.v1",legacy)
+    localStorage.removeItem("kenai-scout.easyItinerary.v2")
+    return legacy
+  })
+  await page.reload()
+  await page.click("#copyTrip")
+  assert.equal(await page.innerText("#title"),"Second route")
+  await page.locator("#timeline button").first().click()
+  await page.fill("#stop textarea","Meet at the dock")
+  await page.click("#submitStop")
+  await page.click("#myTrips")
+  const cards = page.locator("#tripList article")
+  assert.equal(await cards.count(),2)
+  assert.ok(await page.locator("#tripLibrary").evaluate(el=>el.scrollWidth<=el.clientWidth))
+  const original = cards.filter({hasText:"Original route"})
+  assert.match(await original.innerText(),/vs. current trip/)
+  await original.getByText("Open",{exact:true}).click()
+  await page.reload()
+  await page.waitForSelector("#timeline button")
+  assert.match(await page.innerText("#timeline"),/Meet at the trailhead/)
+  assert.equal(await page.evaluate(()=>localStorage.getItem("kenai-scout.easyItinerary.v1")),oldSave)
+  await page.click("#myTrips")
+  await original.getByText("Archive",{exact:true}).click()
+  assert.equal(await cards.count(),1)
+  await page.click("#archive summary")
+  await page.click("#archivedTrips button")
+  assert.equal(await cards.count(),2)
+  await page.click("#tripLibrary .cancel")
+  assert.match(await page.innerText("#timeline"),/Meet at the dock/)
+  await page.click("#edit")
+  await page.fill("#settings [name=title]","Revised route")
+  await page.click("#settings button:not(.cancel)")
+  await page.click("#newTrip")
+  await page.fill("#settings [name=start]","2028-08-01")
+  await page.fill("#settings [name=end]","2028-08-02")
+  await page.click("#settings button:not(.cancel)")
+  await page.goto(base.href)
+  await page.click('#saved a[href="./itinerary.html#trips"]')
+  await page.waitForSelector("#tripLibrary[open]")
+  assert.equal(await cards.count(),3)
+  assert.equal(await cards.filter({hasText:"Revised route"}).count(),1)
+  assert.deepEqual(errors,[])
+  await page.close()
+}
+
 async function main() {
-  const browser = await chromium.launch({channel:"chrome", args:["--mute-audio"]})
+  const browser = await chromium.launch({channel:"chrome", args:["--mute-audio","--disable-quic"]})
   try {
+    for (const width of [320,1280]) await checkRoadTrip(browser,width)
+    console.log("Road trip, legacy migration, comparison, duplicate, archive and restore passed")
     await checkMobileAccess(browser)
     console.log("Mobile focus, touch map, storage denial, print and enlarged text passed")
     await checkDay(browser)
@@ -1090,8 +1206,17 @@ async function main() {
       await checkPublicationGap(browser)
       console.log("Expired publication recovery and edit cancellation passed")
     }
-    await checkEconomics(browser)
-    console.log("Private season costs, isolation and reset passed")
+    if (hosted) {
+      const page = await testPage(browser,{})
+      for (const route of ["economics","economics.html","src/economics.mjs"]) {
+        assert.equal((await page.request.get(new URL(route,base).href)).status(),404)
+      }
+      await page.close()
+      console.log("Operator worksheet excluded")
+    } else {
+      await checkEconomics(browser)
+      console.log("Private season costs, isolation and reset passed")
+    }
     await checkJourney(browser)
     console.log("Charter cutoff, disruption, local and offline copies passed")
     await checkReference(browser)

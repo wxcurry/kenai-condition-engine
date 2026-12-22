@@ -1,0 +1,123 @@
+import {streets} from "./access.mjs"
+import {land,edges,hubs} from "./region.mjs"
+import {duration} from "./route.mjs"
+
+const map = document.querySelector("#tripMap")
+const svg = document.querySelector("#terrain")
+const pins = document.querySelector("#pins")
+const legs = document.querySelector("#legs")
+const path = points => "M"+points.join("L")
+function draw(d,kind) {
+  const shape = document.createElementNS(svg.namespaceURI,"path")
+  shape.setAttribute("d",d)
+  shape.setAttribute("class",kind)
+  svg.append(shape)
+}
+draw(land.map(points => path(points)+"Z").join(""),"land")
+draw(edges.map(edge => path(edge[3])).join(""),"road")
+draw(streets.map(path).join(""),"street")
+
+let x,y,scale,locations,pan
+function paint() {
+  svg.classList.toggle("local",scale>6)
+  const w = map.clientWidth/scale
+  const h = map.clientHeight/scale
+  svg.setAttribute("viewBox",[x-w/2,y-h/2,w,h].join(" "))
+  // Keep the first pin in each cluster at its real location. Zoom to separate stops.
+  const visible = []
+  for (const pin of pins.children) {
+    const [a,b] = pin.point
+    const group = visible.find(p => Math.hypot(a-p.point[0],b-p.point[1])*scale < 33)
+    pin.hidden = !!group
+    if (group) {
+      group.textContent = group.number+"+"
+      group.title += " / "+pin.name
+      group.setAttribute("aria-label","Zoom to "+group.title)
+      group.onclick = () => {
+        x = group.point[0]
+        y = group.point[1]
+        scale = Math.max(scale*1.5,40/Math.hypot(a-x,b-y))
+        paint()
+      }
+      continue
+    }
+    visible.push(pin)
+    pin.textContent = pin.number
+    pin.title = pin.name
+    pin.setAttribute("aria-label",pin.name)
+    pin.onclick = pin.selectDay
+    pin.style.left = (50+100*(a-x)/w)+"%"
+    pin.style.top = (50+100*(b-y)/h)+"%"
+  }
+}
+function fit() {
+  const points = locations.length > 1 ? locations : Object.values(hubs)
+  const bounds = i => [points.reduce((v,p)=>Math.min(v,p[i]),Infinity),points.reduce((v,p)=>Math.max(v,p[i]),-Infinity)]
+  const [left,right] = bounds(0)
+  const [top,bottom] = bounds(1)
+  x = (left+right)/2
+  y = (top+bottom)/2
+  scale = Math.min(500,(map.clientWidth-100)/(right-left || 1),(map.clientHeight-72)/(bottom-top || 1))
+  paint()
+}
+new ResizeObserver(() => { if (map.clientWidth) fit() }).observe(map)
+document.querySelectorAll("#zoom button").forEach((button,i) => {
+  button.onclick = () => {
+    if (i === 2) return fit()
+    scale = Math.min(3000,Math.max(.1,scale*(i ? .67 : 1.5)))
+    paint()
+  }
+})
+svg.onpointerdown = e => {
+  svg.setPointerCapture(e.pointerId)
+  pan = [e.clientX,e.clientY,x,y]
+}
+svg.onpointermove = e => {
+  if (!pan || !svg.hasPointerCapture(e.pointerId)) return
+  x = pan[2]+(pan[0]-e.clientX)/scale
+  y = pan[3]+(pan[1]-e.clientY)/scale
+  paint()
+}
+svg.onlostpointercapture = () => { pan = null }
+
+const all = document.querySelector("#allDays")
+export function updateMap(plans,current,select) {
+  all.onchange = () => updateMap(plans,current,select)
+  const stops = plans.flatMap((plan,index) => all.checked || current === index ?
+    plan.route.filter((s,i) => !(all.checked && index && !i && plan.departure)).map(s => ({...s,index})) : [])
+  if (!all.checked && stops[0]?.from) {
+    stops.unshift({site:stops[0].from,index:plans.slice(0,current).findLastIndex(p => p.route.length)})
+  }
+  locations = []
+  svg.querySelectorAll(".drive").forEach(line => line.remove())
+  pins.replaceChildren()
+  legs.replaceChildren()
+  const numbers = new Map()
+  let miles = 0
+  for (const {site,index,leg} of stops) {
+    if (leg?.points.length) {
+      draw(path(leg.points),"drive")
+      locations.push(...leg.points)
+      miles += leg.miles
+    }
+    if (site && !numbers.has(site.node)) {
+      const pin = document.createElement("button")
+      numbers.set(site.node,numbers.size+1)
+      pin.point = site.point
+      locations.push(site.point)
+      pin.number = numbers.size
+      pin.name = site.name
+      pin.classList.toggle("active",index === current)
+      pin.selectDay = () => select(index)
+      pins.append(pin)
+    }
+    const button = document.createElement("button")
+    button.textContent = site ? numbers.get(site.node)+" · "+site.name : "Access unknown"
+    button.classList.toggle("active",index === current)
+    button.onclick = () => select(index)
+    if (leg !== undefined) legs.append(leg ? " → "+leg.miles.toFixed(1)+" mi · "+duration(leg.minutes)+" → " : " · Drive unknown · ")
+    legs.append(button)
+  }
+  document.querySelector("#miles").textContent = miles ? "≈ "+miles.toFixed(1)+" mi mapped" : "Area overview"
+  fit()
+}

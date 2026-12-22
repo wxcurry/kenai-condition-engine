@@ -504,3 +504,42 @@ function setupDates(record) {
     }
   }
 }
+
+export function weatherScene(summary) {
+  if (/thunder|lightning/i.test(summary)) return "storm"
+  const snow = /snow|flurr|blizzard/i.test(summary)
+  const rain = /rain|drizzle/i.test(summary)
+  if ((snow && rain) || /sleet|ice pellets|wintry mix/i.test(summary)) return "mixed"
+  if (snow) return "snow"
+  if (rain || /shower/i.test(summary)) return "rain"
+  if (/fog|mist|haze/i.test(summary)) return "fog"
+  if (/partly (sunny|cloudy)/i.test(summary)) return "partly"
+  if (/cloudy|overcast/i.test(summary)) return "cloud"
+  if (/sunny|sunshine|clear/i.test(summary)) return "sun"
+  return null
+}
+
+const cloud = "M10 28a7 7 0 0 1 0-14 10 10 0 0 1 19 2 6 6 0 0 1 0 12Z"
+const sun = "M20 10a10 10 0 1 0 .01 0Z M20 2v4m0 28v4M2 20h4m28 0h4M7 7l3 3m20 20 3 3M7 33l3-3m20-20 3-3"
+const flake = "M20 2v36M4.4 11l31.2 18M4.4 29l31.2-18M15 6l5 5 5-5M15 34l5-5 5 5M5 17l7-1-2-7M30 31l-2-7 7-1M5 23l7 1-2 7M30 9l-2 7 7 1"
+const scenes = {
+  sun, cloud, snow:flake,
+  partly:"M20 15a8 8 0 1 1 13 7M27 2v3m10 1-2 3M12 16h3m2-10 2 3 M10 35a6 6 0 0 1 0-12 9 9 0 0 1 17 1 5.5 5.5 0 0 1 0 11Z",
+  rain:cloud+"M12 31l-3 6m11-6-3 6m11-6-3 6",
+  mixed:cloud+"M12 31l-3 6m11-7v8m-4-6 8 4m-8 0 8-4m6-1-3 6",
+  storm:cloud+"M21 21l-6 10h7l-3 8 9-12h-8",
+  fog:"M5 12h21M14 18h22M3 24h26M12 30h21"
+}
+
+export function addWeatherArt(card, summary) {
+  const scene = weatherScene(summary)
+  if (!scene) return
+  const svg = document.createElementNS("http://www.w3.org/2000/svg","svg")
+  svg.setAttribute("viewBox","0 0 40 40")
+  svg.setAttribute("aria-hidden","true")
+  const path = document.createElementNS(svg.namespaceURI,"path")
+  path.setAttribute("d",scenes[scene])
+  svg.append(path)
+  card.dataset.weather = scene
+  card.append(svg)
+}

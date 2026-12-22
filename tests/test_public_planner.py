@@ -290,13 +290,13 @@ def test_monitor_checks_the_site_and_scheduler_independently(monkeypatch):
     runs = [run]
     data = dict(issued_at=now.isoformat(), expires_at=(now + timedelta(hours=1)).isoformat())
     conditions = {"stages": [], "lower_kenai_pier": None}
-    anonymous = 401
+    worksheet = 404
 
-    def read(host, path, auth=None):
+    def read(host, path):
         if host == "api.github.com":
             return 200, None, json.dumps({"workflow_runs": runs}).encode()
-        if not auth:
-            return anonymous, None, b""
+        if path == "/economics":
+            return worksheet, None, b""
         if path == "/":
             return 200, None, homepage
         body = json.dumps({"data": data, "planning": {"conditions": conditions}}).encode()
@@ -305,10 +305,9 @@ def test_monitor_checks_the_site_and_scheduler_independently(monkeypatch):
     homepage = b"./src/preview.mjs"
     problems = monitor["problems"]
     monkeypatch.setitem(problems.__globals__, "read", read)
-    monkeypatch.setitem(problems.__globals__, "login", lambda: True)
     assert problems(now) == []
     homepage = b"unavailable"
-    assert problems(now) == ["Check private access and reading freshness"]
+    assert problems(now) == ["Check public access and reading freshness"]
     homepage = b"./src/preview.mjs"
     runs.insert(0, dict(run, id=2, conclusion="failure"))
     assert problems(now) == ["Check hourly publication on GitHub"]
@@ -319,20 +318,20 @@ def test_monitor_checks_the_site_and_scheduler_independently(monkeypatch):
     data["issued_at"] = (now - timedelta(minutes=76)).isoformat()
     assert len(problems(now)) == 2
     runs.append(run)
-    assert problems(now) == ["Check private access and reading freshness"]
+    assert problems(now) == ["Check public access and reading freshness"]
     data["issued_at"] = now.isoformat()
     conditions["lower_kenai_pier"] = {"next_high": {"predicted_at": now.isoformat()}}
-    assert problems(now) == ["Check private access and reading freshness"]
+    assert problems(now) == ["Check public access and reading freshness"]
     conditions["lower_kenai_pier"] = None
     conditions["stages"] = [{"state": "observed", "expires_at": now.isoformat()}]
-    assert problems(now) == ["Check private access and reading freshness"]
+    assert problems(now) == ["Check public access and reading freshness"]
     conditions["stages"] = []
     assert problems(now) == []
-    anonymous = 200
-    assert problems(now) == ["Check private access and reading freshness"]
+    worksheet = 200
+    assert problems(now) == ["Check public access and reading freshness"]
 
 
-def test_private_monitor_requires_response_protections():
+def test_public_monitor_requires_response_protections():
     from pathlib import Path
     from runpy import run_path
 

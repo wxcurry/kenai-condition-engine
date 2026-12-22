@@ -1,0 +1,173 @@
+body header{margin-top:0}
+body header,body main{display:block;width:min(1180px,94%);max-width:none}
+header .hero{aspect-ratio:4.6;background-image:url(/src/images/panorama.webp);background-position:center 76%}
+header .hero h1{font-size:5.8cqw;padding-top:1.2cqw}
+.motto{font-size:1.1cqw}
+main{padding:22px 0 60px}
+.row,.columns,#days,#timeline>div{display:flex;gap:12px}
+.row{justify-content:space-between;align-items:center;flex-wrap:wrap}
+h2{margin:4px 0;font-size:clamp(28px,3vw,40px)}
+h2,h3,button{overflow-wrap:anywhere}
+#title,#route,#stop h3,#paper h3,button{text-transform:none}
+button{margin:0;padding:0 16px;min-height:44px;height:auto}
+#print,.cancel,#remove{color:#923017;background:#fae8df}
+small,time{color:#923017}
+#days{overflow:auto;margin:20px 0 24px;padding:3px}
+#days button{flex:1 0 152px;text-align:left;background:#f5eee8;color:#432f26;padding:10px 16px}
+#days span{display:block;font-weight:400;font-size:14px;margin-top:4px}
+#days button:is(:hover,[aria-pressed=true]){background:#993519;color:white}
+.columns{gap:4%;align-items:start}
+section{flex:1;min-width:0}
+aside{width:43%;padding:20px;background:#f6f1eb;border:none;border-radius:14px;color:inherit}
+aside h3{margin:0 0 12px}
+aside select{flex:1;min-width:0}
+#query{margin-top:10px}
+#results{max-height:460px;overflow:auto;padding:3px}
+#timeline>div{align-items:center;border-bottom:1px solid #eaded6;padding:12px 0}
+time{font-weight:bold;width:64px;font-size:15px}
+:is(#results,#timeline) button{display:flex;align-items:center;gap:14px;background:white;color:inherit;text-align:left;width:100%;padding:8px;line-height:1.35}
+#results button{margin-bottom:9px;font-size:15px}
+:is(#results,#timeline) button:hover{background:#fce5d9}
+button img{width:25%;aspect-ratio:1.35;object-fit:cover;border-radius:8px}
+button strong,button span span{display:block;margin-top:4px}
+button span span{font-size:14px;font-weight:400}
+button b{margin-left:auto;color:#923017;font-size:24px}
+#add,dialog button{margin-top:14px}
+p,#credit{font-size:14px;color:#67564c}
+dialog label,textarea{display:block;width:100%;margin-top:12px}
+textarea{font:inherit;min-height:66px}
+#paper{display:none}
+@media(max-width:760px){
+  header .hero{aspect-ratio:2.6}
+  header .hero h1{font-size:9cqw;padding-top:3cqw}
+  .motto{font-size:2cqw}
+  .columns{display:block}
+  aside{width:100%;padding:12px}
+  #timeline button{gap:8px;padding:4px;font-size:15px}
+  #timeline>div{gap:4px}
+  time{width:58px;font-size:13px}
+  button small{font-size:12px}
+}
+@media print{
+  body header,#days,.columns,button,#status{display:none}
+  #paper{display:block}
+}
+main>.row>div:last-child{display:flex;gap:8px}
+main>.row button,dialog button{width:auto}
+#tripMap{height:300px;position:relative;overflow:hidden;background:#b6d9df;border-radius:10px}
+#terrain{width:100%;height:100%;touch-action:none;cursor:grab}
+#terrain:active{cursor:grabbing}
+.land{fill:#e4ebcf;stroke:#92b49f}
+.road,.drive{fill:none;stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}
+.drive{stroke:#b44320;stroke-width:4;stroke-linejoin:round}
+#pins button,#zoom button{width:32px;height:32px;min-height:0;padding:0;background:white;color:#542919;box-shadow:0 1px 5px #24392655}
+#pins button{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #a63c1e}
+#pins button.active,#pins button:hover{background:#a63c1e;color:white;z-index:1}
+#zoom{position:absolute;right:8px;top:8px;display:grid;gap:5px;z-index:2}
+#zoom button{font-size:21px}
+#legs{margin-top:10px;font-size:14px;line-height:2;color:#67564c}
+#legs button{padding:2px 4px;background:none;color:#923017;font-size:14px;min-height:0;width:auto;border-radius:4px}
+#legs button.active,#legs button:hover{background:#993519;color:white}
+#mapPanel{margin-bottom:18px;border-bottom:1px solid #d9cabe}
+#mapPanel h3{margin:0}
+#mapPanel .row{margin-bottom:10px}
+#timeline>div{user-select:none;cursor:grab;gap:6px}
+#timeline button{cursor:grab;min-width:0}
+.grip{touch-action:none;padding:15px 4px;color:#923017;font-size:22px;cursor:grab}
+.drop{outline:3px dashed #a63c1e;outline-offset:-3px;background:#ffead9}
+#ghost{pointer-events:none;position:fixed;top:10px;left:10px;z-index:20;background:#94331b;color:white;padding:10px;border-radius:8px;max-width:220px}
+@media(max-width:760px){#tripMap{height:270px}#timeline button img{width:21%}.grip{padding:14px 2px}}
+#budget{background:#f6f1eb;padding:16px;border-radius:12px;margin:14px 0}
+#budget label{flex:1}
+#budget input{display:block;width:100%}
+#breakdown{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0 8px;font-size:14px}
+#breakdown strong{display:block;font:clamp(18px,2vw,26px) Georgia}
+#breakdown>div:first-child{color:#98351a}
+#breakdown>div:nth-child(2){color:#17685c}
+#bar:not([hidden]){display:flex;border-radius:5px;overflow:hidden;height:10px;background:#dfd5c8}
+#bar span{flex:none}
+#bar span:first-child{background:#a63c1e}
+#bar span:nth-child(2){background:#17685c}
+#balance{margin:10px 0 0}
+#days button{flex-basis:225px}
+#days span:last-child{font-size:13px}
+#timeline button span span{font-size:13px}
+#stop{max-height:92vh;overflow:auto}
+#allDays{width:auto;height:auto;margin:6px 5px 14px 0}
+.land{vector-effect:non-scaling-stroke}
+.street{display:none;fill:none;stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}
+.local .street{display:block}
+.local .road{display:none}
+#timeline button small:last-child{display:block}
+#lodging{margin-top:14px;border-top:1px solid #eaded6;padding-top:10px}
+#lodging h3{font-size:24px}
+#lodging label{min-width:0;flex:1}
+#lodging select{display:block;width:100%;font-size:15px}
+#lodging p{margin:8px 0}
+#everyNight{background:none;color:#923017;font-size:14px;padding:0;text-decoration:underline}
+#commute{color:#17685c}
+@media(max-width:620px){#lodging label{flex-basis:100%}#lodging .row{gap:4px}#everyNight{width:auto}}
+#compareStays{display:block;margin-top:10px}
+#comparison{width:min(94vw,760px);max-height:92vh;overflow:auto}
+#comparison button{margin:0}
+#recommendation{font:21px/1.35 Georgia;color:#17685c}
+#ranking{max-height:215px;overflow:auto;margin:14px 0;border-block:1px solid #eaded6}
+#ranking button,#nightList>div{display:grid;grid-template-columns:1fr 100px 135px;align-items:center;gap:8px;text-align:left;width:100%;padding:10px;font-size:15px}
+#comparison strong{white-space:nowrap;font:700 15px Arial}
+#ranking button{background:white;color:inherit;border-radius:4px;font-weight:400}
+#ranking button:hover{background:#f6f1eb}
+#ranking button[aria-pressed=true]{background:#17685c;color:white}
+#ranking button:focus-visible{outline-offset:-3px}
+#comparison h4{margin:12px 0 4px;text-transform:none}
+#nightList p{margin:4px 0}
+#nightList>div{padding-block:6px;background:#f6f1eb}
+#comparison :disabled{opacity:.55;cursor:default}
+@media(max-width:600px){
+  #comparison{padding:14px}
+  #ranking button,#nightList>div{grid-template-columns:1fr auto;font-size:14px;gap:4px}
+  #ranking button span:last-child,#nightList span:last-child{grid-column:1/-1}
+}
+#costEditor{padding:12px;background:#f6f1eb;margin-bottom:12px;border-radius:8px}
+.priceFields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.priceFields label{display:flex;flex-direction:column;justify-content:space-between}
+#comparison label{display:block;margin-top:8px}
+#comparison .priceFields label{display:flex;margin:0}
+#costSummary{border-left:3px solid #17685c;padding-left:12px;margin:12px 0}
+#costSummary p{margin:4px 0}
+#costSummary>strong{color:#17685c}
+#comparison #resetPrices{background:none;color:#923017}
+#ranking button span:last-child,#nightList span:last-child{font-size:14px}
+@media(max-width:500px){#rates{grid-template-columns:1fr}}
+
+header .hero{overflow:hidden}
+header .row{padding:10px 0;border-bottom:1px solid #eaded6}
+#results button span,#timeline button span{min-width:0}
+#results strong,#timeline strong{font-size:1rem;line-height:1.3}
+#timeline time{flex-shrink:0}
+#credit{overflow-wrap:anywhere}
+#catalogStatus{color:#923017}
+#credits{border-top:1px solid #eaded6;padding-top:1rem}
+@media print{#credits,#catalogStatus{display:none}}
+
+main>.row>.trip-tools{flex-wrap:wrap}
+#myTrips{background:#17685c}
+#copyTrip,#edit,.trip-card .secondary{background:#f5eee8;color:#823318}
+#tripLibrary{width:min(96vw,1020px);max-height:90vh;overflow:auto}
+#tripLibrary button{margin:0;width:auto}
+#tripList,#archivedTrips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.trip-card{padding:16px;border:1px solid #e5d9cb;background:#fffcf8;overflow-wrap:anywhere}
+.trip-card.current{border:2px solid #17685c;background:#f4faf7;padding:15px}
+.trip-card h4{font:normal 24px/1.15 Georgia;text-transform:none;margin:5px 0}
+.trip-card dl{margin:10px 0}
+.trip-card dl div{display:flex;justify-content:space-between;gap:6px;border-bottom:1px solid #e5d9cb;padding:5px 0;font-size:15px}
+.trip-card dd{margin:0;font-weight:bold;text-align:right}
+.trip-card dl div:last-child{color:#17685c;font-size:17px}
+.trip-card .row{justify-content:flex-start;gap:6px}
+.trip-card button{padding:0 11px;font-size:15px}
+#archive summary{cursor:pointer}
+#libraryNotice:empty{display:none}
+@media(max-width:520px){#tripLibrary{padding:12px}.trip-card{padding:12px}.trip-tools button{padding:0 12px}}
+
+.trip-card .trip-difference{background:#e4f2ed;color:#125549;padding:8px;border-radius:6px;font-weight:650}
+.trip-card .trip-hubs{font-weight:600;margin:4px 0;color:#43372e}
+#tripLibrary>.row{position:sticky;top:0;background:white;padding-bottom:6px;z-index:1}

@@ -1407,19 +1407,19 @@ def test_dated_event_and_monitor_schedule(sample, monkeypatch):
     check = runpy.run_path(str(root / ".github/scripts/monitor-planner.py"))["catalog_checks"]
     data = versions[int(NOW.timestamp())].encode()
 
-    def read(host, path, auth=None):
-        return (200, hashlib.sha256(data).hexdigest(), data) if auth else (401, None, b"")
+    def read(host, path):
+        return (200, hashlib.sha256(data).hexdigest(), data)
 
     monkeypatch.setitem(check.__globals__, "read", read)
-    assert check(NOW, plan, lambda: True) == ""
+    assert check(NOW, plan) == ""
     with pytest.raises(RuntimeError):
-        check(end, plan, lambda: True)
+        check(end, plan)
     data = versions[int(end.timestamp())].encode()
-    assert "1 due" in check(NOW.replace(day=18), plan, lambda: True)
-    assert "1 overdue" in check(NOW.replace(day=20), plan, lambda: True)
+    assert "1 due" in check(NOW.replace(day=18), plan)
+    assert "1 overdue" in check(NOW.replace(day=20), plan)
     monkeypatch.setitem(check.__globals__, "read", lambda *args: (200, None, b""))
     with pytest.raises(RuntimeError):
-        check(NOW, plan, lambda: True)
+        check(NOW, plan)
 
 
 def test_distribution_decisions_are_distinct_from_private_visit_eligibility(sample):

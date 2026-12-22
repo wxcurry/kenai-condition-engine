@@ -22,7 +22,7 @@
       <p>Fish world-class rivers, hike alpine trails, and explore wild Alaska—on your terms.</p>
     </div>
   </div>
-  <nav aria-label="Trip planner"><a href="#today"><svg aria-hidden="true"><use href="./src/icons.svg#date"/></svg>Today</a><a href="#fish"><svg aria-hidden="true"><use href="./src/icons.svg#fish"/></svg>Fish</a><a href="./activities.html"><svg aria-hidden="true"><use href="./src/icons.svg#mountain"/></svg>Explore</a><a href="#plan"><svg aria-hidden="true"><use href="./src/icons.svg#date"/></svg>Plan</a><a href="#saved"><svg aria-hidden="true"><use href="./src/icons.svg#save"/></svg>Saved</a></nav>
+  <nav aria-label="Trip Planner"><a href="#today"><svg aria-hidden="true"><use href="./src/icons.svg#date"/></svg>Today</a><a href="#fish"><svg aria-hidden="true"><use href="./src/icons.svg#fish"/></svg>Fish</a><a href="./activities.html"><svg aria-hidden="true"><use href="./src/icons.svg#mountain"/></svg>Explore</a><a href="#plan"><svg aria-hidden="true"><use href="./src/icons.svg#date"/></svg>Plan</a><a href="#saved"><svg aria-hidden="true"><use href="./src/icons.svg#save"/></svg>Saved</a></nav>
 </header>
 <main>
   <section id="plan" tabindex="-1" aria-labelledby="planTitle">
@@ -36,12 +36,12 @@
           <p>Use Alaska times and your own travel and cost estimates. For a camping backup, set the end date to the next day and include the night in your hours. The planner accounts for clock changes. Include both drives, parking, walking and a delay buffer.</p>
           <div class="fields">
             <label>Departure<input type="time" name="departure"></label>
-            <label>Minimum fishing (min)<input type="number" name="minimum" min="1" max="1440"></label>
+            <label>Minimum fishing <span class="unit">(min)</span><input type="number" name="minimum" min="1" max="1440"></label>
             <label>Budget ($)<input type="number" name="budget" min="0" max="999999" step="0.01"></label>
           </div>
           <label>Worth the drive<select name="routes"><option value="">Quick estimate</option><option value="separate">Estimate each river separately</option></select></label>
           <div class="fields" id="quick">
-            <label>Travel + buffer (min)<input type="number" name="travel" min="0" max="1440"></label>
+            <label>Travel + buffer <span class="unit">(min)</span><input type="number" name="travel" min="0" max="1440"></label>
             <label>Trip cost ($)<input type="number" name="cost" min="0" max="999999" step="0.01"></label>
           </div>
           <div id="routes" hidden>
@@ -61,8 +61,8 @@
                 <span id="quietHelp">Crowds are unknown. Compare the extra travel only. Your maximum still applies.</span>
               </label>
               <div class="fields">
-                <label>Preferred round trip (min)<input name="preferred" type="number" min="0" max="1440"></label>
-                <label>Hard maximum (min)<input name="travelLimit" type="number" min="0" max="1440"></label>
+                <label>Preferred round trip <span class="unit">(min)</span><input name="preferred" type="number" min="0" max="1440"></label>
+                <label>Hard maximum <span class="unit">(min)</span><input name="travelLimit" type="number" min="0" max="1440"></label>
               </div>
             </fieldset>
             <p>Include parking, setup and return in each round trip. Add outbound time for a fishing window. Leave unknowns blank. These estimates stay in your browser.</p>
@@ -70,9 +70,9 @@
               <fieldset>
                 <legend></legend>
                 <div class="fields">
-                  <label>Round trip (min)<input type="number" min="0" max="1440" name="travel"></label>
-                  <label>With delays (min)<input type="number" min="0" max="1440" name="longest"></label>
-                  <label>Outbound (min)<input type="number" min="0" max="1440" name="outbound"></label>
+                  <label>Round trip <span class="unit">(min)</span><input type="number" min="0" max="1440" name="travel"></label>
+                  <label>With delays <span class="unit">(min)</span><input type="number" min="0" max="1440" name="longest"></label>
+                  <label>Outbound <span class="unit">(min)</span><input type="number" min="0" max="1440" name="outbound"></label>
                   <label>Party cost ($)<input type="number" min="0" max="999999" step="0.01" name="cost"></label>
                   <label>Upper cost ($)<input type="number" min="0" max="999999" step="0.01" name="upper"></label>
                   <label>Exclude this route<select name="exclude"><option value="">No exclusion entered</option><option>Road</option><option>Access</option><option>Rules</option><option>Weather</option><option>Cancellation</option></select></label>
@@ -82,18 +82,20 @@
           </div>
         </details>
         <div class="planner">
-          <h2 id="planTitle">Trip planner</h2>
+          <div class="planner-heading"><h2 id="planTitle">Trip Planner</h2>
+            <a href="./itinerary.html">My itinerary →</a></div>
           <div class="fields">
             <label>Destination<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#pin"/></svg><select name="destination"><option value="both">Kenai Peninsula</option><option value="40">Kenai River</option><option value="41">Kasilof River</option></select></span></label>
-            <label>Help me choose<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#spark"/></svg><select id="focus"><option value="fish">Help me choose</option><option value="estimate">Worth the drive</option><option value="comparison">Compare rivers</option><option value="access">Find access</option><option value="vacation">Explore dates</option><option value="charters">Charters &amp; packing</option><option value="dayPlan">My trip was canceled</option><option value="bay">Homer &amp; bay pickups</option><option value="seward">Seward train connections</option><option value="itinerary">Charter itinerary</option></select></span></label>
+            <label>Help Me Choose<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#spark"/></svg><select id="focus"><option value="fish">Help Me Choose</option><option value="estimate">Worth the drive</option><option value="comparison">Compare rivers</option><option value="access">Find access</option><option value="vacation">Explore dates</option><option value="charters">Charters &amp; packing</option><option value="dayPlan">My trip was canceled</option><option value="bay">Homer &amp; bay pickups</option><option value="seward">Seward train connections</option><option value="itinerary">Charter itinerary</option></select></span></label>
             <details id="dates"><summary>Dates<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#date"/></svg><span id="dateLabel">Select dates</span></span></summary>
               <div><label>Trip date<input name="start" type="date" max="9998-12-31" required></label><label>End date (optional)<input name="end" type="date"></label><button type="button" id="applyDates">Done</button></div>
             </details>
             <label>Activity<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#fish"/></svg><select name="activity"><option value="bank">Sockeye from shore</option><option value="boat">Boat fishing</option><option value="personal">Personal use</option></select></span></label>
             <label>From<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#car"/></svg><select name="origin"><option value="">Undecided</option><option>Soldotna</option><option>Kenai</option><option>Anchorage</option><option>Other</option></select></span></label>
-            <label>Access needs<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#access"/></svg><select name="access"><option value="">None</option><option>Step-free route</option><option>Short walk</option><option>Toilets</option></select></span></label>
+            <label>Access Needs<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#access"/></svg><select name="access"><option value="">None</option><option>Step-free route</option><option>Short walk</option><option>Toilets</option></select></span></label>
           </div>
           <button type="submit" disabled>Plan trip <span>→</span></button>
+          <a class="trip-dates" href="./itinerary.html" id="tripDates">Build a multi-day itinerary with these dates →</a>
         </div>
       </form>
     </div>
@@ -568,6 +570,7 @@
     </section>
     <section id="saved">
       <h2>Saved trips</h2>
+      <a class="browse" href="./itinerary.html#trips">My itineraries &amp; comparison →</a>
       <p>Reopen a trip with the latest readings to review changes. Saving again creates a separate copy.</p>
       <p>The offline reader shows itineraries and dated briefs without a connection. Clearing site data removes the reader and local copies.</p>
       <button id="offline">Enable offline reader</button>

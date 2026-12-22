@@ -1,6 +1,5 @@
-"""Read-only hourly publication and private website checks, independent of both timers."""
+"""Read-only hourly publication and public website checks, independent of both timers."""
 
-import base64
 import hashlib
 import json
 import os
@@ -24,13 +23,11 @@ def check_headers(headers):
     ):
         values = {part.strip().lower() for part in headers.get(name, "").split(",")}
         if directive not in values:
-            raise RuntimeError("Private response policy missing")
+            raise RuntimeError("Planner response policy missing")
 
 
-def read(host, path, auth=None):
+def read(host, path):
     headers = {"User-Agent": "KenaiScoutMonitor"}
-    if auth:
-        headers["Authorization"] = auth
     connection = HTTPSConnection(host, timeout=20)
     try:
         connection.request("GET", path, headers=headers)
@@ -42,15 +39,13 @@ def read(host, path, auth=None):
         connection.close()
 
 
-def check_site(now, login):
-    paths = ("/", "/src/preview.mjs", "/api/v1/readings", "/api/v1/refresh", "/api/v1/vacation")
-    if any(read(SITE, path)[0] != 401 for path in paths):
-        raise RuntimeError("Private access check failed")
-    auth = login()
-    status, _, page = read(SITE, "/", auth)
+def check_site(now):
+    if read(SITE, "/economics")[0] != 404 or read(SITE, "/src/preview.mjs")[0] != 200:
+        raise RuntimeError("Unexpected planner scope")
+    status, _, page = read(SITE, "/")
     if status != 200 or b"./src/preview.mjs" not in page:
         raise RuntimeError("Planner unavailable")
-    status, digest, body = read(SITE, "/api/v1/readings", auth)
+    status, digest, body = read(SITE, "/api/v1/readings")
     if status != 200 or hashlib.sha256(body).hexdigest() != digest:
         raise RuntimeError("Readings unavailable or damaged")
     record = json.loads(body)
@@ -65,29 +60,12 @@ def check_site(now, login):
         raise RuntimeError("Stale readings")
 
 
-def login():
-    secret = subprocess.check_output(
-        [
-            "/usr/bin/security",
-            "find-generic-password",
-            "-a",
-            "scout",
-            "-s",
-            os.environ["PLANNER_KEYCHAIN_SERVICE"],
-            "-w",
-        ],
-        timeout=15,
-        stderr=subprocess.DEVNULL,
-    ).rstrip(b"\n")
-    return "Basic " + base64.b64encode(b"scout:" + secret).decode()
-
-
 def problems(now):
     issues = []
     try:
-        check_site(now, login)
+        check_site(now)
     except Exception:
-        issues.append("Check private access and reading freshness")
+        issues.append("Check public access and reading freshness")
     try:
         status, _, body = read(
             "api.github.com", RUNS + "?branch=main&event=workflow_dispatch&per_page=20"
@@ -100,11 +78,8 @@ def problems(now):
     return issues
 
 
-def catalog_checks(now, schedule, credentials):
-    path = "/api/v1/activities"
-    if read(SITE, path)[0] != 401:
-        raise RuntimeError("Catalog access check failed")
-    status, digest, body = read(SITE, path, credentials())
+def catalog_checks(now, schedule):
+    status, digest, body = read(SITE, "/api/v1/activities")
     versions = schedule["versions"]
     current = max(int(t) for t in versions if int(t) <= now.timestamp())
     if (
@@ -147,10 +122,10 @@ if __name__ == "__main__":
     folder = Path(__file__).parent
     try:
         reminder = catalog_checks(
-            now, json.loads((folder / "catalog-schedule.json").read_text()), login
+            now, json.loads((folder / "catalog-schedule.json").read_text())
         )
     except Exception:
-        issues.append("Check private catalog, schedule and deployment")
+        issues.append("Check public catalog, schedule and deployment")
         reminder = None
     if os.environ.get("PLANNER_MAC_ALERTS") == "1":
         notify(". ".join(issues), folder / "last-alert")

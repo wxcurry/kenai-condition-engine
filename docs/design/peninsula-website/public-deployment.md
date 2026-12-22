@@ -1,12 +1,12 @@
-# Kenai Scout · Private deployment and public launch
+# Kenai Scout · Public planner and private builds
 
-[The hosted planner](https://kenai-scout.wxcurry.workers.dev/) is password protected.
+[The hosted planner](https://kenai-scout.wxcurry.workers.dev/) and activities directory are public with no login.
 GitHub Pages serves the existing public report and Android v1 URLs independently.
-Keep public traffic disabled until the pilot and support checks below are met.
+Retain noindex. Public access does not certify source permissions, field checks or pilot outcomes.
 
 ## PL03 · Build scope
 
-The profile is fixed at packaging. The Worker authenticates before route
+The profile is fixed at packaging. The Worker applies the build access policy before route
 selection and denies unlisted pages, modules and APIs. URL parameters, hash
 navigation and saved data cannot enable a feature. Every build writes
 `scope.json` outside the asset tree with origin, routes, APIs and file hashes.
@@ -14,6 +14,7 @@ Keep this receipt with the build under review.
 
 | Profile | Audience and content | Boundaries |
 |---|---|---|
+| `public` | Full planner, activities, multi-day itinerary with estimated costs, browser saves and four planner APIs | No login on the designated production origin. Operator worksheet and module omitted. |
 | `private` (default) | Existing signed-in pilot, full directory, trip tools and personal saves | Retain production login and the dedicated KV binding. The optional `--without-economics` removes the worksheet, its aliases and module. |
 | `fishing` | Isolated rehearsal for residents and visitors leaving Soldotna today, Kenai and Kasilof sockeye from shore | Only the published readings envelope and refresh. Show seasonal gaps, prior counts and user-entered time and cost checks. No catalog, saved-trip reader, vacation search, charter, operator or booking tools. |
 
@@ -46,19 +47,16 @@ implicitly approved by the private directory.
 - Build and verify the [private directory](10-itineraries.md#running-the-pilot)
   first. The package replays the local database and includes dated directory
   projections only. Keep the research files and database out of Git and Pages.
-  Rebuild the private Worker to publish corrections or renew expired facts.
-- Run `PYTHONPATH=src python website/scripts/cloudflare_site.py NEW_DIRECTORY --namespace-file ID_FILE`
+  Rebuild the public Worker to publish corrections or renew expired facts.
+- Run `PYTHONPATH=src python website/scripts/cloudflare_site.py NEW_DIRECTORY --profile public --namespace-file ID_FILE`
   from the repository root with a private file containing only the planner KV ID.
   The new directory contains allowlisted assets and the Python comparison code.
-  Deploy from there with Wrangler 4.173.1 and the separate `PREVIEW_PASSWORD`
-  secret supplied securely. The login is `scout`. The hosted planner accepts
-  at least eight characters. Prefer a long random secret. The separate synthetic
-  test requires at least 32 characters. Missing credentials deny access.
+  Deploy with Wrangler 4.173.1. Check the public scope receipt first.
   Worker-first routing covers every asset. Preview URLs and Worker logs are disabled.
-  Retain the private noindex directives and login until release approval.
+  Keep noindex enabled. Only private builds require `PREVIEW_PASSWORD`.
   Confirm the final hostname before configuring canonical URLs, redirects or a sitemap.
   Never upload a local trial directory.
-- After rollout, verify anonymous denial, run the [browser suite](../../../website/README.md#private-hosted-planner)
+- After rollout, verify anonymous access and worksheet exclusion, run the [browser suite](../../../website/README.md#public-hosted-planner)
   and check the release ID on readings, refresh and date comparisons. A code
   deployment does not refresh readings. Confirm a new issue after a publisher run.
   Keep the free plan. Review quotas before wider use.
@@ -103,7 +101,7 @@ HTTP route, storage or access to the planner login or upload secret.
    SHA-256 digest. KV propagation is eventual. A browser can see an earlier
    valid pair during propagation. Reject a stale ID on comparison. Keep
    `previous` for operator review only, with its original deadline.
-4. **Private app.** Serve only approved UI assets and the three operations
+4. **Public planner.** Serve only approved UI assets and the four operations
    below. Reuse the engine's pure comparisons. Keep the local
    [preview server](../../../website/scripts/live.py) and its loopback
    restrictions intact. The handler only reads KV. The binding itself allows writes.
@@ -111,6 +109,7 @@ HTTP route, storage or access to the planner login or upload secret.
 
 | Existing planner operation | Hosted behavior |
 |---|---|
+| GET `/api/v1/activities` | Return dated directory copy without private review records. |
 | GET `/api/v1/readings` | Return the current approved projection with issue ID, original timestamps and digest. Check publication provenance separately from byte integrity. |
 | POST `/api/v1/refresh` | Recheck the published pointer with an empty request. An unchanged issue keeps its original expiry. |
 | POST `/api/v1/vacation` | Require the current `X-Kenai-Release` and at most 8 KiB of validated date criteria. Compute in memory against that issue's history. Reject a changed issue and prompt a reload. |
@@ -219,14 +218,14 @@ directory dependencies from internal evidence and unlinked research.
    merely because a page responds. Archive superseded evidence privately.
 3. After approved edits run the [catalog build and verification](../../../website/README.md#run-the-planner),
    repeat the worklist and inspect removals, restorations and downgrades.
-   Rebuild and deploy the private Worker with authorization. Compare the
-   signed-in directory to engine replay and check anonymous denial.
+   Rebuild and deploy the public Worker with authorization. Compare the
+   anonymous directory to engine replay and check worksheet exclusion.
 4. After deployment or rollback run
    `PYTHONPATH=src python website/scripts/catalog_maintenance.py --install-monitor-schedule`
    against the matching catalog. Install the matching monitor script beside
    the existing publisher in the private Mac monitor folder. The schedule
    contains review counts by day and SHA-256 digests by transition time only.
-   The ten-minute Mac check verifies anonymous denial and current projection
+   The ten-minute Mac check verifies public access and current projection
    integrity. Changed overdue or two-day counts trigger a separate reminder.
    Missing schedules and mismatches are monitor failures. Verify recovery
    after corrections. These checks require an awake, logged-in Mac.
@@ -239,13 +238,13 @@ issue, loses it to a truncated write and restores a separate copy. Require
 503 on loss, identical readings and refresh bytes after restoration, and
 the same comparison from the same history. The test uses no live KV writes.
 
-For a live incident, check anonymous denial first. If access is exposed,
+For a live incident, check public scope first. If excluded data is exposed,
 restrict traffic before investigating. Separate a Worker regression from
 a bad publication by checking the deployed version, issue digest and latest
 hourly run. For code rollback, use only a reviewed private build compatible
 with the current catalog and API. For missing or damaged data, keep the
 unavailable response and use the approved publisher with a fresh replay.
-Never extend a deadline or promote `previous` directly. Verify the signed-in
+Never extend a deadline or promote `previous` directly. Verify the public
 planner, release parity and catalog, then confirm a successful hourly run
 and receipt of recovery by the responder. Keep off-machine restore testing
 separate until a permitted backup and destination are available.
@@ -268,16 +267,14 @@ fails if no successful hourly publication started in the last 75 minutes.
 That check can itself be delayed. Monitor both providers independently.
 
 For a separate Mac check, run [monitor-planner.py](../../../.github/scripts/monitor-planner.py)
-with Python 3.11 or later and `PLANNER_KEYCHAIN_SERVICE` set to the local
-planner Keychain item name. It checks anonymous denial across the homepage,
-module and APIs, private response headers, signed-in homepage, readings
-digest, deadlines, catalog and hourly runs. The latest completed hourly
+with Python 3.11 or later. It checks the homepage, script, worksheet exclusion,
+response protections, readings digest, deadlines, catalog and hourly runs. The latest completed hourly
 dispatch must succeed within 75 minutes. A pending dispatch can rely on
 the preceding result. Manual refreshes and drills do not clear a failure. For a ten-minute user
 LaunchAgent, install the monitor and publish-planner.py together in a private
 Application Support directory and set `PLANNER_MAC_ALERTS=1`. Only changes
 in failure state and recovery trigger notifications. The Mac must be awake,
-logged in and able to read the Keychain. Disable the agent before public launch.
+logged in and online. No planner credentials are used.
 
 To test GitHub Actions failure delivery, dispatch the workflow on main with
 `test_notification=true`. Only the intentional failure job should run. Match

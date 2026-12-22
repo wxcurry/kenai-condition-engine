@@ -50,6 +50,10 @@ function card(item) {
     evidence.textContent = "Indoor setting ↗"
     box.append(evidence)
   }
+  const add = element("a","Add to itinerary →")
+  add.href = "./itinerary.html#activity=" + encodeURIComponent(item.id)
+  add.className = "itinerary-add"
+  box.append(add)
   return box
 }
 

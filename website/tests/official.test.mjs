@@ -1,6 +1,7 @@
 import assert from "node:assert/strict"
 import {test} from "node:test"
 import {validateOfficial} from "../src/contract.mjs"
+import {weatherScene} from "../src/pilot.mjs"
 
 const issued = "2026-12-17T03:00:00Z"
 const source = () => ({
@@ -28,4 +29,14 @@ test("reject stale timestamps, malformed values and untrusted links",()=>{
     change(value)
     assert.throws(()=>validateOfficial(value,issued))
   }
+})
+
+
+test("daily artwork follows the summary, prioritizing precipitation",()=>{
+  for (const [summary,scene] of [
+    ["Light Snow Likely","snow"],["Partly Sunny","partly"],["Mostly Cloudy","cloud"],
+    ["Mostly Sunny","sun"],["Cloudy then Rain","rain"],["Snow Showers","snow"],
+    ["Rain And Snow","mixed"],["Patchy Fog","fog"],["Showers and Thunderstorms","storm"],
+    ["Unavailable",null]
+  ]) assert.equal(weatherScene(summary),scene,summary)
 })

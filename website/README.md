@@ -3,24 +3,96 @@
 The mobile-first fishing planner uses the engine's current, replay-verified
 research releases. The Python engine owns collection, station identity, coverage,
 notices, trend classification and historical comparisons. The local server
-and the private hosted planner use separate contracts. Ranking and catch forecasts remain unavailable.
+and the public hosted planner use separate contracts. Ranking and catch forecasts remain unavailable.
 
 ## Browse Peninsula activities
 The main **Explore** navigation and **Browse all Peninsula activities** link
 open a dedicated page with photo categories, search and evidence filters.
 Both pages read the same reviewed activity catalog. Photos illustrate
-categories, not current conditions, and the dedicated page stays private.
+categories, not current conditions, and the dedicated page is available without login.
+
+## Multi-day itinerary
+
+Open **My itinerary** from the planner, Explore, or Saved trips. The first visit
+shows an editable four-day example. Start a new itinerary with the planner dates
+or use **Add to itinerary** on a directory card. The activity ID or dates travel
+in a URL fragment that is cleared on arrival. **My trips & compare** lists saved itineraries on this browser and origin, separately
+from fishing briefs. Use **Duplicate** before changing a plan, **Edit trip** to
+rename, or **New trip** for a blank schedule. **Archive** hides a trip until
+restored. The library compares each plan with the open trip using its own
+estimated prices and driving times. Missing routes, first departure or overnight
+stays prevent a complete cost total.
+
+The original single-trip record remains untouched. The first successful write
+copies it into the new library. A later edit to a stale version creates a separate
+copy. Trips do not sync between devices. Clearing site data removes them.
+Print a copy to keep outside the browser. Reopening the planner needs a connection.
+
+The live activity directory controls which ideas can be added. The display catalog
+in `src/activities.mjs` provides photos, credits and routing references. Keep its
+IDs synchronized with the directory. Source links and image terms appear in the
+stop editor. No booking service, live rates or availability requests are enabled.
+
+The model adapts storage, date generation and time ordering from
+[Dobidop/easyItinerary](https://github.com/Dobidop/easyItinerary/tree/aa452cc73e291f0e47d793cb68134d301e0b7b4b)
+under the [MIT license](itinerary/LICENSE.txt).
+
+Drag an outing by the grip to another row to reuse that time slot, or onto a day
+to retain its time. The editor also supports day and time changes. Select a pin
+or route entry to jump to a day. Drag the map to pan and use the fit control to reset.
+
+The offline map uses generalized [Census county boundaries](https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_500k.zip)
+and [Kenai Peninsula TIGER roads](https://www2.census.gov/geo/tiger/TIGER2024/ROADS/tl_2024_02122_roads.zip).
+Those layers provide geographic context only. Street detail and the directed
+road network in `itinerary/access.mjs` derive from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
+via [Geofabrik Alaska](https://download.geofabrik.de/north-america/us/alaska.html).
+The derived data is licensed under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+Site sources beginning with n or w identify OSM nodes or ways. Other references
+are [Poolside Avenue near the pool](https://dnr.alaska.gov/welts/Log/27707),
+[Scenic Bluff Overlook](https://www.alaskahandbook.com/places/scenic-bluff-overlook/)
+and [Morgan’s Landing](https://www.alaska.org/detail/morgans-landing-campground1).
+
+The offline graph retains simplified fastest paths between selected road points.
+Estimated speeds range from 8 to 48 mph by road class, capped for gravel and
+recognized mph tags. Estimates exclude traffic, parking, boat legs and travel
+outside the selected endpoints. No turn restrictions or closures
+are checked. Pins show road access, not guaranteed entrances or parking.
+Use a numbered plus pin to zoom in. Edit a stop to change its meeting point.
+
+Each day defaults to 08:00–18:00 Alaska wall time and visits default to 60 minutes.
+Choose **Leave from** and **Stay tonight** to count both lodging drives. The
+overnight stop is shared with the next morning. The whole-trip action sets
+every night and the first departure. Without lodging, the previous outing
+supplies the origin. Lodging options use OSM node or way IDs and are examples
+only. The estimate editor does not check availability. Available activity
+time subtracts driving. Unscheduled time also subtracts visits. Both are aggregate
+budgets, so fixed-time conflicts and late finishes are flagged separately.
+Missing legs suppress both estimates. The schedule does not model DST transitions.
+
+**Compare stay costs & driving time** uses editable sample prices stored with
+the local trip. Enter the full party's nightly USD rate per property including
+fees and taxes. Each day incurs one night including the final day. The initial
+departure adds no charge. Daily fuel is mapped road miles divided by US mpg
+times USD per US gallon, rounded to cents. No other costs are included.
+
+Cost ranking compares single bases with the cheapest plan that changes lodging
+between paid nights, even when changing costs more. Each candidate starts at
+its first night's property. Driving-time ranking can vary the first departure
+and shows a faster combination when one exists. Both preserve activity order,
+count open-day transfers and prefer fewer lodging changes on equal scores.
+Time conflicts are shown separately. Comparisons require mapped activity access.
+The default reference is the complete current plan or the top ranked option
+when lodging is incomplete. Applying a choice replaces lodging after confirmation.
 
 ## P25 · Operator worksheet
 
-Open `/economics` directly for a temporary peak and winter cost comparison.
+In local or private builds only, open `/economics` directly for a temporary peak and winter cost comparison.
 Use the [business plan and readiness drills](../docs/design/peninsula-website/11-business.md#p25--private-readiness-checks).
 Payments, signups and partner access remain disabled.
 
-## Private hosted planner
+## Public hosted planner
 
-[Kenai Scout](https://kenai-scout.wxcurry.workers.dev/) requires the pilot
-login on every route. It reads the latest approved export. Refresh checks
+[Kenai Scout](https://kenai-scout.wxcurry.workers.dev/) opens without a login. It reads the latest approved export. Refresh checks
 that release again without initiating a collection. Weather, rules and
 access need independent checks. Local saves stay with the original browser
 and origin. Keep using the local server for earlier local briefs.
@@ -37,9 +109,9 @@ that the release reference and exact water are correct before copying a
 correction. The copy action sends nothing.
 
 See [deployment and recovery](../docs/design/peninsula-website/public-deployment.md).
-Run the same muted browser suite with the exact HTTPS URL as its argument
-and supply the pilot password from a credential manager on standard input.
-Never include it in a URL, command argument, file in the repository or log.
+Run the muted browser suite with the exact HTTPS URL as its argument.
+No credentials are needed. The public build excludes the operator worksheet.
+
 
 ## P33 · Today and cancellations
 
@@ -195,7 +267,7 @@ The Wildlife tile and `#wildlife` open a seasonal guide with agency sources.
 Review the copy and links in `peninsula/wildlife.py` before its review deadline.
 Expired cards disappear at Alaska midnight. For manager holds follow
 [T3](../docs/design/peninsula-website/09-coast.md#t3--wildlife-and-seasonal-discovery)
-and rebuild the private deployment. Do not enter encounter locations.
+and rebuild the hosted deployment. Do not enter encounter locations.
 
 The catalog is independent of fishing readings. Verified covers the displayed
 source detail. A recommendation requires a successful private trip check.
@@ -206,9 +278,9 @@ review dates retire details and indoor labels even between deployments.
 Personalized backup and fishing checks remain unavailable on the hosted planner.
 
 Follow the [inventory setup](../docs/design/peninsula-website/10-itineraries.md#running-the-pilot)
-before local directory use or private deployment. The private research files
+before local directory use or hosted deployment. The private research files
 are excluded from Git. A fresh checkout runs the fixture suite without them.
-Rebuild and verify the catalog after editing, then rebuild the private package.
+Rebuild and verify the catalog after editing, then rebuild the hosted package.
 The hourly fishing publication does not update directory content.
 Use the [private catalog maintenance procedure](../docs/design/peninsula-website/public-deployment.md#catalog-maintenance)
 to inspect upcoming deadlines, closures, event checks and directory changes.
