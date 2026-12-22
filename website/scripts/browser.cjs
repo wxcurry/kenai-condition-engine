@@ -584,6 +584,9 @@ async function check(page) {
   const {data,planning} = record
   assert.equal(data.mode,hosted ? "public" : "local_research")
   await page.locator("#cards article").first().waitFor()
+  for (const station of ["40","41"]) {
+    assert.equal(await page.locator('#cards a[href="./itinerary.html#station='+station+'"]').count(),1)
+  }
   assert.equal(await page.locator("#scenario").count(),0)
   assert.equal(await page.locator("#dates [name=start]").inputValue(),data.alaska_date)
   assert.match(await page.locator("#expiry").innerText(),/AK[DS]T/)
@@ -1218,6 +1221,14 @@ async function checkRoadTrip(browser,width) {
   await page.locator("#timeline button").filter({hasText:"Grace Ridge"}).click()
   await page.click("#remove")
   assert.equal(await page.locator("#terrain .park-line").count(),0)
+  const station = width===320 ? "40" : "41"
+  await page.goto(base.href)
+  const stationLink = page.locator('#cards a[href="./itinerary.html#station='+station+'"]')
+  await stationLink.waitFor({state:"attached",timeout:30000})
+  await stationLink.evaluate(link=>link.closest("details").open=true)
+  await stationLink.click()
+  await page.waitForSelector("#fishingWaters[open] #waterList button")
+  assert.match(await page.innerText("#waterList"),station==="40" ? /Kenai River/ : /Kasilof River/)
   await page.goto(new URL("activities.html",base).href)
   await page.click('a[href="./itinerary.html#winter"]')
   await page.waitForSelector("#winter[open] select")

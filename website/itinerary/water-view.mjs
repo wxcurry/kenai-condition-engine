@@ -3,11 +3,10 @@ import {element as el,gauge,link} from "../src/pilot.mjs"
 import {states} from "../src/trip.mjs"
 import {monitored,unitNames,waterFor,waterMatches} from "./waters.mjs"
 
-export function waterBrowser(card) {
+export function waterBrowser(card,selected) {
   const byId = id=>document.getElementById(id)
   const panel = byId("fishingWaters")
   const more = byId("waterMore")
-  const selected = new URLSearchParams(window.location.search).get("station")
   if (selected==="40" || selected==="41") {
     byId("waterQuery").value = selected==="40" ? "Kenai River 15266300" : "Kasilof River 15242000"
   }
