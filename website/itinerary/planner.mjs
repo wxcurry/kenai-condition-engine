@@ -428,7 +428,9 @@ function commute(plan) {
   return parts.join(" · ")
 }
 
-waterBrowser(card)
+const intent = new URLSearchParams(window.location.hash.slice(1))
+const station = intent.get("station")
+waterBrowser(card,station)
 const parkPanel = $("#parks")
 for (const park of [...new Set(parks.map(p=>p.park))].sort()) {
   $("#parkArea").add(new Option(park,park))
@@ -791,8 +793,9 @@ window.addEventListener("pageshow",event => {
   if (event.persisted) window.location.reload()
 })
 render()
-if (["#winter","#roadside","#parks","#fishingWaters"].includes(window.location.hash)) {
-  const panel = $(window.location.hash)
+const targetPanel = ["40","41"].includes(station) ? "#fishingWaters" : window.location.hash
+if (["#winter","#roadside","#parks","#fishingWaters"].includes(targetPanel)) {
+  const panel = $(targetPanel)
   panel.open = true
   panel.scrollIntoView()
 }
@@ -800,7 +803,6 @@ if (window.location.hash==="#trips") {
   history.replaceState(null,"",window.location.pathname)
   showLibrary()
 }
-const intent = new URLSearchParams(window.location.hash.slice(1))
 if (intent.has("activity") || intent.has("start")) history.replaceState(null,"",window.location.pathname)
 if (intent.has("start")) settings(true,intent.get("start"),intent.get("end") || intent.get("start"))
 loadIdeas(intent.has("start") ? null : intent.get("activity"))

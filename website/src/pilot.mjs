@@ -178,7 +178,7 @@ export function card(row, trip, planning, {itinerary=false}={}) {
     " · Independent station observations."))
   if (itinerary) {
     const map = element("a","Explore "+row.river+" habitat and stations →")
-    map.href = "./itinerary.html?station="+row.station_id+"#fishingWaters"
+    map.href = "./itinerary.html#station="+row.station_id
     series.append(map)
   }
   stationDetails(series, row, planning, trip.start)
