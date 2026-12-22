@@ -28,6 +28,52 @@ copies it into the new library. A later edit to a stale version creates a separa
 copy. Trips do not sync between devices. Clearing site data removes them.
 Print a copy to keep outside the browser. Reopening the planner needs a connection.
 
+### Fishing waters
+
+Open the fishing link from Scout, Activities or the itinerary. Search by water,
+identifier or management unit and filter by type, salmon species or counter.
+The private December 22, 2026 snapshot covers 654 stream records, 125 catalog
+lakes and four surveyed lakes in the study window. Habitat stages describe
+documented use. Survey contours omit depth values because units were unclear.
+Boundary overlaps are computed before display simplification. Verify exact
+reach, access, regulations and emergency orders separately.
+
+The reviewed water IDs in `peninsula/fishing_geography.py` associate ten counter
+references and nine stream gauges. Two conflicting counter positions have no pin.
+Only Kenai 40 and Kasilof 41 use Scout's expiring sockeye and stage readings.
+Other stations provide agency links. No predictions change. Road timing uses
+a separate meeting point and stays incomplete when one is missing. Forecast
+links use the road point and tide links identify the reference port.
+
+Keep raw exports outside Git and review redistribution rights before release.
+For refresh, save intersecting WGS84 GeoJSON for bbox
+`-151.95,59.57,-149.30,60.95` with all fields and six decimal places from
+`https://gis.adfg.alaska.gov/ags/rest/services/sf_public/` using these filenames.
+
+| File | Map service and layer |
+| --- | --- |
+| habitat | AWC_2026/MapServer/10 |
+| lakes | AWC_2026/MapServer/7 |
+| counts | ADF_G_Fish_Counters/MapServer/0 |
+| rules | SF_Reg_Boundaries/MapServer/0 |
+| survey | Lake_Bathymetry/MapServer/0 |
+| depth | Lake_Bathymetry/MapServer/1 |
+
+Save `usgs` from `https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items`
+with the same bbox, limit 10000 and f=json. Check for truncation and review
+station IDs, survey IDs and road matches before replacing the snapshot.
+From the repository root with Shapely 2.2 in the offline preparation environment,
+run the following with EXPORT_DIR pointing at the exports.
+
+```sh
+PYTHONPATH=src python - "$EXPORT_DIR" <<'PYTHON'
+import sys
+from pathlib import Path
+from kenai_engine.peninsula.fishing_geography import build
+Path("website/itinerary/fishing-data.mjs").write_text(build(Path(sys.argv[1])))
+PYTHON
+```
+
 ### State parks, trails and cabins
 
 Open **State parks, trails & cabins** on the itinerary or follow the park link

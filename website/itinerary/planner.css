@@ -190,3 +190,14 @@ details.stop-browser{margin:18px 0;padding:14px;background:#f6f1eb;border-radius
 #terrain .park-line{stroke:#582683;stroke-dasharray:5 3;stroke-width:3;fill:none}
 #terrain .park-cabin{fill:#ffca52;stroke:#492910;stroke-width:2;vector-effect:non-scaling-stroke}
 #parkLegend{margin-bottom:0}
+#waterQuery{width:100%;margin:6px 0 12px}
+#counterOnly,#showAreas{width:18px;height:18px;vertical-align:middle}
+#waterDetails{background:#edf5f6;border-radius:10px;padding:12px;font-size:14px;line-height:1.5}
+#waterDetails p{white-space:pre-line;margin:8px 0}
+#waterList button strong{font-size:1rem}
+#terrain .water-layer{fill:none;stroke:#005b91;stroke-width:3;vector-effect:non-scaling-stroke}
+#terrain .fish-area{stroke:#6e4521;stroke-dasharray:6 4;stroke-width:2}
+#terrain .lake{fill:#5dbcec66;fill-rule:evenodd}
+#terrain .contours{stroke-width:1}
+#terrain .counter,#terrain .gauge{stroke:white;stroke-width:2;fill:#c14800}
+#terrain .gauge{fill:#6134a5}

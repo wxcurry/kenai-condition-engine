@@ -1,13 +1,14 @@
 import {sites,roads,stays} from "./access.mjs"
 import {activities} from "../src/activities.mjs"
 import {parks,parkRoads} from "./parks.mjs"
+import {fishingWaters,waterFor} from "./waters.mjs"
 import {waysides} from "./waysides.mjs"
 
-const catalog = new Map([...activities,...waysides,...parks].map(a => [a.id,a]))
+const catalog = new Map([...activities,...waysides,...parks,...fishingWaters].map(a => [a.id,a]))
 export const item = id => catalog.get(id)
 export function location(stop) {
   const activity = item(stop.id)
-  if (activity?.park) {
+  if (activity?.park || activity?.code) {
     return stop.access ? parkRoads.get(stop.access) ?? sites[stop.access] : activity.accessPoint
   }
   if (activity?.amenities) return activity
@@ -82,6 +83,8 @@ export function schedule(days,firstStay) {
     const stops = day.activities.map((stop,i) => {
       const segment = travel(location(stop))
       const feature = item(stop.id)
+      segment.water = waterFor(feature)
+      if (segment.water && !segment.site) incomplete = true
       if (feature.park) {
         segment.park = feature
         if (!segment.site) incomplete = true

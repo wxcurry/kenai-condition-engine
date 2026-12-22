@@ -30,6 +30,19 @@
 <div id="breakdown" aria-live="polite"></div><div id="bar"></div><p id="balance"></p></div>
 <p class="hint">Drag a stop to another time slot or day. Tap to edit.</p><div id="timeline"></div>
 <button id="add">＋ Add activity</button>
+<details id="fishingWaters" class="stop-browser">
+  <summary>Fishing waters &amp; stations</summary>
+  <p>Browse ADF&amp;G habitat records, lake surveys and stream stations. Add a water to show it on your map. Confirm public access and rules before fishing.</p>
+  <label>Search waters<input id="waterQuery" type="search" placeholder="River, lake, area or station ID"></label>
+  <div class="row">
+    <label>Water type<select id="waterKind"><option value="">All waters</option><option>Stream</option><option>Lake</option></select></label>
+    <label>Salmon habitat<select id="salmonKind"><option value="">All records</option><option>Chinook</option><option>Chum</option><option>Coho</option><option>Pink</option><option>Sockeye</option></select></label>
+  </div>
+  <label><input type="checkbox" id="counterOnly"> With fish counters</label>
+  <p id="waterCount" role="status"></p>
+  <div id="waterList" class="stop-list"></div>
+  <button id="waterMore" hidden>Show more waters</button>
+</details>
 <details id="parks" class="stop-browser">
   <summary>State parks, trails &amp; cabins</summary>
   <p>Add a park, trail, cabin or access road to see it on your trip map. Check conditions and reservations with <a href="https://dnr.alaska.gov/parks/aspunits/kenai/kenaiindex.htm" target="_blank" rel="noopener">Alaska State Parks ↗</a>.</p>
@@ -61,6 +74,10 @@
 <label><input id="allDays" type="checkbox"> Show whole trip</label>
 <div id="tripMap"><svg id="terrain" aria-label="Kenai Peninsula trip map"></svg><div id="pins"></div>
 <div id="zoom"><button aria-label="Zoom in">+</button><button aria-label="Zoom out">−</button><button aria-label="Fit trip">⤢</button></div></div>
+<div id="waterLegend" hidden>
+  <label><input type="checkbox" id="showAreas"> Show overlapping fishery boundaries</label>
+  <p>Blue marks water and lake contours. Orange dots mark fish counters and purple dots mark USGS stations. Dashed outlines are approximate management areas. Check current rules for your exact location.</p>
+</div>
 <p id="parkLegend" hidden>Green outlines show park areas, dashed lines show trails or access roads, and gold dots mark cabins. Numbered pins show road access. Boat and hiking times are excluded.</p>
 <div id="legs"></div><p>Road estimates use assumed speeds of 8–48 mph. Visits default to 60 minutes. Tap a + pin to zoom. Without lodging, transfers count on arrival day. No traffic, parking or boat travel. <a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap contributors</a></p></div><h3>Explore activities</h3>
 <div class="row"><select aria-label="Destination" id="hub"><option value="">All destinations</option></select>
@@ -107,12 +124,13 @@
 <label>Last day<input name="end" type="date" required></label>
 <p>Up to 31 days. Stops stay on their original dates.</p>
 <button>Save trip</button> <button type="button" class="cancel">Cancel</button></form></dialog>
-<dialog id="stop"><form><h3></h3><div id="credit"></div>
+<dialog id="stop"><form><h3></h3><div id="credit"></div><div id="waterDetails" hidden></div>
 <label>Day<select name="day"></select></label>
 <label hidden>Route position<select name="position"></select></label>
 <label>Start time (optional)<input name="time" type="time"></label>
 <label>Activity length (minutes)<input name="visit" type="number" min="1" max="1440" required></label>
 <label>Road access<select name="access"></select></label>
+<p id="accessConditions" hidden></p>
 <label>Notes<textarea name="notes" maxlength="300"></textarea></label>
 <button id="submitStop">Add to day</button> <button type="button" class="cancel">Cancel</button>
 <button type="button" id="remove">Remove</button></form></dialog>

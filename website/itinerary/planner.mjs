@@ -1,5 +1,7 @@
 import {readDirectory} from "../src/contract.mjs"
 import {tripTotals,sampleCosts,compareStays,schedule,duration,location,item,nearbyStops} from "./route.mjs"
+import {waterBrowser,waterDetails} from "./water-view.mjs"
+import {waterFor,unitNames} from "./waters.mjs"
 import {parks,parkMatches} from "./parks.mjs"
 import {waysides} from "./waysides.mjs"
 import {sites,stays} from "./access.mjs"
@@ -214,6 +216,11 @@ function card(activity,stop) {
   const body = node("span","")
   const caption = activity.category==="Park" ? "State park area" : activity.hub+" · "+activity.category
   body.append(node("small",caption),node("strong",activity.name))
+  if (activity.code) {
+    body.append(node("span",activity.detail))
+    if (activity.gauges) body.append(node("span",activity.counters.length ? "Fish counters · USGS references" : "USGS reference"))
+    if (!activity.accessPoint && !stop?.access) body.append(node("small","Road access unknown"))
+  }
   if (activity.park) {
     body.append(node("span",activity.detail))
     if (activity.warning) body.append(node("small",stop ? activity.warning : "Separate transfer or hike"))
@@ -420,6 +427,7 @@ function commute(plan) {
   return parts.join(" · ")
 }
 
+waterBrowser(card)
 const parkPanel = $("#parks")
 for (const park of [...new Set(parks.map(p=>p.park))].sort()) {
   $("#parkArea").add(new Option(park,park))
@@ -581,7 +589,10 @@ function openStop(activity,stop) {
   const wayside = activity.amenities
   fields.position.parentElement.hidden = !wayside
   fields.access.parentElement.hidden = !!wayside
-  if (activity.park) {
+  waterDetails($("#waterDetails"),activity)
+  if (activity.code) {
+    $("#credit").replaceChildren()
+  } else if (activity.park) {
     const link = node("a","Alaska State Parks ↗")
     link.href = activity.source
     const context = activity.category==="Park" ? activity.detail : activity.park+" · "+activity.detail
@@ -630,6 +641,27 @@ function openStop(activity,stop) {
     if (site !== defaultSite || key === stop?.access) fields.access.add(new Option(site.name,key))
   }
   fields.access.value = stop?.access || ""
+  const conditions = $("#accessConditions")
+  fields.access.onchange = () => {
+    const site = location({id:activity.id,access:fields.access.value})
+    conditions.replaceChildren()
+    conditions.hidden = !site || !(activity.code || activity.category==="Fishing")
+    if (conditions.hidden) return
+    const [x,y] = site.point
+    const weather = node("a","NWS forecast at the road point ↗")
+    weather.href = "https://forecast.weather.gov/MapClick.php?lat="+(61-y/600).toFixed(4)+"&lon="+(x/300-152).toFixed(4)
+    weather.target = "_blank"
+    conditions.append(weather)
+    const port = site===sites["Lower Kenai River"] ? ["Kenai", "9455742"] :
+      activity.hub==="Homer" && !fields.access.value ? ["Homer", "9455558"] : null
+    if (port) {
+      const tide = node("a",port[0]+" port tides · NOAA "+port[1]+" ↗")
+      tide.href = "https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id="+port[1]
+      tide.target = "_blank"
+      conditions.append(node("br",""),tide," · Port reference only")
+    }
+  }
+  fields.access.onchange()
   fields.notes.value = stop?.notes || ""
   $("#submitStop").textContent = stop ? "Save changes" : "Add to day"
   $("#remove").hidden = !stop
@@ -742,10 +774,12 @@ $("#print").onclick = () => {
     node("p",summary(plans[i])+" · "+duration(plans[i].remaining)+" unscheduled"),
     ...d.activities.map((stop,j) => {
       const activity = item(stop.id)
-      const access = activity.park && (plans[i].stops[j].site?.name || "Road access unknown")
+      const water = waterFor(activity)
+      const areas = water && "Area references · "+(unitNames(water).join(" / ") || "Unknown")+" · Recheck rules and orders"
+      const access = (activity.park || water) && (plans[i].stops[j].site?.name || "Road access unknown")
       return node("p",[stop.startTime,duration(stop.visit ?? 60),activity.name,
         activity.name !== activity.place && activity.place,activity.amenities?.join(", "),
-        activity.detail,access,activity.warning,stop.notes].filter(Boolean).join(" — "))
+        activity.detail,areas,access,activity.warning,stop.notes].filter(Boolean).join(" — "))
     })
   ]))
   window.print()
@@ -755,7 +789,7 @@ window.addEventListener("pageshow",event => {
   if (event.persisted) window.location.reload()
 })
 render()
-if (["#roadside","#parks"].includes(window.location.hash)) {
+if (["#roadside","#parks","#fishingWaters"].includes(window.location.hash)) {
   const panel = $(window.location.hash)
   panel.open = true
   panel.scrollIntoView()
