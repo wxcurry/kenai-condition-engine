@@ -1077,6 +1077,7 @@ async function checkRoadTrip(browser,width) {
     await page.click('nav a[href="./activities.html"]')
     await page.locator(".itinerary-add").first().click()
     await page.waitForSelector("#settings[open]")
+    assert.equal(await page.locator("#settings h3").innerText(),"New Trip")
     await page.fill("#settings [name=start]","2028-07-01")
     await page.fill("#settings [name=end]","2028-07-02")
     await page.click("#settings button:not(.cancel)")

@@ -7,7 +7,8 @@ main{padding:22px 0 60px}
 .row,.columns,#days,#timeline>div{display:flex;gap:12px}
 .row{justify-content:space-between;align-items:center;flex-wrap:wrap}
 h2{margin:4px 0;font-size:clamp(28px,3vw,40px)}
-h2,h3,button{overflow-wrap:anywhere;text-transform:none}
+h2,h3,button{overflow-wrap:anywhere}
+#title,#route,#stop h3,#paper h3,button{text-transform:none}
 button{margin:0;padding:0 16px;min-height:44px;height:auto}
 #print,.cancel,#remove{color:#923017;background:#fae8df}
 small,time{color:#923017}
@@ -129,7 +130,7 @@ main>.row button,dialog button{width:auto}
 #costEditor{padding:12px;background:#f6f1eb;margin-bottom:12px;border-radius:8px}
 .priceFields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
 .priceFields label{display:flex;flex-direction:column;justify-content:space-between}
-#comparison label{text-transform:none;display:block;margin-top:8px}
+#comparison label{display:block;margin-top:8px}
 #comparison .priceFields label{display:flex;margin:0}
 #costSummary{border-left:3px solid #17685c;padding-left:12px;margin:12px 0}
 #costSummary p{margin:4px 0}
