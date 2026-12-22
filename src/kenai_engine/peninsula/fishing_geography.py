@@ -1,4 +1,4 @@
-"""Prepare the private fishing map from reviewed WGS84 GeoJSON exports.
+"""Prepare the generalized fishing map from reviewed WGS84 GeoJSON exports.
 
 Geometry preparation uses Shapely in the offline map workspace only. No network
 or prediction inputs. A spatial overlap is a reference, never a rule decision.

@@ -38,7 +38,7 @@ can miss intervening road sections. Keep the regional notice visible even
 without a match. No routing, avalanche, access or travel-time decisions use
 these references. Current reports require the external agency links.
 
-To rebuild the private archive, save these JSON exports outside Git. Use
+To rebuild the display archive, save these JSON exports outside Git. Use
 the study window `-151.95,59.57,-149.30,60.95` in WGS84.
 
 - `snow` contains the in-window rows from NRCS AWDB REST v1
@@ -61,7 +61,7 @@ The snapshot does not refresh automatically.
 
 Open the fishing link from Scout, Activities or the itinerary. Search by water,
 identifier or management unit and filter by type, salmon species or counter.
-The private December 22, 2026 snapshot covers 654 stream records, 125 catalog
+The generalized December 22, 2026 snapshot covers 654 stream records, 125 catalog
 lakes and four surveyed lakes in the study window. Habitat stages describe
 documented use. Survey contours omit depth values because units were unclear.
 Boundary overlaps are computed before display simplification. Verify exact

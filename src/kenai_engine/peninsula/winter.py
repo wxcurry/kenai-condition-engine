@@ -1,4 +1,4 @@
-"""Build a private, dated Scout reference from reviewed NRCS and DOT exports."""
+"""Build a dated Scout reference from reviewed NRCS and DOT exports."""
 
 import json
 import sys

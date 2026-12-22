@@ -105,7 +105,7 @@ function render(record) {
   find("#summary").replaceChildren(...describeTrip(trip, data).map(line => element("p", line)))
   const [alignment, paired] = passageComparison(data,record.planning.calendar)
   find("#paired").replaceChildren(element("b",alignment),element("div",paired))
-  cards.replaceChildren(...data.stations.map(row => card(row, trip, record.planning)))
+  cards.replaceChildren(...data.stations.map(row => card(row, trip, record.planning, {itinerary:true})))
   const facilities = data.places.filter(place => place.kind === "navigation_only")
   const park = facilities.find(place => place.id === "soldotna_creek_park")
   find("#candidate").textContent = park

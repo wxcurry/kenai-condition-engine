@@ -161,7 +161,7 @@ export function stationDetails(series, row, plan, start) {
   series.append(history)
 }
 
-export function card(row, trip, planning) {
+export function card(row, trip, planning, {itinerary=false}={}) {
   const {destination} = trip
   const article = document.createElement("article")
   const role = destination === "both" ? "" :
@@ -176,9 +176,11 @@ export function card(row, trip, planning) {
   series.append(element("summary", row.river + " station details"), element("p",
     "Sockeye · Run " + row.run_id + " · Station " + row.station_id +
     " · Independent station observations."))
-  const map = element("a","Explore "+row.river+" habitat and stations →")
-  map.href = "./itinerary.html?station="+row.station_id+"#fishingWaters"
-  series.append(map)
+  if (itinerary) {
+    const map = element("a","Explore "+row.river+" habitat and stations →")
+    map.href = "./itinerary.html?station="+row.station_id+"#fishingWaters"
+    series.append(map)
+  }
   stationDetails(series, row, planning, trip.start)
   article.append(
     element("small", role + row.reach + " · Station " + row.station_id),
