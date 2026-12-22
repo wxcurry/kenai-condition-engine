@@ -82,7 +82,8 @@
           </div>
         </details>
         <div class="planner">
-          <h2 id="planTitle">Trip Planner</h2>
+          <div class="planner-heading"><h2 id="planTitle">Trip Planner</h2>
+            <a href="./itinerary.html">My itinerary →</a></div>
           <div class="fields">
             <label>Destination<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#pin"/></svg><select name="destination"><option value="both">Kenai Peninsula</option><option value="40">Kenai River</option><option value="41">Kasilof River</option></select></span></label>
             <label>Help Me Choose<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#spark"/></svg><select id="focus"><option value="fish">Help Me Choose</option><option value="estimate">Worth the drive</option><option value="comparison">Compare rivers</option><option value="access">Find access</option><option value="vacation">Explore dates</option><option value="charters">Charters &amp; packing</option><option value="dayPlan">My trip was canceled</option><option value="bay">Homer &amp; bay pickups</option><option value="seward">Seward train connections</option><option value="itinerary">Charter itinerary</option></select></span></label>
@@ -94,6 +95,7 @@
             <label>Access Needs<span class="control"><svg aria-hidden="true"><use href="./src/icons.svg#access"/></svg><select name="access"><option value="">None</option><option>Step-free route</option><option>Short walk</option><option>Toilets</option></select></span></label>
           </div>
           <button type="submit" disabled>Plan trip <span>→</span></button>
+          <a class="trip-dates" href="./itinerary.html" id="tripDates">Build a multi-day itinerary with these dates →</a>
         </div>
       </form>
     </div>
@@ -568,6 +570,7 @@
     </section>
     <section id="saved">
       <h2>Saved trips</h2>
+      <a class="browse" href="./itinerary.html">Open my multi-day itinerary →</a>
       <p>Reopen a trip with the latest readings to review changes. Saving again creates a separate copy.</p>
       <p>The offline reader shows itineraries and dated briefs without a connection. Clearing site data removes the reader and local copies.</p>
       <button id="offline">Enable offline reader</button>

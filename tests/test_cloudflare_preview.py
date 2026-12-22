@@ -268,9 +268,23 @@ def test_private_site_requires_auth_and_valid_current_pair(tmp_path, monkeypatch
             public.fetch(SimpleNamespace(url=origin + path, headers=headers, method="GET"))
         )
 
-    for path in ("/", "/activities.html", "/src/preview.mjs", "/api/v1/activities"):
+    for path in (
+        "/",
+        "/activities.html",
+        "/itinerary.html",
+        "/itinerary/planner.mjs",
+        "/src/activities.mjs",
+        "/src/preview.mjs",
+        "/api/v1/activities",
+    ):
         assert anonymous(path).status_code == 200
-    for path in ("/issue.json", "/economics", "/economics.html", "/src/economics.mjs"):
+    for path in (
+        "/issue.json",
+        "/api/v1/stay-quotes",
+        "/economics",
+        "/economics.html",
+        "/src/economics.mjs",
+    ):
         assert anonymous(path).status_code == 404
     headers["Sec-Fetch-Site"] = "cross-site"
     assert anonymous("/api/v1/readings").status_code == 403

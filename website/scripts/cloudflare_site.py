@@ -9,6 +9,7 @@ from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
 from cloudflare_trial import SITE, copy_assets, runtime
+from live import ITINERARY_FILES
 
 from kenai_engine.peninsula.activity_catalog import DATABASE, INVENTORY, directory, load, replay
 from kenai_engine.peninsula.wildlife import CHECKED, REVIEW_BY
@@ -56,6 +57,7 @@ FISHING_FILES = {
 
 # Local-only assets are never added to the hosted package implicitly.
 PRIVATE_FILES = {
+    *ITINERARY_FILES,
     "index.html",
     "activities.html",
     "offline.js",

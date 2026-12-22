@@ -3,6 +3,7 @@
 import argparse
 import logging
 import mimetypes
+import re
 from datetime import timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -19,7 +20,31 @@ from kenai_engine.peninsula.history import station_series
 from kenai_engine.utils.time import utc_now
 
 SITE = Path(__file__).resolve().parents[1]
+# Only photos referenced by the reviewed display catalog may ship.
+ITINERARY_FILES = {
+    "itinerary.html",
+    "src/activities.mjs",
+    "src/images/panorama.webp",
+    *(
+        "itinerary/" + name
+        for name in (
+            "LICENSE.txt",
+            "planner.css",
+            "planner.mjs",
+            "route.mjs",
+            "access.mjs",
+            "map.mjs",
+            "model.mjs",
+            "region.mjs",
+        )
+    ),
+    *(
+        f"src/images/activities/{name}.webp"
+        for name in re.findall(r'"photo":"([a-z0-9-]+)"', (SITE / "src/activities.mjs").read_text())
+    ),
+}
 ASSETS = {
+    **{"/" + path: path for path in ITINERARY_FILES},
     "/": "index.html",
     "/index.html": "index.html",
     "/activities.html": "activities.html",
@@ -185,7 +210,8 @@ def handler(feed: Feed):
             # Android opens external links as cross-site top-level navigations.
             return (
                 self.command == "GET"
-                and urlsplit(self.path).path in ("/", "/index.html")
+                and urlsplit(self.path).path
+                in ("/", "/index.html", "/activities.html", "/itinerary.html")
                 and self.headers.get("Sec-Fetch-Mode") == "navigate"
                 and self.headers.get("Sec-Fetch-Dest") == "document"
             )

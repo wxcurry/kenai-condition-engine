@@ -14,7 +14,7 @@ Keep this receipt with the build under review.
 
 | Profile | Audience and content | Boundaries |
 |---|---|---|
-| `public` | Full planner, activities, browser saves and four planner APIs | No login on the designated production origin. Operator worksheet and module omitted. |
+| `public` | Full planner, activities, multi-day itinerary with estimated costs, browser saves and four planner APIs | No login on the designated production origin. Operator worksheet and module omitted. |
 | `private` (default) | Existing signed-in pilot, full directory, trip tools and personal saves | Retain production login and the dedicated KV binding. The optional `--without-economics` removes the worksheet, its aliases and module. |
 | `fishing` | Isolated rehearsal for residents and visitors leaving Soldotna today, Kenai and Kasilof sockeye from shore | Only the published readings envelope and refresh. Show seasonal gaps, prior counts and user-entered time and cost checks. No catalog, saved-trip reader, vacation search, charter, operator or booking tools. |
 

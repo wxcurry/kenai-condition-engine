@@ -302,3 +302,8 @@ dialog::backdrop{background:#21120988}
 #weatherDays article{padding:12px;background:#f7f3ee;border-radius:8px;overflow-wrap:anywhere}
 #weatherDays article p{margin:5px 0}
 #orderLinks:empty{display:none}
+
+.planner-heading{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between}
+.planner-heading a,.trip-dates{display:block;padding:10px 0;font-size:1rem}
+.trip-dates{text-align:center}
+.itinerary-add{display:block;margin-top:12px}

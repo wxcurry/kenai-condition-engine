@@ -574,3 +574,15 @@ window.addEventListener("popstate", event => {
   if (location.search !== currentSearch || currentId !== event.state?.id) restore()
 })
 restore()
+
+find("#tripDates").addEventListener("click",event => {
+  const {start,end} = form.elements
+  if (!start.validity.valid || !validDates()) {
+    event.preventDefault()
+    find("#dates").open = true
+    const invalid = start.validity.valid ? end : start
+    invalid.reportValidity()
+    return
+  }
+  event.currentTarget.hash = new URLSearchParams({start:start.value,end:end.value || start.value})
+})
