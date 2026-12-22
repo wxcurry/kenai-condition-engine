@@ -1,3 +1,4 @@
+import {drawHistory} from "./wildlife.mjs"
 import {localDay} from "./day-plan.mjs"
 import {readDirectory} from "./contract.mjs"
 import {element} from "./pilot.mjs"
@@ -96,7 +97,7 @@ async function load() {
     const next = await readDirectory()
     if (revision !== token) return
     items = next.items
-    showGuide(next.guide)
+    showGuide(next.guide,next.history)
     setCatalog(items)
     for (const [select,key] of [[hub,"hub"],[type,"category"]]) {
       const previous = select.value
@@ -128,10 +129,12 @@ function updateTown() {
 const season = document.querySelector("#wildSeason")
 const topic = document.querySelector("#wildTopic")
 const browse = document.querySelector("#wildListings")
-let guides = []
-function showGuide(rows) {
+let guides = [], records = []
+function showGuide(rows,history=[]) {
   if (!wildlife) return
   guides = rows
+  records = history
+  drawHistory(document.querySelector("#wildHistory"),records,items,{season:season.value,topic:topic.value})
   const available = new Set(items.filter(item=>item.category==="Wildlife").map(item=>item.id))
   browse.disabled = !available.size
   for (const option of document.querySelectorAll("#backupVisit option[data-wildlife]")) {
@@ -166,7 +169,7 @@ function showGuide(rows) {
 if (wildlife) {
   wildlife.hidden = false
   wildlife.open = location.hash==="#wildlife"
-  season.onchange = topic.onchange = ()=>showGuide(guides)
+  season.onchange = topic.onchange = ()=>showGuide(guides,records)
   document.querySelector("#openWildlife").onclick = ()=>{
     wildlife.open = true
     history.replaceState(history.state,"","#wildlife")

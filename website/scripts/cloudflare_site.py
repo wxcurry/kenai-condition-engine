@@ -12,7 +12,7 @@ from cloudflare_trial import SITE, copy_assets, runtime
 from live import ITINERARY_FILES
 
 from kenai_engine.peninsula.activity_catalog import DATABASE, INVENTORY, directory, load, replay
-from kenai_engine.peninsula.wildlife import CHECKED, REVIEW_BY
+from kenai_engine.peninsula.wildlife import CHECKED, HISTORY_CHECKED, REVIEW_BY
 from kenai_engine.peninsula_context import ALASKA
 from kenai_engine.utils.time import utc_now
 
@@ -25,7 +25,7 @@ def directory_versions(catalog, now):
         if closure.end < date.max:
             dates.add(closure.end + timedelta(days=1))
     if any(a.category == "wildlife" for a in catalog.activities):
-        dates.update((CHECKED, REVIEW_BY))
+        dates.update((CHECKED, HISTORY_CHECKED, REVIEW_BY))
     moments = {datetime.combine(day, time.min, ALASKA) for day in dates}
     moments.update(w.close_at for w in catalog.windows if w.event and not w.canceled)
     versions = {}
@@ -92,6 +92,7 @@ PRIVATE_FILES = {
             "trip.mjs",
             "backup.mjs",
             "directory.mjs",
+            "wildlife.mjs",
         )
     ),
 }

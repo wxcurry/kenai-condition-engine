@@ -1,3 +1,4 @@
+import {drawHistory,tripSeason} from "../src/wildlife.mjs"
 import {readDirectory} from "../src/contract.mjs"
 import {tripTotals,sampleCosts,compareStays,schedule,duration,location,item,nearbyStops} from "./route.mjs"
 import {showWinter} from "./winter.mjs"
@@ -53,6 +54,17 @@ try {
   $("#status").textContent = "Example · Could not open your saved trip"
 }
 let available = []
+let wildlifeDirectory
+function showWildlife() {
+  const season = tripSeason(day().date)
+  $("#wildDay").textContent = day().date+" · "+season+" · Choose an activity to add to this day."
+  if (!wildlifeDirectory || !$("#wildlife").open) return
+  drawHistory($("#wildHistory"),wildlifeDirectory.history,wildlifeDirectory.items,{
+    area:$("#wildArea").value,topic:$("#wildTopic").value,season:$("#wildAll").checked ? "" : season
+  },id=>openStop(item(id)))
+}
+$("#wildlife").ontoggle = showWildlife
+$("#wildlife").onchange = showWildlife
 let current = 0
 const day = () => trip.days[current]
 const places = d => d.activities.map(a => item(a.id).hub).filter((h,i,list) => h !== list[i-1]).join(" → ")
@@ -483,6 +495,7 @@ function render() {
   budget(plan)
   mappedDay = plan
   showWinter($("#winter"),plan,day().date)
+  showWildlife()
   browseStops()
   $("#title").textContent = trip.name
   $("#days").replaceChildren(...trip.days.map((d,i) => {
@@ -739,10 +752,14 @@ $("#settings form").onsubmit = event => {
 for (const button of document.querySelectorAll(".cancel")) button.onclick = () => button.closest("dialog").close()
 async function loadIdeas(activityId) {
   try {
-    const {items} = await readDirectory()
+    const {items,history} = await readDirectory()
+    wildlifeDirectory = {items,history:history.filter(group=>group.activities.every(id=>item(id)))}
+    for (const group of wildlifeDirectory.history) $("#wildArea").add(new Option(group.area,group.area))
+    showWildlife()
     const ids = new Set(items.map(a => a.id))
     available = activities.filter(a => ids.has(a.id))
   } catch {
+    $("#wildHistory").textContent = "Regional records unavailable. Reload to try again."
     $("#catalogStatus").textContent = "Activity directory unavailable. Reload to try again. Your schedule is still editable."
     return
   }
@@ -794,7 +811,7 @@ window.addEventListener("pageshow",event => {
 })
 render()
 const targetPanel = ["40","41"].includes(station) ? "#fishingWaters" : window.location.hash
-if (["#winter","#roadside","#parks","#fishingWaters"].includes(targetPanel)) {
+if (["#wildlife","#winter","#roadside","#parks","#fishingWaters"].includes(targetPanel)) {
   const panel = $(targetPanel)
   panel.open = true
   panel.scrollIntoView()

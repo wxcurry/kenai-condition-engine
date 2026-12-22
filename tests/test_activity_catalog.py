@@ -1495,3 +1495,35 @@ def test_citations_for_identity_and_review_ownership_are_enforced(sample):
     sample["sources"][1]["review_owner"] = None
     assert ac.directory(parse(sample), NOW)["items"][0]["level"] == "Listed"
     assert ac.review_queue(parse(sample), NOW)["coverage"]["reviewed_sources"] == 1
+
+
+def test_regional_history_is_suppressed_and_contains_no_encounter_locations():
+    from kenai_engine.peninsula.wildlife import HISTORY_CHECKED, REVIEW_BY, wildlife_history
+
+    tour = {"id": "resurrection_bay_wildlife", "category": "Wildlife", "level": "Verified"}
+    day = HISTORY_CHECKED
+    (area,) = wildlife_history(day, set(), [tour])
+    assert set(area) == {"area", "species", "activities", "review_by"}
+    assert area["activities"] == [tour["id"]]
+    for row in area["species"]:
+        assert set(row) == {"name", "provider", "seasons"}
+        assert "Winter" not in row["seasons"]
+    assert not wildlife_history(day, {"lowell_point"}, [tour])
+    assert not wildlife_history(day, set(), [dict(tour, level="Listed")])
+    assert not wildlife_history(REVIEW_BY, set(), [tour])
+    assert not wildlife_history(day, set(), [])
+
+
+def test_wildlife_history_keeps_one_source_per_species_and_withholds_sparse_seasons():
+    from kenai_engine.peninsula.wildlife import HISTORY, HISTORY_CHECKED, wildlife_history
+
+    seen = {}
+    for area, _, ids, records in HISTORY:
+        items = [dict(id=key, category="Wildlife", level="Verified") for key in ids]
+        groups = wildlife_history(HISTORY_CHECKED, set(), items)
+        group = next(g for g in groups if g["area"] == area)
+        for name, source, counts in records:
+            assert seen.setdefault(name, source) == source
+            row = next(r for r in group["species"] if r["name"] == name)
+            assert len(row["seasons"]) == sum(count >= 10 for count in counts)
+    assert set(seen.values()) == {"GBIF", "OBIS", "iNaturalist"}

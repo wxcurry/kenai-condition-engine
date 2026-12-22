@@ -328,6 +328,8 @@ async function checkDay(browser) {
   const field = key=>panel.locator("[data-key="+key+"]")
   const date = new Intl.DateTimeFormat("sv-SE",{timeZone:"America/Anchorage"}).format(new Date())
   const tomorrow = new Date(Date.parse(date)+86400000).toISOString().slice(0,10)
+  // The town menu is populated by directory replay after the form becomes visible.
+  await field("town").locator('option[value="Homer"]').waitFor({state:"attached",timeout:20000})
   await field("mode").selectOption("My trip was canceled")
   await field("town").selectOption("Homer")
   await field("transport").selectOption("No car")
@@ -968,7 +970,7 @@ async function checkDirectory(browser) {
   page.setDefaultTimeout(8000)
   const response = page.waitForResponse(r=>r.url().endsWith("/api/v1/activities"))
   await page.goto(base.href)
-  const {items,wildlife} = await (await response).json()
+  const {items,wildlife,wildlife_history:history=[]} = await (await response).json()
   assert.ok(items.length)
   await page.click("#openWildlife")
   const guides = page.locator("#wildCards article")
@@ -977,7 +979,15 @@ async function checkDirectory(browser) {
   await page.selectOption("#wildSeason","Summer")
   await page.selectOption("#wildTopic","Marine life")
   assert.equal(await guides.count(),wildlife.filter(g=>g.topic==="Marine life" && g.seasons.includes("Summer")).length)
+  const regional = page.locator("#wildHistory article")
+  const marine = history.filter(group=>group.species.some(s=>s.provider==="OBIS" && s.seasons.includes("Summer")))
+  assert.equal(await regional.count(),marine.length)
+  if (marine.length) {
+    assert.match(await regional.first().innerText(),/Humpback whale/)
+    assert.equal(await page.locator("#wildHistory a[href^='./itinerary.html#activity=']").count(),1)
+  }
   await page.selectOption("#wildSeason","Winter")
+  assert.equal(await regional.count(),0)
   assert.equal(await guides.count(),0)
   await page.click("#wildListings")
   assert.equal(await page.inputValue("#activity-type"),"Wildlife")
