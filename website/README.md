@@ -3,21 +3,21 @@
 The mobile-first fishing planner uses the engine's current, replay-verified
 research releases. The Python engine owns collection, station identity, coverage,
 notices, trend classification and historical comparisons. The local server
-and the private hosted planner use separate contracts. Ranking and catch forecasts remain unavailable.
+and the public hosted planner use separate contracts. Ranking and catch forecasts remain unavailable.
 
 ## Browse Peninsula activities
 The main **Explore** navigation and **Browse all Peninsula activities** link
 open a dedicated page with photo categories, search and evidence filters.
 Both pages read the same reviewed activity catalog. Photos illustrate
-categories, not current conditions, and the dedicated page stays private.
+categories, not current conditions, and the dedicated page is available without login.
 
 ## P25 · Operator worksheet
 
-Open `/economics` directly for a temporary peak and winter cost comparison.
+In local or private builds only, open `/economics` directly for a temporary peak and winter cost comparison.
 Use the [business plan and readiness drills](../docs/design/peninsula-website/11-business.md#p25--private-readiness-checks).
 Payments, signups and partner access remain disabled.
 
-## Private hosted planner
+## Public hosted planner
 
 [Kenai Scout](https://kenai-scout.wxcurry.workers.dev/) requires the pilot
 login on every route. It reads the latest approved export. Refresh checks
@@ -37,9 +37,9 @@ that the release reference and exact water are correct before copying a
 correction. The copy action sends nothing.
 
 See [deployment and recovery](../docs/design/peninsula-website/public-deployment.md).
-Run the same muted browser suite with the exact HTTPS URL as its argument
-and supply the pilot password from a credential manager on standard input.
-Never include it in a URL, command argument, file in the repository or log.
+Run the muted browser suite with the exact HTTPS URL as its argument.
+No credentials are needed. The public build excludes the operator worksheet.
+
 
 ## P33 · Today and cancellations
 

@@ -214,8 +214,12 @@ def test_private_site_requires_auth_and_valid_current_pair(tmp_path, monkeypatch
     scope = json.loads((folder / "scope.json").read_text())
     assert set(scope["routes"]) == set(ASSETS) | {"/economics.html"}
     reduced = tmp_path / "no-economics"
-    build(reduced, "a" * 32, economics=False)
+    with pytest.raises(ValueError):
+        build(reduced, "a" * 32, profile="public", economics=True)
+    build(reduced, "a" * 32, profile="public")
     reduced_scope = json.loads((reduced / "scope.json").read_text())
+    assert reduced_scope["authentication"] == "none"
+    assert scope["authentication"] == "required"
     assert set(scope["routes"]) - set(reduced_scope["routes"]) == {
         "/economics",
         "/economics.html",
@@ -252,17 +256,26 @@ def test_private_site_requires_auth_and_valid_current_pair(tmp_path, monkeypatch
             worker.fetch(SimpleNamespace(url=origin + path, headers=headers, method="GET"))
         )
 
-    monkeypatch.setattr(sys.modules["api"], "PUBLIC_ACCESS", True, raising=False)
-    del worker.env.PREVIEW_PASSWORD
-    assert request("/").status_code == 200
-    assert request("/src/preview.mjs").status_code == 200
-    assert request("/api/v1/activities").status_code == 200
-    assert request("/issue.json").status_code == 404
+    public_api = run_path(str(reduced / "src/api.py"))
+    monkeypatch.setitem(sys.modules, "api", SimpleNamespace(**public_api))
+    public = run_path(str(reduced / config["main"]))["Default"]()
+    public.env = SimpleNamespace(
+        **config["vars"], ASSETS=worker.env.ASSETS, RELEASES=worker.env.RELEASES
+    )
+
+    def anonymous(path):
+        return asyncio.run(
+            public.fetch(SimpleNamespace(url=origin + path, headers=headers, method="GET"))
+        )
+
+    for path in ("/", "/activities.html", "/src/preview.mjs", "/api/v1/activities"):
+        assert anonymous(path).status_code == 200
+    for path in ("/issue.json", "/economics", "/economics.html", "/src/economics.mjs"):
+        assert anonymous(path).status_code == 404
     headers["Sec-Fetch-Site"] = "cross-site"
-    assert request("/api/v1/readings").status_code == 403
+    assert anonymous("/api/v1/readings").status_code == 403
     headers.clear()
     fetch.reset_mock()
-    monkeypatch.setattr(sys.modules["api"], "PUBLIC_ACCESS", False)
     worker.env.PREVIEW_PASSWORD = token[:-1]
     assert request("/").status_code == 503
     worker.env.PREVIEW_PASSWORD = token

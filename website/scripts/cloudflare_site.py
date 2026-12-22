@@ -1,4 +1,4 @@
-"""Package the private planner without raw inventory, credentials or a public access switch."""
+"""Package a scoped planner without raw inventory or credentials."""
 
 import argparse
 import hashlib
@@ -96,15 +96,18 @@ PRIVATE_FILES = {
 
 
 def build(folder: Path, namespace: str | None, *, profile="private", economics=None):
-    if profile not in ("private", "fishing"):
+    if profile not in ("private", "public", "fishing"):
         raise ValueError("Unsupported planner scope")
-    full = profile == "private"
+    public = profile == "public"
+    full = profile != "fishing"
+    if public and economics:
+        raise ValueError("Operator tools cannot be published")
     if full and not re.fullmatch("[a-f0-9]{32}", namespace or ""):
         raise ValueError("Expected the dedicated planner namespace")
     if not full and (namespace is not None or economics):
         raise ValueError("Fishing rehearsal cannot use production storage or operator tools")
     if economics is None:
-        economics = full
+        economics = profile == "private"
     versions = {}
     files = FISHING_FILES.copy()
     if full:
@@ -136,7 +139,7 @@ def build(folder: Path, namespace: str | None, *, profile="private", economics=N
     copy_assets(folder, files)
     shutil.copyfile(SITE / "cloudflare/entry.py", folder / "src/api.py")
     with (folder / "src/api.py").open("a") as module:
-        module.write(f"\nDIRECTORY = {versions!r}\n")
+        module.write(f"\nPUBLIC_ACCESS = {public!r}\nDIRECTORY = {versions!r}\n")
         module.write(f"SITE_ROUTES = {sorted(routes)!r}\nSITE_APIS = {sorted(apis)!r}\n")
     shutil.copyfile(SITE / "cloudflare/restricted.py", folder / "src/entry.py")
     (folder / "wrangler.jsonc").write_text(json.dumps(config))
@@ -148,8 +151,8 @@ def build(folder: Path, namespace: str | None, *, profile="private", economics=N
         apis=sorted(apis),
         economics=economics,
         directory_versions=len(versions),
-        authentication="required",
-        scope="private planner"
+        authentication="none" if public else "required",
+        scope=f"{profile} planner"
         if full
         else "Soldotna, today in Alaska, Kenai and Kasilof sockeye from shore",
         storage="private browser saves" if full else "no planner saves or offline reader",
@@ -165,7 +168,7 @@ def build(folder: Path, namespace: str | None, *, profile="private", economics=N
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
-    parser.add_argument("--profile", choices=("private", "fishing"), default="private")
+    parser.add_argument("--profile", choices=("private", "public", "fishing"), default="private")
     parser.add_argument("--without-economics", action="store_true")
     parser.add_argument("--namespace-file", type=Path)
     args = parser.parse_args()
